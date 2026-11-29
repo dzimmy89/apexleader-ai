@@ -201,14 +201,14 @@ id: check
 kind: checklist
 eyebrow: Step 4 · check every image
 title: Two minutes per image, every time
-alt: Check every generated image. Zoom in on text for misspellings and regenerate or use HTML text instead. Look at hands, paws, faces and melting objects. Allow no real people, brands, logos or living artists' styles. Make sure nothing implies a team, office or customers you don't have. Compress it for the web and add short alt text.
+alt: Check every generated image. Zoom in on text for misspellings and regenerate or use HTML text instead. Look at hands, faces and melting objects. Allow no real people, brands, logos or living artists' styles. Make sure nothing implies a team, office or customers you don't have. Compress it for the web and add short alt text.
 items:
   - status: check
     title: Text
     text: Zoom in. Wrong letters, regenerate or use HTML.
   - status: check
     title: Details
-    text: Hands, paws, faces, melting objects
+    text: Hands, faces, melting objects
   - status: no
     title: Real people, brands or logos
     text: Nothing "in the style of" a living artist
@@ -220,13 +220,13 @@ source: Lesson 3, Step 4
 :::
 
 - **Text:** zoom in. Misspellings still happen. Wrong letters mean regenerate, or remove the text and use real HTML text instead.
-- **Details:** hands, paws, faces, objects that melt into each other.
+- **Details:** hands, faces, objects that melt into each other.
 - **No real people, brands or logos:** no recognizable faces, no real company logos on props, nothing "in the style of" a living artist.
 - **Honesty:** nothing that implies a big team, an office or customers you don't have.
 - **Size and alt text:** compressed for the web, with a short plain description.
 
 :::warning
-Don't generate images of real, identifiable people or real brands, and don't upload photos of clients, their pets or their documents without permission. Mockups of forms should use made-up sample data, never a real client's details. If you plan to trademark a logo, talk to a lawyer before relying on a purely AI-generated design; protection for AI-generated images is limited and varies by country. This is general information, not legal advice.
+Don't generate images of real, identifiable people or real brands, and don't upload photos of clients, their trucks or their documents without permission. Mockups of forms should use made-up sample data, never a real client's details. If you plan to trademark a logo, talk to a lawyer before relying on a purely AI-generated design; protection for AI-generated images is limited and varies by country. This is general information, not legal advice.
 :::
 
 :::try-it

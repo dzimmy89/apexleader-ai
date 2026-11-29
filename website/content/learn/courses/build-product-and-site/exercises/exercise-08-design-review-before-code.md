@@ -13,6 +13,29 @@ You'll take version E from Exercise 6 through the ten-point check, get a critiqu
 
 **Time:** 60 minutes · **You'll need:** Your Paper frame from Exercise 6, your agent with the `frontend-design`, design system and voice skills, your repo with preview links · **Builds on:** Lesson 8
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 8 · 60 minutes
+title: Where you start, and what you'll have in 60 minutes
+alt: You start with version E on the Paper canvas. You finish with design/review.md holding the goal, the ten checks, a fresh critique and your decisions, every failed check fixed on the canvas before the build, a handoff note in the specs format, and a preview that passes the same ten checks and is merged.
+before:
+  label: Where you start
+  title: Version E on the canvas
+  items:
+    - Your Paper frame
+    - Design, voice and frontend skills
+after:
+  label: What you'll have
+  title: Reviewed, then built
+  items:
+    - design/review.md
+    - Failures fixed on the canvas
+    - A handoff note
+    - A merged preview that passes
+source: Exercise 8
+:::
+
 :::video
 id: bp-ex8-setup
 kind: exercise-setup
@@ -53,6 +76,35 @@ Why: Body text needs at least 4.5 to 1 against its background. Large text can go
 
 9. **Merge** when the preview passes.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 8 · route map
+title: Your 60 minutes, step by step
+alt: Write the goal in one sentence. Run the ten-point check at 1440 and 390 wide with contrast measured. Get a fresh critique in a new session and decide on each point. Fix failures on the canvas and re-check. Write the handoff note. Have the agent build from the frames and note and open a pull request. Check the preview with the same ten checks and merge.
+steps:
+  - title: Goal and ten checks
+    time: 12 min
+    who: you
+  - title: Fresh critique, decide
+    time: 10 min
+    who: you
+  - title: Fix on the canvas
+    time: 10 min
+    who: agent
+  - title: Handoff note
+    time: 6 min
+    who: you
+  - title: Build and PR
+    time: 12 min
+    who: agent
+  - title: Same ten checks, merge
+    time: 10 min
+    who: you
+source: Exercise 8, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] `design/review.md` has the goal, the ten checks, the fresh critique and your decisions
@@ -73,6 +125,22 @@ src: /learn/video/build-product-and-site/bp-ex8-reveal.mp4
 captions: /learn/video/build-product-and-site/bp-ex8-reveal.vtt
 poster: /learn/video/build-product-and-site/bp-ex8-reveal.jpg
 transcript: Here's the Rolling Ledger review. Two failed checks, caught on the canvas and fixed in a sentence each. A fresh critique with five points, three taken. A one-page handoff note. And a preview that passes all ten checks after one small fix. The design was settled before a line of code was written.
+:::
+
+:::figure
+id: result
+kind: stats
+eyebrow: How the review went
+title: Rolling Ledger's pricing page review
+alt: Rolling Ledger's pricing page review. Version E failed two of ten checks, the Start button below the fold on a phone and the coral subtitle at about 3 to 1 against cream. The fresh critique raised five points and three were taken. After the build, the preview passed all ten checks after one small fix.
+items:
+  - value: 2 of 10
+    label: Checks failed on the canvas
+  - value: 3 of 5
+    label: Critique points taken
+  - value: 10 of 10
+    label: Preview checks passed
+source: Exercise 8, Rolling Ledger example
 :::
 :::
 

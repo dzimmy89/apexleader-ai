@@ -13,6 +13,29 @@ You'll publish your site folder to a GitHub repository with a safe .gitignore, a
 
 **Time:** 30 minutes · **You'll need:** a GitHub account with two-factor authentication on, your coding agent (Claude Code, Cursor or Codex), your project folder from Exercise 3 · **Builds on:** Lesson 4
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a site in one folder on your laptop. You finish with the site in a GitHub repository with a gitignore and no secrets, AGENTS.md saying agents never commit to main or merge, at least two agent pull requests merged by you, one review comment addressed on the same branch, and a RUNBOOK.md on how to undo a bad merge.
+before:
+  label: Where you start
+  title: One folder, one laptop
+  items:
+    - The site from Exercise 3
+    - No history, no gate
+after:
+  label: What you'll have
+  title: Every change through you
+  items:
+    - A repo with no secrets
+    - Never main, never merge
+    - Two PRs merged by you
+    - RUNBOOK.md for undo
+source: Exercise 4
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -66,6 +89,34 @@ Why: Once pushed, a key stays in the history and may already be copied. Rotating
 
 7. **Practice undo.** On the merged pull request, find the **Revert** button but don't click it. Or ask your agent: "How would I undo the last merge if I needed to?" Note the answer in a file called `RUNBOOK.md` in the repo (via a pull request, of course).
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 4 · route map
+title: Your 30 minutes, step by step
+alt: Confirm two-factor authentication on GitHub. Have the agent create the repository with a gitignore and a secrets check, showing the file list for your OK. Add the approval rules to AGENTS.md through a pull request you merge. Ship one real change by pull request and review it, leaving a comment. Then practice undo and write it in RUNBOOK.md.
+steps:
+  - title: Two-factor on
+    time: 3 min
+    who: you
+  - title: Create the repo
+    text: File list for your OK
+    time: 6 min
+    who: agent
+  - title: Approval rules, merged
+    time: 5 min
+    who: you
+  - title: One real change
+    text: Review with a comment
+    time: 11 min
+    who: agent
+  - title: Practice undo
+    time: 5 min
+    who: you
+source: Exercise 4, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your site is in a GitHub repository, with a .gitignore and no secrets or personal data in any file
@@ -88,3 +139,22 @@ Why: Once pushed, a key stays in the history and may already be copied. Rotating
 - Walk through one pull request review live and tighten your review habit
 - Check your RUNBOOK.md is clear enough to follow under stress
 :::
+
+:::figure
+id: result
+kind: annotated
+eyebrow: What step 3 adds
+title: The two lines that keep you in charge
+alt: Step 3 adds two rules to AGENTS.md through a pull request, the first one you merge. Never commit directly to main, always work on a branch and open a pull request. And never merge a pull request, because the founder merges. Every agent that reads the file follows both by default.
+lang: text
+code: |
+  - Never commit directly to main. Always work on a branch and open a pull request. [1]
+  - Never merge a pull request. The founder merges. [2]
+notes:
+  - title: Branches and PRs
+    text: Every change waits for review.
+  - title: You merge
+    text: Nothing goes live without your click.
+source: Exercise 4, step 3
+:::
+

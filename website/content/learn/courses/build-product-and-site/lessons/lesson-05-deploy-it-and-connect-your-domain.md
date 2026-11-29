@@ -11,6 +11,28 @@ template: v2
 A host takes the `main` branch of your GitHub repo and serves it to the world, rebuilding every time you merge. DNS records at your domain registrar point your domain at that host, and the host issues a free HTTPS certificate. Set it up once and publishing becomes "merge the pull request."
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Build the Product and the Site · Lesson 5 of 8
+title: From a draft on your laptop to your domain with the padlock
+alt: A page on your laptop is a draft, a page on your own domain with HTTPS is a business. The lesson picks a host, GitHub Pages, Netlify, Vercel or Cloudflare Pages, publishes from GitHub so every merge goes live, explains DNS records in plain English, connects your domain in the safe order, and checks HTTPS and every link. Then publishing is merging a pull request.
+start:
+  title: A laptop draft
+  text: Nobody can see it.
+steps:
+  - title: Pick a host
+    text: Publishes main
+  - title: DNS in plain English
+    text: A, CNAME, TXT, NS
+  - title: Domain, then HTTPS
+    text: In the safe order
+end:
+  big: Live
+  text: Publishing becomes "merge the pull request."
+source: Build the Product and the Site, Lesson 5
+:::
+
 ## What you'll be able to do
 
 - Choose a beginner-friendly host: GitHub Pages, Netlify, Vercel or Cloudflare Pages
@@ -37,6 +59,22 @@ Two things to check before you choose, because they change: each host's current 
 
 If you're unsure, start with **GitHub Pages** for the fewest moving parts, or **Netlify** if you want a preview link on every pull request. You can move hosts later in an afternoon, because your code lives in GitHub, not at the host.
 
+:::figure
+id: hosts
+kind: table
+eyebrow: Pick a host
+title: Four good free starting hosts for a static page
+alt: All four hosts suit a static landing page, start free and include HTTPS. GitHub Pages needs the fewest accounts but has no pull request previews. Netlify adds simple connect-and-deploy, forms and a preview link per pull request. Vercel suits a later move to Next.js, with previews. Cloudflare Pages fits if your domain is on Cloudflare DNS, with previews. Check each free tier's commercial-use terms.
+columns: Host | Best when | PR previews
+rows:
+  - GitHub Pages | Fewest accounts | no
+  - Netlify | Simple connect, built-in forms | yes
+  - Vercel | Next.js later | yes
+  - Cloudflare Pages | Domain on Cloudflare DNS | yes
+takeaway: You can move hosts in an afternoon. The code lives in GitHub.
+source: Lesson 5, Pick a host
+:::
+
 ## Deploy from GitHub
 
 **GitHub Pages.** In your repo on github.com, go to **Settings**, then **Pages**. Under the build and deployment source, publish from the `main` branch and the root folder, and save. In a minute or two your site appears at `https://<your-username>.github.io/<repo-name>/`. On a free account, Pages publishes from public repositories; paid plans add private ones.
@@ -58,6 +96,33 @@ Your registrar (where you bought the domain, such as Cloudflare, Namecheap, Pork
 
 Two more terms: the **apex** (or root) is the bare domain, `rollingledger.com`, and the `@` symbol in DNS forms means the apex. **TTL** is how long the internet caches a record; changes can take from minutes to 24 hours or more to spread.
 
+:::figure
+id: dns
+kind: cards
+eyebrow: DNS in plain English
+title: Four records in your domain's phone book
+alt: Your registrar runs a phone book for your domain. An A or AAAA record points the bare domain at a server's IP address. A CNAME points one name at another, like www to your host. A TXT record proves you own the domain. NS records say which company runs the phone book, changed only if a host asks.
+items:
+  - title: A / AAAA
+    tag: The bare domain
+    text: A name to an IP address.
+    icon: map-pin
+  - title: CNAME
+    tag: www
+    text: A name to another name.
+    icon: link
+  - title: TXT
+    tag: Verification
+    text: Proves you own the domain.
+    icon: badge-check
+  - title: NS
+    tag: Rarely
+    text: Who runs the phone book.
+    icon: book
+takeaway: The @ symbol means the bare domain. Changes can take up to 24 hours.
+source: Lesson 5, DNS in plain English
+:::
+
 ## Connect your domain
 
 The safe order is: **add the domain at the host first, then change DNS.** GitHub warns that pointing DNS at Pages before adding the domain in your repo settings can let someone else claim your domain on their site. Cloudflare Pages likewise says to add the domain in its dashboard first, or you may see an error.
@@ -74,6 +139,33 @@ The safe order is: **add the domain at the host first, then change DNS.** GitHub
 
 Do not use wildcard records like `*.rollingledger.com`. GitHub strongly recommends against them.
 
+:::figure
+id: order
+kind: flow
+eyebrow: Connect your domain, GitHub Pages
+title: Add the domain at the host first, then change DNS
+alt: Verify the domain on your GitHub account with a TXT record you keep in place. Add the custom domain in the repo's Pages settings. Then at your registrar add four A records for the bare domain and a CNAME for www pointing at your github.io address, removing parked records. Finally tick Enforce HTTPS once it's available. Pointing DNS first can let someone else claim your domain.
+steps:
+  - title: Verify with a TXT record
+    text: Keep it afterward
+    icon: badge-check
+    who: you
+  - title: Add the custom domain
+    text: Repo Settings, Pages
+    icon: globe
+    who: you
+  - title: A records and www CNAME
+    text: At your registrar
+    icon: list
+    who: you
+  - title: Enforce HTTPS
+    text: Up to 24 hours
+    icon: lock
+    who: you
+takeaway: DNS first can let someone else claim your domain.
+source: Lesson 5, GitHub Pages docs
+:::
+
 ## HTTPS and the "is it live" check
 
 All four hosts issue a free certificate (GitHub Pages uses Let's Encrypt) once DNS checks pass. You don't buy or install anything. If the certificate stalls, the usual cause is an extra or leftover DNS record; delete the stray record, then remove and re-add the custom domain to restart.
@@ -89,6 +181,27 @@ Check for mixed content (any image, CSS or script loaded over http://).
 ```
 
 You can paste this into your coding agent, or do it by hand in a private browser window and on your phone with Wi-Fi off.
+
+:::figure
+id: live
+kind: checklist
+eyebrow: The "is it live" check
+title: Five checks once DNS is right
+alt: Once it's live, check both the bare domain and www load over HTTPS with a valid certificate. Check http redirects to https, and one version redirects to the other. Load every link and report failures. Check for mixed content, anything loaded over http. Do it in a private window and on your phone with Wi-Fi off.
+items:
+  - status: check
+    title: Both addresses over HTTPS
+    text: Valid certificate
+  - status: check
+    title: http redirects to https
+  - status: check
+    title: www and bare domain redirect
+  - status: check
+    title: Every link loads
+  - status: check
+    title: No mixed content
+source: Lesson 5, HTTPS and the live check
+:::
 
 Once the site is live on your domain, make it findable: check that your sitemap and canonical links use the real domain, not the host's preview address, and verify the site in Google Search Console and Bing Webmaster Tools. The Get Found course walks through both in its first three lessons.
 

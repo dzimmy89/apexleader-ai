@@ -13,6 +13,29 @@ You'll collect six references, at least three from outside the web, mark one to 
 
 **Time:** 45 minutes · **You'll need:** CleanShot X on a Mac (or Snipping Tool or ShareX on Windows), your phone's camera, your agent with the design system skill, Paper from Exercise 6 · **Builds on:** Lesson 7
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 7 · 45 minutes
+title: Where you start, and what you'll have in 45 minutes
+alt: You start with a feel you can't put into words. You finish with six references in design/references, at least three from outside the web, each with one to three marks, a README listing what each is for, one screen drawn in Paper from three references with notes on how well it worked, and one annotated bug report turned into a pull request.
+before:
+  label: Where you start
+  title: A feel you can't describe
+  items:
+    - Your phone's camera
+    - A capture tool
+after:
+  label: What you'll have
+  title: A reference folder
+  items:
+    - Six marked references
+    - A README of what each is for
+    - One screen drawn from three
+    - One bug fixed by PR
+source: Exercise 7
+:::
+
 :::video
 id: bp-ex7-setup
 kind: exercise-setup
@@ -51,6 +74,33 @@ Why: References are for a quality, like spacing or how numbers line up. Layout, 
 
 8. **File one bug.** Capture a real problem on your own site, mark it with one arrow and what you expected, blur anything private, and hand it to the agent with "Fix this and show me a screenshot at 390 wide." Open a pull request for the fix.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 7 · route map
+title: Your 45 minutes, step by step
+alt: Make the references folder. Collect six references, at least three from your business's world. Mark each with one to three arrows and blur anything private, then name them by purpose and list them in a README. Brief the agent with three references for one screen and have it draw in Paper first. Compare the result, then file one annotated bug on your own site.
+steps:
+  - title: Collect six
+    text: Three from the real world
+    time: 12 min
+    who: you
+  - title: Mark and blur
+    time: 8 min
+    who: you
+  - title: Name and list
+    time: 4 min
+    who: you
+  - title: Brief, draw in Paper
+    time: 10 min
+    who: agent
+  - title: Compare, file a bug
+    time: 11 min
+    who: you
+source: Exercise 7, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Six references are in `design/references/`, at least three from outside the web, each with one to three marks
@@ -71,6 +121,21 @@ src: /learn/video/build-product-and-site/bp-ex7-reveal.mp4
 captions: /learn/video/build-product-and-site/bp-ex7-reveal.vtt
 poster: /learn/video/build-product-and-site/bp-ex7-reveal.jpg
 transcript: Here's the Rolling Ledger reference folder: six images, each with two or three marks. The monthly summary drawn from three of them looks like Rolling Ledger, with the receipt's right-aligned numbers and the ticket stub's small label over a big number. And one annotated screenshot became a one-line fix for the phone layout.
+:::
+
+:::figure
+id: result
+kind: table
+eyebrow: What the brief used
+title: Three references, one monthly summary
+alt: Rolling Ledger's monthly summary brief used three of the six references. The fuel receipt gave right-aligned numbers. The banking app's month view gave one total at the top with details below. The ticket stub gave a small label over a big number. The Paper frame showed one big coral total and still looked clearly like Rolling Ledger.
+columns: Reference | Quality taken
+rows:
+  - Fuel receipt | Numbers on the right
+  - Banking month view | One total at the top
+  - Ticket stub | Small label, big number
+takeaway: Three qualities borrowed, and it still looks like Rolling Ledger.
+source: Exercise 7, Rolling Ledger example
 :::
 :::
 

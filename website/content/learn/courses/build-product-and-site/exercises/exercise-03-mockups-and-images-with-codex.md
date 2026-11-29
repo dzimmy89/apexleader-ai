@@ -13,6 +13,29 @@ You'll use Codex to generate three hero mockups, pick one, and then produce the 
 
 **Time:** 30 minutes · **You'll need:** the Codex app signed in with a ChatGPT plan that includes image generation (or ChatGPT Images or Gemini as a fallback), your project folder from Exercise 2 · **Builds on:** Lesson 3
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a working page and no images or agreed look. You finish with three mockup directions and one chosen final named in SPEC.md as the visual target, a hero, a 1200 by 630 share image, three or more icons and a favicon checked at full zoom, every image under about 300 KB with alt text, nothing untrue or borrowed, and a page that matches the chosen direction.
+before:
+  label: Where you start
+  title: A page with no look
+  items:
+    - The page from Exercise 2
+    - Codex signed in
+after:
+  label: What you'll have
+  title: A chosen look and real images
+  items:
+    - A visual target in SPEC.md
+    - Hero, share image, icons, favicon
+    - Under 300 KB, alt text on each
+    - A page that matches the mockup
+source: Exercise 3
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -53,7 +76,7 @@ Why: Recognizable people and real logos create legal and trust problems. A gener
     Report every file and its size.
     ```
 
-5. **Inspect each image yourself.** Zoom in on og.png and check every letter. Check hands, paws and faces in the hero. Regenerate anything with errors. If og.png text keeps coming out wrong, ask for a version with no text.
+5. **Inspect each image yourself.** Zoom in on og.png and check every letter. Check hands and faces in the hero. Regenerate anything with errors. If og.png text keeps coming out wrong, ask for a version with no text.
 
 6. **Wire them in.** Paste:
 
@@ -66,6 +89,31 @@ Why: Recognizable people and real logos create legal and trust problems. A gener
     ```
 
 7. **Close the gap.** Fix any differences that matter. Leave the rest.
+
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 3 · route map
+title: Your 30 minutes, step by step
+alt: Open your project in Codex and make a mockups folder. Generate three directions. Choose one and refine it in two rounds, naming it in SPEC.md. Make the real assets at their sizes. Inspect every image yourself at full zoom for text, hands and faces. Have Codex wire them in with alt text and share tags, then close any gaps that matter.
+steps:
+  - title: Three directions
+    time: 5 min
+  - title: Choose and refine
+    text: Name it in SPEC.md
+    time: 6 min
+    who: you
+  - title: The real assets
+    time: 7 min
+  - title: Inspect each at full zoom
+    time: 5 min
+    who: you
+  - title: Wire in, close gaps
+    time: 7 min
+    who: agent
+source: Exercise 3, steps 1 to 7
+note: Times are estimates
+:::
 
 ## Done when
 
@@ -89,3 +137,20 @@ Why: Recognizable people and real logos create legal and trust problems. A gener
 - Spot any likeness, logo or claim risk before it goes live
 - Agree with you which visual notes move into your Brand in a Day kit
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 6 reports
+title: Every image in /images, with its size
+alt: A sample report of Rolling Ledger's images after wiring in. hero.webp at about 240 KB with alt text describing a food truck after closing. og.png at 1200 by 630 for link previews. Three icons with transparent backgrounds at a few KB each. And favicon.png at 512 square. Each is under about 300 KB and has alt text where it carries meaning.
+columns: File | Size | Alt text
+rows:
+  - hero.webp | About 240 KB | yes
+  - og.png, 1200 x 630 | Under 300 KB | yes
+  - Three icons | A few KB each | yes
+  - favicon.png, 512 x 512 | Small | Not needed
+takeaway: Decorative icons and favicons can skip alt text. Meaningful images can't.
+source: Exercise 3, sample report
+:::
+

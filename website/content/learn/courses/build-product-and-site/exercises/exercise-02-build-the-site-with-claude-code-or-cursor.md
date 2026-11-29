@@ -13,6 +13,29 @@ You'll have a coding agent build your landing page from SPEC.md on your own comp
 
 **Time:** 45 minutes · **You'll need:** Claude Code (Claude Pro or higher, or a Console account) or Cursor (free plan works to start), your project folder from Exercise 1 · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 45 minutes
+title: Where you start, and what you'll have in 45 minutes
+alt: You start with SPEC.md and your copy. You finish with index.html and styles.css showing every section in order, screenshots at 375 and 1280 pixels plus a check on your own phone, every done-when item passed or its fail accepted in writing, no TODOs and no invented text left, and a rules file holding your standing rules.
+before:
+  label: Where you start
+  title: A spec and copy
+  items:
+    - SPEC.md and content/
+    - Claude Code or Cursor
+after:
+  label: What you'll have
+  title: A built, checked page
+  items:
+    - index.html and styles.css
+    - Screenshots at 375 and 1280
+    - Every done item passed
+    - AGENTS.md with your rules
+source: Exercise 2
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -69,6 +92,36 @@ Why: A long session full of failed attempts confuses the agent. A fresh session 
 
 7. **Close the [TODO]s.** Write any missing copy in /content yourself, then ask the agent to update the page from it.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 45 minutes, step by step
+alt: Install and open Claude Code or Cursor in your project folder. Have the agent write the rules file. Ask for a plan in plan mode and fix the spec where it's wrong. Approve and let it build. Ask for screenshots and pass or fail on every done-when item. Review on your own phone with one batch of numbered feedback, then close the TODOs with your own copy.
+steps:
+  - title: Install and open
+    time: 6 min
+    who: you
+  - title: Rules file
+    time: 4 min
+    who: agent
+  - title: Plan mode
+    text: Fix the spec
+    time: 8 min
+    who: you
+  - title: Build
+    time: 10 min
+    who: agent
+  - title: Verify with evidence
+    time: 7 min
+    who: agent
+  - title: Review, close TODOs
+    time: 10 min
+    who: you
+source: Exercise 2, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] index.html and styles.css exist and the page shows every section in SPEC.md, in order
@@ -91,3 +144,21 @@ Why: A long session full of failed attempts confuses the agent. A fresh session 
 - Help you decide what to cut, which is usually more valuable than what to add
 - Check your rules file for gaps before agents touch the site again
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 5 looks like
+title: The agent's verification report
+alt: A sample verification report for Rolling Ledger. The W3C validator check passes with no errors. The 375 pixel screenshot fails at first, the hero image pushes the button below the fold, and the agent fixes it. The 1280 pixel screenshot passes. Every link works except the booking link, still a TODO until you add the real URL. Images are under 300 KB with alt text.
+columns: Done when | Result
+rows:
+  - W3C validator, no errors | pass
+  - Every section at 375px | fail
+  - Every section at 1280px | pass
+  - Every link goes somewhere real | maybe
+  - Images under 300 KB, with alt | pass
+takeaway: A fail with a screenshot beats "looks great." Fix it, then re-run.
+source: Exercise 2, sample report
+:::
+

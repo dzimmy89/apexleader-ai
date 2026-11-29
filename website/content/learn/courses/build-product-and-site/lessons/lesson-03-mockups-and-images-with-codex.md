@@ -11,6 +11,28 @@ template: v2
 Codex, OpenAI's coding agent app, can generate and edit images with OpenAI's image model, then place them straight into your site's folder. Use it twice: first to mock up how the page should look before code changes, then to produce the real assets (hero image, social share image, icons) at the right sizes.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Build the Product and the Site · Lesson 3 of 8
+title: From "clean and friendly" to a picture everyone agrees on
+alt: Words are a weak way to describe taste, and a page with no visuals or generic stock photos looks unfinished. The lesson uses Codex to mock up three directions before polishing code, hands the winner to the coding agent as the visual target, makes the real assets at the right sizes, and checks every image for text errors, file size, alt text and honesty.
+start:
+  title: '"Clean and friendly"'
+  text: Means something different to everyone.
+steps:
+  - title: Three mockups
+    text: Pick a direction
+  - title: The real assets
+    text: Hero, share image, icons
+  - title: Check every image
+    text: Text, size, alt, honesty
+end:
+  big: On target
+  text: A page that matches the mockup, with words kept as real text.
+source: Build the Product and the Site, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Generate two or three visual mockups of your landing page and pick a direction before you touch code
@@ -51,6 +73,26 @@ Use the exact headline and button text from hero.md. Save them to /mockups.
 
 Then pick one and refine it with specific feedback ("make the button larger, drop the truck icon, the headline must fit in three lines"). Mockups are cheap. Changing your mind after the code is built is not.
 
+:::figure
+id: directions
+kind: cards
+eyebrow: Step 1 · Mock up before you build more
+title: Three hero directions, same headline
+alt: Ask Codex for three phone-width mockups of the hero using the exact headline and button text. Direction A is warm and friendly with a cream background and one illustration. Direction B is clean and professional with a white background and a real-looking photo. Direction C is bold, with one strong accent color, big type and no image. Pick one and refine it.
+items:
+  - title: A, warm and friendly
+    text: Cream, one illustration.
+    icon: sun
+  - title: B, clean and professional
+    text: White, a real-looking photo.
+    icon: image
+  - title: C, bold
+    text: One accent, big type, no image.
+    icon: type
+takeaway: Mockups are cheap. Changing your mind after the code is built is not.
+source: Lesson 3, Step 1
+:::
+
 When you have a winner, give it to the coding agent as the visual target:
 
 ```text
@@ -61,6 +103,29 @@ Take a screenshot at 375px and list the differences from the mockup.
 ```
 
 That last rule matters. Text baked into an image can't be read by search engines or screen readers, and you can't edit it later.
+
+:::figure
+id: text
+kind: compare
+eyebrow: Keep text as real text
+title: A headline in the image, or on top of it
+alt: A headline painted into an image can't be read by search engines or screen readers, can't be edited later, and may be misspelled. Keep the headline as real HTML text on top of an image with no text, so it's searchable, accessible and editable, and the image only sets the mood.
+before:
+  label: Painted into the image
+  title: Locked in
+  items:
+    - Invisible to search and screen readers
+    - Can't be edited
+    - May be misspelled
+after:
+  label: Real HTML text
+  title: On top of a text-free image
+  items:
+    - Searchable and accessible
+    - Edit it any time
+    - The image sets the mood
+source: Lesson 3, Step 1
+:::
 
 ## Step 2: Make the real assets
 
@@ -74,6 +139,21 @@ A landing page needs a small, specific set of images. Generate each one at the s
 | Favicon | Start at 512 x 512, square, transparent | Simple shape; detail disappears at 32 px |
 
 A prompt that works:
+
+:::figure
+id: assets
+kind: table
+eyebrow: Step 2 · Make the real assets
+title: Four images, each at the size it's used
+alt: A landing page needs four kinds of image at their real sizes. A hero image at about 1600 by 900 with no text. A social share image at 1200 by 630 that shows when your link is pasted into LinkedIn, Slack or iMessage, where a short headline is fine. Three to six section icons with transparent backgrounds in one style. And a 512 pixel square favicon with a simple shape.
+columns: Asset | Size | Rule
+rows:
+  - Hero | 1600 x 900 | No text
+  - Social share | 1200 x 630 | A short headline is fine
+  - Section icons | 3 to 6, transparent | One style
+  - Favicon | 512 x 512 | Simple at 32 px
+source: Lesson 3, Step 2
+:::
 
 ```text
 Create a hero image for Rolling Ledger, a bookkeeping service for independent food truck owners.
@@ -97,15 +177,38 @@ Report the file size of every image in /images.
 
 Run this checklist yourself. It takes three minutes.
 
+:::figure
+id: check
+kind: checklist
+eyebrow: Step 3 · Check every image before it ships
+title: Three minutes per image
+alt: Check every image before it ships. Zoom in on any text for misspellings. Look at hands and faces for extra fingers or odd eyes. Allow no real people, brands, logos or living artists' styles. Keep files under about 300 KB. Give every meaningful image short alt text. And make sure it doesn't imply something untrue, like a team of ten.
+items:
+  - status: check
+    title: Text, zoomed in
+  - status: check
+    title: Hands and faces
+  - status: no
+    title: Real people, brands or logos
+  - status: check
+    title: Under about 300 KB
+  - status: check
+    title: Alt text
+  - status: ask
+    title: Honest
+    text: No team of ten when it's just you
+source: Lesson 3, Step 3
+:::
+
 - **Text:** zoom in. Models are much better at text now, but still misspell. Any wrong letter means regenerate or remove the text.
-- **Hands, paws and faces:** look for extra fingers, odd eyes, warped leashes.
+- **Hands and faces:** look for extra fingers, odd eyes, warped utensils.
 - **No real people, brands or logos:** no recognizable faces, no real company logos on mugs or laptops, no "in the style of" a living artist.
 - **File size:** under about 300 KB per image for a fast page.
 - **Alt text:** every meaningful image has a short, plain description.
 - **Honesty:** the image doesn't imply things that aren't true, like a team of ten when it's just you.
 
 :::warning
-Don't generate images of real, identifiable people (including "someone who looks like" a celebrity), real company logos or trademarked characters, and don't upload photos of clients or their pets without permission. Imply only what's true about your business. For anything you plan to trademark, like your logo, see the Brand in a Day course: purely AI-generated images may not be protected by copyright, so how you make a logo matters.
+Don't generate images of real, identifiable people (including "someone who looks like" a celebrity), real company logos or trademarked characters, and don't upload photos of clients or their trucks without permission. Imply only what's true about your business. For anything you plan to trademark, like your logo, see the Brand in a Day course: purely AI-generated images may not be protected by copyright, so how you make a logo matters.
 :::
 
 ## Where Codex fits in your team

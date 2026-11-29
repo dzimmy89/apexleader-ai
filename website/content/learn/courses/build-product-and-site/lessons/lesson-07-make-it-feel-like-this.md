@@ -21,6 +21,28 @@ transcript: The fastest way to tell an agent what you want is to show it. A scre
 A **reference** is a picture of something whose feel you want: a site, an app, a printed menu, a receipt. An **annotated** reference has arrows and notes saying exactly what you like ("this much space", "labels this small"). Give the agent references **with** your design system skill, and ask it to take the **qualities** you marked, never the layout, words or images. **CleanShot X** is a Mac tool that makes capturing and marking up references fast; any screenshot tool with arrows and text works.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Build the Product and the Site · Lesson 7 of 8
+title: From "make it feel more premium" to a picture with three arrows
+alt: Make it feel more premium means nothing to an agent, but a picture with arrows saying this much space or labels this small does. The lesson captures references with CleanShot X or a free tool, marks one to three qualities on each, blurs anything private, and briefs the agent with references and your design system skill together, asking for the quality, never the copy.
+start:
+  title: '"More premium"'
+  text: An agent can't act on adjectives.
+steps:
+  - title: Capture references
+    text: Mostly from the real world
+  - title: Mark one to three things
+    text: Blur anything private
+  - title: Brief with your skill
+    text: The quality, not the copy
+end:
+  big: Felt, not copied
+  text: Your brand, with the qualities you pointed at.
+source: Build the Product and the Site, Lesson 7
+:::
+
 ## What you'll be able to do
 
 - Capture full pages, parts of screens and your own site with CleanShot X or a free alternative
@@ -65,16 +87,47 @@ Make a folder in your repo, `design/references/`. For Rolling Ledger, the founde
 
 Notice that only two are websites. The best references for a food truck business come from the food truck world, which is the same advice the `frontend-design` skill gives.
 
+:::figure
+id: refs
+kind: table
+eyebrow: Build a reference folder
+title: Rolling Ledger's six references, and what she marked
+alt: The Rolling Ledger founder collected six references, only two of them websites. A taco truck chalkboard menu, prices big and items short. A fuel receipt, numbers on the right. A banking app, one total on top. A calm pricing page, white space. A ticket stub, small label over a big number. And her own site, the button too low on a phone.
+columns: Reference | What she marked
+rows:
+  - A taco truck chalkboard menu | Prices this big, items this short
+  - A paper fuel receipt | Numbers line up on the right
+  - A banking app's month view | One total at the top
+  - A calm pricing page | This much white space
+  - A ticket stub | Small label, big number under it
+  - Her own current site | Button too far down on a phone
+takeaway: The best references for a food truck business come from the food truck world.
+source: Lesson 7, Rolling Ledger's reference folder
+:::
+
 For each one: capture it, then annotate it with **one to three** arrows and short notes. More than three and the agent can't tell what matters. Save it with a name that says what it's for: `numbers-right-aligned.png`.
 
-:::infographic
-id: fig-1
-type: diagram
-title: An annotated reference
-shows: A simple drawing of a paper fuel receipt card with three coral arrows pointing to parts of it, each with a short note: "numbers line up right", "total is biggest", "lots of space above the total". A side note on the paper card reads "take the quality, not the design".
-data: none
-image: /learn/figures/build-product-and-site/lesson-07-fig-1.webp
-alt: A fuel receipt with three annotations: numbers line up on the right, the total is the biggest number, and there is space above the total. The note says to take the quality, not the design.
+:::figure
+id: receipt
+kind: annotated
+eyebrow: An annotated reference
+title: A fuel receipt, three marks
+alt: A fuel receipt used as a reference with three marks. The numbers line up on the right. The total is the biggest number on the page. And there is space above the total so it stands apart. The note says to take these qualities into the monthly summary, not the receipt's design.
+lang: text
+code: |
+  DIESEL 18.4 GAL ............... 71.38 [1]
+  TAX ............................ 5.71
+  TOTAL ......................... 77.09 [2]
+  (a blank line above the total)  [3]
+notes:
+  - title: Numbers on the right
+    text: Easy to scan down a column.
+  - title: The total is biggest
+    text: One number that matters.
+  - title: Space above it
+    text: So it stands apart.
+takeaway: Take the quality, not the design. Three marks at most.
+source: Lesson 7, fuel receipt reference
 :::
 
 ## Brief the agent
@@ -93,6 +146,28 @@ them. Draw it in Paper first so I can compare it with the references.
 ```
 
 The last line links this lesson to Lesson 6: the agent draws on the Paper canvas, you look at the frame next to the references, and only then does it build.
+
+:::figure
+id: brief
+kind: compare
+eyebrow: Brief the agent
+title: Feel like, not copy
+alt: Briefing with a reference can go two ways. Asking the agent to make the page look like another company's, or to use its layout, words, images or logo, copies work that isn't yours. Instead, name the marked quality from each reference, say your design system skill wins over anything in them, forbid copying layout, words or images, and have it draw in Paper first to compare.
+before:
+  label: Copy this
+  title: Someone else's work
+  items:
+    - '"Make it look like their page"'
+    - Their layout, words, images, logo
+after:
+  label: Feel like this
+  title: Only the marked qualities
+  items:
+    - Numbers on the right, one total on top
+    - Your design system skill wins
+    - Drawn in Paper first to compare
+source: Lesson 7, Brief the agent
+:::
 
 :::video
 id: bp-l7-references
@@ -113,14 +188,28 @@ Annotated screenshots are the best bug reports too. On your own site:
 3. Blur any real customer details.
 4. Drop it into the agent with "Fix this. Show me a screenshot of the fix at 390 wide."
 
-:::infographic
-id: fig-2
-type: flow
-title: Capture, mark, brief
-shows: A left-to-right flow of four cards with Lucide icons: capture (camera), mark one to three things (pen), blur anything private (eye-off), brief the agent with the design system skill (send). The last card is the paper card.
-data: none
-image: /learn/figures/build-product-and-site/lesson-07-fig-2.webp
-alt: Capture the reference, mark one to three things you like, blur anything private, then brief the agent together with your design system skill.
+:::figure
+id: flow
+kind: flow
+eyebrow: Capture, mark, brief
+title: The same method for references and bugs
+alt: Capture the reference or the bug, with a scrolling capture for a whole page or a short recording for a click. Mark one to three things you like, or one arrow with what's wrong and what you expected. Blur names, emails and numbers. Then brief the agent together with your design system skill, asking for a screenshot of the result at 390 wide.
+steps:
+  - title: Capture
+    text: Scrolling or recording
+    icon: scan
+    who: you
+  - title: Mark one to three things
+    icon: pen-line
+    who: you
+  - title: Blur anything private
+    icon: eye-off
+    who: you
+  - title: Brief with your skill
+    text: Screenshot back at 390 wide
+    icon: send
+    who: agent
+source: Lesson 7, The same trick for bugs
 :::
 
 :::warning

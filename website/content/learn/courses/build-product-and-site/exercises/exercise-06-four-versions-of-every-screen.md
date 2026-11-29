@@ -13,6 +13,29 @@ You'll connect Paper to your agent, have it draw four genuinely different versio
 
 **Time:** 50 minutes · **You'll need:** Paper Desktop, Claude Code, Codex or Cursor, your design system skill from the Agent Skills course · **Builds on:** Lesson 6
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 6 · 50 minutes
+title: Where you start, and what you'll have in 50 minutes
+alt: You start with one screen you'd like to improve and your design system skill. You finish with Paper connected to your agent, four labelled and genuinely different versions on the canvas in your brand, a version E that merges parts of at least two with a 390-wide copy, and design/four-versions.md recording the directions, the merge and why.
+before:
+  label: Where you start
+  title: One screen you'd improve
+  items:
+    - Its real content
+    - Your design system skill
+after:
+  label: What you'll have
+  title: Version E, from four
+  items:
+    - Paper connected
+    - Four on-brand versions
+    - E merged, with a 390 copy
+    - Choices written down
+source: Exercise 6
+:::
+
 :::video
 id: bp-ex6-setup
 kind: exercise-setup
@@ -53,6 +76,34 @@ Why: The desktop app runs the MCP server, and the agent's reads and writes go to
 
 9. **Note what you chose and why** in `design/four-versions.md`.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 6 · route map
+title: Your 50 minutes, step by step
+alt: Install Paper and connect your agent, confirming it's listed. Check your design system skill is installed. Pick a screen and gather its real content. Write four one-line directions. Ask for the four versions with screenshots. Write one merge sentence for version E, check it at 390 wide, and record what you chose and why.
+steps:
+  - title: Install and connect Paper
+    time: 8 min
+    who: you
+  - title: Skill and real content
+    time: 6 min
+    who: you
+  - title: Four directions
+    time: 5 min
+    who: you
+  - title: Four versions drawn
+    time: 15 min
+    who: agent
+  - title: Merge into E
+    time: 8 min
+    who: you
+  - title: 390 check, notes
+    time: 8 min
+source: Exercise 6, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Paper is connected to your agent
@@ -73,6 +124,30 @@ src: /learn/video/build-product-and-site/bp-ex6-reveal.mp4
 captions: /learn/video/build-product-and-site/bp-ex6-reveal.vtt
 poster: /learn/video/build-product-and-site/bp-ex6-reveal.jpg
 transcript: Here are the four Rolling Ledger pricing pages on the canvas, and version E next to them: A's big price, C's comparison and B's opening line. The phone copy shows one problem, the Start button sits too low, which goes on the list for the design review in Lesson 8.
+:::
+
+:::figure
+id: result
+kind: cards
+eyebrow: What the merge looked like
+title: Rolling Ledger's version E, part by part
+alt: Rolling Ledger's version E took A's big 149 dollar price as the header, C's doing-it-yourself versus Rolling Ledger comparison under it, and B's opening sentence about owners doing their books at midnight as the subtitle. The agent had recommended D for speed. The 390-wide copy showed the Start button too low, which went on the list for the design review.
+items:
+  - title: From A
+    text: The big $149.
+    icon: tag
+  - title: From C
+    text: Doing it yourself vs Rolling Ledger.
+    icon: columns-2
+  - title: From B
+    text: Its first sentence, as the subtitle.
+    icon: quote
+  - title: At 390 wide
+    tag: For Lesson 8
+    text: Start button too low.
+    icon: smartphone
+    tone: bad
+source: Exercise 6, Rolling Ledger example
 :::
 :::
 
