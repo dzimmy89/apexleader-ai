@@ -21,6 +21,28 @@ transcript: You already pay for Claude, ChatGPT or Cursor, and each one comes wi
 T3 Code is a free, open-source control desk for coding agents. It doesn't come with an AI of its own. It runs the agents you already pay for, such as Claude Code, Codex and Cursor, from one window, using each one's own login. Think of it as one office with a door for each contractor: the contractors and their bills stay the same, but you can see and manage all of them in one place.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: T3 Code · Lesson 1 of 4
+title: From three apps and three histories to one desk
+alt: Claude Code, Cursor and Codex each live in their own app with their own history and usage, so most founders pay for two and use one. The lesson explains what T3 Code is and isn't, connects the agents you already pay for, starts threads in the main folder or a worktree, and sets Supervised mode. You finish with every agent on one desk.
+start:
+  title: Three apps, one used
+  text: Switching is a hassle, so a paid plan sits idle.
+steps:
+  - title: Connect your agents
+    text: Their own logins, found by T3 Code
+  - title: Threads and worktrees
+    text: One agent, one job, one copy
+  - title: Supervised, then work
+    text: Change the Full access default
+end:
+  big: One desk
+  text: Every agent you pay for, managed from one window.
+source: T3 Code, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Explain what T3 Code does and doesn't do, and how it differs from T3 Chat
@@ -43,14 +65,25 @@ T3 Code is made by Ping Labs, the company behind Theo Browne's t3.gg channel and
 
 Don't confuse it with **T3 Chat**, Theo's separate paid chat app. T3 Chat is a chatbot. T3 Code is a desk for coding agents.
 
-:::infographic
-id: fig-1
-type: diagram
+:::figure
+id: desk
+kind: org
+eyebrow: What T3 Code is
 title: T3 Code is the desk, not the worker
-shows: Three layers from bottom to top. Your plans (Claude, ChatGPT, Cursor) at the bottom, each agent's own login in the middle (Claude Code, Codex, Cursor), and T3 Code on top as one window where you, on the paper card, give the jobs and approve the changes.
-data: none
-image: /learn/figures/t3-code/lesson-01-fig-1.webp
-alt: Your Claude, ChatGPT and Cursor plans power Claude Code, Codex and Cursor through their own logins. T3 Code sits on top as one window, and you give the jobs and approve the changes.
+alt: Your Claude, ChatGPT and Cursor plans power Claude Code, Codex and Cursor through their own logins, and you keep paying those providers as before. T3 Code sits on top as one free, open-source window where you give the jobs and approve the changes. It adds no tokens, installs no agents and never pools accounts.
+top:
+  title: T3 Code, one window
+  text: You give jobs and approve changes. Free, MIT licensed.
+  icon: layout-dashboard
+nodes:
+  - name: Claude Code
+    text: Your Claude plan
+  - name: Codex
+    text: Your ChatGPT plan
+  - name: Cursor
+    text: Your Cursor plan
+takeaway: It adds no tokens, installs no agents and never pools accounts.
+source: Lesson 1, What T3 Code is. t3.codes FAQ
 :::
 
 ### What it doesn't do
@@ -78,6 +111,30 @@ poster: /learn/video/t3-code/t3-l1-install-and-connect.jpg
 transcript: Here's the setup on a Mac. First we check that Claude Code and Codex are signed in. Then we install T3 Code and open Settings, then Providers. Claude Code and Codex show as ready. Cursor is off, so we switch it on and sign in through the browser. Finally we add the Rolling Ledger site as a project. If a provider stays grey, its tool isn't installed or isn't signed in on this computer.
 :::
 
+:::figure
+id: setup
+kind: flow
+eyebrow: Setting it up
+title: Agents first, then the desk
+alt: Sign in to each agent's own tool on the computer that will do the work, claude auth login for Claude Code and codex login for Codex. Install T3 Code from t3.codes or with Homebrew. Open Settings, Providers and check each agent shows ready, switching on Cursor, Grok or OpenCode first. Add one project folder. A grey provider usually means it is not installed, signed in or on the path.
+steps:
+  - title: Sign in to each agent
+    text: claude auth login, codex login
+    icon: log-in
+    who: you
+  - title: Install T3 Code
+    text: t3.codes or brew install --cask t3-code
+    icon: download
+  - title: Settings, Providers
+    text: Each one shows ready
+    icon: plug
+  - title: Add one project
+    text: A folder that holds one project
+    icon: folder-plus
+    who: you
+source: Lesson 1, Setting it up
+:::
+
 If a provider stays grey, the cause is almost always that its tool isn't installed, isn't signed in, or isn't on the computer's path. Sign in again in a terminal on that computer, or set the tool's location in that provider's settings.
 
 ## Threads, folders and worktrees
@@ -93,6 +150,29 @@ When you start a thread, you choose where it works:
 
 The rule from the Cursor course still holds: **one agent, one job, one copy of the project.** Two threads in the same folder can edit the same file and undo each other's work, which wastes both time and tokens.
 
+:::figure
+id: where
+kind: compare
+eyebrow: Threads, folders and worktrees
+title: Where should this thread work?
+alt: A thread in the current checkout works directly in your project folder and suits one small job you are watching. A thread in a new worktree gets its own copy and branch sharing the same history, for anything risky or two agents at once. Two threads in the same folder can edit the same file and undo each other's work, wasting time and tokens.
+before:
+  label: Current checkout
+  title: One small job, watched
+  items:
+    - Works in your project folder
+    - Only one thread at a time here
+after:
+  label: New worktree
+  title: Risky jobs, or two agents at once
+  items:
+    - Its own copy and branch
+    - Same history, no collisions
+    - Becomes a pull request
+takeaway: One agent, one job, one copy of the project.
+source: Lesson 1, Threads, folders and worktrees
+:::
+
 :::video
 id: t3-l1-threads-and-worktrees
 kind: inline
@@ -107,14 +187,50 @@ transcript: A thread is one job for one agent. Here, Claude Code fixes the Rolli
 
 T3 Code has four permission modes: **Supervised**, **Auto-accept edits**, **Auto** and **Full access**. As of version 0.1.6 the default is **Full access**, which lets an agent run any command without asking. Change it. Use **Supervised** while you learn, so every command waits for your OK, the same approval rule you set in The One-Person Company.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: modes
+kind: picker
+eyebrow: Permissions
+title: Which permission mode should T3 Code use?
+alt: T3 Code has four permission modes. As of version 0.1.6 the default is Full access, which lets an agent run any command without asking, so change it. Use Supervised while you learn, so every command waits for your OK. Auto-accept edits applies file edits but still asks before commands. Auto and Full access come later, if ever.
+question: Are you still learning how agents behave?
+options:
+  - name: Supervised
+    tag: Start here
+    when: While you learn, and any thread that runs commands
+    text: Every command waits for your OK
+  - name: Auto-accept edits
+    when: Edits you'll review in the diff
+    text: Commands still ask first
+  - name: Full access
+    tag: The default. Change it.
+    when: Not for a founder's first weeks
+    text: Runs any command without asking
+source: Lesson 1, Permissions and privacy
+:::
+
+:::figure
+id: privacy
+kind: flow
+eyebrow: Privacy
 title: Where your work goes
-shows: A left-to-right flow. Your computer, where T3 Code and the agents run, sends your code and prompts straight to each provider (Anthropic, OpenAI, Cursor). A thin dashed line to Ping Labs carries only usage counts (provider, model, token totals), with a note that you can turn it off.
-data: none
-image: /learn/figures/t3-code/lesson-01-fig-2.webp
-alt: Your code and prompts go from your computer straight to each provider. Ping Labs receives only usage counts such as provider, model and token totals, and you can switch that off.
+alt: Your code and prompts go from your computer, where T3 Code and the agents run, straight to each provider, Anthropic, OpenAI or Cursor. They never pass through T3's servers. Ping Labs receives only usage counts such as provider, model and token totals, with no prompts or file contents, and you can switch that off with T3CODE_TELEMETRY_ENABLED=false.
+steps:
+  - title: Your computer
+    text: T3 Code and the agents run here
+    icon: laptop
+  - title: Straight to each provider
+    text: Code and prompts. Not via T3.
+    icon: send
+  - title: Ping Labs gets counts only
+    text: Provider, model, token totals
+    icon: activity
+    tone: muted
+  - title: Turn counts off
+    text: Set the telemetry variable to false
+    icon: toggle-left
+    who: you
+source: Lesson 1, Permissions and privacy. T3 Code FAQ
 :::
 
 Per T3 Code's FAQ:

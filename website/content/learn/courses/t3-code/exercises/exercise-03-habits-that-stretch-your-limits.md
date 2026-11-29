@@ -13,6 +13,28 @@ You'll do the same small job on your site twice: once the messy way, in a long t
 
 **Time:** 40 minutes · **You'll need:** T3 Code with at least one agent, your site's repository, an existing thread with a few messages in it (any earlier job works) · **Builds on:** Lesson 3
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with an old thread full of messages and habits you haven't measured. You finish with the same FAQ job done twice, a two-row table comparing messages, tokens, minutes and quality, a saved t3.json setup script, only the clean second round's changes kept, and your top three habits written into AGENTS.md.
+before:
+  label: Where you start
+  title: Habits you haven't measured
+  items:
+    - An old thread with several messages
+    - T3 Code and one agent
+after:
+  label: What you'll have
+  title: Your own evidence
+  items:
+    - A before-and-after table
+    - t3.json saved
+    - Your top three habits in AGENTS.md
+source: Exercise 3
+:::
+
 :::video
 id: t3-ex3-setup
 kind: exercise-setup
@@ -63,6 +85,35 @@ Done when: It looks right at 375px and 1280px, with screenshots.
 
 9. **Write your habits down.** Add your top three habits to `AGENTS.md` under "How I work with agents", based on what your numbers showed.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 3 · route map
+title: Your 40 minutes, step by step
+alt: Pick the four-question FAQ job. Do Round 1 the messy way in an old thread, correcting in chat for up to eight messages, record four numbers and throw the changes away. Write a t3.json. Do Round 2 in a fresh worktree thread with one brief, fixing with revert, line comments and side chats, and record the same numbers. Compare in a table and write your top three habits into AGENTS.md.
+steps:
+  - title: Round 1, the messy way
+    text: Old thread, up to 8 messages
+    time: 10 min
+  - title: Record, then discard
+    text: Messages, tokens, minutes, quality
+    time: 3 min
+    who: you
+  - title: Write t3.json
+    time: 5 min
+  - title: Round 2, with the habits
+    text: Fresh worktree, one brief
+    time: 10 min
+  - title: Revert, comment, side chat
+    time: 5 min
+    who: you
+  - title: Table and top three habits
+    time: 7 min
+    who: you
+source: Exercise 3, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] `notes/before-after.md` has a two-row table: messages, tokens, minutes, quality
@@ -84,6 +135,21 @@ src: /learn/video/t3-code/t3-ex3-reveal.mp4
 captions: /learn/video/t3-code/t3-ex3-reveal.vtt
 poster: /learn/video/t3-code/t3-ex3-reveal.jpg
 transcript: Here's an example result for Rolling Ledger. Round one took seven messages, two of them undo corrections, and a stray font change slipped through, so it scored three out of five. Round two took two messages and one line comment in a fresh worktree, scored five, and used well under half the tokens. The founder wrote three habits into AGENTS.md: one job per thread, revert instead of undo, and brief with goal, constraints and done when.
+:::
+
+:::figure
+id: result
+kind: table
+eyebrow: Finished example
+title: Rolling Ledger's before and after
+alt: In this example run, Round 1 took 7 messages in an old thread including two undo corrections and scored 3 out of 5 because a stray font change slipped through. Round 2 took 2 messages and one line comment in a fresh worktree, scored 5 out of 5, and used well under half the tokens. Your numbers will differ.
+columns: Round | Messages | Tokens | Quality
+rows:
+  - 1, old thread | 7, two "undo" | Baseline | 3 of 5
+  - 2, fresh worktree | 2, one line comment | Well under half | 5 of 5
+takeaway: "Top three habits: one job per thread, revert instead of undo, brief with goal, constraints and done-when."
+note: Example run. Your numbers will differ.
+source: Exercise 3, Rolling Ledger example
 :::
 :::
 

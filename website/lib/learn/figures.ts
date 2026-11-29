@@ -215,6 +215,7 @@ export function checkFigure(f: Figure): string[] {
     case "org":
       need(isStr(f.top?.title), "org needs top.title");
       need(arr(f.nodes).length >= 2 && arr(f.nodes).length <= 6, "org needs 2 to 6 nodes");
+      need(arr(f.nodes).every((n) => isStr(n?.name)), "every org node needs a name");
       break;
     case "compare":
       need(isStr(f.before?.title) && arr(f.before?.items).length > 0, "compare needs before.title and before.items");
