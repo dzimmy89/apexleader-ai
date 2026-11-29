@@ -134,6 +134,15 @@ describe("series content", () => {
     }
   });
 
+  it("offers the free call in every email, not just day 7", () => {
+    for (const t of LESSON_TRACK_IDS) {
+      for (const s of LESSON_SERIES_SCHEDULE.filter((x) => x.channel === "email")) {
+        const e = renderLessonEmail(lessonStepId(t, s.key), { unsubscribeUrl: UNSUB });
+        assert.match(e.html, /href="https:\/\/fromaitobusiness\.com\/coaching\/book"/, `${t} ${s.key} has no booking link`);
+      }
+    }
+  });
+
   it("uses each series' own copy", () => {
     const mk = renderLessonEmail("lesson_marketing_e2", { unsubscribeUrl: UNSUB });
     const acct = renderLessonEmail("lesson_accounting_e2", { unsubscribeUrl: UNSUB });

@@ -1,27 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isCronDryRun, verifyCronAuth } from "@/lib/cron-auth";
-import {
-  claimStepForSend,
-  exitFlowDoc,
-  getPendingEmails,
-  markStepAttemptFailed,
-  markStepSent,
-  markStepSkipped,
-  recordSendReceipt,
-  releaseStepClaim,
-} from "@/lib/flows";
-import { getTemplate } from "@/lib/email-templates";
-import { sendEmail } from "@/lib/gmail";
-import { getDb } from "@/lib/firebase-admin";
-import type { LeadRecord } from "@/lib/crm/lead-lifecycle";
-import { marketingSendBlockReason } from "@/lib/marketing-sends";
-import { unsubscribeUrlFor } from "@/lib/email-tokens";
-import { readerLinkTokenFor } from "@/lib/learn/reader-links";
+import { getPendingEmails } from "@/lib/flows";
+import { runFlowSends } from "@/lib/crm/run-flow-sends";
 import { sendConfirmReminders } from "@/lib/crm/confirm-reminder";
-import { executeProcessFlows } from "@/lib/crm/process-flows-runner";
-import { isSuppressed } from "@/lib/suppression";
-import { isInsideTextingHours, isSmsSuppressed, sendSms, smsSendBlockReason } from "@/lib/sms";
-import { automatedSendBlockedByManualOnly } from "@/lib/crm/contacts";
 import { maybeSendPaymentDigest } from "@/lib/coaching/payment-digest";
 import { syncCoachingCalendar } from "@/lib/coaching/session-sync";
 import { findMeetRecording, publishMeetRecording } from "@/lib/coaching/meet-recordings";
@@ -44,48 +25,8 @@ export async function GET(request: NextRequest) {
 
 async function processFlows(request: NextRequest) {
   const dryRun = isCronDryRun(request);
-  const blocked = marketingSendBlockReason();
-
   const pending = await getPendingEmails();
-  const db = getDb();
-  const result = await executeProcessFlows({
-    dryRun,
-    blocked,
-    pending,
-    loadLead: async (email) => {
-      const lead = await db.collection("leads").doc(email).get();
-      return lead.exists ? (lead.data() as LeadRecord) : undefined;
-    },
-    loadSuppressed: (email) => isSuppressed(email),
-    loadManualOnly: (email) =>
-      automatedSendBlockedByManualOnly(email, "confirmed_or_paid"),
-    loadFirstName: async (userId, leadData) => {
-      const user = await db.collection("users").doc(userId).get();
-      return (
-        user.data()?.firstName ||
-        leadData?.firstName ||
-        leadData?.name?.split(" ")[0] ||
-        ""
-      );
-    },
-    effects: {
-      sendEmail,
-      unsubscribeUrlFor,
-      getTemplate,
-      readerLinkTokenFor,
-      claimStepForSend,
-      recordSendReceipt,
-      releaseStepClaim,
-      markStepSent,
-      markStepSkipped,
-      markStepAttemptFailed,
-      exitFlow: exitFlowDoc,
-      sendSms: (opts) => sendSms(opts),
-      smsBlockReason: () => smsSendBlockReason(),
-      smsSuppressed: isSmsSuppressed,
-      insideTextingHours: isInsideTextingHours,
-    },
-  });
+  const result = await runFlowSends(pending, dryRun);
 
   if (result.dryRun) {
     return NextResponse.json(result);

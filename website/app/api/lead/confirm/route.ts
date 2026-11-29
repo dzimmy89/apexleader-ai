@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { confirmLeadByEmail } from "@/lib/crm/leads";
+import { sendDueFlowStepsNow } from "@/lib/crm/run-flow-sends";
 import { confirmLandingPath } from "@/lib/crm/confirm-redirect";
 import { LEAD_CONFIRM_PURPOSE, verifyEmailToken } from "@/lib/email-tokens";
 import { getSiteOrigin } from "@/lib/env";
 import { getDb, leadDocId } from "@/lib/firebase-admin";
 import { applyReaderCookie, createReaderSession } from "@/lib/learn/reader";
 import { applyGateEmailCookie } from "@/lib/learn/reader-links";
+import { MOBILE_REQUIRED } from "@/lib/learn/gate-policy";
 
 /**
  * The "Confirm my email" link in the double opt-in email. Confirms the lead
@@ -29,9 +31,11 @@ export async function GET(request: NextRequest) {
     if (!result.ok) {
       return NextResponse.redirect(new URL(confirmLandingPath(null, "unknown"), origin), 303);
     }
+    // The series' first email ("Your exercise: …") goes now, not at the next cron run.
+    await sendDueFlowStepsNow(result.flowDocId);
     const snap = await getDb().collection("leads").doc(leadDocId(verified.email)).get();
     lastLesson = snap.data()?.lastLesson as typeof lastLesson;
-    hasPhone = Boolean(snap.data()?.phone);
+    hasPhone = Boolean(snap.data()?.phone) || !MOBILE_REQUIRED;
   } catch (e) {
     console.error("[lead/confirm] failed", e);
     return NextResponse.redirect(new URL(confirmLandingPath(null, "unknown"), origin), 303);

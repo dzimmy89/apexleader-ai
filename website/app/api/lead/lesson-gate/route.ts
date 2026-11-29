@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isValidEmail } from "@/lib/html";
 import { clientIpFromHeaders, isLeadRateLimited } from "@/lib/lead-rate-limit";
 import { captureLead } from "@/lib/crm/leads";
+import { sendDueFlowStepsNow } from "@/lib/crm/run-flow-sends";
 import { sendLeadAlert } from "@/lib/crm/lead-alert";
 import { getDb, leadDocId } from "@/lib/firebase-admin";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/attribution-cookie";
@@ -10,6 +11,7 @@ import { countFunnelStep } from "@/lib/funnel/events";
 import { findLesson, getCourse } from "@/lib/learn/catalog";
 import { applyReaderCookie, createReaderSession } from "@/lib/learn/reader";
 import { normalizePhone } from "@/lib/phone";
+import { MOBILE_REQUIRED } from "@/lib/learn/gate-policy";
 
 const SOURCE = "lesson_gate";
 
@@ -49,8 +51,10 @@ export async function POST(request: NextRequest) {
   if (body.emailConsent !== true) {
     return NextResponse.json({ error: "Tick the email box so we can send you the exercise" }, { status: 400 });
   }
+  const phoneGiven = String(body.phone || "").trim() !== "";
   const phone = step === "mobile" ? normalizePhone(body.phone) : null;
-  if (step === "mobile" && !phone) {
+  // Mobile is optional (MOBILE_REQUIRED), but one typed in must be valid.
+  if (step === "mobile" && !phone && (MOBILE_REQUIRED || phoneGiven)) {
     return NextResponse.json({ error: "Enter a mobile number with its area code" }, { status: 400 });
   }
   const smsConsent = step === "mobile" && body.smsConsent === true;
@@ -64,8 +68,9 @@ export async function POST(request: NextRequest) {
   const lessonPath = `/university/${course.id}/lessons/${found.lesson.slug}`;
   const before = await existingLead(email);
 
+  let captured: Awaited<ReturnType<typeof captureLead>>;
   try {
-    await captureLead({
+    captured = await captureLead({
       email,
       source: SOURCE,
       leadMagnet: `lesson:${course.id}/${found.lesson.slug}`,
@@ -93,6 +98,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "We could not save that. Try again." }, { status: 500 });
   }
 
+  // An already-confirmed lead coming in through a new topic starts that
+  // topic's series here; its first email goes now.
+  await sendDueFlowStepsNow(captured.flowDocId);
+
   const ctx = { courseId: course.id, lessonSlug: found.lesson.slug, attribution };
   const alert = {
     email,
@@ -109,8 +118,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, step: "email" });
   }
 
-  await countFunnelStep("mobile_given", ctx);
-  if (!before.phone) await sendLeadAlert({ ...alert, step: "mobile" });
+  if (phone) {
+    await countFunnelStep("mobile_given", ctx);
+    if (!before.phone) await sendLeadAlert({ ...alert, step: "mobile" });
+  }
   const response = NextResponse.json({ ok: true, step: "mobile" });
   try {
     applyReaderCookie(response, await createReaderSession(email));

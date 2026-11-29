@@ -7,6 +7,7 @@ import { Check } from "lucide-react";
 import { Notice } from "@/components/system";
 import { LESSON_EMAIL_CONSENT_NOTE, SMS_CONSENT_TEXT } from "@/lib/consent";
 import { cn } from "@/lib/utils";
+import { MOBILE_REQUIRED } from "@/lib/learn/gate-policy";
 
 /**
  * The ask on a lesson: the exercise, named, opens with an email and then a
@@ -230,7 +231,8 @@ export function ExerciseGate({
         </p>
         <div className="field">
           <label htmlFor={ids.phone}>
-            Last step: your mobile <span className="font-normal text-muted-on-parchment">· no calls</span>
+            {MOBILE_REQUIRED ? "Last step: your mobile" : "Your mobile"}{" "}
+            <span className="font-normal text-muted-on-parchment">{MOBILE_REQUIRED ? "· no calls" : "· optional, no calls"}</span>
           </label>
           <input
             ref={phoneInput}
@@ -240,7 +242,7 @@ export function ExerciseGate({
             name="phone"
             autoComplete="tel"
             inputMode="tel"
-            required
+            required={MOBILE_REQUIRED}
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="(555) 010-0000"
