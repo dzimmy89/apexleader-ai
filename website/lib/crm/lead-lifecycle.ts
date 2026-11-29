@@ -1,4 +1,5 @@
 import { personNameLower } from "@/lib/crm/people-search";
+import { SIGNIN_LEAD_MAGNET } from "@/lib/lead-magnet-constants";
 
 export type LeadEmailStatus =
   | "pending"
@@ -212,7 +213,10 @@ export function mergeCaptureFields(args: {
     consent: keepConfirmed || blocked ? existing?.consent : args.consent,
     source: existing?.source || source,
     sources,
-    leadMagnet: args.leadMagnet || existing?.leadMagnet || "",
+    leadMagnet:
+      args.leadMagnet === SIGNIN_LEAD_MAGNET && existing?.leadMagnet
+        ? existing.leadMagnet
+        : args.leadMagnet || existing?.leadMagnet || "",
     utm: existing?.utm || args.utm,
     lastUtm: args.utm || existing?.lastUtm,
     referrer: existing?.referrer || args.referrer || "",

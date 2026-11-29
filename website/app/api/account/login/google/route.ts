@@ -7,6 +7,7 @@ import { primaryEmailFor } from "@/lib/account/links";
 import { getAccess } from "@/lib/account/access";
 import { applyAccountCookie, createAccountSession } from "@/lib/account/session";
 import { captureLead } from "@/lib/crm/leads";
+import { signinLeadMagnet } from "@/lib/learn/lesson-from-path";
 import { CONSENT_TEXT_VERSION } from "@/lib/consent";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/attribution-cookie";
 
@@ -40,6 +41,8 @@ export async function POST(request: NextRequest) {
         email,
         firstName: verified.identity.name?.split(" ")[0],
         source: "university_signin",
+        // The lesson they were on picks their follow-up series, as at the exercise gate.
+        ...signinLeadMagnet([next, attribution.landingPath], new Date().toISOString()),
         utm: attribution.utm,
         referrer: attribution.referrer,
         landingPath: attribution.landingPath || next,
