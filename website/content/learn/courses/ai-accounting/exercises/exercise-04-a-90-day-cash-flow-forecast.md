@@ -35,14 +35,28 @@ Why: Linking closing cash to the next week's opening cash is what turns a list o
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to a 13-week forecast
-shows: Seven numbered steps: 1 Sheet, 2 Formulas, tested, 3 Buffer in red, 4 Cash in by pay date (highlighted), 5 Cash out with taxes, 6 Late payer tab, 7 Monday note.
-data: none
-image: /learn/figures/ai-accounting/exercise-04-fig-1.webp
-alt: Seven steps: create the sheet with 13 weeks; write and test the formulas; set a buffer and turn low weeks red; fill cash in by expected pay date; fill cash out including taxes and owner pay; add a late payer tab; and write the Monday note.
+:::figure
+id: start
+kind: compare
+track: accounting
+eyebrow: Exercise 4 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with a bank balance and a rough sense of what is coming in. You finish with a 13-week Cash forecast sheet whose weeks link, cash in placed by expected pay date, taxes and owner pay in cash out, a Late payer tab showing which weeks fall below your buffer, a Monday note naming the lowest point and an action, and a recurring 10-minute Monday event.
+before:
+  label: Where you start
+  title: A balance and a hunch
+  items:
+    - AR aging and Expense log from Exercises 2 and 3
+    - No view past this month
+after:
+  label: What you'll have
+  title: A 13-week forecast you update weekly
+  items:
+    - 13 linked weekly columns and a buffer in red
+    - Cash in by real pay date, taxes and owner pay out
+    - A Late payer tab
+    - A Monday note and a recurring 10-minute event
+source: Exercise 4
 :::
 
 1. **Create the sheet.** New Google Sheet called "Cash forecast." Put the 13 Monday dates starting this week in B1 to N1, and the row labels from Lesson 4 in column A.
@@ -62,6 +76,42 @@ alt: Seven steps: create the sheet with 13 weeks; write and test the formulas; s
 8. **Write the Monday note.** In A23: "Lowest point: $X in week of Y. Action: Z." Pick a real action if the late-payer case dips below the buffer.
 
 9. **Book the habit.** Add a recurring 10-minute Monday event, "Update cash forecast."
+
+:::figure
+id: route
+kind: flow
+track: accounting
+eyebrow: Exercise 4 · route map
+title: Your 40 minutes, step by step
+alt: Three minutes to create the sheet with 13 Mondays, six to build and test the formulas, three to set the buffer and red warning, eight to fill cash in by expected pay date, eight to fill cash out with taxes and owner pay, three to chart it, five for the late-payer tab, and four to write the Monday note and book the recurring event.
+steps:
+  - title: Create the sheet
+    text: 13 Mondays, Lesson 4 row labels
+    time: 3 min
+  - title: Formulas, tested
+    text: Type 1,000 and watch the next week change
+    time: 6 min
+  - title: Buffer in red
+    text: A number you'd feel uneasy below
+    time: 3 min
+    who: you
+  - title: Cash in by pay date
+    text: Each client's real history
+    time: 8 min
+    who: you
+  - title: Cash out, taxes in
+    text: Owner pay, tax set-aside, quarterly tax
+    time: 8 min
+  - title: Chart and late payer
+    text: Largest payment four weeks later
+    time: 8 min
+  - title: Monday note
+    text: Lowest point, week, action. Book the habit.
+    time: 4 min
+    who: you
+source: Exercise 4, steps 1 to 9
+note: Times are estimates
+:::
 
 ## Done when
 
@@ -85,14 +135,38 @@ poster: /learn/video/ai-accounting/acct-ex4-reveal.jpg
 transcript: For Rolling Ledger, the base case stays above the buffer, and one late client changes that. Here's the example. The forecast starts the week of November ninth with six thousand, two hundred dollars of opening cash, and a minimum buffer of three thousand. Monthly client fees arrive by card every week. The big unknown is a one-time catch-up project for a three-truck client: twelve hundred dollars, expected the week of December seventh. In the base case, the lowest point is three thousand, six hundred dollars, the week of December twenty-eighth, when the annual software renewals land. In the late-payer tab, that twelve hundred dollars moves to the week of January fourth. Now two weeks drop below the buffer: twenty-eight fifty on December twenty-first, and twenty-four hundred on December twenty-eighth. The Monday note says: ask for a fifty percent deposit on the next catch-up project, and move the four-hundred-dollar printer to February.
 :::
 
-:::infographic
-id: fig-2
-type: chart
-title: Rolling Ledger forecast: base and late payer
-shows: Under "Rolling Ledger, 13 weeks" tagged example: paired bars of closing cash for the weeks of Dec 7 to Jan 4, base case and late payer, against a $3,000 buffer line. Base lowest $3,600 (Dec 28). Late payer drops to $2,850 (Dec 21) and $2,400 (Dec 28), both below the buffer, then recovers on Jan 4.
-data: example numbers: buffer $3,000; base low $3,600; late payer $2,850 and $2,400
-image: /learn/figures/ai-accounting/exercise-04-fig-2.webp
-alt: Example Rolling Ledger forecast with a $3,000 minimum buffer. The base case lowest point is $3,600 in the week of December 28. In the late payer case, a $1,200 project payment moves four weeks later and closing cash drops to $2,850 on December 21 and $2,400 on December 28, below the buffer, before recovering in the week of January 4.
+:::figure
+id: result
+kind: chart
+track: accounting
+eyebrow: Example result · Rolling Ledger
+title: One late $1,200 payment takes two weeks below the buffer
+alt: Rolling Ledger's forecast from November 9, 2026, with a 3,000 dollar buffer. In the base case, closing cash for the weeks of December 7 to January 4 runs 4,500, 4,300, 4,050, 3,600 and 3,950 dollars, lowest on December 28. If the 1,200 dollar project payment arrives four weeks late, it runs 3,300, 3,100, 2,850, 2,400 and 3,950, below the buffer on December 21 and 28.
+chart:
+  type: line
+  x: [Dec 7, Dec 14, Dec 21, Dec 28, Jan 4]
+  prefix: "$"
+  series:
+    - name: Base case
+      values: [4500, 4300, 4050, 3600, 3950]
+    - name: Late payer
+      values: [3300, 3100, 2850, 2400, 3950]
+      tone: signal
+      dashed: true
+  threshold:
+    value: 3000
+    label: Minimum buffer
+  marks:
+    - x: 3
+      series: 1
+      label: "$2,400, the lowest point"
+      note: Annual renewals land the same week
+    - x: 4
+      series: 1
+      label: The $1,200 payment lands
+takeaway: "Action: ask for a 50% deposit on the next catch-up project and move the $400 printer purchase to February."
+source: Exercise 4, example result
+note: Example numbers
 :::
 
 ```text

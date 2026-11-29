@@ -21,6 +21,29 @@ transcript: Receipts land in three places: your inbox, vendor websites, and your
 Receipts pile up in three places: your email, vendor websites, and your pocket. Use Claude Cowork to file and log everything that lands in one folder on your computer, and a Grok Bot "Expense Bot" to collect invoices from vendor websites on a schedule. Your accounting app's bank feed is the source of truth. The agents match paperwork to it and flag gaps. They never pay anything.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: accounting
+eyebrow: AI Accounting · Lesson 2 of 5
+title: From a yearly receipt panic to 15 minutes a week
+alt: Most founders hunt for receipts in a panic once a year. The lesson sets up one Inbox folder and a naming rule, has Claude Cowork rename, log and file receipts, hires a Grok Bot Expense Bot to download vendor invoices, and matches everything to the bank feed. You finish with paperwork attached within days of each charge and a 15-minute weekly review.
+start:
+  title: A yearly panic
+  text: Receipts in email, vendor sites and your pocket.
+steps:
+  - title: One folder, one name
+    text: YYYY-MM-DD_Vendor_Amount.pdf
+  - title: Two agents collect and log
+    text: Cowork files, the Expense Bot downloads
+  - title: Match to the bank feed
+    text: The feed is the source of truth
+end:
+  big: 15 min
+  text: A week clearing exceptions. Tax season becomes a report you print.
+source: AI Accounting, Lesson 2
+:::
+
 ## What you'll be able to do
 
 - Set up one receipts folder with a naming rule an agent can follow
@@ -46,14 +69,31 @@ Finance/
 
 The naming rule: `YYYY-MM-DD_Vendor_Amount.pdf`, for example `2026-10-14_Canva_15.00.pdf`. A consistent name makes receipts searchable forever, by you, your accountant, or any agent.
 
-:::infographic
-id: fig-1
-type: diagram
-title: One folder, one naming rule
-shows: Three sources on the left (email receipts, phone photos, vendor portals) flow into one Inbox folder, which the agent files into Filed/2026 by month. Below, a paper card shows the naming rule YYYY-MM-DD_Vendor_Amount.pdf with the example 2026-10-14_Canva_15.00.pdf.
-data: none
-image: /learn/figures/ai-accounting/lesson-02-fig-1.webp
-alt: Email receipts, phone photos and vendor portal invoices all go into one Inbox folder, and the agent files them into Filed/2026 by month. Every file follows one naming rule, YYYY-MM-DD_Vendor_Amount.pdf, for example 2026-10-14_Canva_15.00.pdf.
+:::figure
+id: inbox
+kind: flow
+track: accounting
+eyebrow: Step 1 · One folder, one naming rule
+title: Three sources, one Inbox, filed by month
+alt: Email receipts are forwarded or saved as PDF, paper receipts are photographed, and vendor portal invoices are downloaded by the Expense Bot. All of them land in one Receipts Inbox folder. The agent renames each file to the pattern YYYY-MM-DD_Vendor_Amount.pdf, for example 2026-10-14_Canva_15.00.pdf, and moves it to Filed/2026 by month.
+steps:
+  - title: Email receipts
+    text: Forward or save as PDF, a filter helps
+    icon: mail
+  - title: Paper receipts
+    text: Photograph into the synced folder
+    icon: camera
+  - title: Vendor portals
+    text: The Expense Bot downloads them
+    icon: download
+  - title: Receipts/Inbox
+    text: Everything new lands here
+    icon: inbox
+  - title: Renamed and filed
+    text: 2026-10-14_Canva_15.00.pdf, into Filed/2026
+    icon: folder-check
+takeaway: A consistent name makes every receipt searchable forever, by you, your accountant or any agent.
+source: Lesson 2, Step 1
 :::
 
 Getting receipts into Inbox:
@@ -81,6 +121,35 @@ Never delete any file. Don't change any existing rows in the Log.
 ```
 
 Once that runs cleanly a couple of times, make it weekly. In Cowork, type `/schedule` or use the Scheduled item in the sidebar. Anthropic's help center notes that scheduled tasks run only while your computer is awake and the desktop app is open, so pick a time you're usually at your desk.
+
+:::figure
+id: cowork
+kind: annotated
+track: accounting
+eyebrow: Step 2 · Cowork files and logs
+title: What each receipt becomes in the Expense log
+alt: For every file in the Inbox, Cowork reads the date, vendor, amount and currency, renames the file, adds a row to the Log sheet with a suggested category from your fixed list, business or personal and a confidence level, then moves the file to Filed by month. Anything unreadable, duplicated or personal stays in the Inbox on a Needs review list. It never deletes files or changes existing rows.
+file: Expense log.xlsx, Log sheet
+code: |
+  Date | Vendor | Amount  [1]
+  Suggested category  [2]
+  Business or Personal | Confidence  [3]
+  File name  [4]
+  Needs review: unreadable, duplicate, personal  [5]
+notes:
+  - title: Read from the receipt
+    text: Date, vendor, total and currency
+  - title: Your list only
+    text: The nine categories you named, nothing invented
+  - title: Confidence
+    text: Medium and Low get your eyes in the weekly review
+  - title: Renamed, then moved
+    text: Into Filed/2026 by month
+  - title: Left in Inbox
+    text: Listed at the top of the Log for you to decide
+takeaway: Connect only the Finance folder. Cowork never deletes files or edits existing rows.
+source: Lesson 2, Step 2
+:::
 
 Cowork asks for permission before permanently deleting files, and you can watch each step and stop it. Anthropic also notes that Cowork activity isn't captured in its audit logs, so it isn't meant for regulated workloads. For a solo founder's receipts, the practical rule is: review its work weekly, and keep the original files.
 
@@ -112,6 +181,25 @@ Never change a plan, cancel a subscription, update a payment method, or buy anyt
 ```
 
 Lock it down using Grok Bot's own controls:
+
+:::figure
+id: expensebot
+kind: table
+track: accounting
+eyebrow: Step 3 · The Expense Bot's limits
+title: It downloads invoices, and nothing that touches money
+alt: On the 3rd of each month the Expense Bot downloads last month's vendor invoices to the Inbox and reports anything unusual. You type passwords and codes yourself. Purchases, transfers, settings changes and deletes need Ask first. It never changes a plan, cancels, updates a payment method or buys anything, and its shared computer never signs in to your bank.
+columns: Action | Rule
+rows:
+  - Download last month's invoice | Allowed, on the 3rd
+  - Report price changes and new charges | Allowed, to you
+  - Passwords and two-factor codes | You type them via Take over
+  - Purchases, transfers, settings, deletes | Ask first
+  - Change plan, cancel, update payment method | Never. Stop and ask.
+  - Sign in to your bank | Never. Bots share one computer.
+highlight: Change plan
+source: Lesson 2, Step 3. Grok Bot approvals and security docs
+:::
 
 - **Logins:** when the Bot reaches a sign-in page, click **Open computer** or **Take over** and type the password and two-factor code yourself. Grok Bot's docs say not to put passwords or codes in chat. Where a vendor offers a separate "billing viewer" or limited user, create one for the Bot.
 - **Approvals:** in **Settings → General → Auto-review**, add **Ask first** rules for purchases, financial transfers, changing settings, and deleting data. The docs list purchases and financial transfers among actions that need explicit approval.
@@ -146,14 +234,30 @@ List: (a) bank transactions over $25 with no matching receipt, (b) receipts with
 Match on vendor and amount within 3 days. Don't change either file.
 ```
 
-:::infographic
-id: fig-2
-type: diagram
-title: The bank feed is the source of truth
-shows: The receipts log on the left is matched to the bank feed (highlighted paper card) on vendor and amount within 3 days. Three exception cards on the right: a charge over $25 with no receipt, a receipt with no charge, and amounts that differ. Footer: you clear them in the weekly 15 minutes.
-data: none
-image: /learn/figures/ai-accounting/lesson-02-fig-2.webp
-alt: The receipts log is matched to the bank feed on vendor and amount within 3 days. What does not match becomes one of three exceptions: a charge over $25 with no receipt, a receipt with no bank charge, or amounts that differ. You clear them in your weekly 15-minute review.
+:::figure
+id: match
+kind: funnel
+track: accounting
+eyebrow: Step 4 · Match to the bank feed
+title: What does not match becomes your weekly list
+alt: The bank feed is the source of truth. Receipts in the Log are matched to bank transactions on vendor and amount within 3 days. What does not match becomes one of three exceptions, a bank charge over 25 dollars with no receipt, a receipt with no bank charge, or amounts that differ. Cowork lists them without changing either file, and you clear them in your weekly 15 minutes.
+sources:
+  - label: Bank feed
+    icon: landmark
+  - label: Expense log
+    icon: sheet
+stages:
+  - n: All
+    label: Transactions in the feed
+    note: The source of truth
+  - n: Matched
+    label: Vendor and amount within 3 days
+    note: QuickBooks or Wave attaches the receipt
+  - n: 3 kinds
+    label: Exceptions for you
+    note: Over $25 with no receipt, receipt with no charge, amounts differ
+action: Ask Cowork for the exceptions list. It changes neither file.
+source: Lesson 2, Step 4
 :::
 
 ## Step 5: The weekly 15 minutes
@@ -164,6 +268,32 @@ alt: The receipts log is matched to the bank feed on vendor and amount within 3 
 4. Glance at the Expense Bot's unusual items: price increases are the most common surprise.
 
 Ask your accountant how long to keep receipts for your situation. The IRS says to keep records that support income and deductions for as long as they may matter for a return, which is generally at least three years.
+
+:::figure
+id: weekly
+kind: checklist
+track: accounting
+eyebrow: Step 5 · The weekly 15 minutes
+title: Four jobs, then you're done for the week
+alt: The weekly review has four jobs. Clear the Needs review list by deciding business or personal. Approve or fix categories marked Medium or Low confidence. Chase missing receipts from the exceptions list, usually with a quick email search. Glance at the Expense Bot's unusual items, where price increases are the most common surprise. Ask your accountant how long to keep receipts. The IRS says generally at least three years.
+items:
+  - title: Clear "Needs review"
+    text: Business or personal, for each
+    status: check
+  - title: Medium and Low confidence
+    text: Approve or fix the category
+    status: check
+  - title: Missing receipts
+    text: A quick email search usually finds them
+    status: check
+  - title: The Expense Bot's unusual items
+    text: Price increases are the most common surprise
+    status: check
+  - title: How long to keep receipts
+    text: Generally at least three years, per the IRS. Ask your accountant.
+    status: ask
+source: Lesson 2, Step 5. IRS recordkeeping guidance
+:::
 
 :::try-it
 Make the `Finance/Receipts/Inbox` folder right now and drop in three receipts from your email. That's the whole input system. Everything else in this lesson works on that folder.

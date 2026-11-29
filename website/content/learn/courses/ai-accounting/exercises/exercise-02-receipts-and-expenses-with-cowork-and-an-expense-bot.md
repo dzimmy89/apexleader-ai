@@ -35,14 +35,28 @@ Why: Cowork can only work in folders you connect. Least access means the one fol
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to a receipts pipeline
-shows: Seven numbered steps: 1 Folders, 2 Ten receipts, 3 Cowork with Finance only, 4 Check 5 rows (highlighted), 5 Fix and schedule, 6 Expense Bot job, 7 Exceptions check.
-data: none
-image: /learn/figures/ai-accounting/exercise-02-fig-1.webp
-alt: Seven steps: create the Inbox and Filed folders; gather ten receipts; connect only Finance in Cowork; check at least five rows; fix categories and schedule the job weekly; write the Expense Bot job; and run the exceptions check.
+:::figure
+id: start
+kind: compare
+track: accounting
+eyebrow: Exercise 2 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with receipts scattered across email, vendor sites and your pocket. You finish with Inbox and Filed folders, ten receipts renamed and logged with category, business or personal and confidence, a weekly scheduled Receipts job, an Expense Bot job that forbids paying, cancelling and changing payment methods, and an exceptions list with at least one item cleared.
+before:
+  label: Where you start
+  title: Receipts everywhere
+  items:
+    - Your Finance folder from Exercise 1
+    - Ten receipts, real or sample
+after:
+  label: What you'll have
+  title: A weekly receipts pipeline
+  items:
+    - Ten receipts filed as YYYY-MM-DD_Vendor_Amount
+    - A Log with category, Business or Personal, confidence
+    - A Receipts job scheduled weekly
+    - An Expense Bot job and a first exceptions list
+source: Exercise 2
 :::
 
 1. **Create the folders** inside Finance: `Receipts/Inbox`, `Receipts/Filed/2026`, and an empty spreadsheet `Expense log.xlsx` with a sheet named "Log."
@@ -60,6 +74,41 @@ alt: Seven steps: create the Inbox and Filed folders; gather ten receipts; conne
 7. **Write the Expense Bot job.** List three vendors whose invoices live behind a login (web host, software, phone). Write the Expense Bot job description from Lesson 2 with your vendors filled in. If you have Grok Bot, create the Bot, add **Ask first** rules for purchases, transfers, settings changes and deletions, and run it once, typing passwords yourself via **Open computer**. If not, keep the job description for later and download those three invoices by hand into Inbox.
 
 8. **Run the exceptions check.** Export the last 30 days of transactions from your accounting app as `Bank export.csv` into Finance (or ask Claude to create a matching sample file). Run the exceptions prompt from Lesson 2 and save the result.
+
+:::figure
+id: route
+kind: flow
+track: accounting
+eyebrow: Exercise 2 · route map
+title: Your 35 minutes, step by step
+alt: Two minutes to create the folders and log, four to gather ten receipts, four to connect only Finance and run the filing prompt, six to check five rows and the Needs review list, five to correct categories, save the job and schedule it weekly, eight to write and optionally run the Expense Bot job, and six to export the bank file and run the exceptions check.
+steps:
+  - title: Folders and log
+    text: Inbox, Filed/2026, Expense log.xlsx
+    time: 2 min
+  - title: Ten receipts
+    text: Real, or samples including one personal
+    time: 4 min
+  - title: Cowork, Finance only
+    text: Watch the plan before approving
+    time: 4 min
+    who: you
+  - title: Check 5 rows
+    text: Did it catch the personal one?
+    time: 6 min
+    who: you
+  - title: Teach and schedule
+    text: Add your corrections, weekly run
+    time: 5 min
+  - title: Expense Bot job
+    text: Three vendors, Ask first rules
+    time: 8 min
+  - title: Exceptions check
+    text: Bank export vs the Log
+    time: 6 min
+source: Exercise 2, steps 1 to 8
+note: Times are estimates
+:::
 
 ## Done when
 
@@ -83,14 +132,28 @@ poster: /learn/video/ai-accounting/acct-ex2-reveal.jpg
 transcript: For Rolling Ledger, nine of ten receipts filed themselves, and one waited for a human. Here's the example. Cowork read ten October receipts. Seven came back high confidence, two medium, and one low: a Target receipt for household items, which went to Needs review and was marked personal. The founder checked six rows and made one correction: Squarespace moved from advertising to software. That note went into the saved Receipts job, now scheduled for Fridays at nine. The Expense Bot covers three vendors: the web host, Google Workspace and the phone carrier. Then the exceptions check compared fourteen bank transactions with the log. Two charges over twenty-five dollars had no receipt: Adobe at fifty-nine ninety-nine, and the phone bill at sixty-five dollars. One receipt had no bank match: a Udemy course for nineteen ninety-nine, paid on a personal card. There were zero amount mismatches. The phone invoice from the portal cleared one item that same day.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger receipts, October
-shows: Under "Rolling Ledger, October" tagged example: a bar of 10 receipts split 7 high, 2 medium and 1 low confidence (the low one went to review), and beside it the exceptions count: 2 charges with no receipt, 1 receipt with no charge, 0 mismatches. Footer: the Expense Bot cleared 1 the same day.
-data: example numbers: 10 receipts, 7 high, 2 medium, 1 low; 9 filed, 1 to review; exceptions 2, 1 and 0
-image: /learn/figures/ai-accounting/exercise-02-fig-2.webp
-alt: Example first run for Rolling Ledger: 10 receipts, 7 high confidence, 2 medium and 1 low. Nine were filed and one went to review as personal. The exceptions check found 2 bank charges with no receipt, 1 receipt with no bank charge and no amount mismatches. The Expense Bot cleared one item the same day.
+:::figure
+id: result
+kind: bars
+track: accounting
+eyebrow: Example result · Rolling Ledger
+title: Ten October receipts, three exceptions
+alt: Rolling Ledger filed ten October receipts, seven high confidence, two medium and one low. The low one, a Target receipt, was personal and stayed out of the books. Squarespace was corrected from Advertising to Software. Exceptions were two charges with no receipt and one receipt paid on a personal card. The Expense Bot cleared the phone carrier on the 3rd.
+unit: receipts
+items:
+  - label: High confidence
+    value: 7
+    tone: ok
+  - label: Medium confidence
+    value: 2
+    note: Squarespace corrected to Software and subscriptions
+  - label: Low, sent to review
+    value: 1
+    note: Target, personal. Stays out of the books.
+    tone: muted
+takeaway: "Exceptions: Adobe and the phone carrier had no receipt, Udemy was paid on a personal card. One cleared the same day."
+source: Exercise 2, example result
+note: Example numbers
 :::
 
 | File name | Suggested category | Business or Personal | Confidence |

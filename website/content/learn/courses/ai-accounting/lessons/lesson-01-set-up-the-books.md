@@ -21,6 +21,29 @@ transcript: Every receipt bot, forecast and tax summary starts with the same que
 Your AI back office can only be as clean as the system it writes into. Open a separate business bank account, pick one accounting app (QuickBooks Online or Wave are the common choices), connect the bank as a read-only feed, and set up categories that match your tax form. Then decide, in writing, what each AI helper may touch.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: accounting
+eyebrow: AI Accounting · Lesson 1 of 5
+title: From mixed accounts to books every agent can read
+alt: You start with business and personal money mixed in one account, so every agent first has to guess which is which. The lesson opens a separate account and card, picks one accounting app, connects a read-only bank feed with categories mapped to Schedule C and writes back-office rules. You finish with clean books and agents that never touch money movement.
+start:
+  title: Mixed money
+  text: Every receipt bot and tax summary starts by guessing what was personal.
+steps:
+  - title: One account, one card
+    text: Every business dollar, from today
+  - title: One app, a read-only feed
+    text: Categories mapped to Schedule C
+  - title: Write the rules first
+    text: Agents never move money
+end:
+  big: 1 feed
+  text: Every later lesson reads business transactions only. Tax season becomes a report.
+source: AI Accounting, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Separate business and personal money with one account and one card
@@ -42,6 +65,23 @@ Open a business checking account in the business's name (or your name plus a DBA
 
 Your bank will ask for your EIN or SSN and, for an LLC, your formation documents. If you have an LLC and want an EIN, the IRS issues them free online. Never pay a third-party site for one.
 
+:::figure
+id: separate
+kind: table
+track: accounting
+eyebrow: Step 1 · Separate the money
+title: What to do with every kind of transaction, from today
+alt: From today, all income lands in the business account and all business spending goes on its card or from its account. A personal purchase made by mistake from the business account is recorded as an owner draw. A business cost paid with a personal card is recorded as an owner contribution. Then you stop doing either.
+columns: Transaction | Record it as
+rows:
+  - Income from a client | Lands in the business account
+  - A business cost | On the business card or account
+  - Personal purchase from the business account | Owner draw, then stop
+  - Business cost on a personal card | Owner contribution, then stop
+action: Need an EIN for your LLC? The IRS issues them free online. Never pay a third-party site.
+source: Lesson 1, Step 1
+:::
+
 ## Step 2: Pick one accounting app
 
 Both of the common choices work for a solo founder. Pick one and commit.
@@ -58,18 +98,54 @@ Plan names and features move often. Check the [QuickBooks pricing and feature up
 
 A useful rule: if you plan to use the in-app agents and expect more than a few dozen transactions a month, QuickBooks is the stronger fit. If you want free and simple, start with Wave. Moving later is possible but tedious, so ask your accountant which one they prefer to work in.
 
+:::figure
+id: app
+kind: picker
+track: accounting
+eyebrow: Step 2 · Pick one app
+title: QuickBooks Online or Wave?
+alt: Pick QuickBooks Online if you expect to grow or hire, want its built-in agents, and have more than a few dozen transactions a month. Accounting AI asks for receipts and reconciles on Essentials and up. Pick Wave if you want free and simple, with core accounting and invoicing free on Starter and bank feeds on Pro. Ask your accountant which they prefer.
+question: Will you use in-app agents, with more than a few dozen transactions a month?
+options:
+  - name: QuickBooks Online
+    tag: Yes, and growing
+    when: You want Accounting AI, Payments AI and room to hire
+    text: Accounting AI on Essentials and up. Renewal prices rose from Aug 1, 2026.
+  - name: Wave
+    tag: No, keep it free
+    when: Freelancer or very small service business
+    text: Starter is free. Bank feeds and auto-categorize need Pro.
+action: Moving later is tedious. Ask your accountant which one they prefer to work in.
+source: Lesson 1, Step 2. QuickBooks and Wave pricing pages
+asof: October 2026
+:::
+
 ## Step 3: Connect the bank as a read-only feed
 
 Inside the accounting app, connect your business bank and card. This is a read-only data feed: the app imports transactions, it does not send money. Do this inside the accounting app itself, never by giving an AI chat your bank password.
 
-:::infographic
-id: fig-1
-type: diagram
+:::figure
+id: feed
+kind: flow
+track: accounting
+eyebrow: Step 3 · A read-only feed
 title: One account, one feed, one app
-shows: A left-to-right flow: Business account and card (every business dollar), a read-only feed arrow labelled "can't send money", the accounting app (categories mapped to Schedule C) as a highlighted paper card, then AI helpers reading through their own limited logins. A crossed-out line from helpers to the bank: never.
-data: none
-image: /learn/figures/ai-accounting/lesson-01-fig-1.webp
-alt: Your business account and card feed transactions into the accounting app through a read-only connection that cannot send money. AI helpers read from the app through their own limited logins and never connect to the bank.
+alt: Your business account and card feed transactions into the accounting app through a read-only connection set up inside the app, which cannot send money. The app sorts them into categories mapped to Schedule C. AI helpers read from the app through their own limited logins. No helper ever gets a bank login.
+steps:
+  - title: Business account and card
+    text: Every business dollar
+    icon: landmark
+  - title: Read-only bank feed
+    text: Imports transactions. Cannot send money.
+    icon: arrow-down-to-line
+  - title: Your accounting app
+    text: Categories mapped to Schedule C
+    icon: book-open
+  - title: AI helpers
+    text: Their own limited logins, never the bank
+    icon: user-cog
+takeaway: Connect the bank inside the accounting app, never by giving an AI chat your bank password.
+source: Lesson 1, Step 3
 :::
 
 Then set up your categories. Keep the list short and map it to the US Schedule C (the form a sole proprietor or single-member LLC usually files) so tax season is a report, not a project:
@@ -100,6 +176,42 @@ Do not give tax advice, just the mapping and the flags.
 
 Run the result past your accountant once. Their 15-minute review now prevents a year of miscategorized expenses.
 
+:::figure
+id: categories
+kind: cards
+track: accounting
+eyebrow: Step 3 · A short category list
+title: Categories that turn tax season into a report
+alt: A short chart of accounts for a one-person service business. One income line, service revenue. Expense categories for advertising, contract labor, software and subscriptions, professional fees, travel, business meals, and bank and payment fees, each mapped to a Schedule C line. Meals has special tax rules, so ask your accountant. Owner contribution and owner draw sit in equity.
+items:
+  - title: Service revenue
+    text: Your one income line
+    icon: banknote
+    tag: Income
+  - title: Software and subscriptions
+    text: Your AI plans live here
+    icon: app-window
+  - title: Advertising and contract labor
+    text: Each maps to its own Schedule C line
+    icon: megaphone
+  - title: Professional fees, travel
+    text: Legal, accounting, trips for work
+    icon: briefcase
+  - title: Meals (business)
+    text: Special tax rules. Flag it for your accountant.
+    icon: utensils
+    key: true
+  - title: Bank and payment fees
+    text: Processing fees, account fees
+    icon: credit-card
+  - title: Owner contribution and draw
+    text: Equity, not income or expense
+    icon: scale
+    tag: Equity
+action: Keep it to 15 expense categories or fewer, and have your accountant review it once.
+source: Lesson 1, Step 3. US Schedule C
+:::
+
 :::video
 id: acct-l1-feed
 kind: inline
@@ -125,14 +237,31 @@ Back office rules
 6. I review the agent's work weekly. If it gets something wrong twice, I reduce its access.
 ```
 
-:::infographic
-id: fig-2
-type: comparison
-title: What agents may touch
-shows: Two columns. May (check icons): read transactions, attach receipts, suggest categories, draft invoices and reminders, build reports. Never (ban icons, highlighted): bank logins, transfers, paying bills, changing payment details. Footer: anything that leaves the business waits for your click.
-data: none
-image: /learn/figures/ai-accounting/lesson-01-fig-2.webp
-alt: Agents may read transactions, attach receipts, suggest categories, draft invoices and reminders, and build reports. They never get bank logins, make transfers, pay bills or change payment details. Anything that leaves the business waits for your click.
+:::figure
+id: rules
+kind: compare
+track: accounting
+eyebrow: Step 4 · Back office rules
+title: What agents may touch, and what they never do
+alt: Agents may read transactions, attach receipts, suggest categories, draft invoices and reminders, and build reports, each with its own lowest-role login. They never get bank logins, make transfers, pay bills or change payment details. Anything that leaves the business waits for your click, and no passwords, card numbers, SSNs or account numbers go into any chat. Two mistakes mean less access.
+before:
+  label: Agents may
+  title: Read, attach, suggest, draft
+  items:
+    - Read transactions
+    - Attach receipts and suggest categories
+    - Draft invoices and reminders
+    - Build reports
+after:
+  label: Agents never
+  title: Move money
+  items:
+    - Get bank logins
+    - Make transfers or pay bills
+    - Change payment details
+    - See passwords, full card numbers, SSNs
+takeaway: Anything that leaves the business waits for your click. Wrong twice? Reduce its access.
+source: Lesson 1, Step 4
 :::
 
 QuickBooks lets you add users with different roles, and Wave lets you invite collaborators. Exact role names vary by plan, so check the current help pages and pick the least access that still lets the helper do its job.

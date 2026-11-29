@@ -21,6 +21,29 @@ transcript: Profit tells you if the business works. Cash tells you if it survive
 Profit tells you if the business works. Cash tells you if it survives the next three months. Build a simple 13-week cash forecast in Google Sheets, use Gemini to write the formulas and spot problems, and update it every Monday in ten minutes. The forecast is a planning tool you own: AI helps build it, you decide what the numbers mean.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: accounting
+eyebrow: AI Accounting · Lesson 4 of 5
+title: From "profit looks fine" to seeing the cash gap 13 weeks out
+alt: Solo founders run out of cash in a gap, a late client, renewals and a tax payment landing together. The lesson lays out a 13-week sheet with one link between weeks, has Gemini write the formulas and chart, fills it with honest numbers from earlier lessons, adds a late-payer scenario and sets a ten-minute Monday update. You finish knowing your lowest cash point and your action.
+start:
+  title: Profit looks fine
+  text: Then a late client, renewals and a tax payment land together.
+steps:
+  - title: Lay out 13 weeks
+    text: Closing cash feeds next week
+  - title: Gemini writes formulas
+    text: You check them
+  - title: Honest numbers, a late payer
+    text: Real payment history, taxes in
+end:
+  big: 10 min
+  text: Each Monday, ending in one line. Lowest point, week, and your action.
+source: AI Accounting, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Lay out a 13-week (roughly 90-day) cash forecast with weekly columns
@@ -58,14 +81,33 @@ Row 21: Minimum cash buffer (a fixed amount you never want to drop below)
 
 Next week's opening cash is this week's closing cash. That single link is what makes it a forecast instead of a list.
 
-:::infographic
-id: fig-1
-type: diagram
+:::figure
+id: link
+kind: annotated
+track: accounting
+eyebrow: Step 1 · Lay out the sheet
 title: One link makes it a forecast
-shows: Two weekly columns side by side. Week 1: opening cash, plus cash in, minus cash out, equals closing cash. An arrow carries week 1 closing cash into week 2 opening cash (highlighted). Footer: repeat for 13 weeks.
-data: none
-image: /learn/figures/ai-accounting/lesson-04-fig-1.webp
-alt: Each week, opening cash plus cash in minus cash out gives closing cash. That closing cash becomes the next week's opening cash, repeated across 13 weekly columns.
+alt: The forecast sheet has 13 weekly columns. Row 2 is opening cash, which equals last week's closing cash. Rows 4 to 8 are cash in by expected pay date and rows 10 to 17 are cash out, taxes included. Row 19 is net change, row 20 closing cash and row 21 the minimum buffer you never want to drop below.
+file: Cash forecast, one week's column
+code: |
+  Row 2   Opening cash = last week's row 20  [1]
+  Rows 4-8   Cash in, by expected pay date  [2]
+  Rows 10-17 Cash out, taxes included  [3]
+  Row 19  Net change = in - out
+  Row 20  Closing cash = row 2 + row 19  [4]
+  Row 21  Minimum cash buffer  [5]
+notes:
+  - title: The link
+    text: This one formula turns a list into a forecast
+  - title: Cash in
+    text: Invoices, retainers, other income, by when they will really pay
+  - title: Cash out
+    text: Software, contractors, marketing, owner pay, tax set-aside, quarterly tax
+  - title: Closing cash
+    text: The number you watch
+  - title: Buffer
+    text: A fixed amount you never want to drop below
+source: Lesson 4, Step 1
 :::
 
 ## Step 2: Let Gemini build the formulas
@@ -90,9 +132,52 @@ Two notes from Google's help page. First, charts Gemini inserts go on a new tab 
 
 No Gemini? Ask Claude or ChatGPT for the same formulas and paste them in. The structure matters more than the tool.
 
+:::figure
+id: gemini
+kind: checklist
+track: accounting
+eyebrow: Step 2 · Gemini builds the formulas
+title: What Gemini in Sheets does, and two things to watch
+alt: Gemini in Sheets can write the net change, closing cash and opening cash formulas across 13 columns, highlight any week below the buffer in red and draw a line chart of closing cash against the buffer. Two cautions from Google's help page. Charts it inserts do not update when data changes, and the side panel conversation is lost on reload, so insert anything useful right away.
+items:
+  - title: Net change, closing and opening cash formulas
+    text: Columns B through N
+    status: pass
+  - title: Red cells below the buffer
+    text: Conditional formatting
+    status: pass
+  - title: Its inserted charts
+    text: Go on a new tab and do not update. Rebuild after big edits.
+    status: check
+  - title: The side panel conversation
+    text: Lost on reload. Insert useful answers into the sheet now.
+    status: check
+takeaway: No Gemini? Ask Claude or ChatGPT for the same formulas. The structure matters more than the tool.
+source: Google, Collaborate with Gemini in Google Sheets
+:::
+
 ## Step 3: Fill it with honest numbers
 
 Pull the inputs from the systems you set up earlier:
+
+:::figure
+id: inputs
+kind: table
+track: accounting
+eyebrow: Step 3 · Honest numbers
+title: Where each input comes from
+alt: Opening cash comes from today's bank feed balance. Expected invoices come from the Lesson 3 receivables, in the week each client really pays. Recurring costs come from Lesson 2 expenses, vendors that charged twice in 90 days. Taxes are a set-aside percentage of every payment plus US quarterly estimates around April 15, June 15, September 15 and January 15.
+columns: Input | From | Rule
+rows:
+  - Opening cash | Bank feed (Lesson 1) | Today's business balance
+  - Invoices expected | Receivables (Lesson 3) | Their real pay date, not the due date
+  - Recurring costs | Expenses (Lesson 2) | Vendors that charged twice in 90 days
+  - Tax set-aside | Your accountant | A percentage of every payment
+  - Quarterly estimates | US calendar | Around Apr 15, Jun 15, Sep 15, Jan 15
+highlight: Invoices expected
+action: Have Cowork build the cash-in and recurring tables from your files. You check its assumption per client.
+source: Lesson 4, Step 3
+:::
 
 - **Opening cash:** today's business bank balance, read from your accounting app's bank feed.
 - **Invoices expected:** from your receivables list in Lesson 3. Put each invoice in the week you expect it to be paid, using that client's actual history, not the due date. If a client always pays 20 days late, plan for 20 days late.
@@ -130,14 +215,38 @@ Compare the closing cash in row 20 of the tabs "Cash forecast" and "Late payer".
 Which weeks fall below the minimum buffer in row 21 in each case? Summarize in three bullet points.
 ```
 
-:::infographic
-id: fig-2
-type: chart
+:::figure
+id: latepayer
+kind: chart
+track: accounting
+eyebrow: Step 4 · The late-payer scenario
 title: What one late client does to cash
-shows: A line chart over 13 weeks: the base case stays above a dashed minimum buffer line; the late payer line dips below it for two weeks (shaded, labelled act now), then recovers when the late payment lands.
-data: illustrative shape, no real numbers
-image: /learn/figures/ai-accounting/lesson-04-fig-2.webp
-alt: Closing cash over 13 weeks. The base case stays above the minimum buffer. In the late payer case, the largest payment arrives four weeks later and cash dips below the buffer for two weeks before recovering. That dip is the time to act.
+alt: An illustrative 13-week forecast with a 3,000 dollar minimum buffer. In the base case, closing cash stays between about 4,200 and 6,600 dollars. In the late-payer case, the largest invoice arrives four weeks later, so closing cash dips to about 2,600 and 2,400 dollars in weeks 5 and 6, below the buffer, then recovers when the payment lands in week 8.
+chart:
+  type: line
+  x: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13]
+  prefix: "$"
+  series:
+    - name: Base case
+      values: [5200, 4800, 5600, 4400, 5100, 4900, 4200, 5000, 5400, 4700, 5900, 6100, 6600]
+    - name: Late payer
+      values: [5200, 4800, 5600, 3300, 2600, 2400, 2700, 5000, 5400, 4700, 5900, 6100, 6600]
+      tone: signal
+      dashed: true
+  threshold:
+    value: 3000
+    label: Minimum buffer
+  marks:
+    - x: 5
+      series: 1
+      label: Below the buffer
+      note: Act now, not in week 5
+    - x: 7
+      series: 1
+      label: Late payment lands
+action: "Below the buffer? Decide now: a deposit on new work, move a purchase, or talk to your bank before you need it."
+source: Lesson 4, Step 4
+note: Illustrative numbers
 :::
 
 If the late-payer case dips below your buffer, decide now: ask for a deposit on new work, move a purchase, or talk to your bank about a line of credit before you need it. Google's own help pages warn that Gemini can be wrong and is no substitute for a professional's judgment. Check the weeks it flags against the red cells yourself.
@@ -159,6 +268,27 @@ A forecast sheet holds your bank balance and client names. Keep it private: don'
 ## Step 5: The Monday ten minutes
 
 Every Monday:
+
+:::figure
+id: monday
+kind: loop
+track: accounting
+eyebrow: Step 5 · The Monday ten minutes
+title: Four moves, one sentence
+alt: Every Monday, update opening cash from the bank feed, move paid invoices out of expected and add new ones, delete the past week and add a new week 13, then find the lowest closing cash in the next 13 weeks and write one sentence at the top, lowest point, which week and your action. Cowork can gather the inputs early Monday. The decision stays yours.
+center: 10 min, Mondays
+steps:
+  - title: Update opening cash
+    text: From the bank feed
+  - title: Refresh invoices
+    text: Paid out, new ones in
+  - title: Roll the window
+    text: Drop last week, add week 13
+  - title: Write the sentence
+    text: '"Lowest point: $X in week of Y. Action: Z."'
+    who: you
+source: Lesson 4, Step 5
+:::
 
 1. Update opening cash from the bank feed.
 2. Move any paid invoices out of "expected," and add new ones.

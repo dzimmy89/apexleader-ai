@@ -35,14 +35,28 @@ Why: Personal spending from the business account is an owner draw, not an expens
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to open the books
-shows: Seven numbered steps down the frame: 1 Separate the money, 2 Choose the app, 3 Categories (15 or fewer, mapped to Schedule C), 4 Bank feed (read-only), 5 Back office rules (agents never move money, highlighted), 6 Least access, 7 Two-factor.
-data: none
-image: /learn/figures/ai-accounting/exercise-01-fig-1.webp
-alt: Seven steps: separate the money; choose QuickBooks Online or Wave; set up 15 or fewer expense categories mapped to Schedule C; connect a read-only bank feed; write back office rules starting with agents never move money; give helpers the least access; and turn on two-factor.
+:::figure
+id: start
+kind: compare
+track: accounting
+eyebrow: Exercise 1 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with business money that may be mixed with personal and no written rules for AI helpers. You finish with a business-only account and card, or time booked to open one, an accounting app with 15 or fewer expense categories mapped to Schedule C, a read-only bank feed, a Back office rules doc that starts with agents never move money, and two-factor on.
+before:
+  label: Where you start
+  title: Mixed money, no rules
+  items:
+    - Business and personal in one account, maybe
+    - No app, or one set up years ago
+after:
+  label: What you'll have
+  title: Working books and written rules
+  items:
+    - A business-only account and card, or time booked
+    - 15 or fewer expense categories mapped to Schedule C
+    - A read-only bank feed
+    - '"Back office rules", starting with "Agents never move money"'
+source: Exercise 1
 :::
 
 1. **Make the money decision.** If you don't have a separate business checking account and card, list two banks you'll compare this week and book the time to open one. If you do, write down its name and the last four digits only. Using the sample business (a bookkeeping service for food truck owners)? Pretend it's a single-member LLC with a new business account.
@@ -68,6 +82,43 @@ Review the list. Merge anything you won't use. Save it as "Chart of accounts" in
 
 7. **Turn on two-factor authentication** for your bank and accounting app, tied to your own phone.
 
+:::figure
+id: route
+kind: flow
+track: accounting
+eyebrow: Exercise 1 · route map
+title: Your 40 minutes, step by step
+alt: Three minutes for the money decision, four to choose the app, eight to generate and trim your category list, ten to set up the app and connect the bank feed, six to write Back office rules, five to look up least-access user roles and four to turn on two-factor for your bank and accounting app.
+steps:
+  - title: Money decision
+    text: Separate account, or two banks to compare
+    time: 3 min
+    who: you
+  - title: Choose the app
+    text: Two sentences on why
+    time: 4 min
+    who: you
+  - title: Category list
+    text: 15 or fewer, mapped to Schedule C
+    time: 8 min
+  - title: Set up the app
+    text: Start date, categories, read-only feed
+    time: 10 min
+  - title: Back office rules
+    text: Six rules plus one line per helper
+    time: 6 min
+    who: you
+  - title: Least access
+    text: A role that cannot pay or change bank details
+    time: 5 min
+  - title: Two-factor on
+    text: Tied to your own phone
+    time: 4 min
+    who: you
+source: Exercise 1, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] You have (or have booked time to open) a business-only bank account and card
@@ -90,14 +141,30 @@ poster: /learn/video/ai-accounting/acct-ex1-reveal.jpg
 transcript: For Rolling Ledger, the books are open, and no helper can touch a dollar. Here's the example. The business is a single-member LLC, with a new business checking account and one debit card. The app is QuickBooks Online Essentials, because later lessons use its receipt and invoicing agents. The chart of accounts has one income category, eleven expense categories mapped to Schedule C, and two owner accounts. Two categories are flagged for the accountant: meals, which are usually only half deductible, and car costs, where mileage and actual expenses are two different methods. The bank feed is connected, read only. The back office rules name two helpers: Claude Cowork, with the Finance folder only, and an expense bot that may read and download from vendor portals. Their user role can't pay bills or change bank details. And two-factor is on for both the bank and the app.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger books, set up
-shows: Under "Rolling Ledger setup" tagged example: a paper card for QuickBooks Online Essentials with three counts (1 income, 11 expense categories, 2 owner accounts), and beside it two flag cards for the accountant: Meals (usually 50% deductible) and Car (mileage or actual costs). Footer pills: Bank feed read-only, 2FA on.
-data: example numbers: 1 income, 11 expense and 2 owner accounts; 2 flags
-image: /learn/figures/ai-accounting/exercise-01-fig-2.webp
-alt: Example Rolling Ledger setup in QuickBooks Online Essentials: 1 income category, 11 expense categories mapped to Schedule C and 2 owner accounts. Two categories are flagged for the accountant: meals, usually 50% deductible, and car costs, where mileage and actual costs are different methods. The bank feed is read-only and two-factor is on.
+:::figure
+id: result
+kind: stats
+track: accounting
+eyebrow: Example result · Rolling Ledger
+title: Rolling Ledger's books in QuickBooks Online Essentials
+alt: Rolling Ledger's setup in QuickBooks Online Essentials, chosen for its receipt and invoicing agents at about 35 transactions a month. It has 1 income category, 11 expense categories mapped to Schedule C and 2 owner equity accounts. Two categories are flagged for the accountant, car costs and business meals. The bank feed is read-only and two-factor is on.
+items:
+  - value: "1"
+    label: Income category
+    note: Service revenue, Line 1
+  - value: "11"
+    label: Expense categories
+    note: Each mapped to a Schedule C line
+    key: true
+  - value: "2"
+    label: Owner accounts
+    note: Contribution and draw, not on Schedule C
+  - value: "2"
+    label: Flags for the accountant
+    note: Car costs (pick one method), meals
+takeaway: "Helpers get a limited user, checked: it cannot pay bills or change bank details."
+source: Exercise 1, example result
+note: Example setup. Confirm line mapping with your accountant.
 :::
 
 **Money:** a new business checking account and one debit card in the LLC's name. Notes record the bank name and last four digits only.
