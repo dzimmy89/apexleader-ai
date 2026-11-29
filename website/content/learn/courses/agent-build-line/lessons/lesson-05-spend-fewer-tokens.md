@@ -21,6 +21,28 @@ transcript: Every time an agent starts a job, it reads. It opens files to find i
 A **token** is the unit your plan counts: roughly three-quarters of a word. Agents spend most of their tokens **reading**, not writing. **Graphify** turns your project into a knowledge graph, a map of what connects to what, that the agent can query instead of opening files one by one. **Headroom** compresses what the agent reads, like long logs and repeated JSON, before it's sent to the model. Both make claims; **your own before-and-after numbers** decide whether you keep them.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: The Agent Build Line · Lesson 5 of 6
+title: From three agents reading everything to a cheaper job you measured
+alt: With three agents in parallel, reading costs three times as much, and agents spend most tokens reading. The lesson shows where tokens go, installs Graphify to build a project map the agent queries instead of opening files, installs Headroom to compress logs and JSON, and runs one real job with and without each tool to keep only what your own numbers justify.
+start:
+  title: Reading everything
+  text: Three agents, three times the cost.
+steps:
+  - title: Graphify
+    text: A map, not every file
+  - title: Headroom
+    text: Smaller logs and JSON
+  - title: Measure
+    text: With and without
+end:
+  big: Your numbers
+  text: Keep a tool only if it saves a fifth or more.
+source: The Agent Build Line, Lesson 5
+:::
+
 ## What you'll be able to do
 
 - Explain where an agent's tokens go
@@ -35,14 +57,19 @@ In the T3 Code course you learned to stretch your plan limits by sending each jo
 
 The catch is that savings depend on your project. Both tools publish honest benchmarks, and both say clearly where they don't help much. So the lesson ends with a test, not a promise.
 
-:::infographic
-id: fig-1
-type: diagram
+:::figure
+id: where
+kind: table
+eyebrow: Where tokens go
 title: Where tokens go, and which tool helps
-shows: A horizontal bar for one agent job split into three parts: finding its way around the code (largest), reading logs and test output, and writing the change (smallest). A Graphify label points at the first part, a Headroom label at the second. The writing part is the paper card section.
-data: none
-image: /learn/figures/agent-build-line/lesson-05-fig-1.webp
-alt: An agent job spends tokens finding its way around the code, reading logs and test output, and writing the change. Graphify cuts the first, Headroom cuts the second, and writing stays about the same.
+alt: An agent job spends tokens in three places. Finding its way around the code, which Graphify cuts with a queryable map. Reading logs, test output and search results, which Headroom compresses. And writing the change, which stays about the same with either tool.
+columns: Where tokens go | Tool that helps
+rows:
+  - Finding its way around the code | Graphify
+  - Reading logs, tests, search results | Headroom
+  - Writing the change | Neither
+takeaway: Agents spend most tokens reading, not writing.
+source: Lesson 5, Where tokens go
 :::
 
 ## Graphify: a map of your project
@@ -75,6 +102,29 @@ It writes a `graphify-out/` folder: `GRAPH_REPORT.md` (a plain summary of the ma
 ```
 
 Each connection in the graph is tagged **EXTRACTED** (found in the code), **INFERRED** (a reasonable guess) or **AMBIGUOUS**. Trust the first; check the other two.
+
+:::figure
+id: tags
+kind: cards
+eyebrow: Graphify
+title: Three kinds of connection in the graph
+alt: Graphify tags each connection in the graph. EXTRACTED means it was found in the code, and you can trust it. INFERRED is a reasonable guess to check. AMBIGUOUS needs checking too. The graph lives in graphify-out with a plain report, a browsable map and the JSON the agent queries.
+items:
+  - title: EXTRACTED
+    tag: Trust it
+    text: Found in the code.
+    icon: circle-check
+    key: true
+  - title: INFERRED
+    tag: Check it
+    text: A reasonable guess.
+    icon: circle-question-mark
+  - title: AMBIGUOUS
+    tag: Check it
+    text: Could go either way.
+    icon: circle-alert
+source: Lesson 5, Build and use the graph
+:::
 
 ### Keep it current
 
@@ -117,14 +167,55 @@ It works with Codex, Cursor, OpenCode and others too: `headroom wrap codex`.
 
 Headroom's measured results: 21% to 57% fewer input tokens across four agent jobs, and over 90% on repeated JSON and log lines. On plain prose it saves very little. Busy builds, test runs and database output are where it earns its place.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: savings
+kind: bars
+eyebrow: When each tool helps
+title: The vendors' own numbers, as ceilings
+alt: The vendors' own benchmarks show where each tool helps. Graphify saved about 71 times fewer tokens per question on a 52-file mixed project, and roughly nothing on a 6-file one. Headroom measured 21 to 57 percent fewer input tokens across four agent jobs, over 90 percent on repeated JSON and logs, and very little on plain prose. Treat these as ceilings, not forecasts.
+unit: '% saved'
+items:
+  - label: Headroom, repeated JSON and logs
+    value: 90
+    display: 90%+
+  - label: Headroom, mixed agent jobs, upper
+    value: 57
+    display: up to 57%
+  - label: Headroom, mixed agent jobs, lower
+    value: 21
+    display: 21%
+  - label: Graphify, a 6-file project
+    value: 1
+    display: About none
+    tone: muted
+note: Graphify's 71x was on a 52-file project. Your test is the only number that counts.
+source: Lesson 5, Graphify and Headroom benchmarks
+:::
+
+:::figure
+id: measure
+kind: flow
+eyebrow: Test it on your project
 title: Measure before you keep it
-shows: A left-to-right flow. Pick one real job, run it plain and note the usage, run the same job with the tool and note the usage, compare, keep the tool only if it saved at least a fifth with the same result. The last card is the paper card.
-data: none
-image: /learn/figures/agent-build-line/lesson-05-fig-2.webp
-alt: Pick a real job, run it without the tool and note usage, run it with the tool and note usage, compare the two, and keep the tool only if it saved enough with the same result.
+alt: Pick one real job you do often. Run it on a throwaway branch with plain Claude Code and note usage before and after. Run it again from the same start with Graphify built and Headroom wrapped, and note usage. Check the two results are equally good, then compare. Keep a tool only if it saved a fifth or more, and write the numbers in notes/token-test.md.
+steps:
+  - title: One real job
+    icon: list-todo
+    who: you
+  - title: Plain run, /usage
+    icon: gauge
+    who: agent
+  - title: With the tools, /usage
+    icon: gauge
+    who: agent
+  - title: Same quality?
+    icon: scale
+    who: you
+  - title: Keep if 20%+ saved
+    text: notes/token-test.md
+    icon: check
+    who: you
+source: Lesson 5, Test it on your project
 :::
 
 ## Test it on your project

@@ -13,6 +13,29 @@ You'll have an agent set up your monthly plan and a checkout in a Stripe sandbox
 
 **Time:** 50 minutes · **You'll need:** A Stripe account, Claude Code, Codex or Cursor, your portal branch from Exercise 1 · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 50 minutes
+title: Where you start, and what you'll have in 50 minutes
+alt: You start with the portal branch from Exercise 1 and a Stripe account. You finish with your plan and checkout working in a sandbox with a test card, the checkout code in a pull request, notes showing a read-only key answering a question and refusing to cancel, and a go-live checklist where every live-key step is yours.
+before:
+  label: Where you start
+  title: A portal with no billing
+  items:
+    - Your portal branch
+    - A Stripe account
+after:
+  label: What you'll have
+  title: Billing, built in a sandbox
+  items:
+    - Checkout tested with 4242
+    - The code in a pull request
+    - A read-only key that refuses
+    - A go-live checklist, yours
+source: Exercise 2
+:::
+
 :::video
 id: bl-ex2-setup
 kind: exercise-setup
@@ -53,6 +76,33 @@ Why: The sandbox is a full copy with fake money. Live mode is for you, once the 
 
 9. **Write the go-live checklist.** Ask the agent to draft the steps for switching to live, with every step that needs a live key marked "me."
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 50 minutes, step by step
+alt: Make a sandbox and install Stripe's plugin. Brief the agent to build the product, price and checkout, seeing each object first. Check the objects in the sandbox dashboard. Test checkout with the 4242 card and open a pull request. Create a restricted read-only key and test that it answers but refuses to cancel. Then have the agent draft the go-live checklist with live-key steps marked for you.
+steps:
+  - title: Sandbox and plugin
+    time: 6 min
+    who: you
+  - title: Brief, check objects
+    time: 12 min
+    who: agent
+  - title: Test card, PR
+    time: 10 min
+    who: you
+  - title: Restricted key
+    text: Answers, refuses to cancel
+    time: 12 min
+    who: you
+  - title: Go-live checklist
+    time: 10 min
+    who: agent
+source: Exercise 2, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your plan and checkout work in the sandbox with a test card
@@ -73,6 +123,21 @@ src: /learn/video/agent-build-line/bl-ex2-reveal.mp4
 captions: /learn/video/agent-build-line/bl-ex2-reveal.vtt
 poster: /learn/video/agent-build-line/bl-ex2-reveal.jpg
 transcript: Here's the Rolling Ledger result. A 149 dollar monthly plan in the sandbox, a test payment, and an active test owner. The read-only key counts subscriptions fine, and when asked to cancel one, Stripe returns a permissions error. That's exactly the key you want an everyday agent to hold.
+:::
+
+:::figure
+id: result
+kind: table
+eyebrow: What the read-only key did
+title: The same key, two requests
+alt: For Rolling Ledger, the restricted agent-read-only key answered how many active subscriptions there were, one, the test owner's. When asked to cancel the newest subscription, Stripe refused with a permissions error. The go-live checklist had six steps, four of them marked me, including the live keys and the first real payment.
+columns: Request | Result
+rows:
+  - How many active subscriptions? | 1, the test owner
+  - Cancel the newest subscription | Refused, permissions error
+  - Go-live checklist | 6 steps, 4 marked "me"
+takeaway: The key decides what's possible, whatever the prompt says.
+source: Exercise 2, Rolling Ledger example
 :::
 :::
 

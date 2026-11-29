@@ -21,6 +21,28 @@ transcript: Money is where an agent mistake costs the most. A wrong price, a dup
 Stripe gives agents three safety tools. A **sandbox** is a copy of your account with fake money, where an agent can build and test anything. The **Stripe plugin and MCP server** let the agent create products, prices and checkout links, and search Stripe's docs. A **restricted key** is an API key with only the permissions you tick; a key with read-only permissions lets an agent answer "how many trucks paid this month?" and nothing else. The agent builds in the sandbox; a person switches it to live.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: The Agent Build Line · Lesson 2 of 6
+title: From payment links by hand to billing an agent built safely
+alt: Rolling Ledger's founder sends a 149 dollar payment link by hand after each call, and the portal needs real billing. The lesson creates a Stripe sandbox with fake money, installs Stripe's plugin so the agent builds a monthly subscription and checkout there, creates a restricted read-only key for live billing questions, and keeps the switch to live in the founder's hands.
+start:
+  title: Links by hand
+  text: After every sales call.
+steps:
+  - title: A sandbox
+    text: Fake money, test cards
+  - title: Agent builds billing
+    text: Product, checkout, webhook
+  - title: A read-only key
+    text: Questions, never refunds
+end:
+  big: $149 a month
+  text: Live billing, switched on by you.
+source: The Agent Build Line, Lesson 2
+:::
+
 ## What you'll be able to do
 
 - Create a Stripe sandbox and know why the agent works there
@@ -40,6 +62,28 @@ The AI Accounting course showed you how to read Stripe numbers with an assistant
 In the Stripe dashboard, open the account menu and create a **sandbox**. It's a separate copy with its own keys, its own customers and test cards like `4242 4242 4242 4242`. Nothing in it charges anyone.
 
 Everything the agent builds in this lesson happens in the sandbox. When it all works, you recreate the product in live mode yourself, or apply the same script with a live key you control.
+
+:::figure
+id: sandbox
+kind: compare
+eyebrow: Sandbox first
+title: Where the agent works, and where it never does
+alt: The Stripe sandbox is a separate copy of your account with its own keys, customers and test cards like 4242 4242 4242 4242, where nothing charges anyone and the agent builds everything. Live mode has real customers and money. You recreate the product there yourself, or run the agent's script with a live key you control.
+before:
+  label: Live mode
+  title: Real money, yours only
+  items:
+    - Real customers and cards
+    - You recreate the product
+after:
+  label: Sandbox
+  title: Fake money, the agent's workshop
+  items:
+    - Its own keys and customers
+    - Test card 4242 4242 4242 4242
+    - Nothing charges anyone
+source: Lesson 2, Sandbox first
+:::
 
 ## Install the Stripe plugin
 
@@ -91,14 +135,44 @@ invoices failed this month, and which owners do I need to email?
 
 If a prompt or a bad instruction asks it to refund or cancel, Stripe refuses: the key doesn't allow it.
 
-:::infographic
-id: fig-1
-type: comparison
-title: Three keys, three jobs
-shows: Three cards side by side. Sandbox key: the agent builds and tests anything, fake money. Restricted read-only key: the agent answers billing questions on live, can't change anything. Live secret key: only you, in your hosting secrets, never in a chat. The read-only card is the paper card.
-data: none
-image: /learn/figures/agent-build-line/lesson-02-fig-1.webp
-alt: A sandbox key lets the agent build with fake money. A restricted read-only key lets it answer live billing questions without changing anything. The full live secret key stays with you in your hosting secrets.
+:::figure
+id: restricted
+kind: table
+eyebrow: A read-only key for everyday questions
+title: The agent-read-only key's permissions
+alt: The restricted agent-read-only key has Read on Customers, Subscriptions, Invoices and Charges, and None on everything else, including refunds. It answers who paid, who failed and how many trucks joined. If a prompt asks it to refund or cancel, Stripe refuses. Keep it in your password manager and give it to the agent as an environment variable, not in a chat.
+columns: Resource | Permission
+rows:
+  - Customers | Read
+  - Subscriptions | Read
+  - Invoices | Read
+  - Charges | Read
+  - Everything else, refunds too | None
+takeaway: Asked to refund or cancel, Stripe refuses. The key doesn't allow it.
+source: Lesson 2, Restricted keys
+:::
+
+:::figure
+id: keys
+kind: cards
+eyebrow: Three keys, three jobs
+title: Who holds which Stripe key
+alt: Three Stripe keys do three jobs. The sandbox key lets the agent build and test with fake money. The restricted read-only key lets the reporting agent answer live billing questions without changing anything. And the full live secret key, which can move all the money in the account, stays with you in your hosting secrets and never goes into a chat, skill or file.
+items:
+  - title: Sandbox key
+    tag: The agent
+    text: Build and test with fake money.
+    icon: flask-conical
+  - title: Restricted, read-only
+    tag: Reporting agent
+    text: Answers questions, changes nothing.
+    icon: eye
+  - title: Live secret key
+    tag: You only
+    text: In hosting secrets. Never in a chat.
+    icon: key-round
+    key: true
+source: Lesson 2, Stripe keys
 :::
 
 ## Going live is a person's job
@@ -111,14 +185,31 @@ When the sandbox version works end to end, you make the switch:
 
 The agent can write a checklist for this, and it can check your work with the read-only key. It doesn't hold the live secret key at any point.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: golive
+kind: flow
+eyebrow: Going live is a person's job
 title: From sandbox to live
-shows: A left-to-right flow. The agent builds the product and checkout in the sandbox, test card payment passes, you review the pull request, you add live keys to hosting yourself, one real payment and refund. The last step is the paper card.
-data: none
-image: /learn/figures/agent-build-line/lesson-02-fig-2.webp
-alt: The agent builds in the sandbox, a test payment passes, you review the pull request, you add the live keys to hosting yourself, and you make one real payment and refund it.
+alt: The agent builds the product, checkout and webhook in the sandbox, and a test payment passes. You review the pull request. You recreate the product in live mode and put the live secret key and webhook secret into your hosting settings by hand. Then you make one real 149 dollar payment with your own card and refund it. The agent never holds the live key.
+steps:
+  - title: Agent builds in sandbox
+    icon: hammer
+    who: agent
+  - title: Test payment passes
+    text: Card 4242
+    icon: credit-card
+    who: agent
+  - title: You review the PR
+    icon: git-pull-request
+    who: you
+  - title: Live keys into hosting
+    text: By hand
+    icon: key-round
+    who: you
+  - title: One real $149, refunded
+    icon: receipt
+    who: you
+source: Lesson 2, Going live
 :::
 
 :::warning

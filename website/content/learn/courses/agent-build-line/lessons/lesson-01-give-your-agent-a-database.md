@@ -21,6 +21,28 @@ transcript: Your site so far is pages. The moment customers log in, upload somet
 **Supabase** is a hosted Postgres database with sign-in, file storage and an API built in. Its **MCP server** lets an agent work with it directly: list tables, run SQL, create migrations, read logs and search the Supabase docs. The rule for the whole course starts here: **agents build on a copy, never on the real thing.** Connect the agent to a development project, never production, scope it to that one project, and switch it to read-only whenever it only needs to look.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: The Agent Build Line · Lesson 1 of 6
+title: From a plain page to a portal with a database the agent can't break
+alt: Rolling Ledger's plain HTML site can sell bookkeeping but can't deliver it, because a client portal needs sign-in, storage and tables. The lesson creates separate dev and live Supabase projects, connects the agent to dev only through a scoped, read-only MCP connection, has it design a receipts table as a migration with row-level security, and keeps the risky features switched off.
+start:
+  title: A plain page
+  text: No sign-in, no storage, no tables.
+steps:
+  - title: Dev and live
+    text: Two Supabase projects
+  - title: A scoped connection
+    text: One project, read-only first
+  - title: Tables with RLS
+    text: As reviewed migrations
+end:
+  big: A portal
+  text: Built by the agent on dev, promoted to live by you.
+source: The Agent Build Line, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Explain what a database adds to a site, and when you need one
@@ -46,14 +68,29 @@ Make two Supabase projects from the start:
 
 Changes move from dev to live as **migrations**: small SQL files saved in your GitHub repo, reviewed in a pull request like any other change. Supabase's branching feature, on paid plans, gives you a preview database per branch and does the same job; two projects is the free, simple version.
 
-:::infographic
-id: fig-1
-type: diagram
+:::figure
+id: devlive
+kind: flow
+eyebrow: Two projects, dev and live
 title: The agent builds on dev, you promote to live
-shows: Left, an agent card connected by a line to a database card labeled rolling-ledger-dev with fake data. A migration file card in the middle, labeled reviewed in a pull request. Right, the paper card labeled rolling-ledger live, connected only to the migration, with a small lock icon and the note "no agent connection".
-data: none
-image: /learn/figures/agent-build-line/lesson-01-fig-1.webp
-alt: The agent connects only to the development database. Changes reach the live database as a migration file you review in a pull request. The live database has no agent connection.
+alt: The agent connects only to rolling-ledger-dev, which holds made-up trucks and receipts. Its changes are saved as migration files in your GitHub repo and reviewed in a pull request. You apply the reviewed migration to the live rolling-ledger project, which holds real customers and has no agent connection at all.
+steps:
+  - title: Agent on dev
+    text: Made-up trucks and receipts
+    icon: bot
+    who: agent
+  - title: Migration file
+    text: In supabase/migrations
+    icon: file-code
+    who: agent
+  - title: Pull request review
+    icon: git-pull-request
+    who: you
+  - title: Live database
+    text: No agent connection
+    icon: database
+    who: you
+source: Lesson 1, Two projects
 :::
 
 ## Connect the MCP server
@@ -75,6 +112,28 @@ claude mcp add --transport http supabase-dev \
 Then start Claude Code, type `/mcp`, choose `supabase-dev` and sign in. Pick the organization that holds your dev project. You'll find the project id in the dev project's settings; it's the string in its web address.
 
 A third option, `features=database,docs`, hides the tools you don't need yet, like edge functions and storage settings. Fewer tools means a smaller menu for the agent to choose from and less to go wrong.
+
+:::figure
+id: address
+kind: annotated
+eyebrow: Connect the MCP server
+title: The address options that do the safety work
+alt: The Supabase MCP address takes options. project_ref limits the agent to your one dev project, so it can't see live. read_only=true lets it query and inspect but not change anything, until you're ready. And features=database,docs hides tools you don't need yet, like edge functions and storage settings, so there's less to go wrong. You sign in through the browser, with no key to paste.
+lang: text
+code: |
+  https://mcp.supabase.com/mcp
+    ?project_ref=abcd1234 [1]
+    &read_only=true [2]
+    &features=database,docs [3]
+notes:
+  - title: project_ref
+    text: One project. Without it, every project, including live.
+  - title: read_only
+    text: Removed for dev only, when it must write.
+  - title: features
+    text: A smaller menu, less to go wrong.
+source: Lesson 1, Supabase MCP docs
+:::
 
 :::video
 id: bl-l1-connect
@@ -108,20 +167,57 @@ Three things in that request do the safety work:
 
 Then test the fence yourself: ask the agent to sign in as test owner A and list receipts. It should see only owner A's five.
 
+:::figure
+id: safety
+kind: cards
+eyebrow: Build the first table
+title: Three parts of the request that do the safety work
+alt: Three parts of the table request do the safety work. Row-level security keeps one owner from seeing another's receipts, and no table ships without it. A migration file saves the change in your repo to review and apply to live later. And asking to see the SQL first means you approve the change, not just the result. Then test as owner A, who should see only five receipts.
+items:
+  - title: Row-level security
+    tag: Every table
+    text: Owner A never sees owner B's receipts.
+    icon: shield-check
+    key: true
+  - title: A migration file
+    text: Reviewed now, applied to live later.
+    icon: file-code
+  - title: SQL shown first
+    text: You approve the change, not just the result.
+    icon: eye
+takeaway: Test the fence. Owner A should see only owner A's five receipts.
+source: Lesson 1, Build the first table
+:::
+
 ## What to keep switched off
 
 - **Never connect an agent to the live project.** Not even read-only for "a quick look"; real customer data then flows into the agent's context.
 - **Keep approval on for every MCP call.** Supabase's own guidance says the same.
 - **Don't let the agent create service keys.** The `service_role` key skips row-level security. It belongs in your hosting secrets, set by you, and never in a chat or a file the agent can read.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: fences
+kind: checklist
+eyebrow: What to keep switched off
 title: Four fences on the database
-shows: Four cards left to right, each with a Lucide icon: separate dev project, scoped with project_ref, read-only until it must write, row-level security on every table. The last card is the paper card.
-data: none
-image: /learn/figures/agent-build-line/lesson-01-fig-2.webp
-alt: Four fences in order: a separate dev project, a connection scoped to that one project, read-only until the agent must write, and row-level security on every table.
+alt: Four fences in order. A separate dev project with made-up data. A connection scoped to that one project with project_ref. Read-only until the agent must write, and approval on for every MCP call. Row-level security on every table. And off-limits always, any agent connection to live, even read-only, and the service_role key, which skips row-level security.
+items:
+  - status: pass
+    title: A separate dev project
+  - status: pass
+    title: Scoped to one project
+  - status: pass
+    title: Read-only until it must write
+    text: Approval on for every call
+  - status: pass
+    title: Row-level security on every table
+  - status: no
+    title: Any connection to live
+    text: Not even read-only
+  - status: no
+    title: The service_role key
+    text: It skips row-level security
+source: Lesson 1, Supabase MCP security guidance
 :::
 
 :::warning

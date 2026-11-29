@@ -21,6 +21,28 @@ transcript: One agent at a time means you wait. Three agents in one folder means
 A **git worktree** is a second (or third) working copy of the same repository, each on its own branch. Agents in different worktrees can't overwrite each other's files, and each job ends as its own pull request. **Orca** is a desktop app that makes worktrees easy: one click creates a worktree and starts an agent in it, and one screen shows every agent's progress. Run jobs in parallel only when they touch **different parts of the code**, and you still review each one before it merges.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: The Agent Build Line · Lesson 4 of 6
+title: From one agent at a time to three finished pull requests by lunch
+alt: Parallel agents turn a morning of work into three finished pull requests, but only if their jobs don't collide. The lesson explains worktrees, installs Orca to run agents side by side, picks three jobs that touch different files, reviews each with line comments, merges one at a time with the others updated from main, and follows agents from your phone. One account per provider.
+start:
+  title: One agent at a time
+  text: A morning, one change.
+steps:
+  - title: A worktree each
+    text: Its own branch and folder
+  - title: Jobs that don't collide
+    text: Different files
+  - title: Merge one at a time
+    text: Update the rest from main
+end:
+  big: 3 PRs
+  text: By lunch, each reviewed on its own.
+source: The Agent Build Line, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Explain what a worktree is and why parallel agents need one each
@@ -35,14 +57,28 @@ You've already seen worktrees: T3 Code runs a job "in a new worktree," and Codex
 
 For a solo founder, parallel agents are how a morning of work becomes three finished pull requests. The skill isn't starting agents. It's picking jobs that won't collide, and keeping your review honest when three things finish at once.
 
-:::infographic
-id: fig-1
-type: diagram
+:::figure
+id: trees
+kind: org
+eyebrow: Worktrees
 title: One repo, three worktrees
-shows: A GitHub repo card labeled rolling-ledger-site at the left. Three lines run right to three worktree cards, each with a branch name and an agent: receipt-upload with Codex, monthly-summary with Claude Code, portal-tests with Claude Code. Each worktree card ends in a small pull request pill. A paper card at the far right reads "you review three pull requests".
-data: none
-image: /learn/figures/agent-build-line/lesson-04-fig-1.webp
-alt: One repository splits into three worktrees, each on its own branch with its own agent: receipt upload with Codex, the monthly summary with Claude Code, and portal tests with Claude Code. Each ends as a pull request you review.
+alt: One rolling-ledger-site repository splits into three worktrees, each on its own branch with its own agent. receipt-upload with Codex builds photo upload for receipts. monthly-summary with Claude Code builds a page totalling the month by category. portal-tests with Claude Code writes tests for sign-in and row-level security. Each ends as a pull request you review.
+top:
+  title: rolling-ledger-site
+  text: One repository
+  icon: folder-git-2
+nodes:
+  - name: receipt-upload
+    role: Codex
+    text: The upload page and its API route
+  - name: monthly-summary
+    role: Claude Code
+    text: A new summary page
+  - name: portal-tests
+    role: Claude Code
+    text: The tests folder
+takeaway: Each worktree ends as its own pull request.
+source: Lesson 4, Rolling Ledger portal jobs
 :::
 
 ## Install Orca
@@ -75,6 +111,30 @@ Three bad ones: "restyle the portal," "rename the database columns" and "add a r
 
 Write each job as a short spec in your `specs` house skill format, so each agent gets the goal, the files it may touch and the done-when.
 
+:::figure
+id: collide
+kind: compare
+eyebrow: Pick jobs that don't collide
+title: Parallel jobs, and jobs that tangle
+alt: Bad parallel jobs all touch the same files, like restyling the portal, renaming the database columns and adding a receipts filter, and you'd spend the afternoon untangling them. Good parallel jobs touch different files, like receipt upload, the monthly summary page and portal tests. The rule is simple, if two jobs edit the same file, run them one after the other.
+before:
+  label: Tangle
+  title: Same files
+  items:
+    - Restyle the portal
+    - Rename the database columns
+    - Add a receipts filter
+after:
+  label: Parallel
+  title: Different files
+  items:
+    - Receipt upload
+    - Monthly summary page
+    - Portal tests
+takeaway: If two jobs would edit the same file, run them one after the other.
+source: Lesson 4, Pick jobs that don't collide
+:::
+
 ## Run them
 
 In Orca, create a worktree for each job and start the agent for it. Each one gets its own terminal, its own branch and its own folder. Then leave them alone. Check in when one finishes.
@@ -99,14 +159,49 @@ Review one pull request at a time, even when three are waiting. Merge the first,
 
 Orca's companion app for iOS and Android pairs with the desktop app. It tells you when an agent finishes, shows what it did, and lets you send a short follow-up. It's for steering, not reviewing: approve plans and answer questions on the phone, and do the real review at your desk, or on the Vercel preview link.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: phone
+kind: compare
+eyebrow: From your phone
+title: Steer on the phone, review at the desk
+alt: Orca's phone companion tells you when an agent finishes, shows what it did and lets you send short follow-ups, approve plans and answer questions. It's for steering. The real review, reading line by line, clicking previews and merging, happens at your desk.
+before:
+  label: At your desk
+  title: Review
+  items:
+    - Line comments
+    - Click the preview
+    - Merge
+after:
+  label: On your phone
+  title: Steer
+  items:
+    - Done notifications
+    - Approve plans
+    - Answer questions
+source: Lesson 4, From your phone
+:::
+
+:::figure
+id: oneatatime
+kind: timeline
+eyebrow: Review each one
 title: Parallel, then one at a time
-shows: Left half, three agent cards stacked and labeled "work in parallel". An arrow to the right half, a single file of three pull request cards labeled "review and merge one at a time", with "update from main" between them. The last pull request card is the paper card.
-data: none
-image: /learn/figures/agent-build-line/lesson-04-fig-2.webp
-alt: Three agents work in parallel, then their pull requests are reviewed and merged one at a time, with each remaining branch updated from main before its review.
+alt: Three agents work in parallel in their worktrees. When one finishes, leave line comments in Orca and send them back. Then review and merge one pull request at a time. After the first merge, ask the other agents to update their branches from main before you review them, so each preview stays honest. Steer from your phone, but review at your desk.
+items:
+  - when: Morning
+    title: Three agents in parallel
+  - when: First done
+    title: Line comments, fixed in its worktree
+  - when: Merge 1
+    title: Review and merge one PR
+    tone: signal
+  - when: Then
+    title: Others update from main
+    text: So each preview is honest
+  - when: Merge 2, 3
+    title: One at a time
+source: Lesson 4, Review each one
 :::
 
 :::warning
