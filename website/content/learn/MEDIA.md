@@ -72,7 +72,67 @@ A short paragraph on what a good finished result looks like.
 :::
 ```
 
-## Making infographics
+## Figures drawn by the site: `:::figure`
+
+New figures use `:::figure` instead of `:::infographic`. The block holds
+short YAML; the site draws it with `components/learn/figures/Figure.tsx` as
+real HTML and SVG. The words stay page text (search and AI answers read
+them), the layout reflows from 360 px up, and fixing a number is a one-line
+edit. Plan: https://claude.ai/artifact/NYdJRGHNgdF6uftdLDXcP2
+
+Every lesson gets a `lessonmap` under the key concept, 3 or 4 figures in its
+main sections (4 in Run the Business) and a cheat sheet at the end. Every
+exercise gets 3: the starting point at the top, a `flow` route map before
+"Done when" with minutes per step, and the finished Rolling Ledger example
+inside the `:::example` block.
+
+```
+:::figure
+id: route                     # unique in the piece
+kind: flow                    # see kinds below
+track: marketing              # optional: marketing | sales | accounting
+eyebrow: Exercise 2 · route map
+title: Your 45 minutes, step by step
+alt: One or two sentences that say what the figure shows.
+steps:
+  - title: Collect from five sources
+    text: Inbox 10, Search Console 5, People Also Ask 5, Reddit and X 10, reviews 5
+    time: 35 min
+  - title: Check the groups
+    who: you                  # the step that needs the founder's judgment
+takeaway: Optional line under any figure (what it shows).
+action: Optional paper line under any figure (what you do).
+source: Exercise 2, steps 1 to 10
+note: Example numbers         # say so whenever a number is made up
+asof: Nov 2026                # for tool facts and prices
+:::
+```
+
+| Kind | Fields | Use for |
+| --- | --- | --- |
+| `lessonmap` | `start {title, text}`, 2-4 `steps`, `end {big, text}` | Top of every lesson |
+| `flow` | 2-7 `steps {title, text, time, who, icon}` | Steps, hand-offs, exercise route maps |
+| `loop` | `steps`, `center {title, text}` | Routines that repeat |
+| `timeline` | 2-10 `items {when, title, text, you}` | Dates, schedules, sequences |
+| `chart` | `chart {type: line or bar, x, series {name, values, tone, dashed}, prefix, suffix, threshold, marks}` | Numbers to scale; always gets "Show the numbers" |
+| `bars` | `unit`, 2-10 `items {label, value, display, note, key, tone}` | Comparing a few amounts |
+| `picker` | `question`, 2-5 `options {name, when, text, pick}` | Choosing a tool or plan |
+| `table` | `columns`, `rows` as `a \| b \| c` strings, `highlight` | Worked examples; cards on a phone. Cells starting yes / no / maybe get a mark and a word |
+| `annotated` | `file`, `code` with `[n]` at line ends, `notes {title, text}` | Prompts and files |
+| `checklist` | `items {title, text, status: pass, fail, ask, check}`, `verdict` | Rules and checks |
+| `org` | `top {title, text, icon}`, 2-6 `nodes {role, name, text, gate, tone}` | Org charts, topic clusters |
+| `compare` | `before {label, title, items}`, `after {...}` | Old way and new way, exercise starting points |
+| `funnel` | `sources {label, icon}`, 2-4 `stages {n, label, note}`, optional `detail` | Many in, few out |
+| `cards` | 2-8 `items {title, text, icon, tag, key, tone}`, `cols`, `arrows` | Anything else |
+| `stats` | 2-4 `items {value, label, note, key}` | A few big numbers |
+
+Icons are Lucide names in kebab case (as on lucide.dev). Tones: `signal`,
+`track`, `muted`, `ok`, `bad`, `marketing`, `sales`, `accounting`. One
+`key` (paper) item per figure at most. YAML gotcha: quote any value that
+contains `: ` or starts with a quote, and write table rows as pipe strings.
+`npx tsx scripts/test-learn-figures.ts` parses and checks every figure.
+
+## Making infographics (older image figures)
 
 1. Write the slot brief in the lesson, then a source file
    `content/learn/figures/<course>/<lesson-or-exercise>-<fig id>.html` that

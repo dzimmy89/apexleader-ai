@@ -35,14 +35,21 @@ Why: The email leaves the business, so you approve it. Research for yourself is 
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: anatomy
+:::figure
+id: start
+kind: table
+eyebrow: Where you start
 title: Your starting sheet
-shows: A Delegation Map table with columns Task, Min and Pile. Three sample Rolling Ledger rows (send client invoices 45, reconcile bank feed 60, post on Instagram 30) with an orange question mark in every Pile cell, and a last row reading "your other tasks".
-data: three illustrative task rows with minutes
-image: /learn/figures/one-person-company/exercise-01-fig-1.webp
-alt: A Delegation Map table with Task, minutes and Pile columns. The sample rows send client invoices, reconcile bank feed and post on Instagram have question marks where the pile goes.
+alt: A Delegation Map table with Task, Min and Pile columns. The sample Rolling Ledger rows send client invoices, reconcile bank feed and post on Instagram have question marks where the pile goes, and a last row is for your other tasks.
+columns: Task | Min | Pile
+rows:
+  - Send client invoices | 45 | ?
+  - Reconcile the bank feed | 60 | ?
+  - Post on Instagram | 30 | ?
+  - Your other 20 or more tasks | ... | ?
+takeaway: Every pile cell starts empty. The sorting is the exercise.
+source: Exercise 1, step 2
+note: Sample rows
 :::
 
 1. **Pick your business.** Use your own. If you do not have one yet, use the sample: *Rolling Ledger*, a monthly bookkeeping and invoicing service for independent food truck owners, run by one founder.
@@ -82,6 +89,37 @@ Each [day/week], report: what you did, what is waiting for me, what you were uns
 
 6. **Save the map** as "Delegation Map" in a doc or spreadsheet. You will reuse it in Exercises 2 to 4.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 25 minutes, step by step
+alt: One minute to pick your business, eight minutes listing last week, four minutes sorting with AI, five minutes checking the sort yourself, five minutes writing your first brief and two minutes saving the map.
+steps:
+  - title: Pick your business
+    text: Yours, or the Rolling Ledger sample
+    time: 1 min
+  - title: Dump last week
+    text: 20 or more tasks with rough minutes
+    time: 8 min
+  - title: Sort it with AI
+    text: Three piles, totals per pile
+    time: 4 min
+  - title: Check the sort
+    text: Anything touching money goes in Only me
+    time: 5 min
+    who: you
+  - title: Write your first brief
+    text: The biggest recurring task in the drafts pile
+    time: 5 min
+    who: you
+  - title: Save the map
+    text: You reuse it in Exercises 2 to 4
+    time: 2 min
+source: Exercise 1, steps 1 to 6
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] You have 20 or more real (or sample) tasks with minutes
@@ -104,14 +142,29 @@ poster: /learn/video/one-person-company/opc-ex1-reveal.jpg
 transcript: For Rolling Ledger, the biggest pile is the middle one: three hundred and ten minutes a week of work an agent can draft and the founder approves. Here's how the example week came out, with example numbers. Twenty-five tasks, seven hundred and sixty minutes. Agent alone: seven tasks, one hundred and ninety minutes, like researching competitors and sorting receipts. Agent drafts, you approve: nine tasks, three hundred and ten minutes, including client emails, social posts and invoice reminders. Only you: nine tasks, two hundred and sixty minutes, like reconciling the bank feed, paying bills and signing a new client. Notice where money went. Reconciling the bank feed and paying bills sit in only you. The first hire is the biggest recurring job in the middle pile: overdue-invoice reminders, seventy-five minutes a week. The brief gives the agent read access to the invoicing app, lets it draft reminders, and makes it ask before anything sends. That's your first agent job.
 :::
 
-:::infographic
-id: fig-2
-type: chart
+:::figure
+id: result
+kind: bars
+eyebrow: Example result · Rolling Ledger
 title: Where the Rolling Ledger week goes
-shows: Under "Rolling Ledger, one week" tagged example numbers, three horizontal bars drawn to scale: Agent alone 190 min, Agent drafts 310 min (highlighted in signal orange), Only you 260 min. A paper card: First hire: invoice reminders, 75 min a week.
-data: example numbers: 190, 310 and 260 minutes; first hire 75 minutes
-image: /learn/figures/one-person-company/exercise-01-fig-2.webp
-alt: Bar chart of one example Rolling Ledger week: agent alone 190 minutes, agent drafts with founder approval 310 minutes, only the founder 260 minutes. The first hire is invoice reminders at 75 minutes a week.
+alt: One example Rolling Ledger week of 25 tasks. Agent alone is 190 minutes over 7 tasks, agent drafts with founder approval is 310 minutes over 9 tasks, and only the founder is 260 minutes over 9 tasks. The first hire is invoice reminders at 75 minutes a week.
+unit: min
+items:
+  - label: Agent alone
+    value: 190
+    note: 7 tasks, such as competitor research and sorting receipts
+    tone: ok
+  - label: Agent drafts, you approve
+    value: 310
+    key: true
+    note: 9 tasks. The first hire comes from here
+  - label: Only you
+    value: 260
+    note: 9 tasks, such as reconciling the bank feed and signing agreements
+    tone: muted
+action: "First hire: overdue-invoice reminders, 75 minutes a week, drafted every Monday for your approval."
+source: Exercise 1, example result
+note: Example numbers
 :::
 
 | Task | Min | Pile | Reason |

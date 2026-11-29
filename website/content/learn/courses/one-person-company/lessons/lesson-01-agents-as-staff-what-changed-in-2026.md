@@ -21,6 +21,29 @@ transcript: A founder closes the laptop at six. By morning, three agents have so
 In 2026 AI tools stopped being apps you open and started being staff you assign. The big labs now ship agents that keep working when you close the laptop, check your inbox on a schedule, and come back to you for approval. Your job as founder is to hire them for specific jobs, give them limited access, and decide what they may do without asking.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Start Here · Lesson 1 of 4 · free
+title: From AI apps you open to AI staff you assign
+alt: You start by opening AI apps one question at a time. The lesson covers the three kinds of AI help, the four things every agent gets, and how to sort your jobs into three piles. You finish with a sorted list of your week and your first agent job.
+start:
+  title: Apps you open when you remember
+  text: Random help, one chat at a time, and you still do everything.
+steps:
+  - title: Know the three kinds of AI help
+    text: Chat assistant, desktop agent, always-on agent
+  - title: Give every agent four things
+    text: A brief, its own access, an approval rule, a review
+  - title: Sort your week into three piles
+    text: Agent alone, agent drafts and you approve, only you
+end:
+  big: Your first hire
+  text: The recurring job in the "drafts, you approve" pile that eats the most minutes, written as a brief.
+source: The One-Person Company, Lesson 1
+note: Free course
+:::
+
 ## What you'll be able to do
 
 - Explain the difference between a chat assistant, a desktop agent and an always-on agent
@@ -50,6 +73,31 @@ The always-on group is the new part. Three launches in a few months changed what
 
 The desktop agents matured too. Claude Cowork works on files in folders you grant it. Codex, OpenAI's desktop agent, writes code, browses, makes images and can use your Mac. Cursor 3 runs several coding agents in parallel. And in June 2026 SpaceX agreed to buy Cursor's parent company, Anysphere, which is why Grok Bot now ships inside Cursor plans.
 
+:::figure
+id: launches
+kind: timeline
+eyebrow: What changed in 2026
+title: Four months that made AI staff possible
+alt: In June 2026 SpaceX agreed to buy Cursor's parent company. Grok Bot entered beta on August 11. OpenAI dots launched on September 29. Claude Duet was announced on October 21 as a research preview. Three always-on agents arrived in about ten weeks.
+items:
+  - when: June
+    title: SpaceX agrees to buy Anysphere, Cursor's parent
+    text: Why Grok Bot now ships inside paid Cursor plans
+  - when: Aug 11
+    title: Grok Bot enters beta
+    text: Named Bots with a job and a cloud computer with a browser
+  - when: Sep 29
+    title: OpenAI dots launch
+    text: Always-on agent in ChatGPT, first dot included with Pro or Business Premium
+  - when: Oct 21
+    title: Claude Duet announced
+    text: Research preview for US Pro and Max, by waitlist. Morning brief, asks before it sends, pays, signs or deletes
+    you: true
+takeaway: Three always-on agents arrived in about ten weeks, and parts of each are still beta or preview.
+source: Lesson 1, Three kinds of AI help
+asof: Oct 2026
+:::
+
 :::video
 id: opc-l1-three-kinds
 kind: inline
@@ -69,14 +117,28 @@ Every agent you hire gets the same four things a new employee would get.
 3. **An approval rule.** What it may do alone, what it drafts for you, and what it never touches.
 4. **A review.** A regular look at its work, like a weekly one-on-one.
 
-:::infographic
-id: fig-1
-type: anatomy
-title: The four things every agent gets
-shows: Four cards in a 2 by 2 grid, each with a Lucide icon: 1 Brief, one job written down; 2 Access, its own login with only the apps it needs; 3 Approval rule, alone, drafts for you, or never; 4 Review, a regular look at its work.
-data: none
-image: /learn/figures/one-person-company/lesson-01-fig-1.webp
-alt: Four cards: a brief with one written job, access through its own login to only the apps it needs, an approval rule saying what it does alone, drafts or never does, and a regular review of its work.
+:::figure
+id: four-things
+kind: cards
+eyebrow: The manager mindset
+title: The four things every agent gets, with Rolling Ledger's billing agent
+alt: Every agent gets a brief with one written job, access through its own login to only the apps that job needs, an approval rule for what it does alone, drafts or never does, and a regular review. Each is shown for an invoice reminder agent.
+cols: 2
+items:
+  - title: 1. A brief
+    icon: file-text
+    text: "One job, written down. Each Monday, draft reminders for invoices more than 7 days overdue."
+  - title: 2. Access
+    icon: key-round
+    text: Its own login to the invoicing app only. Never your main password.
+  - title: 3. An approval rule
+    icon: hand
+    text: Drafts alone. Asks before sending anything. Never moves money.
+    key: true
+  - title: 4. A review
+    icon: calendar-check
+    text: A weekly look at what it drafted and what it was unsure about.
+source: Lesson 1, The manager mindset
 :::
 
 Here is a brief you can paste into almost any agent to start a job:
@@ -92,6 +154,36 @@ Each [day/week], send me a short report: what you did, what is waiting for me,
 and anything you were unsure about.
 ```
 
+:::figure
+id: brief
+kind: annotated
+eyebrow: The brief template
+title: Where the four things live in the brief
+alt: The brief template names one job, lists what the agent may read and draft, lists what it must ask about and what it never does, and asks for a regular report. Those lines are the brief, access, approval rule and review.
+file: agent brief
+code: |
+  You are my operations assistant for [business name], a [one-line description].
+  Your job: [one specific recurring job]. [1]
+  You may: read [apps], draft [outputs], and save drafts in [place]. [2]
+  You must ask me before: sending anything to a customer, posting publicly, [3]
+  deleting anything, or changing any setting.
+  You never: move money, pay bills, or share customer data outside these apps. [4]
+  Each [day/week], send me a short report: what you did, what is waiting for me, [5]
+  and anything you were unsure about.
+notes:
+  - title: The brief
+    text: One recurring job. "Help with my business" is not a job.
+  - title: The access
+    text: Only the apps and outputs this job needs.
+  - title: The approval rule, part 1
+    text: Anything that leaves the business waits for you.
+  - title: The approval rule, part 2
+    text: The hard lines. Agents never move money.
+  - title: The review
+    text: A short report you can read in two minutes.
+source: Lesson 1, The manager mindset
+:::
+
 ## Sort your jobs before you hire
 
 Before you pick tools, list the work. Most founders find their week splits into three piles.
@@ -100,14 +192,30 @@ Before you pick tools, list the work. Most founders find their week splits into 
 - **Agent drafts, you approve:** customer emails, social posts, proposals, invoices, job posts, anything with your name on it.
 - **Only you:** moving money, signing contracts, firing a client, tax and legal decisions, anything you'd regret if it went wrong at 3 a.m.
 
-:::infographic
-id: fig-2
-type: comparison
+:::figure
+id: piles
+kind: cards
+eyebrow: Sort your jobs before you hire
 title: Three piles, one rule
-shows: Three stacked cards with icons: Agent alone (research, summaries, sorting, drafts saved as drafts), Agent drafts, you approve (customer emails, posts, proposals, invoices), Only you (moving money, contracts, tax and legal calls). A paper card at the bottom: if it leaves the business or touches money, a human clicks the final button.
-data: none
-image: /learn/figures/one-person-company/lesson-01-fig-2.webp
-alt: Three piles of work: agent alone for research and internal drafts, agent drafts and you approve for anything sent to customers, and only you for money, contracts, tax and legal. If it leaves the business or touches money, a human clicks the final button.
+alt: Three piles of work. Agent alone covers research, summaries, sorting and drafts saved as drafts. Agent drafts and you approve covers customer emails, posts, proposals and invoices. Only you covers money, contracts, firing a client, tax and legal. If it leaves the business or touches money, a human clicks the final button.
+items:
+  - title: Agent alone
+    icon: list-checks
+    tag: Safe
+    tone: ok
+    text: Research, summaries, sorting, first drafts saved as drafts, internal notes, reminders to you
+  - title: Agent drafts, you approve
+    icon: pen-line
+    tag: Your click
+    tone: signal
+    text: Customer emails, social posts, proposals, invoices, job posts, anything with your name on it
+  - title: Only you
+    icon: lock
+    tag: Never delegated
+    tone: bad
+    text: Moving money, signing contracts, firing a client, tax and legal decisions
+action: If a mistake would leave the business or touch money, a human clicks the final button.
+source: Lesson 1, Sort your jobs before you hire
 :::
 
 :::video

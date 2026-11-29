@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { LessonMarkdown } from "./LessonMarkdown";
 import { Checkpoint } from "./Checkpoint";
 import { LessonVideo } from "./LessonVideo";
+import { Figure } from "./figures/Figure";
 
 const CALLOUT_LABEL: Record<string, string> = {
   "key-concept": "Key concept",
@@ -70,6 +71,8 @@ function renderSegments(segments: LessonSegment[], showCoached: boolean): React.
             ) : null}
           </figure>
         );
+      case "figure":
+        return <Figure key={i} figure={seg.figure} />;
       case "video":
         return <LessonVideo key={i} video={seg} />;
       case "example":
