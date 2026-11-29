@@ -21,6 +21,30 @@ transcript: Most AI-written pages fail before the first word, because nobody loo
 A content brief is the plan for one page: the reader, the main question, what the top results already cover, the gap you'll fill, the outline, and the facts you need to supply. Built from real search data, it stops AI from writing the same generic page as everyone else. The gap is the point: Google's AI guidance asks for non-commodity content with first-hand experience, and assistants cite pages that add something the others don't.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 5 of 12 · free
+title: From "write a post about it" to a brief no competitor can copy
+alt: You start by asking AI for a post and getting the average of the internet. The lesson collects real search data, finds the gap the top pages miss, and writes a one-page brief that ends with facts only you can supply. You finish with a 20-minute brief for your priority page.
+start:
+  title: The average of the internet
+  text: A generic AI post that won't rank and nobody will cite.
+steps:
+  - title: Collect the data
+    text: Top 10 results, People Also Ask, your queries, your question bank
+  - title: Find the gap
+    text: What the top pages miss, and you can add
+  - title: Write the brief
+    text: Ending with the facts only you can supply
+end:
+  big: 20 minutes
+  text: The difference between a page that works and one that sits on page five.
+source: Get Found, Lesson 5
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Collect the data a brief needs: the top results, the questions, and your own queries
@@ -52,13 +76,31 @@ MCP (Model Context Protocol) lets Claude, Claude Code or Cursor call another too
 
 Brief-writing tools such as **Frase**, **NeuronWriter** and **Surfer** do similar work inside their own editors, from about $15 to $69 a month. They're optional. Everything in this course works with the free route.
 
-:::infographic
-id: fig-1
-type: flow
-title: Data in, brief out
-shows: Four data sources on the left (top 10 results, People Also Ask, your Search Console queries, your question bank rows) flow into Claude in the middle, which produces a one-page brief on the right with its sections: reader, main question, what the top results cover, the gap, outline, facts you must supply. A free route and an MCP route are drawn as two paths into Claude.
-data: none
-alt: The top results, People Also Ask, your own queries and your question bank go into Claude, by copying or through an MCP connection, and come out as a one-page brief.
+:::figure
+id: routes
+kind: picker
+track: marketing
+eyebrow: Collect the data · as of November 2026
+title: Free route, or give Claude SEO data through MCP
+alt: Four ways to collect search data. The free route copies the top results into Claude and costs nothing. DataForSEO MCP is pay-as-you-go with a 50 dollar minimum deposit and costs cents per brief. Search Console MCP servers read your own data, some with a free tier. Ahrefs, Semrush and SE Ranking include MCP with paid plans you may already have.
+question: Everything in this course works with the free route
+options:
+  - name: Free route
+    tag: Start here
+    when: you're writing your first briefs
+    text: Search in a private window, paste the top 10 and let Claude read them. $0
+    pick: true
+  - name: DataForSEO MCP
+    when: you write briefs every week
+    text: Pay-as-you-go, $50 minimum deposit. A brief costs cents
+  - name: Search Console MCP
+    when: you want Claude to read your own queries
+    text: Some, such as SEOMCP, have a small free tier
+  - name: Ahrefs, Semrush, SE Ranking
+    when: you already pay for one
+    text: MCP access comes with the paid plans
+source: Lesson 5, Collect the data
+asof: Nov 2026
 :::
 
 :::video
@@ -89,6 +131,31 @@ Don't invent facts about our business. Mark anything that's a guess.
 
 Gaps that usually win: a real comparison with specifics, a worked example with numbers, steps from someone who's done the job, and answers for a narrower reader the big sites ignore.
 
+:::figure
+id: gaps
+kind: cards
+track: marketing
+eyebrow: Find the gap
+title: Four gaps that usually win
+alt: Four gaps that usually beat the top results. A real comparison with specifics, a worked example with numbers, steps from someone who has done the job, and answers for a narrower reader the big sites ignore, such as food truck owners.
+items:
+  - title: A real comparison
+    text: With specifics, not "it depends"
+    icon: columns-2
+  - title: A worked example with numbers
+    text: The math the big sites skip
+    icon: calculator
+  - title: Steps from someone who's done it
+    text: First-hand, in order, with the snags
+    icon: footprints
+  - title: A narrower reader
+    text: Food truck owners, not "small businesses"
+    icon: target
+    key: true
+action: Search your priority 1 question, read the top three, and write one line on what none of them do. That's your gap.
+source: Lesson 5, Find the gap
+:::
+
 ## Write the brief
 
 ```text
@@ -104,13 +171,37 @@ Sections:
 - Not this page: related questions that belong on another page
 ```
 
-:::infographic
-id: fig-2
-type: anatomy
-title: The anatomy of a brief
-shows: A one-page brief with eight labelled parts: reader, main question with a 50-word answer, must-cover sections, our gap (highlighted), outline, facts I must supply (as a checklist), internal links, and "not this page". A paper note points at the gap: "Why this page deserves to exist".
-data: none
-alt: A brief has eight parts: the reader, the main question and short answer, what to cover, the gap that makes it different, the outline, the facts only you can supply, internal links, and what belongs on another page.
+:::figure
+id: brief
+kind: annotated
+track: marketing
+eyebrow: The anatomy of a brief
+title: The six lines that matter most in a brief
+alt: A brief has a reader, a main question with a 50-word direct answer, the must-cover table stakes, the gap that makes the page different, an outline, facts only you can supply, internal links and what belongs on another page. The gap is why the page deserves to exist, and the facts list stops the AI from making things up.
+file: content brief
+code: |
+  Reader: who they are and what they're trying to decide [1]
+  Main question, and a 50-word direct answer to open the page [2]
+  Must cover: the table stakes, as H2s
+  Our gap: the 1 or 2 angles that make this page different [3]
+  Outline: H1, H2s and H3s, one line on what each says
+  Facts I must supply: numbers, examples, experiences only I know [4]
+  Internal links: which of our pages to link to and from [5]
+  Not this page: questions that belong on another page [6]
+notes:
+  - title: One reader, one decision
+    text: Write for them, not for "everyone".
+  - title: Answer first
+    text: The lines assistants quote.
+  - title: Why this page deserves to exist
+    text: Find it before anyone writes.
+  - title: Fill every item yourself
+    text: An empty list asks the AI to make things up.
+  - title: Into the cluster
+    text: Lesson 7 builds on these.
+  - title: Stay on one question
+    text: The rest gets its own page.
+source: Lesson 5, Write the brief
 :::
 
 :::video

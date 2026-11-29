@@ -1,3 +1,5 @@
+import { parseFigure, type Figure } from "./figures";
+
 /**
  * Split a Learn lesson or exercise into markdown runs and the custom
  * :::blocks the courses use. Pure, so the renderer and tests share it.
@@ -13,6 +15,8 @@ export type LessonSegment =
   | { type: "callout"; kind: "key-concept" | "takeaways" | "warning" | "try-it"; text: string }
   /** A figure. `image` is empty while the figure is still being made. */
   | { type: "infographic"; id: string; title: string; image: string; alt: string }
+  /** A figure drawn by the site from its YAML (lib/learn/figures.ts). A figure that fails its checks is dropped. */
+  | { type: "figure"; figure: Figure }
   /** A clip that is switched on (`status: ready`); paused or unwritten slots are dropped. */
   | { type: "video"; id: string; kind: VideoKind; src: string; captions: string; poster: string; transcript: string }
   /** A finished example for an exercise, closed by default; it holds its own blocks. */
@@ -116,6 +120,9 @@ export function splitBlocks(body: string): LessonSegment[] {
         image: f.image || "",
         alt: f.alt || f.title || "",
       });
+    } else if (name === "figure") {
+      const r = parseFigure(text);
+      if (r.ok) segments.push({ type: "figure", figure: r.figure });
     } else if (name === "video") {
       const f = fields(text);
       if (f.status === "ready" && f.src) {

@@ -21,6 +21,30 @@ transcript: People don't search in keywords anymore. They ask full questions, to
 A keyword is a short label; a question is what a buyer actually types or asks. Start from real questions, then check demand, then group them. A topic cluster is one main page that answers the big question, plus a few supporting pages for the narrower ones, all linked together. One page per question variant is the mistake: Google says its systems understand synonyms, and making a page for every small variation can count as scaled content abuse.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 2 of 12 · 13 min read · 45 min exercise
+title: From guessing what to write to a topic map built from real questions
+alt: You start with a guess about what to write. You collect about 60 real buyer questions from five free sources, check rough demand, and group them with Claude. You finish with a topic map of about 40 sourced questions sorted into 5 to 8 main pages.
+start:
+  title: A blank page and a guess
+  text: Posts get written and nobody comes, because nobody checked what buyers actually ask.
+steps:
+  - title: Collect about 60 real questions
+    text: Inbox and calls, Search Console, People Also Ask, Reddit and X, competitor reviews
+  - title: Check demand, roughly
+    text: Mark each one High, Some or Unknown with free Google tools
+  - title: Group them with Claude
+    text: One main page per topic, plus 2 to 4 supporting questions
+end:
+  big: 5 to 8 topics
+  text: About 40 real buyer questions, each with a source, sorted into the pages worth writing first.
+source: Get Found, Lesson 2
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Collect real buyer questions from five free sources
@@ -42,13 +66,25 @@ Most founders guess what to write, then wonder why nobody comes. The questions y
 | Reddit, forums and X | Search `site:reddit.com your topic`, or ask Grok to search X and the web | Frustrations, comparisons, and the words people use when they complain |
 | Competitor reviews | Read 2- and 3-star reviews of the tools your buyers use today | Gaps your page can fill |
 
-:::infographic
-id: fig-1
-type: flow
+:::figure
+id: funnel
+kind: funnel
+track: marketing
+eyebrow: Marketing · the question bank
 title: Questions in, topics out
-shows: A funnel. At the top, five source icons (inbox, Search Console, People Also Ask, Reddit and X, reviews) pour about 60 questions in. The middle layer removes duplicates and off-topic questions, leaving about 40. The bottom groups them into 6 topics, each with one main page and 2 to 4 supporting questions.
-data: About 60 raw questions, about 40 after cleaning, 6 topics.
-alt: Collect about 60 questions from five sources, clean them down to about 40, and group them into 6 topics, each with one main page and a few supporting questions.
+alt: Collect about 60 questions from five sources, clean them down to about 40 real questions with links, and group them into 5 to 8 topics, each with one main page.
+sources:
+  - {label: Inbox and calls, icon: inbox}
+  - {label: Search Console, icon: chart-column}
+  - {label: People Also Ask, icon: search}
+  - {label: Reddit and X, icon: message-square}
+  - {label: 2 and 3 star reviews, icon: star}
+stages:
+  - {n: "~60", label: raw questions, note: about 35 minutes across the five sources}
+  - {n: "~40", label: real questions, note: duplicates and dead links removed}
+  - {n: "5-8", label: topics, note: one main page each}
+takeaway: Most of the work is collecting. Cleaning and grouping take minutes once the questions are in one sheet.
+source: Lesson 2, Five places real questions live
 :::
 
 :::video
@@ -72,6 +108,30 @@ in the person's own words | link to where it was asked | date. Only
 include questions you can link to. No paraphrased or invented questions.
 ```
 
+:::figure
+id: prompt
+kind: annotated
+track: marketing
+eyebrow: Prompt for Grok or Claude Research
+title: Why each part of the search prompt is there
+alt: The search prompt names the buyer and topic, asks for questions from the last 12 months in the buyer's own words with a link and date, and forbids any question it can't link to.
+file: question-search prompt
+code: |
+  Search Reddit, X and industry forums for questions that [customer type] [1]
+  ask about [your topic] in the last 12 months. Return a table: question [2]
+  in the person's own words | link to where it was asked | date. Only
+  include questions you can link to. No paraphrased or invented questions. [3]
+notes:
+  - title: Who and what
+    text: Naming the buyer and the topic points the search at their forums, not yours.
+  - title: Recent, in their words
+    text: 12 months keeps it current. Their exact words become your page headings later.
+  - title: The rule that stops invention
+    text: No link, no row. AI is good at finding questions and just as good at making them up.
+action: Open two or three links yourself. If a link doesn't show the question, delete the row.
+source: Lesson 2, Use AI to find more
+:::
+
 Then check two or three links yourself. If a link doesn't show the question, delete the row.
 
 ## Check demand, roughly
@@ -85,6 +145,26 @@ You don't need exact search volumes. You need to know which questions have some 
 
 Mark each question High, Some or Unknown. Don't throw out Unknown questions from real buyers. AI assistants get long, specific questions that never show up in keyword tools.
 
+:::figure
+id: demand
+kind: table
+track: marketing
+eyebrow: Example rows · Rolling Ledger
+title: Four rows from the bank, with demand marked
+alt: Four example questions from Rolling Ledger's bank, each with its source, buying stage, the demand signal found and the mark given. The question nobody's keyword tool shows is marked Unknown and kept.
+columns: Question | Source | Stage | Demand signal | Mark
+rows:
+  - Can food truck owners deduct their truck? | Email from a prospect | Problem | People Also Ask box | High
+  - QuickBooks or a food truck app? | Reddit thread | Comparison | Keyword Planner 100 to 1K | High
+  - How do I track cash sales at events? | Sales call notes | Problem | 40 impressions in Search Console | Some
+  - Is there bookkeeping software that handles tips? | 2 star competitor review | Purchase | Not in any keyword tool | Unknown
+highlight: 3
+takeaway: Keyword tools miss the long, specific questions buyers ask AI assistants, so a real question with no data still counts.
+action: Keep Unknown rows that came from real buyers. Only delete questions nobody actually asked.
+source: Lesson 2, Check demand, roughly
+note: Example rows and numbers
+:::
+
 ## Group into a topic map
 
 A topic map is one row per topic: the main question, the main page that answers it, and the supporting questions under it. Ask Claude to do the first pass:
@@ -97,13 +177,38 @@ or a section of the main page, and which questions are near-duplicates that
 belong on the same page. Don't add questions that aren't in the bank.
 ```
 
-:::infographic
-id: fig-2
-type: anatomy
-title: A good question bank row
-shows: One sheet row, labelled: the question in the buyer's words, source link, date found, stage (problem, comparison or purchase), demand (High, Some, Unknown), topic, and target page. A paper note says "No source, no row".
-data: none
-alt: Each row of the question bank holds the buyer's words, a source link, the date, the buying stage, a rough demand mark, its topic and the page that will answer it. No source, no row.
+:::figure
+id: cluster
+kind: org
+track: marketing
+eyebrow: One topic from the map · Rolling Ledger example
+title: One main page, a few supporting questions, no duplicates
+alt: A topic cluster. The main page answers whether a food truck owner can deduct the truck. A near-duplicate question becomes a line on the same page. Three narrower questions become sections or short supporting pages linked to it.
+top:
+  title: "Main page: Can a food truck owner deduct the truck?"
+  text: The big question one strong page answers
+  icon: file-text
+nodes:
+  - role: Same question, other words
+    name: Is a food truck tax deductible?
+    text: Answered on the main page
+    gate: No new page
+    tone: muted
+  - role: Supporting
+    name: Mileage or actual costs for a truck?
+    text: Needs its own worked example
+    gate: Short linked page
+  - role: Supporting
+    name: Can I deduct generator fuel?
+    text: Narrow enough to sit under the main answer
+    gate: Section of main page
+  - role: Supporting
+    name: What records do I need to keep?
+    text: Asked just before buying software
+    gate: Short linked page
+takeaway: Three ways of asking the same thing still get one page. Google understands synonyms.
+source: Lesson 2, Group into a topic map
+note: Example topic
 :::
 
 :::video

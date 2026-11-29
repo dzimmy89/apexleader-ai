@@ -21,6 +21,29 @@ transcript: A dot, a Grok Bot and Claude Duet, all reading the same inbox, and t
 An AI org chart is a one-page map of your team: each role, the tool that fills it, its access, its approval rule, and who reviews it. You sit at the top. It turns a pile of subscriptions into a team you can manage, and it shows you gaps and overlaps at a glance.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Start Here · Lesson 4 of 4 · free
+title: From a pile of tools to an AI team with one boss
+alt: You start with tools that overlap and no one owning each job. The lesson draws five function boxes under you, matches each role to the right kind of tool, writes a six-line role card for each, and sets a 15-minute Friday review. You finish with an org chart where every job has one owner.
+start:
+  title: Tools, not a team
+  text: Two agents drafting the same email, and no one watching the books.
+steps:
+  - title: Draw five boxes under you
+    text: Chief of staff, sales, marketing, finance, product
+  - title: Match each role to a kind of tool
+    text: Always-on, desktop or chat, and write a six-line role card
+  - title: Review every Friday
+    text: 15 minutes, then promote or fire
+end:
+  big: One owner per job
+  text: Fill the box that costs you the most hours first.
+source: The One-Person Company, Lesson 4
+note: Free course
+:::
+
 ## What you'll be able to do
 
 - Draw an org chart with you as founder and AI agents as roles
@@ -49,14 +72,43 @@ calendar,     follow-ups,    newsletter    invoice       fixes)
 brief)        proposals)     drafts)       drafts)
 ```
 
-:::infographic
-id: fig-1
-type: diagram
-title: Your AI org chart
-shows: A paper card at the top with a crown icon: Founder, approves external and money. Under it, a 3 by 2 grid: Chief of Staff (inbox, calendar), Sales (leads, follow-ups), Marketing (posts, newsletter), Finance (receipts, invoices), Product (site, app, fixes), and a highlighted card: Fill first, the box costing most hours.
-data: none
-image: /learn/figures/one-person-company/lesson-04-fig-1.webp
-alt: The founder sits on top and approves anything external or about money. Under the founder are five roles: chief of staff for inbox and calendar, sales for leads and follow-ups, marketing for posts and newsletter, finance for receipts and invoices, and product for the site and app. Fill the box costing the most hours first.
+:::figure
+id: chart
+kind: org
+eyebrow: The shape of a one-person company
+title: Five roles, one boss, and who approves what
+alt: The founder sits at the top and approves anything external or about money. Under the founder are five roles. A chief of staff such as Claude Duet drafts only. Sales and customers, such as a Grok Bot in the CRM, waits for you to approve sends. Marketing drafts and you publish. A finance assistant such as Claude Cowork has read-only bank access. Product and website agents need you to merge.
+top:
+  title: Founder (you)
+  text: Approves anything external or about money
+  icon: user-round
+nodes:
+  - role: Chief of staff
+    name: Claude Duet or a dot
+    text: Inbox, calendar, morning brief
+    gate: Drafts only
+  - role: Sales and customers
+    name: Grok Bot in the CRM
+    text: Leads, follow-ups, proposals
+    gate: You approve sends
+    tone: sales
+  - role: Marketing and content
+    name: Claude plus a Bot routine
+    text: Posts and newsletter drafts
+    gate: You publish
+    tone: marketing
+  - role: Finance assistant
+    name: Claude Cowork
+    text: Receipts and invoice drafts
+    gate: Never pays
+    tone: accounting
+  - role: Product and website
+    name: Cursor or Codex on GitHub
+    text: Site, app and fixes
+    gate: You merge
+action: Fill the box that cost you the most hours last week first. One agent, one owner per job.
+source: Lesson 4, The shape and the tools
+asof: Oct 2026
 :::
 
 You do not need all five on day one. Fill the box that costs you the most hours first.
@@ -103,6 +155,33 @@ APPROVAL: Asks before sending, scheduling with outsiders, or deleting.
 REVIEW: I check its drafts daily, and do a 15-minute review Fridays.
 ```
 
+:::figure
+id: role-card
+kind: annotated
+eyebrow: The role card
+title: Six lines that make an agent manageable
+alt: A role card for a chief of staff names the role, the tool, the job, the access through Gmail and Calendar connectors with no payments, the approval rule to ask before sending, scheduling with outsiders or deleting, and a daily and Friday review.
+file: role card
+code: |
+  ROLE: Chief of Staff
+  TOOL: Claude Duet (research preview, Claude Pro)
+  JOB: Daily morning brief; flag client emails waiting over 24 hours; [1]
+       draft replies and calendar holds.
+  ACCESS: Gmail and Google Calendar via Claude connectors. No payments. [2]
+  APPROVAL: Asks before sending, scheduling with outsiders, or deleting. [3]
+  REVIEW: I check its drafts daily, and do a 15-minute review Fridays. [4]
+notes:
+  - title: One job you could check
+    text: '"Over 24 hours" is a rule you can test. "Help with email" isn''t.'
+  - title: Only the apps the job needs
+    text: And the line it can't cross, written down.
+  - title: The approval rule in one line
+    text: Send, outsiders, delete. Money isn't even on the table.
+  - title: When you look at its work
+    text: Daily drafts, plus the Friday review.
+source: Lesson 4, Write the role card
+:::
+
 Then ask an AI to check your chart for problems:
 
 ```text
@@ -128,14 +207,30 @@ Managers review staff. Fifteen minutes on Friday is enough for a solo founder:
 3. **Adjust one thing.** Tighten a rule, add an example to the brief, or remove an app it does not need.
 4. **Prune.** Pause routines that no longer match how you work. Cancel a plan nobody used.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: friday
+kind: loop
+eyebrow: The weekly review · 15 minutes
 title: The Friday review
-shows: Under "Friday review" tagged 15 min: four numbered cards in a 2 by 2 grid: 1 Read the log, each agent's activity; 2 Count misses, wrong drafts, false alarms; 3 Change one thing, brief, rule or access; 4 Prune, stale routines, unused plans. A paper card: 4 clean weeks earn a narrow action.
-data: none
-image: /learn/figures/one-person-company/lesson-04-fig-2.webp
-alt: The 15-minute Friday review: read each agent's log, count misses such as wrong drafts and false alarms, change one thing in the brief, rule or access, and prune stale routines and unused plans. Four clean weeks earn an agent a narrow action.
+alt: The 15-minute Friday review is a loop. Read each agent's log, count misses such as wrong drafts and false alarms, change one thing in the brief, rule or access, and prune stale routines and unused plans. Four clean weeks earn an agent a narrow action.
+steps:
+  - title: Read the log
+    text: Duet's thread, a dot's Activity, a Bot's conversation
+    icon: scroll-text
+  - title: Count misses
+    text: Wrong drafts, missed urgent items, false alarms
+    icon: circle-alert
+  - title: Change one thing
+    text: The brief, a rule or the access
+    icon: wrench
+    who: you
+  - title: Prune
+    text: Stale routines, plans nobody used
+    icon: scissors
+center:
+  title: Every Friday
+  text: Four clean weeks earn a narrow action. Sends and money stay with you.
+source: Lesson 4, The weekly review
 :::
 
 ## Promote or fire

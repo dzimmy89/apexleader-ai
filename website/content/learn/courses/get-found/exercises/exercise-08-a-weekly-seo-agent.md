@@ -23,13 +23,27 @@ poster: /learn/video/get-found/gf-ex8-setup.jpg
 transcript: In this exercise you'll hire your SEO watcher. Pick the one agent you already run. Add its own login to Search Console as a Restricted user. Paste the job description from Lesson 8 and adjust the brief to your three most important numbers. Run it once by hand and check every number against Search Console yourself. Then schedule it for Monday mornings, with approval on for anything that changes your site.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
-title: The agent before setup
-shows: An agent card with empty fields: name, schedule (blank), data access (none), job description (blank), brief format (blank), approval rules (blank). Beside it, Search Console's Users and permissions panel with an "Add user" button highlighted.
-data: none
-alt: An agent card waiting to be filled in, next to Search Console's Users and permissions panel where you'll add it as a restricted user.
+:::figure
+id: start
+kind: checklist
+track: marketing
+eyebrow: Exercise 8 · 35 minutes · where you start
+title: The agent card, waiting to be filled in
+alt: Six fields to fill on the agent card. Its own login, Restricted access in Search Console, a job description, a brief headline with your three numbers, approval gates on, and a Monday 7:00 schedule.
+items:
+  - title: Its own login
+    text: Never your Google account
+  - title: Search Console access
+    text: Added as a Restricted user
+  - title: Job description
+    text: From Lesson 8, pasted in
+  - title: Brief headline
+    text: The three numbers you chose
+  - title: Approval gates
+    text: On for send, publish and any change
+  - title: Schedule
+    text: Mondays at 7:00, your time
+source: Exercise 8
 :::
 
 ## Warm-up
@@ -62,6 +76,42 @@ Why: The agent watches and suggests. Every change to your site comes back throug
 
 9. **Approve one action.** From the first brief, approve one suggested action and see it through: a pull request reviewed and merged, or a task added to your content calendar.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 8 · route map
+title: Your 35 minutes, step by step
+alt: Three minutes to pick the agent, five to give it its own login and add it to Search Console as Restricted, five to write the job, four to set the gates, eight to run it once by hand and check the numbers yourself, two to schedule it and eight to approve one action and see it through.
+steps:
+  - title: Pick the agent
+    text: One, with a reason written down
+    time: 3 min
+    who: you
+  - title: Own login, Restricted access
+    text: Search Console, Users and permissions
+    time: 5 min
+  - title: Write the job
+    text: Your three numbers on top
+    time: 5 min
+  - title: Set the gates
+    text: Pull requests yes, merging no
+    time: 4 min
+  - title: Run it once, check it
+    text: Compare its numbers with Search Console
+    time: 8 min
+    who: you
+  - title: Schedule it
+    text: Monday 7:00
+    time: 2 min
+  - title: Approve one action
+    text: See it through to a merge or a calendar task
+    time: 8 min
+    who: you
+source: Exercise 8, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] The agent has its own login, added to Search Console as a Restricted user
@@ -85,13 +135,23 @@ poster: /learn/video/get-found/gf-ex8-reveal.jpg
 transcript: Here's the Rolling Ledger setup. The Marketing Bot has its own login as a Restricted user. The first hand run read 28 days of impressions instead of 7, so we corrected it and ran it again. Now the brief opens with clicks, AI-feature impressions and pages not indexed. It's scheduled for 7 every Monday, and the first approved action is already in the question bank.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
-title: The agent after setup
-shows: The same agent card, now filled: name Marketing Bot, schedule Mondays 7:00, data access Search Console (Restricted), job description saved, brief headline "clicks, AI-feature impressions, pages not indexed", approval on for send, publish and change. A first brief preview with one action marked Approved.
-data: none
-alt: The finished agent: a Monday 7:00 schedule, restricted Search Console access, a saved job and brief format, approvals on, and a first brief with one approved action.
+:::figure
+id: result
+kind: table
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: The Marketing Bot after setup
+alt: Rolling Ledger added SEO to its Marketing Bot's Monday routine at 7:00, with the Bot's own Google account as a Restricted Search Console user. The first hand run reported 28 days instead of 7, fixed with one correction. The brief opens with clicks, AI-feature impressions and pages not indexed. The first approved action added a commissary fees question to the question bank.
+columns: Field | Rolling Ledger's Marketing Bot
+rows:
+  - Schedule | Mondays 7:00, inside its existing marketing routine
+  - Access | Its own Google account, Restricted in Search Console
+  - Brief headline | Clicks, AI-feature impressions, pages not indexed
+  - Approvals | On for send, publish and any change
+  - First hand run | Impressions for 28 days, not 7. One correction fixed it
+  - First approved action | '"Can food truck owners write off commissary fees?" added to the question bank'
+action: Always check the first brief against Search Console yourself. Agents misread date ranges.
+source: Exercise 8, example result
 :::
 :::
 

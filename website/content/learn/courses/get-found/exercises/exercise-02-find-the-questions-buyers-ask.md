@@ -23,13 +23,29 @@ poster: /learn/video/get-found/gf-ex2-setup.jpg
 transcript: In this exercise you'll build the list of pages your site needs. Collect at least forty buyer questions from your inbox, Search Console, People Also Ask, Reddit and X, and competitor reviews, each with a source link. Mark rough demand, then have Claude group them into five to eight topics. Pick the topic you'll write first. No source, no row.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
-title: Where you start
-shows: An empty sheet with two tabs, Question Bank and Topic Map, and column headers only. Beside it, five source icons waiting to be searched: inbox, Search Console, People Also Ask, Reddit and X, reviews.
-data: none
-alt: Two empty tabs, Question Bank and Topic Map, and the five sources you'll collect questions from.
+:::figure
+id: start
+kind: compare
+track: marketing
+eyebrow: Exercise 2 · 45 minutes
+title: Where you start, and what you'll have in 45 minutes
+alt: You start with page ideas from your own head and no idea which questions have demand. You finish with a question bank of 40 or more sourced questions, each marked by stage and demand, grouped into 5 to 8 topics with one priority 1 page.
+before:
+  label: Where you start
+  title: Guessing what to write
+  items:
+    - Page ideas from your own head
+    - No idea which questions have any demand
+    - Tempted to write one post per keyword variation
+after:
+  label: What you'll have
+  title: A topic map built from real questions
+  items:
+    - A `Question Bank` tab with 40 or more questions, each with a source
+    - Every question marked by stage and demand
+    - A `Topic Map` tab with 5 to 8 topics, one main page each
+    - Priority 1 set on the page Module 2 builds first
+source: Exercise 2
 :::
 
 ## Warm-up
@@ -64,6 +80,38 @@ Why: The bank holds real questions only. A question with no source may be invent
 
 10. **Pick a first topic.** Set priority 1 on the topic with the most purchase-stage questions and some demand. That's the page Module 2 builds first.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 2 · route map
+title: Your 45 minutes, step by step
+alt: Two minutes to set up the sheet, about 35 minutes collecting questions from five sources, three minutes marking demand, two minutes grouping with Claude, two minutes checking the groups yourself, and one minute picking priority 1.
+steps:
+  - title: Set up the sheet
+    text: Question Bank tab with seven columns
+    time: 2 min
+  - title: Collect from five sources
+    text: Inbox 10, Search Console 5, People Also Ask 5, Reddit and X 10, reviews 5
+    time: 35 min
+  - title: Mark demand
+    text: High, Some or Unknown
+    time: 3 min
+  - title: Group with Claude
+    text: Paste the bank with the Lesson 2 prompt
+    time: 2 min
+  - title: Check the groups
+    text: Merge topics that need the same page, split any that do two jobs
+    time: 2 min
+    who: you
+  - title: Pick priority 1
+    text: Most purchase-stage questions, some demand
+    time: 1 min
+    who: you
+source: Exercise 2, steps 1 to 10
+note: Collecting times are from the steps, the rest are estimates
+:::
+
 ## Done when
 
 - [ ] Your `Question Bank` has at least 40 questions, each with a source
@@ -86,13 +134,32 @@ poster: /learn/video/get-found/gf-ex2-reveal.jpg
 transcript: Here's the Rolling Ledger result. Fifty-eight questions came in and forty-three stayed, every one with a source. Claude grouped them into six topics, and we merged two by hand. Priority one is choosing bookkeeping software, because it holds nine purchase-stage questions like "QuickBooks or a food truck app?" That's the page we'll brief and write in Module 2.
 :::
 
-:::infographic
-id: fig-2
-type: diagram
-title: The finished topic map
-shows: Six topic cards in a grid, each with its main question and a count of supporting questions: truck and fuel (7), cash sales (6), choosing software (9, highlighted as priority 1), quarterly taxes (8), pricing services (7), first hire (6). Lines link each card to its planned main page.
-data: Topics and question counts: 7, 6, 9, 8, 7, 6 (43 total).
-alt: Rolling Ledger's 43 questions grouped into six topics, with "choosing bookkeeping software" marked priority 1 because it holds nine purchase-stage questions.
+:::figure
+id: result
+kind: bars
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: "Rolling Ledger's topic map: 43 questions, 6 topics"
+alt: Rolling Ledger's 43 questions in six topics. Choosing bookkeeping software has 9 questions and is priority 1 because they are purchase-stage questions. Quarterly taxes has 8, truck and fuel deductions 7, pricing food truck services 7, tracking cash sales 6, and hiring a first assistant 6.
+unit: questions
+items:
+  - label: Choosing bookkeeping software
+    value: 9
+    key: true
+    note: Priority 1, all purchase-stage, including "QuickBooks or a food truck app?"
+  - label: Quarterly taxes for food truck owners
+    value: 8
+  - label: Truck and fuel deductions
+    value: 7
+  - label: Pricing food truck services
+    value: 7
+  - label: Tracking cash sales
+    value: 6
+  - label: Hiring a first assistant
+    value: 6
+takeaway: 58 questions collected, 43 kept after removing duplicates and two Grok rows with dead links.
+source: Exercise 2, example result
+note: Example business
 :::
 :::
 

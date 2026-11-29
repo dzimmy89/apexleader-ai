@@ -21,6 +21,30 @@ transcript: Google doesn't penalise a page because AI helped write it. It penali
 AI is a fast first-draft writer and a tireless editor. You are the expert. Google says using AI to create content is fine when the content is helpful, but generating many pages mainly to manipulate rankings breaks its scaled content abuse policy, however they're made. The safe and effective workflow is: a brief with your facts in, an AI draft, your experience added, an expert edit pass, then your name and date on the page.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 6 of 12 · free
+title: From AI content that reads like everyone's to a page only you could write
+alt: You start with AI drafts that read the same as everyone else's. The lesson draws the line Google draws on AI content, drafts from your brief with markers for missing facts, adds your experience, and runs a seven-point expert edit. You finish with a page published under your name and date.
+start:
+  title: Long intros, no numbers
+  text: Readers leave, rankings don't come, nobody cites it.
+steps:
+  - title: Know where the line is
+    text: Helpful and AI-assisted, not scaled content abuse
+  - title: Draft from the brief, add experience
+    text: "[NEED] and [EXPERIENCE] markers, filled by you"
+  - title: Run the seven-point edit
+    text: Then your name and date on the page
+end:
+  big: One a week
+  text: Published at the pace you can review.
+source: Get Found, Lesson 6
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Tell helpful AI-assisted content from scaled content abuse
@@ -44,13 +68,33 @@ Most AI content reads the same: long intros, vague advice, no numbers, no point 
 
 Google's guidance for its AI features adds two more don'ts: don't chunk content into tiny pages for AI, and don't rewrite pages just for AI systems. Write for people.
 
-:::infographic
-id: fig-1
-type: comparison
+:::figure
+id: line
+kind: compare
+track: marketing
+eyebrow: Google's scaled content abuse policy
 title: Helpful content versus scaled content abuse
-shows: Two columns. Left, green: one page per topic, your facts, expert edit, named author and date, one a week. Right, red: a page per keyword variation, rewritten from others, no review, no author, hundreds at once. A paper card under both says "How it's made doesn't matter. Why and how many does."
-data: none
-alt: Helpful AI-assisted content answers real topics from your facts, is edited by an expert and carries your name. Scaled content abuse mass-produces thin variations. The tool doesn't matter; the purpose and the volume do.
+alt: Helpful AI-assisted content is one page per real topic, built from your facts, edited by someone who knows the subject, signed with an author and date, and published at a pace you can review. Scaled content abuse is a page for every keyword or city variation, rewritten from other sites, unreviewed, unsigned, and published by the hundred.
+before:
+  label: Scaled content abuse
+  title: Pages made to game rankings
+  items:
+    - A page for every keyword or city variation
+    - Rewritten from other sites, adding nothing
+    - Published without anyone reading it
+    - No author, or a made-up persona
+    - Hundreds of pages at once
+after:
+  label: Helpful, AI-assisted
+  title: Pages made for buyers
+  items:
+    - One page per real topic buyers ask about
+    - Built from your facts and experience
+    - Edited by someone who knows the subject
+    - Your name and the date on it
+    - One a week, at the pace you can review
+takeaway: How it's made doesn't matter. Why, and how many, does.
+source: Lesson 6, Where the line is
 :::
 
 :::video
@@ -96,6 +140,32 @@ Ask Claude to help with the edit, but make the calls yourself:
 6. **Name and date.** Author line linking to your author page, and "Last updated" with the date.
 7. **One next step.** One link to your offer or the next page in the cluster.
 
+:::figure
+id: edit
+kind: checklist
+track: marketing
+eyebrow: The seven-point expert edit
+title: Seven checks before a page goes live
+alt: The seven-point expert edit. The page answers the H1 in the first sentences, every fact is from the brief or a linked source, filler is cut, all three experience inserts are in your voice, adjectives become specifics such as a price or a time, the author and last updated date are shown, and there's one next step.
+items:
+  - title: Answer first
+    text: The H1 question answered in two or three sentences
+  - title: Every fact checked
+    text: From your brief or a linked source. Delete the rest
+  - title: No filler
+    text: Cut anything that fits a competitor's page unchanged
+  - title: Experience in
+    text: All three inserts, in your voice
+  - title: Specifics over adjectives
+    text: The price, not "affordable". The time, not "fast"
+  - title: Name and date
+    text: Author line to your author page, "Last updated"
+  - title: One next step
+    text: Your offer, or the next page in the cluster
+action: Claude can quote the failing sentences. You make the calls.
+source: Lesson 6, The seven-point expert edit
+:::
+
 ```text
 Edit this draft as a strict editor. For each of these seven checks, quote the
 sentences that fail and suggest a fix: answer first, unsupported facts, filler,
@@ -103,13 +173,31 @@ missing experience, vague adjectives, author and date, one next step.
 Don't rewrite the whole page.
 ```
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: workflow
+kind: flow
+track: marketing
+eyebrow: The workflow
 title: Fact sheet to published page
-shows: Five steps left to right: brief with facts filled, AI draft with [NEED] and [EXPERIENCE] markers, you write the experience inserts, seven-point expert edit, published with author and date. A loop arrow from the edit back to the draft labelled "until every check passes".
-data: none
-alt: The brief and your facts go in, Claude drafts with markers for missing facts and experience, you add the experience, run the seven-point edit until it passes, and publish with your name and date.
+alt: The brief with your facts goes in. Claude drafts using only those facts and marks gaps with NEED and EXPERIENCE markers. You write the experience inserts. You run the seven-point edit until every check passes, then publish with your name and date.
+steps:
+  - title: Brief with your facts
+    text: Every "facts I must supply" item filled
+    icon: file-text
+  - title: AI draft
+    text: "[NEED] instead of guessing, three [EXPERIENCE] markers"
+    icon: sparkles
+  - title: Write the experience inserts
+    text: Two to four sentences each, ideally with a number
+    who: you
+  - title: Seven-point edit
+    text: Back to the draft until every check passes
+    who: you
+  - title: Publish
+    text: Your name, the date, no [NEED] left
+    icon: send
+takeaway: AI still invents numbers, quotes and sources that look real. If you publish one, it's your name on it.
+source: Lesson 6, Draft from the brief
 :::
 
 :::video

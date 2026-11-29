@@ -21,6 +21,30 @@ transcript: Publishing is the start, not the end. Pages slip as competitors publ
 Content decay is when a page that used to get clicks gets fewer, because results changed, competitors improved, or the page went out of date. A refresh updates the facts, fills new questions and improves the answer, without starting over. Internal links are links between your own pages; they help search engines find pages and understand which ones matter most. Together they're the highest-return SEO work for a site with a few dozen pages.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 7 of 12 · free
+title: From publish-and-forget to pages that keep earning
+alt: You start with older pages quietly losing clicks. The lesson finds the slipping pages in Search Console, decides whether to refresh, merge or leave each one, refreshes honestly, and points links from your strongest pages at them. You finish with traffic recovered faster than a new page could earn it.
+start:
+  title: Pages quietly slipping
+  text: Three older pages each losing a third of their clicks.
+steps:
+  - title: Find the slipping pages
+    text: Compare 3 months with the 3 before, sort by clicks lost
+  - title: Refresh, merge or leave
+    text: Update honestly, redirect merged pages
+  - title: Link from strength
+    text: Your strongest pages point at the ones you refreshed
+end:
+  big: Highest return
+  text: For a site with a few dozen pages, more than one new page a week.
+source: Get Found, Lesson 7
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Find pages that are slipping using a Search Console date comparison
@@ -54,13 +78,27 @@ before and after, position before and after. Then sort by clicks lost.
 | Impressions steady, clicks down, position steady | The results page changed, often an AI Overview now answers it. Improve the title and the opening answer; check the Generative AI performance report |
 | Seasonal drop that happens every year | **Leave** it and note the pattern |
 
-:::infographic
-id: fig-1
-type: chart
-title: A page slipping and recovering
-shows: A line chart of weekly clicks for one page over 9 months: steady around 120 a week, sliding to about 70 over 3 months, then recovering to about 130 within 6 weeks of a refresh, marked with a dot labelled "Refreshed". A faint second line shows average position moving from 4 to 9 and back to 3.
-data: Illustrative: weekly clicks 120 steady, falling to 70, recovering to 130 after refresh; position 4 to 9 to 3.
-alt: An illustrative page loses about 40% of its weekly clicks as its position slips from 4 to 9, then recovers past where it started within six weeks of a refresh.
+:::figure
+id: decay
+kind: chart
+track: marketing
+eyebrow: Content decay · illustrative
+title: A page slipping, and recovering after a refresh
+alt: An illustrative page holds steady around 120 clicks a week, slides to about 70 over three months as its position slips from 4 to 9, then recovers to about 130 within six weeks of a refresh, past where it started.
+chart:
+  type: line
+  x: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep]
+  suffix: " /wk"
+  series:
+    - name: Weekly clicks
+      values: [120, 122, 118, 102, 86, 70, 72, 110, 130]
+  marks:
+    - x: 6
+      label: Refreshed
+      note: Facts updated, new questions answered
+takeaway: Average position slid from 4 to 9 before the refresh. Six weeks after it, clicks passed where they started.
+source: Lesson 7
+note: Illustrative numbers
 :::
 
 :::video
@@ -83,6 +121,34 @@ When you refresh a page:
 4. **Add an experience insert** if the page has none.
 5. **Change "Last updated" and `dateModified`** only when you changed the content meaningfully. Changing the date without changing the page misleads readers and doesn't help.
 
+:::figure
+id: refresh
+kind: checklist
+track: marketing
+eyebrow: Refresh honestly
+title: Five things a real refresh changes
+alt: A real refresh updates facts, numbers, dates and links, answers new questions from your bank and People Also Ask, strengthens the opening answer, adds an experience insert if there is none, and changes Last updated only when the content changed meaningfully.
+items:
+  - title: Facts, numbers, dates and links
+    text: Every link checked
+    status: ok
+  - title: New questions answered
+    text: From your bank and People Also Ask
+    status: ok
+  - title: A stronger opening answer
+    text: The clearest one on the results page
+    status: ok
+  - title: An experience insert
+    text: If the page has none
+    status: ok
+  - title: The date, only if the page changed
+    text: A new date on an unchanged page misleads readers
+    status: ask
+    tag: Only then
+action: Two of your pages competing for the same queries? Merge them, and 301-redirect the weaker address.
+source: Lesson 7, Refresh honestly
+:::
+
 ```text
 Refresh this page (current text and its Search Console queries attached).
 Keep the URL and the structure that works. Update anything dated, answer
@@ -102,13 +168,33 @@ and the link text. Link text should describe the target page, not "click here".
 Then open one pull request with the links. Don't change anything else.
 ```
 
-:::infographic
-id: fig-2
-type: diagram
+:::figure
+id: links
+kind: org
+track: marketing
+eyebrow: Internal links
 title: Link from strength
-shows: A site map of 8 page circles sized by monthly clicks. The two largest (home page and pillar page) have arrows to three smaller pages marked "refreshing". Each arrow carries a short descriptive link text, such as "quarterly tax deadlines for food truck owners". A paper card says "Describe the target, never 'click here'".
-data: none
-alt: Your strongest pages, such as the home page and pillar page, link to the pages you're refreshing with link text that describes each target.
+alt: Your strongest pages, the home page and the pillar page, link to the three pages you're refreshing. Each link uses text that describes the target, such as quarterly tax deadlines for food truck owners, never click here.
+top:
+  title: Your strongest pages
+  text: The home page and the pillar page, with the most clicks and links
+  icon: trending-up
+nodes:
+  - role: Refreshing
+    name: Quarterly taxes page
+    text: Linked from the pillar page
+    gate: '"quarterly tax deadlines for food truck owners"'
+  - role: Refreshing
+    name: Fuel and mileage page
+    text: Linked from the pillar page
+    gate: '"tracking fuel miles for a food truck"'
+  - role: Refreshing
+    name: Cash sales page
+    text: Linked from the home page
+    gate: '"recording cash sales from a food truck"'
+action: Link text describes the target page, never "click here". One pull request with the links, nothing else changed.
+source: Lesson 7, Internal links from strong pages
+note: Example pages
 :::
 
 :::video

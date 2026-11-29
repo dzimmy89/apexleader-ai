@@ -23,13 +23,41 @@ poster: /learn/video/get-found/gf-ex3-setup.jpg
 transcript: In this exercise your builder agent audits your site, read-only, against the eight checks. Save the report. Run PageSpeed Insights on two pages. Then pick the problems that block crawling or indexing first, and have the agent fix them in one pull request. Check the preview, test the markup, merge, and ask Search Console to recrawl. Leave robots.txt alone unless the audit says it's blocking something important.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
+:::figure
+id: start
+kind: checklist
+track: marketing
+eyebrow: Exercise 3 · 40 minutes · sample audit
 title: An audit before the fixes
-shows: An audit report card with the eight checks, three marked red (canonical on the preview address, four duplicate titles, a 2 MB hero image), one amber (no Article markup on the blog), four green. Each red item shows a file name.
-data: 3 red, 1 amber, 4 green.
-alt: A sample audit with three problems to fix, one to improve and four checks passing, each problem tied to a file.
+alt: A sample read-only audit of the eight checks. Canonicals on the preview address, four duplicate titles and a 2 MB hero image fail. The blog has no Article markup, to improve later. Crawl access, sitemap, headings and links pass.
+items:
+  - title: Canonical
+    text: Points at the hosting preview address
+    status: fail
+    tag: Fix
+  - title: Titles
+    text: Four service pages share one title
+    status: fail
+    tag: Fix
+  - title: Speed
+    text: A 2 MB hero image on the home page
+    status: fail
+    tag: Fix
+  - title: Structured data
+    text: No Article markup on the blog
+    status: check
+    tag: Improve
+  - title: Crawl access
+    status: pass
+  - title: Sitemap
+    status: pass
+  - title: Headings
+    status: pass
+  - title: Links
+    status: pass
+takeaway: You finish with this report saved, and the reds fixed in one pull request you reviewed.
+source: Exercise 3
+note: Sample audit
 :::
 
 ## Warm-up
@@ -60,6 +88,42 @@ Why: Fix the earliest broken step first. A page that can't be crawled or indexed
 
 8. **Make it monthly.** Add "Run the SEO audit prompt" to your monthly Search check reminder from Exercise 1.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 3 · route map
+title: Your 40 minutes, step by step
+alt: Eight minutes to run and save the read-only audit, five to check speed in PageSpeed Insights, four to rank problems 1, 2 or 3, five for the agent to fix the 1s and 2s, ten to review the pull request, five to merge and request indexing, and three to add the audit to your monthly check.
+steps:
+  - title: Run and save the audit
+    text: Read-only, saved as notes/seo-audit-date.md
+    time: 8 min
+  - title: Check speed
+    text: Two pages, mobile LCP, INP and CLS
+    time: 5 min
+  - title: Rank the problems
+    text: "1 blocks indexing, 2 canonical and titles, 3 the rest"
+    time: 4 min
+    who: you
+  - title: Fix the 1s and 2s
+    text: The Lesson 3 fix prompt, one pull request
+    time: 5 min
+  - title: Review the pull request
+    text: Summary, preview, page source, Rich Results Test
+    time: 10 min
+    who: you
+  - title: Merge and recrawl
+    text: Request indexing for each changed page
+    time: 5 min
+    who: you
+  - title: Make it monthly
+    text: Add it to your Search check reminder
+    time: 3 min
+source: Exercise 3, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] You have a saved audit report covering all eight checks
@@ -82,13 +146,26 @@ poster: /learn/video/get-found/gf-ex3-reveal.jpg
 transcript: Here's how it went for Rolling Ledger. The audit found canonicals on the preview address, four pages with the same title, and a 2 megabyte hero image. One pull request fixed the canonicals and titles, and we checked the preview source before merging. A second one compressed the image, and mobile LCP went from 4.1 seconds to 1.9. Every check is green except blog markup, which waits for the first article.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Before and after the fixes
-shows: Two audit cards side by side. Before: 3 red, 1 amber, 4 green, mobile LCP 4.1 s. After: 0 red, 1 amber (blog markup, waiting for Lesson 6), 7 green, mobile LCP 1.9 s. Two merged pull requests link the cards.
-data: LCP 4.1 s before, 1.9 s after. Red items 3 before, 0 after.
-alt: Rolling Ledger went from three problems and a 4.1-second mobile LCP to none and 1.9 seconds, after two reviewed pull requests.
+:::figure
+id: result
+kind: stats
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: Two reviewed pull requests later
+alt: After two reviewed pull requests, Rolling Ledger's mobile LCP dropped from 4.1 seconds to 1.9 seconds, failing checks went from 3 to 0 and passing checks from 4 to 7. Article markup waits for Lesson 6.
+items:
+  - value: 4.1 → 1.9 s
+    label: Mobile LCP
+    note: Compressing the hero image, in its own small pull request
+    key: true
+  - value: 3 → 0
+    label: Failing checks
+    note: Canonicals fixed and four unique titles written
+  - value: 4 → 7
+    label: Passing checks
+    note: Blog markup waits for Lesson 6, when articles get an author
+source: Exercise 3, example result
+note: Example numbers
 :::
 :::
 
