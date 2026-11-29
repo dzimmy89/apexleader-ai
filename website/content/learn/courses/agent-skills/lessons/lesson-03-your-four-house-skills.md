@@ -21,6 +21,28 @@ transcript: Downloaded skills make your agent better at general work. House skil
 A **house skill** captures how *your* business does a job, so the agent doesn't have to guess. Four cover most of a solo founder's work: **voice** (how you write), **design system** (how your brand looks), **specs** (how you describe work before it's built) and **mistakes** (rules learned the hard way). Keep the master copies in one place, in GitHub, so every agent installs the same version and every fix reaches all of them.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Agent Skills · Lesson 3 of 4
+title: From better prompts each time to a handbook agents read
+alt: The founders who get most from agents write the prompt once, as a skill, and improve it weekly. The lesson writes four house skills, voice, a design system, specs and a mistakes list of dated rules, then keeps them in one GitHub repo every agent installs from. You finish with a staff handbook your agents actually read.
+start:
+  title: A better prompt every time
+  text: And the same mistakes, again.
+steps:
+  - title: Voice and design
+    text: From your writing and brand kit
+  - title: Specs and mistakes
+    text: Your format, your rules
+  - title: One repo
+    text: house-skills, installed everywhere
+end:
+  big: Handbook
+  text: Every agent mistake becomes a rule, and happens once.
+source: Agent Skills, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Write a voice skill from your own past writing
@@ -42,19 +64,48 @@ Greg Isenberg, who runs a large team largely through agents, put it in four word
 | `specs` | Your spec headings: Goal, Audience, Sections, Rules, Out of scope, Done when | The SPEC.md format from Build the Product, Lesson 1 |
 | `mistakes` | Dated rules, each from a real mistake, grouped by job | Your weekly review |
 
-:::infographic
-id: fig-1
-type: diagram
-title: Four house skills, one source
-shows: A GitHub repo card labeled house-skills at the left, holding four folders: voice, design-system, specs, mistakes. Arrows run right to three agent cards: Claude Code, Codex, Cursor. The mistakes folder is the paper card, with a small loop arrow labeled weekly.
-data: none
-image: /learn/figures/agent-skills/lesson-03-fig-1.webp
-alt: A house-skills repo holds four skills, voice, design-system, specs and mistakes, and installs into Claude Code, Codex and Cursor. The mistakes skill is updated every week.
+:::figure
+id: four
+kind: table
+eyebrow: The four skills
+title: Four house skills, where each comes from
+alt: The voice skill holds tone, sentence length, words used and avoided and two examples, from your voice guide and five pieces of your writing. The design-system skill holds colours, fonts, spacing, components and a never list, from your Brand in a Day kit. The specs skill holds your SPEC.md headings. The mistakes skill holds dated rules from real mistakes, updated every week.
+columns: Skill | What it holds | Comes from
+rows:
+  - voice | Tone, words to avoid, two examples | Voice guide plus 5 pieces you wrote
+  - design-system | Colours, fonts, spacing, a never list | colors.md and type.md
+  - specs | Goal, Audience, Sections, Rules, Out of scope, Done when | SPEC.md from Build the Product
+  - mistakes | Dated rules, grouped by job | Your weekly review
+source: Lesson 3, The four skills
 :::
 
 ## What a house skill looks like
 
 Every skill starts with a short header. The `description` is the most important line, because it's what the agent reads to decide whether to use the skill. Keep the name under 64 characters and the description under 200, as in the Claude course.
+
+:::figure
+id: voice
+kind: annotated
+eyebrow: What a house skill looks like
+title: Rolling Ledger's voice skill, line by line
+alt: Rolling Ledger's voice skill has a description that says when to use it, anything a customer reads. Its rules use words a busy truck owner understands on a phone, like your books not reconciliation, keep sentences under 20 words, and ban hype words. Its example rewrites unlock seamless financial clarity as we keep your books every month, so tax time takes an hour, not a weekend.
+lang: markdown
+code: |
+  description: Use when writing anything a customer will read for Rolling Ledger. [1]
+  - Say "your books", not "reconciliation". [2]
+  - Sentences under 20 words. No "revolutionary", "seamless", "unlock". [3]
+  After: "We keep your books every month, so tax time takes an hour." [4]
+notes:
+  - title: The description
+    text: The line the agent reads to decide. Under 200 characters.
+  - title: The reader's words
+    text: A truck owner on a phone between services.
+  - title: Checkable rules
+    text: A length and a banned list, not "be friendly".
+  - title: A before and after
+    text: Shows the voice better than any adjective.
+source: Lesson 3, What a house skill looks like
+:::
 
 ```markdown
 ---
@@ -81,6 +132,32 @@ If you made a brand skill in Brand in a Day Lesson 3, you already have a start: 
 ### Design system
 
 Open your Brand in a Day kit. The design system skill lists the exact values: colour codes, font names and sizes, the spacing step, the button style, and a short "never" list ("no gradients", "no stock photos of laptops"). Tell the skill to use these values over anything the `frontend-design` skill suggests. That matters for Rolling Ledger: its kit is Ink #1F2A37, Coral #E8664A and Cream #FFF8F0, close to the cream-and-terracotta look `frontend-design` calls a cliché. It's a deliberate brand choice, so the design system skill says so ("cream and coral are our brand colours; keep them"), and the agent stops second-guessing it. Add one screenshot of a page you like as an example, if you have one.
+
+:::figure
+id: palette
+kind: cards
+eyebrow: Design system
+title: Rolling Ledger's brand values win over generic advice
+alt: Rolling Ledger's design system skill lists exact values, Ink 1F2A37, Coral E8664A and Cream FFF8F0, plus fonts, spacing and a never list such as no gradients and no stock photos of laptops. Because cream and coral sit close to the look frontend-design calls a cliché, the skill says they are the brand colours on purpose, so the agent stops second-guessing them.
+items:
+  - title: Ink
+    tag: "#1F2A37"
+    text: Text and dark surfaces.
+    icon: circle
+  - title: Coral
+    tag: "#E8664A"
+    text: The accent. Kept on purpose.
+    icon: circle
+  - title: Cream
+    tag: "#FFF8F0"
+    text: Background. Kept on purpose.
+    icon: circle
+  - title: Never
+    text: No gradients. No stock photos of laptops.
+    icon: ban
+takeaway: '"Cream and coral are our brand colours; keep them." Your values beat frontend-design''s.'
+source: Lesson 3, Design system. Rolling Ledger brand kit
+:::
 
 ### Specs
 
@@ -114,19 +191,61 @@ Then decide where the rule belongs:
 
 The fastest way: at the end of a session that went wrong, ask "What went wrong in this session, and what one rule would have prevented it? Add it to the right house skill." Then read the change before you accept it.
 
-:::infographic
-id: fig-2
-type: flow
-title: From mistake to rule
-shows: A left-to-right flow. An agent card makes a mistake (red with the word "mistake"), you write one dated rule, the rule goes to the matching skill or to a hook if it must never happen. The final card, labeled "it only happens once", is the paper card.
-data: none
-image: /learn/figures/agent-skills/lesson-03-fig-2.webp
-alt: An agent makes a mistake, you write one dated rule, and the rule goes into the matching skill, or into a hook if it must never happen. After that it only happens once.
+:::figure
+id: mistake
+kind: flow
+eyebrow: Mistakes become skills
+title: From mistake to rule, so it happens once
+alt: When an agent makes a mistake that could repeat, such as rounding 149 dollars to 150 on the pricing page, write one dated rule. Put it in the matching skill, a voice slip in voice and a spec gap in specs, or in mistakes if it fits nowhere. If it must never happen, like editing .env, it needs a hook instead. After that it only happens once.
+steps:
+  - title: The agent slips
+    text: Rounded $149 to $150
+    icon: triangle-alert
+    tone: bad
+  - title: You write one dated rule
+    text: '"2026-11-02: Never change prices without asking."'
+    icon: pen-line
+    who: you
+  - title: Into the matching skill
+    text: Or mistakes, if it fits nowhere
+    icon: folder-input
+  - title: Must never happen?
+    text: That's a hook, not a skill
+    icon: lock
+  - title: It happens once
+    icon: check
+    tone: ok
+takeaway: Ask at session end, "What one rule would have prevented this?"
+source: Lesson 3, Mistakes become skills
 :::
 
 ## Keep one copy for every agent
 
 Put your house skills in one private GitHub repo, for example `house-skills`, with one folder per skill:
+
+:::figure
+id: repo
+kind: org
+eyebrow: Keep one copy for every agent
+title: One private house-skills repo, installed everywhere
+alt: Keep the four house skills in one private GitHub repo called house-skills, one folder per skill. Claude Code loads them from ~/.claude/skills or a project's .claude/skills. Other agents install them from a clone into their own skills folder. To update, change the skill in the repo, commit, and copy it out again, so history shows every rule and when it arrived.
+top:
+  title: house-skills, private repo
+  text: voice, design-system, specs, mistakes. History shows every rule.
+  icon: folder-git-2
+nodes:
+  - name: Claude Code
+    role: ~/.claude/skills/
+    text: Or .claude/skills/ in a project
+  - name: Codex
+    role: Its own skills folder
+    text: Installed from a clone
+  - name: Cursor
+    role: Its own skills folder
+    text: Installed from a clone
+takeaway: Read every change to a skill. A bad rule spreads to every agent at once.
+source: Lesson 3, Keep one copy for every agent
+:::
 
 ```text
 house-skills/

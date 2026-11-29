@@ -13,6 +13,29 @@ You'll install Claude Code, run your first session, and build a one-page website
 
 **Time:** 30 minutes · **You'll need:** A Pro or Max Claude plan, a Mac or Windows computer, your founder brief or the Rolling Ledger sample · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a Claude Pro or Max plan, a computer and your founder brief or the Rolling Ledger sample, with no coding tools installed. You finish with a working Claude Code install, a one-page index.html you can open in a browser, three improvements made by prompting, one made by hand, and practice stopping and redirecting Claude.
+before:
+  label: Where you start
+  title: A plan, a computer, no code
+  items:
+    - A Pro or Max Claude plan
+    - Your founder brief or the Rolling Ledger sample
+after:
+  label: What you'll have
+  title: A working install and a real page
+  items:
+    - Claude Code installed and signed in
+    - index.html that opens in your browser
+    - Three prompted changes, one by hand
+    - One stop-and-redirect practiced
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -53,6 +76,40 @@ me which file I would edit to change the headline text myself.
 
 9. Change one word of the headline yourself in that file, save, and refresh the browser.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 30 minutes, step by step
+alt: Choose the desktop app or the terminal and install it. Make a my-business-site folder and open Claude there. Paste the one-page site prompt and read each permission request. Open index.html and make three improvements one at a time. Press Esc once and redirect. Ask Claude to explain each file, then change one headline word yourself and refresh.
+steps:
+  - title: Choose and install
+    text: Desktop app if a terminal is new
+    time: 8 min
+    who: you
+  - title: Folder, then open Claude
+    text: my-business-site, sign in
+    time: 3 min
+    who: you
+  - title: Paste the site prompt
+    text: Read each permission before approving
+    time: 6 min
+  - title: Three improvements
+    text: One at a time, in plain English
+    time: 7 min
+    who: you
+  - title: Stop and redirect
+    text: Esc once, then a new instruction
+    time: 2 min
+    who: you
+  - title: Explain, then edit by hand
+    text: One headline word, save, refresh
+    time: 4 min
+    who: you
+source: Exercise 1, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] `claude --version` prints a version, or the Code tab opens without an upgrade prompt
@@ -74,3 +131,26 @@ me which file I would edit to change the headline text myself.
 - Help you fix any install or PATH issues live
 - Agree which surface (desktop or terminal) you'll use day to day
 :::
+
+:::figure
+id: result
+kind: annotated
+eyebrow: Finished example
+title: What's in Rolling Ledger's folder at the end
+alt: The finished rolling-ledger-site folder holds index.html with the headline, three benefits, three steps, a pricing placeholder and a contact link, plus styles.css with the warm green brand colour. The headline line in index.html is the one you edit by hand. Nothing else is needed, no frameworks and no external scripts.
+lang: text
+code: |
+  rolling-ledger-site/
+    index.html    page sections, top to bottom [1]
+    styles.css    colours, fonts, phone layout [2]
+  <h1>Books done for food trucks, monthly</h1> [3]
+notes:
+  - title: index.html
+    text: Headline, three benefits, three steps, pricing placeholder, contact email link.
+  - title: styles.css
+    text: The warm green and the button style you asked for. No frameworks.
+  - title: Your hand edit
+    text: The one line you change yourself, save and refresh to see it.
+source: Exercise 1, Rolling Ledger example
+:::
+

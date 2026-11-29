@@ -21,6 +21,28 @@ transcript: Most bad agent work starts before the agent writes a single line. Yo
 Install skills that fix the failures you actually hit. For most solo founders that's three: the agent built the wrong thing (fix: **`/grill-me`**, which interviews you first), the page looks like every other AI page (fix: **`frontend-design`**), and you keep explaining the same process (fix: **`skill-creator`**, which writes the skill for you). Each one is free and open, and each one is a short file you can read in five minutes.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Agent Skills · Lesson 2 of 4
+title: From three common failures to three starter skills
+alt: Most solo founders hit three agent failures, building the wrong thing, pages that look like every AI page, and explaining the same process again. The lesson installs /grill-me to be interviewed before building, frontend-design to avoid the generic AI look, and skill-creator to turn how you work into a tested skill, then runs them in order. You finish with an agent that asks, designs and remembers.
+start:
+  title: Three failures
+  text: Wrong thing, generic look, the same explanation again.
+steps:
+  - title: /grill-me
+    text: Interviewed before building
+  - title: frontend-design
+    text: A point of view
+  - title: skill-creator
+    text: How you work, captured
+end:
+  big: Asks first
+  text: An agent that questions, designs on purpose and remembers.
+source: Agent Skills, Lesson 2
+:::
+
 ## What you'll be able to do
 
 - Install Matt Pocock's skills and run `/grill-me` on an idea before anything gets built
@@ -44,6 +66,27 @@ Matt Pocock is a TypeScript teacher whose skills collection is one of the most i
 - It's done when every branch has an answer. It won't start building until you confirm.
 
 There are two versions: `/grill-me` for any idea, and `/grill-with-docs` for code, which also checks your project's docs and records the decisions.
+
+:::figure
+id: grill
+kind: loop
+eyebrow: How a grilling round works
+title: Questions until every branch has an answer
+alt: The agent maps your idea as a tree of decisions and asks only questions you can answer now. Each round is a numbered list, and each question comes with the agent's recommended answer, so you reply yes or give your own. It looks up facts in your files itself, while decisions stay yours. It repeats until every branch is answered and won't build until you confirm.
+center: Until every branch is answered
+steps:
+  - title: Map the decision tree
+    text: Only questions you can answer now
+  - title: Numbered questions
+    text: Each with a recommended answer
+  - title: You reply
+    text: '"Yes", or your own answer'
+    who: you
+  - title: It checks facts itself
+    text: Your files and tools
+takeaway: It won't start building until you confirm.
+source: Lesson 2, /grill-me. Matt Pocock's skills
+:::
 
 ### Install
 
@@ -93,14 +136,30 @@ Install it in Claude Code:
 
 It's also in the anthropics/skills repository, so `npx skills add anthropics/skills --skill frontend-design` puts it in other agents.
 
-:::infographic
-id: fig-1
-type: comparison
+:::figure
+id: generic
+kind: compare
+eyebrow: frontend-design
 title: Generic page vs designed page
-shows: Two simple wireframes side by side. Left, labeled "default": a centred hero with one highlighted word, an all-caps eyebrow label, three numbered feature cards. Right, labeled "with frontend-design": a hero built around a chalkboard-menu image and a plain headline, one typeface pair noted, features as a short list. The right one is on the paper card.
-data: none
-image: /learn/figures/agent-skills/lesson-02-fig-1.webp
-alt: A default AI page has a highlighted headline word, an all-caps label and numbered cards. The frontend-design version opens with the subject's own world, a plain headline and a deliberate type pair.
+alt: A default AI page uses a highlighted headline word, all-caps labels above every section, numbered markers on things that aren't steps and fade-up motion everywhere. The frontend-design skill starts from the subject's own world, for Rolling Ledger service windows, chalkboard menus and fuel receipts, with one or two typefaces, lines under 80 characters and motion used once.
+before:
+  label: The default
+  title: Every AI page
+  items:
+    - One headline word in italic or colour
+    - All-caps labels above every section
+    - 01, 02, 03 on things that aren't steps
+    - A fade-and-slide-up on every section
+after:
+  label: With frontend-design
+  title: The subject's own world
+  items:
+    - Service windows, chalkboard menus, fuel receipts
+    - One or two typefaces, chosen on purpose
+    - Lines under 80 characters
+    - Motion once, deliberately
+takeaway: A starting point, not your brand. Lesson 3 adds your own design system.
+source: Lesson 2, frontend-design. anthropics/skills
 :::
 
 The skill is a starting point, not your brand. In Lesson 3 you'll write a design system skill from your Brand in a Day kit, so the agent uses your colours and fonts, not just "something distinctive."
@@ -108,6 +167,26 @@ The skill is a starting point, not your brand. In Lesson 3 you'll write a design
 ## 3. `skill-creator`: the agent writes the skill
 
 Anthropic's `skill-creator` skill turns "here's how I do this" into a working skill. It works in a loop:
+
+:::figure
+id: creator
+kind: loop
+eyebrow: skill-creator
+title: The agent writes, tests and tunes the skill
+alt: Describe the job, or point skill-creator at a chat where you did it well. It drafts the SKILL.md, writes a few test prompts, runs them with the skill and shows results side by side. You say what's wrong and it rewrites and tests again. Finally it tunes the description so the skill triggers when it should. Say skip the evals for a quick draft.
+center: Draft, test, fix
+steps:
+  - title: Describe the job
+    text: Or point at a chat that went well
+    who: you
+  - title: Draft SKILL.md
+  - title: Test prompts, side by side
+  - title: You say what's wrong
+    who: you
+  - title: Tune the description
+    text: Triggers when it should
+source: Lesson 2, skill-creator
+:::
 
 1. You describe the job, or point it at a chat where you did the job well.
 2. It drafts the `SKILL.md`.
@@ -123,14 +202,25 @@ Install it in Claude Code:
 
 You can say "skip the evals, just draft it" for a quick skill. For a skill you'll use every week, let it run the tests.
 
-:::infographic
-id: fig-2
-type: flow
-title: The three starters, in order
-shows: Three cards left to right with arrows. Grill me: a one-sentence idea becomes a clear plan. Frontend design: the plan becomes a screen with a point of view. Skill creator: how you did it becomes a skill for next time. The skill creator card is the paper card, with a loop arrow back to the start.
-data: none
-image: /learn/figures/agent-skills/lesson-02-fig-2.webp
-alt: Grill me turns an idea into a plan, frontend design turns the plan into a distinctive screen, and skill creator turns how you did it into a skill for next time.
+:::figure
+id: order
+kind: flow
+eyebrow: The three starters, in order
+title: Grill, design, then capture
+alt: Run the three starters in order. /grill-me turns a one-sentence idea into a clear plan. frontend-design turns the plan into a screen with a point of view. skill-creator turns how you did it into a skill for next time, so the next idea starts further along.
+steps:
+  - title: /grill-me
+    text: An idea becomes a clear plan
+    icon: messages-square
+  - title: frontend-design
+    text: The plan becomes a distinctive screen
+    icon: palette
+  - title: skill-creator
+    text: How you did it becomes a skill
+    icon: wand-sparkles
+    who: you
+takeaway: Grilling costs more messages up front, and less than rebuilding the wrong thing.
+source: Lesson 2, The three starters
 :::
 
 :::warning

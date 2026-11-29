@@ -11,6 +11,28 @@ template: v2
 GitHub is where your site's code lives, with every version saved. Your agents do the typing: they make a branch, commit the change and open a pull request. You do the approving: you look at the preview and the change list, then click merge. Nothing reaches the live site without your click.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Build the Product and the Site · Lesson 4 of 8
+title: From one folder on one laptop to every change approved by you
+alt: Without version control your site lives in one folder and every agent session is a gamble. The lesson puts the site in a GitHub repository with secrets kept out, explains repo, commit, branch and pull request in plain English, runs a six-step loop where agents propose and you merge, reviews a pull request in two minutes without reading code, and shows that undo is a feature.
+start:
+  title: One laptop folder
+  text: Every session a gamble.
+steps:
+  - title: A GitHub repo
+    text: Secrets kept out
+  - title: Agents open PRs
+    text: Never merge
+  - title: You review in 2 minutes
+    text: Then merge
+end:
+  big: Your click
+  text: Nothing reaches the live site without it.
+source: Build the Product and the Site, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Put your site in a GitHub repository with a clean history
@@ -32,6 +54,32 @@ Without version control, your site lives in one folder on one laptop, and every 
 | Pull request (PR) | A request to merge a branch into the main version, with a list of changes for review | "Add FAQ section" waiting for your approval |
 
 The main branch (usually called `main`) is your live site. Lesson 5 connects it to your host so that whatever is on `main` gets published.
+
+:::figure
+id: words
+kind: cards
+eyebrow: Four words in plain English
+title: Repo, commit, branch, pull request
+alt: A repository is the project folder stored on GitHub with its full history, rolling-ledger-site. A commit is a saved snapshot with a note, like add FAQ section. A branch is a safe copy to work on without touching the live version, like faq-section. A pull request asks to merge a branch into main, with a list of changes waiting for your approval. main is your live site.
+items:
+  - title: Repository
+    tag: rolling-ledger-site
+    text: The folder, with full history.
+    icon: folder-git-2
+  - title: Commit
+    text: A saved snapshot with a note.
+    icon: git-commit-horizontal
+  - title: Branch
+    tag: faq-section
+    text: A safe copy, live site untouched.
+    icon: git-branch
+  - title: Pull request
+    tag: Waits for you
+    text: A change asking to join main.
+    icon: git-pull-request
+    key: true
+source: Lesson 4, Four words
+:::
 
 ## Set it up once
 
@@ -73,6 +121,36 @@ Every change, from a typo fix to a new section, follows the same six steps.
 
 The prompt you'll reuse:
 
+:::figure
+id: loop
+kind: flow
+eyebrow: The everyday loop
+title: Six steps for every change, from a typo to a section
+alt: Every change follows six steps. You ask the agent for a change on a new branch. The agent makes it, checks it and commits with a clear message. It opens a pull request with a summary, screenshots and the files changed. You review it. You merge or ask for changes in a comment. Then the host publishes main.
+steps:
+  - title: Ask on a branch
+    icon: message-square
+    who: you
+  - title: Agent commits
+    icon: git-commit-horizontal
+    who: agent
+  - title: Agent opens a PR
+    text: Summary, screenshots
+    icon: git-pull-request
+    who: agent
+  - title: You review
+    icon: eye
+    who: you
+  - title: You merge
+    icon: git-merge
+    who: you
+  - title: Host publishes main
+    icon: globe
+    who: tool
+takeaway: '"Don''t merge. I''ll review and merge." Put it in your rules file too.'
+source: Lesson 4, The everyday loop
+:::
+
 ```text
 On a new branch, make this change: [what you want].
 Follow SPEC.md and AGENTS.md. Check it at 375px and 1280px.
@@ -102,9 +180,49 @@ Open the pull request on github.com. In about two minutes:
 
 If it's right, click **Merge pull request**. If not, leave a comment like you would for a contractor and ask the agent to address it on the same branch.
 
+:::figure
+id: review
+kind: checklist
+eyebrow: Review a pull request without reading code
+title: Two minutes, four checks
+alt: Review a pull request in about two minutes. Read the summary, does it match what you asked for and only that. Scan Files changed, expecting index.html and styles.css and suspicious of new files, script tags or gitignore changes. Look at the screenshots or preview link. And check the red lines, since a big red block you didn't expect means something was deleted.
+items:
+  - status: check
+    title: The summary
+    text: What you asked, and only that
+  - status: ask
+    title: Files changed
+    text: New files, script tags, .gitignore?
+  - status: check
+    title: Screenshots or preview
+  - status: ask
+    title: The red lines
+    text: An unexpected red block means a deletion
+source: Lesson 4, How to review a pull request
+:::
+
 ## Undo is a feature
 
 The point of all this is that mistakes are cheap.
+
+:::figure
+id: undo
+kind: cards
+eyebrow: Undo is a feature
+title: Three ways back
+alt: Mistakes are cheap with GitHub. After a bad merge, ask the agent to revert the last merged pull request, or click GitHub's Revert button. To see the site as it was last Tuesday, open that commit's snapshot. If an agent session went sideways before committing, throw away the branch, because main never changed.
+items:
+  - title: Bad merge
+    text: The Revert button, or ask for a revert PR.
+    icon: undo-2
+  - title: Last Tuesday's site
+    text: Every commit is a snapshot.
+    icon: history
+  - title: Session went sideways
+    text: Throw away the branch. main never changed.
+    icon: trash-2
+source: Lesson 4, Undo is a feature
+:::
 
 - Bad merge? Ask: "Revert the last merged pull request on main and open a PR for the revert." GitHub also has a **Revert** button on merged pull requests.
 - Want to see what the site looked like last Tuesday? Every commit is a snapshot.

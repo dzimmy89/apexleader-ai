@@ -11,6 +11,28 @@ template: v2
 Hooks are rules that always run: a script Claude Code executes at a fixed moment, like after every edit or before every file write. Subagents are helpers that do research or review in their own context. Cloud sessions and scheduled tasks let Claude work on your code while your laptop is closed. Use them in that order: guardrails first, helpers second, autopilot last.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Claude Code · Lesson 5 of 5
+title: From watching every step to work that runs while you're away
+alt: So far Claude worked while you watched, which doesn't scale. The lesson adds hooks as rules that always run, subagents as helpers with their own context, then cloud sessions and scheduled tasks that work while your laptop is closed. Use them in that order, guardrails first, helpers second, autopilot last. You finish with a scoped weekly task that opens pull requests you merge.
+start:
+  title: Claude only works while you watch
+  text: A one-person company can't scale that way.
+steps:
+  - title: Hooks
+    text: Guardrails that always run
+  - title: Subagents
+    text: Helpers with their own desk
+  - title: Cloud and schedules
+    text: Autopilot, scoped to the minimum
+end:
+  big: Laptop closed
+  text: Work lands as pull requests. You still merge.
+source: Claude Code, Lesson 5
+:::
+
 ## What you'll be able to do
 
 - Add a hook that notifies you and a hook that blocks edits to sensitive files
@@ -25,6 +47,29 @@ So far Claude has worked while you watched. That doesn't scale. A one-person com
 ## Hooks: rules that can't be skipped
 
 CLAUDE.md is guidance Claude tries to follow. A hook is a shell command Claude Code runs automatically at a lifecycle event, every time, whatever Claude decides. Common events:
+
+:::figure
+id: events
+kind: timeline
+eyebrow: Hooks
+title: Where hooks fire in one Claude turn
+alt: In one turn, a PreToolUse hook runs right before a tool and can block edits to secrets. A PostToolUse hook runs right after, for example to auto-format an edited file. A Notification hook fires when Claude waits for you, so a desktop alert lets you work elsewhere. A Stop hook runs as Claude finishes, such as running tests until they pass.
+items:
+  - when: PreToolUse
+    title: Right before a tool runs
+    text: Block edits to .env and protected files
+  - when: PostToolUse
+    title: Right after a tool runs
+    text: Auto-format each file Claude edits
+  - when: Notification
+    title: Claude is waiting on you
+    text: A desktop alert, so you can work elsewhere
+  - when: Stop
+    title: Claude is about to finish
+    text: Run tests and keep going until they pass
+takeaway: CLAUDE.md is guidance. A hook runs every time, whatever Claude decides.
+source: Lesson 5, Hooks
+:::
 
 | Event | Fires when | Founder use |
 | --- | --- | --- |
@@ -63,6 +108,29 @@ Anthropic's own example of a notification hook for macOS, added to `~/.claude/se
 
 Linux and Windows use different notification commands; the hooks guide has both. The protected-files version uses a small script that checks the file path and exits with code 2 to block the edit, and Claude is told why it was blocked so it can adjust.
 
+:::figure
+id: block
+kind: flow
+eyebrow: The protected-files hook
+title: How a blocked edit plays out
+alt: Claude tries to edit a file such as .env. The PreToolUse hook runs a small script that checks the file path against the protected list of .env files, .git and package-lock.json. On a match it exits with code 2, which blocks the edit, and Claude is told why so it can adjust its approach instead of retrying. Other files pass through normally.
+steps:
+  - title: Claude tries an edit
+    text: For example, .env
+    icon: file-pen
+  - title: PreToolUse hook runs
+    text: A script checks the path
+    icon: shield-alert
+  - title: Protected? Exit 2
+    text: .env, .git/, package-lock.json
+    icon: ban
+    tone: bad
+  - title: Claude is told why
+    text: It adjusts instead of retrying
+    icon: message-square
+source: Lesson 5, Hooks. Claude Code hooks guide
+:::
+
 :::warning
 Hooks run commands on your computer with your permissions. Only add hooks you understand or that Claude has explained line by line, and be careful with hooks in projects you download from others.
 :::
@@ -88,6 +156,29 @@ testimonials, and checks reading level. It can read files but not edit them.
 
 Then: "Use the copy-checker subagent on the Pricing page."
 
+:::figure
+id: agents
+kind: cards
+eyebrow: Subagents
+title: Helpers with their own desk
+alt: A subagent is a separate Claude with its own context window and tools that reports back a summary. Built-in Explore searches and reads the codebase without changing it. Built-in Plan does research for plan mode. A custom subagent such as copy-checker lives as a Markdown file in .claude/agents and can read pages but not edit them, flagging invented claims and checking voice.
+items:
+  - title: Explore
+    tag: Built in
+    text: Searches and reads the code. Changes nothing.
+    icon: search
+  - title: Plan
+    tag: Built in
+    text: Research for plan mode.
+    icon: list-checks
+  - title: copy-checker
+    tag: Yours, .claude/agents/
+    text: Checks copy against CLAUDE.md voice and flags invented claims. Read only.
+    icon: spell-check
+takeaway: Your main session gets a summary, not the clutter.
+source: Lesson 5, Subagents
+:::
+
 ## Cloud sessions: work while your laptop is closed
 
 A cloud session runs Claude Code on Anthropic's infrastructure instead of your computer. It keeps going after you close the laptop, and you can check on it from a browser or the Claude mobile app. As of October 2026, cloud sessions are on Pro, Max and Team plans, and Enterprise seats that include Claude Code. They count against your normal plan usage.
@@ -100,6 +191,35 @@ How to start one:
 4. Describe the task specifically and submit.
 
 Claude clones the repo into a fresh cloud machine, does the work, runs checks and pushes a branch. You open the diff, leave comments on specific lines, and click **Create PR** when it's right. Your GitHub credentials stay on Anthropic's servers and don't enter the session machine.
+
+:::figure
+id: cloud
+kind: flow
+eyebrow: Cloud sessions
+title: From a prompt to a pull request, laptop closed
+alt: Connect GitHub at claude.ai/code and accept the Default environment. Pick the repository, branch and a permission mode, Auto, Accept edits or Plan. Describe the task. Claude clones the repo into a fresh cloud machine, does the work, runs checks and pushes a branch. You open the diff, comment on lines, and click Create PR when it is right.
+steps:
+  - title: Connect GitHub
+    text: Authorize the Claude GitHub App
+    icon: plug
+    who: you
+  - title: Repo, branch, mode
+    text: Auto, Accept edits or Plan
+    icon: settings
+    who: you
+  - title: Describe the task
+    text: '"Execute the plan in PLAN-faq.md"'
+    icon: message-square
+    who: you
+  - title: Claude works in the cloud
+    text: Clones, builds, checks, pushes a branch
+    icon: cloud
+  - title: Review, then Create PR
+    text: Comment on lines first
+    icon: git-pull-request
+    who: you
+source: Lesson 5, Cloud sessions
+:::
 
 Other ways in:
 
@@ -129,6 +249,22 @@ Never merge. Never change prices or copy beyond the fix.
 ```
 
 Two things to know. First, a scheduled task acts as you: commits carry your GitHub name, and connector actions use your linked accounts. Second, it reaches only what you give it: the repositories you select, the environment's network access, and the connectors you include. Scope each one to the minimum.
+
+:::figure
+id: scope
+kind: table
+eyebrow: Scheduled tasks
+title: What a scheduled task can reach, and how to scope it
+alt: A scheduled task acts as you, so commits carry your GitHub name and connector actions use your linked accounts. It reaches only the repositories you select, the environment's network access, and the connectors you include. For the Monday site-check task, pick one repository, default network, no connectors, and tell it to open pull requests and never merge.
+columns: It can reach | Because | Monday site check
+rows:
+  - Repositories | You selected them | Just the website repo
+  - Network | The environment allows it | Default access
+  - Connectors | You included them | None needed
+  - Your name | It acts as you | Opens PRs, never merges
+takeaway: Scope each task to the minimum it needs.
+source: Lesson 5, Scheduled tasks
+:::
 
 :::warning
 Automations must follow the same rules as you: give them least access, have them open pull requests instead of merging, draft instead of send, and never give them payment or banking tools. Review the first few runs of any scheduled task before you stop watching it.

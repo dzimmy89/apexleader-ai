@@ -13,6 +13,29 @@ You'll create a website repo with a one-page site, open a pull request, review i
 
 **Time:** 30 minutes · **You'll need:** Your GitHub account and playbook repo from Exercise 1 · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with the playbook repo and a draft branch from Exercise 1, and nothing stopping a direct change to main. You finish with a public site repo with a starter page, a protect-main ruleset that blocked a direct commit, one pull request merged and then reverted through a second, and a two-minute review checklist merged into the playbook.
+before:
+  label: Where you start
+  title: main is wide open
+  items:
+    - The playbook from Exercise 1
+    - A draft branch waiting
+after:
+  label: What you'll have
+  title: A gate on your site
+  items:
+    - A public site repo with index.html
+    - protect-main, tested
+    - One merge and one revert
+    - Your review checklist
+source: Exercise 2
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -75,6 +98,35 @@ Why: Authors can't approve their own pull requests. Solo founders require a pull
 Merge / comment with requested changes / close
 ```
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 30 minutes, step by step
+alt: Merge last exercise's branch through a pull request. Create a public site repo and add a starter index.html on main for the last time. Add the protect-main ruleset and test that it blocks a direct commit. Add a pricing line on a branch, open a proper pull request and squash-merge it after a two-minute review. Revert it, then save your review checklist through a pull request.
+steps:
+  - title: Merge last week's branch
+    time: 3 min
+    who: you
+  - title: Site repo, starter page
+    time: 5 min
+  - title: protect-main ruleset
+    time: 5 min
+    who: you
+  - title: Branch, PR, two-minute review
+    text: Squash and merge
+    time: 7 min
+    who: you
+  - title: Revert it
+    time: 4 min
+    who: you
+  - title: Save your checklist
+    text: Through a PR
+    time: 6 min
+source: Exercise 2, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A public site repo exists with `index.html` on `main`
@@ -96,3 +148,28 @@ Merge / comment with requested changes / close
 - Pressure-test your ruleset settings and bypass list
 - Help you write a PR description template tuned to your business
 :::
+
+:::figure
+id: result
+kind: timeline
+eyebrow: Finished example
+title: Rolling Ledger's site history after the exercise
+alt: Rolling Ledger's site history after the exercise. The starter index.html was the last direct commit to main. Then protect-main went active and a direct edit was blocked. The pricing line arrived through a squash-merged pull request. A revert pull request removed it again, and history keeps both the change and the undo.
+items:
+  - when: Commit
+    title: Starter index.html on main
+    text: The last direct commit
+  - when: Ruleset
+    title: protect-main active
+    text: A direct edit was blocked
+    tone: bad
+  - when: PR 1
+    title: Add pricing line to homepage
+    text: Squash and merge
+  - when: PR 2
+    title: Revert "Add pricing line"
+    text: History keeps both
+    tone: ok
+source: Exercise 2, Rolling Ledger example
+:::
+

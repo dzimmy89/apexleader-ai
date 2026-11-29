@@ -13,6 +13,29 @@ You'll run your company for one working week from the morning brief: triage each
 
 **Time:** 60 minutes · **You'll need:** Claude Duet (or a scheduled Claude, ChatGPT or Gemini task as a stand-in), your reports place and scorecard from Exercise 1, your department agents · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · about 60 minutes across a week
+title: Where you start, and what you'll have by Friday
+alt: You start with a scorecard, a reports place and the week's priorities from Monday. By Friday you have five days of triage logged with a move and minutes for every item, each themed block done at least once, every send, payment and refund approved or done by you, and a Corrections doc of every miss with what you told the agent.
+before:
+  label: Where you start
+  title: Monday's plan
+  items:
+    - Scorecard and reports place
+    - Three priorities
+after:
+  label: What you'll have
+  title: A week run from the brief
+  items:
+    - Five days of triage, timed
+    - Each themed block done
+    - Every send and refund by you
+    - A Corrections doc for Friday
+source: Exercise 2
+:::
+
 The 60 minutes is your setup plus the first morning. Then spend about 20 minutes each following weekday.
 
 ## Warm-up
@@ -53,6 +76,31 @@ Why: Approving draft wording isn't the same as approving a send. Each send is it
 
 8. **Friday summary.** Ask Duet (or your stand-in) to summarize your Triage Log: total minutes, how many of each move, and the three items that took longest. Save it for Lesson 3.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: The daily loop, five days running
+alt: Shape Duet's brief with this week's priorities, or set a scheduled task as a stand-in. Turn on three-line daily notes from each agent. Create the Triage Log and Corrections docs. Each day, triage the brief with four moves and time it, do the day's themed block, and close the day with one question. On Friday, summarize the Triage Log for Lesson 3.
+steps:
+  - title: Shape the brief
+    who: you
+  - title: Daily notes on
+    text: Done, next, needs you
+    who: agent
+  - title: Triage, timed
+    text: Four moves, logged
+    who: you
+  - title: Themed block
+    who: you
+  - title: Close the day
+    text: Days 1 to 5
+    who: you
+  - title: Friday summary
+    who: agent
+source: Exercise 2, steps 1 to 8
+:::
+
 ## Done when
 
 - [ ] Five days of triage are logged, with a move and minutes for every item
@@ -74,3 +122,20 @@ Why: Approving draft wording isn't the same as approving a send. Each send is it
 - Check the forecast's assumptions with you
 - Turn your "just send it" moments into safer standing rules, or keep them human
 :::
+
+:::figure
+id: result
+kind: stats
+eyebrow: What step 8 looks like
+title: A Friday summary of the Triage Log
+alt: A sample Friday summary from Rolling Ledger's Triage Log. Triage averaged 18 minutes a day against a 20-minute target. Of 64 items in the week, 21 were approved, 9 decided, 14 delegated and 20 ignored. 6 corrections were logged for Friday's review. Your numbers will differ.
+items:
+  - value: 18 min
+    label: Average daily triage
+  - value: "64"
+    label: Items, 21 approved, 14 delegated
+  - value: "6"
+    label: Corrections for Friday
+source: Exercise 2, sample summary
+:::
+

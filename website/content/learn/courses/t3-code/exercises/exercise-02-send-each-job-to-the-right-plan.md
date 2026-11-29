@@ -13,6 +13,29 @@ You'll write a routing card for your business, then add one real feature to your
 
 **Time:** 45 minutes · **You'll need:** T3 Code from Exercise 1, at least two agents on different plans (for example Claude Code and Codex), your site's repository in GitHub · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 45 minutes
+title: Where you start, and what you'll have in 45 minutes
+alt: You start with T3 Code and two agents on different plans, deciding job by job. You finish with a routing card of six jobs in notes and in AGENTS.md, a handoff note from a planning thread, an open pull request with a Monthly and Annual toggle built by a second agent with two screenshots, and the tokens each plan used.
+before:
+  label: Where you start
+  title: Deciding job by job
+  items:
+    - T3 Code and two plans
+    - Your site's repository
+after:
+  label: What you'll have
+  title: A card and a shared feature
+  items:
+    - A six-job routing card in AGENTS.md
+    - A five-line handoff note
+    - A toggle PR, open, with screenshots
+    - Tokens per plan recorded
+source: Exercise 2
+:::
+
 :::video
 id: t3-ex2-setup
 kind: exercise-setup
@@ -65,6 +88,35 @@ a five-line handoff note: Goal, Files, Decisions, Done when, Don't.
 
 9. **Record what each plan used.** On the Usage page, note the tokens for each provider today. Add them to `notes/routing-card.md` under "First routed job".
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 45 minutes, step by step
+alt: List the plans you pay for with prices and today's date. Fill a six-job routing card and copy it into AGENTS.md. Plan the toggle with Claude Code in plan mode ending in a handoff note, and fix the note. Build with Codex in a new worktree from the note only. Comment on the diff until it is right, open a pull request without merging, and record each plan's tokens.
+steps:
+  - title: List plans and prices
+    time: 4 min
+    who: you
+  - title: Routing card, into AGENTS.md
+    time: 8 min
+    who: you
+  - title: Plan mode, handoff note
+    text: Then fix the note
+    time: 9 min
+  - title: Codex builds in a worktree
+    text: Only the note, plus screenshots
+    time: 10 min
+  - title: Diff comments, open a PR
+    text: Don't merge yet
+    time: 10 min
+    who: you
+  - title: Record tokens per plan
+    time: 4 min
+source: Exercise 2, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] `notes/routing-card.md` has six jobs, each sent to a plan you pay for
@@ -86,6 +138,21 @@ src: /learn/video/t3-code/t3-ex2-reveal.mp4
 captions: /learn/video/t3-code/t3-ex2-reveal.vtt
 poster: /learn/video/t3-code/t3-ex2-reveal.jpg
 transcript: Here's a finished example for Rolling Ledger. The routing card sends copy, planning and reviews to Claude Code, building and tests to Codex, and typos to Cursor. Claude Code planned the toggle and wrote the handoff note. Codex built it in its own worktree, and one diff comment fixed the button colour. The pull request shows 149 dollars a month or 1,490 dollars a year, with 2 months free. Two plans shared the work.
+:::
+
+:::figure
+id: result
+kind: table
+eyebrow: Finished example
+title: Rolling Ledger's card, and who built the toggle
+alt: On Claude Pro, ChatGPT Plus and Cursor Plus, Rolling Ledger's card sent copy, planning and reviews to Claude Code, the booking form fix, tests and blog layout to Codex, and typos to Cursor. Claude Code planned the toggle in one thread with a handoff note. Codex built it in two rounds with one diff comment. The PR shows 149 dollars monthly and 1,490 dollars annual, 2 months free.
+columns: Job | Plan | Result
+rows:
+  - Copy, planning, reviews | Claude Code | Toggle plan and handoff note
+  - Form fix, tests, layout | Codex | Toggle built in 2 rounds
+  - Typos | Cursor | Small and fast
+  - The pull request | Both plans | $149 monthly, $1,490 annual
+source: Exercise 2, Rolling Ledger example
 :::
 :::
 

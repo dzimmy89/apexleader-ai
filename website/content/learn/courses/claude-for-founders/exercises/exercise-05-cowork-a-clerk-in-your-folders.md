@@ -13,6 +13,29 @@ You'll give Cowork a messy working folder and get back a clean, renamed, sorted 
 
 **Time:** 30 minutes · **You'll need:** A paid Claude plan (Pro or Max), the Claude Desktop app, 10 to 20 non-sensitive business files, Gmail connected from Exercise 3 · **Builds on:** Lesson 5
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 5 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a folder of unsorted files and customer emails you check by hand. You finish with a backed-up Cowork Inbox renamed and sorted, an index spreadsheet and a one-page themes report, at least one step you denied and explained, and a draft-only Monday brief scheduled and run once.
+before:
+  label: Where you start
+  title: Unsorted files, unread emails
+  items:
+    - 10 to 20 non-sensitive files
+    - Gmail connected from Exercise 3
+after:
+  label: What you'll have
+  title: A clerk on a schedule
+  items:
+    - Files renamed and sorted, nothing deleted
+    - index.xlsx and a one-page themes.docx
+    - One step denied, with your reason
+    - A draft-only Monday brief, run once
+source: Exercise 5
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -58,6 +81,41 @@ need, urgency, and a suggested reply. Draft only. Do not send, label or delete.
 
 9. Run the scheduled task once on demand to confirm it works, and read the output.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 5 · route map
+title: Your 30 minutes, step by step
+alt: Four minutes to fill and back up the Cowork Inbox folder, three to connect it in Manual mode, two to add folder instructions, three to give the task and review its plan, eight to approve steps and deny at least one, five to check the index, themes report and Unsure folder, and five to schedule and test the Monday brief.
+steps:
+  - title: Fill and back up
+    text: No statements, IDs or client data
+    time: 4 min
+  - title: Connect, Manual mode
+    text: One folder only
+    time: 3 min
+    who: you
+  - title: Folder instructions
+    text: Naming rule, never delete
+    time: 2 min
+  - title: Task and plan
+    text: Show me your plan first
+    time: 3 min
+  - title: Approve and deny
+    text: Deny one step and say why
+    time: 8 min
+    who: you
+  - title: Check the result
+    text: Five files, index, themes, Unsure
+    time: 5 min
+    who: you
+  - title: Schedule Monday
+    text: Draft only, run it once
+    time: 5 min
+source: Exercise 5, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] The folder is sorted into subfolders with consistent file names and nothing deleted
@@ -79,3 +137,28 @@ need, urgency, and a suggested reply. Draft only. Do not send, label or delete.
 - Tighten the scheduled task prompts so they are safe to run unattended
 - Help you decide which recurring chores to hand off next
 :::
+
+:::figure
+id: result
+kind: funnel
+eyebrow: Example result · Rolling Ledger
+title: Ten sample files, sorted and indexed
+alt: An illustrative Rolling Ledger run on ten sample files. All ten were renamed with the YYYY-MM-DD_source_topic rule and sorted, four into Clients, three into Marketing, two into Admin and one into Unsure for the founder to decide. Cowork wrote index.xlsx and a one-page themes report, and deleted nothing.
+sources:
+  - label: Cowork Inbox
+    icon: inbox
+stages:
+  - n: 10
+    label: Files renamed
+    note: YYYY-MM-DD_source_topic
+  - n: 9
+    label: Sorted automatically
+    note: 4 Clients, 3 Marketing, 2 Admin
+  - n: 1
+    label: Left in /Unsure
+    note: For you to decide
+takeaway: index.xlsx and themes.docx written to /Reports. Nothing deleted.
+source: Exercise 5, steps 5 to 7
+note: Illustrative example
+:::
+

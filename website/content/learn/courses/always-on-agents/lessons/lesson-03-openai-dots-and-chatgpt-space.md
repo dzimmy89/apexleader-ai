@@ -11,6 +11,28 @@ template: v2
 A dot is OpenAI's always-on agent inside ChatGPT, launched September 29, 2026. It has its own cloud computer, reaches thousands of apps through plugins, learns your preferences, and follows Custom rules you write about what it may do alone. ChatGPT Space is the shared workspace where you, ChatGPT and your dot work on the same pages and files.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Always-On Agents · Lesson 3 of 5
+title: From ChatGPT as an office to a staff member who works in it
+alt: If ChatGPT is already your main office, a dot turns it into a staff member that keeps projects moving between conversations. The lesson checks who can get a dot, creates one with plugins, writes Custom rules that enforce your approval rule, uses Activity and Take over to watch and steer it, and puts shared work on ChatGPT Space pages. You finish with a dot that asks before it sends.
+start:
+  title: An office, no staff
+  text: Work stops between conversations.
+steps:
+  - title: Create a dot
+    text: Pro or Business Premium
+  - title: Write Custom rules
+    text: Ask before, hand off
+  - title: Watch Activity
+    text: Daily, with Scheduled
+end:
+  big: Staff member
+  text: Keeps projects moving, and asks before anything leaves.
+source: Always-On Agents, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Check eligibility and create your first dot
@@ -35,6 +57,22 @@ As of October 2026:
 
 Also in preview: **specialist dots**, which companies give their own identity and credentials for one defined job, are in focused enterprise pilots. Texting your dot is a **limited beta** for US Pro users.
 
+:::figure
+id: access
+kind: table
+eyebrow: Who can get a dot
+title: Dot access, October 2026
+alt: ChatGPT Pro users 18 and over get a dot, except in the European Economic Area, Switzerland and the UK. Business Premium gets one in supported regions. Enterprise, Edu and Healthcare get a beta an admin must turn on. Specialist dots are in enterprise pilots, and texting your dot is a limited beta for US Pro users. The first dot is included with Pro or Business Premium.
+columns: Plan | Status
+rows:
+  - ChatGPT Pro | Rolling out, not EEA, CH, UK
+  - Business Premium | Supported regions
+  - Enterprise, Edu, Healthcare | Beta, admin turns it on
+  - Specialist dots | Enterprise pilots
+  - Texting your dot | Limited beta, US Pro
+source: Lesson 3, OpenAI help center, October 2026
+:::
+
 ## Create and set up your dot
 
 1. Create your dot in the ChatGPT mobile app (iOS or Android), the desktop app, or desktop web. Mobile web is not supported. You can also launch dots from Codex.
@@ -54,6 +92,32 @@ The four rule behaviors:
 
 OpenAI's help center labels the second option "Take action if pre-approved" in one place, so the wording in your app may vary. It means: proceed only if you explicitly asked for this action in your prompt.
 
+:::figure
+id: rules
+kind: bars
+eyebrow: The four rule behaviors
+title: From most freedom to none
+alt: Dots' Custom rules have four behaviors, from most freedom to least. Take action without asking suits low-risk internal work like saving research notes. Take action when you say so suits things you sometimes request, like a calendar hold. Ask before taking action covers anything sent to customers, posted, shared or deleted. Hand off to you covers logins, contracts, payments, tax and legal steps.
+unit: level of freedom
+items:
+  - label: Take action without asking, research notes
+    value: 4
+    display: Free
+  - label: When you say so, calendar holds
+    value: 3
+    display: On request
+  - label: Ask before, sends, posts, deletes
+    value: 2
+    display: Ask first
+    tone: signal
+  - label: Hand off to you, logins, money, contracts
+    value: 1
+    display: Yours
+    tone: bad
+note: Rules guide the dot; the automatic action review still checks risky actions
+source: Lesson 3, Custom rules
+:::
+
 Starter rules for a small business:
 
 ```text
@@ -68,6 +132,26 @@ Take action without asking: saving research and summaries to my Space pages.
 
 Rules are instructions the dot tries to follow. They do not grant access, they do not override built-in safeguards, and the dot can still make mistakes. Behind them, an automatic **action review** checks anything that could affect your accounts or share information, and decides whether it proceeds, needs your approval, or must be done by you (changing a password always stays with you). When your dot does "proactive research" on its own, its app access is read-only.
 
+:::figure
+id: review
+kind: flow
+eyebrow: Behind your rules
+title: How an action gets checked
+alt: When a dot wants to act, your Custom rules apply first, but they don't grant access or override safeguards. Then an automatic action review checks anything that could affect your accounts or share information. It decides whether the action proceeds, needs your approval, or must be done by you. Changing a password always stays with you, and proactive research is read-only.
+steps:
+  - title: The dot wants to act
+    icon: zap
+  - title: Your Custom rules
+    icon: list-checks
+  - title: Automatic action review
+    icon: shield-check
+  - title: Proceed, ask, or hand off
+    text: Passwords always come to you
+    icon: user-check
+    who: you
+source: Lesson 3, Custom rules
+:::
+
 ## Watch and steer: profile, Activity, Take over
 
 - **Activity:** in the desktop app, open your dot's profile and select **Activity**. Work is grouped as **In progress**, **Scheduled** and **Completed**. Open a waiting request to approve, connect an app or sign in.
@@ -79,6 +163,30 @@ Rules are instructions the dot tries to follow. They do not grant access, they d
 
 :::try-it
 Write the six starter rules above in your own words for your business, before you even have a dot. If you already have ChatGPT, check **Settings > Personalization** for Custom rules and see what defaults are listed.
+:::
+
+:::figure
+id: starter
+kind: checklist
+eyebrow: Starter rules
+title: Six Custom rules for a small business
+alt: Six starter Custom rules for a small business. Ask before sending any email, Slack or Teams message outside the business. Ask before creating, editing or sending an invoice or quote. Ask before deleting any file, email, page or record. Hand off anything involving payments, refunds, bank or payroll. Hand off signing in, accepting terms or signing documents. Saving research to Space pages can go ahead.
+items:
+  - status: ask
+    title: Messages outside the business
+  - status: ask
+    title: Invoices and quotes
+  - status: ask
+    title: Deleting anything
+  - status: no
+    title: Payments, refunds, bank, payroll
+    text: Hand off to you
+  - status: no
+    title: Sign-ins, terms, signatures
+    text: Hand off to you
+  - status: pass
+    title: Research saved to Space pages
+source: Lesson 3, starter rules
 :::
 
 ## ChatGPT Space: where your dot does visible work
@@ -103,6 +211,34 @@ and tell me when it is set.
 ```
 
 **Sharing caution:** sharing a page does not expose your private chats or memory, but anything copied from memory onto a shared page is visible to everyone with access. Files uploaded into a page inherit its permissions.
+
+:::figure
+id: steer
+kind: cards
+eyebrow: Watch and steer
+title: Five controls on your dot's profile
+alt: Five controls on your dot's profile. Activity groups work as In progress, Scheduled and Completed. Scheduled shows each recurring task to change or turn off. Its computer lets you Take over and Return control. Your laptop access is off by default and should stay off. Pause stops only the current main task, not delegated tasks or scheduled runs, and Delete doesn't undo app changes.
+items:
+  - title: Activity
+    tag: Daily check
+    text: In progress, Scheduled, Completed.
+    icon: activity
+    key: true
+  - title: Scheduled
+    text: Change timing or turn tasks off.
+    icon: calendar-clock
+  - title: Its computer
+    text: Take over, then Return control.
+    icon: monitor
+  - title: Your laptop
+    tag: Off by default
+    text: Leave it off.
+    icon: laptop
+  - title: Pause
+    text: Doesn't stop scheduled runs.
+    icon: pause
+source: Lesson 3, Watch and steer
+:::
 
 :::warning
 A dot can be allowed onto your own laptop and can use saved logins on supported sites (with your approval). Keep local access off by default, never connect banking or payment tools, and remember: deleting a dot does not recall messages already sent.

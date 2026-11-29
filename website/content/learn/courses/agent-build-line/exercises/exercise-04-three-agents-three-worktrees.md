@@ -13,6 +13,29 @@ You'll install Orca, write three short specs for jobs that touch different files
 
 **Time:** 60 minutes, mostly waiting · **You'll need:** Orca, Claude Code and Codex (or two agents you use), your repo with the build line from Exercise 3 · **Builds on:** Lesson 4
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 60 minutes, mostly waiting
+title: Where you start, and what you'll have
+alt: You start with the build line and two coding agents. You finish with three jobs run at the same time in three worktrees, each becoming its own pull request reviewed and merged one at a time, at least one review comment sent back and fixed, and notes recording the jobs, files, usage and time.
+before:
+  label: Where you start
+  title: One agent at a time
+  items:
+    - The build line from Exercise 3
+    - Claude Code and Codex
+after:
+  label: What you'll have
+  title: Three jobs, three PRs
+  items:
+    - Three worktrees in parallel
+    - Merged one at a time
+    - A comment sent back, fixed
+    - Usage and time noted
+source: Exercise 4
+:::
+
 :::video
 id: bl-ex4-setup
 kind: exercise-setup
@@ -55,6 +78,27 @@ Why: Tests and a new page touch different files. The other pairs edit the same f
 
 10. **Note your usage again**, and how long the three jobs took in total.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 4 · route map
+title: From three specs to three merges
+alt: Install Orca and check each agent is signed in with one account. Pick three jobs where no file appears twice, and write a short spec for each. Note your usage. Start three worktrees in Orca. Review the first to finish with a line comment, merge it, then have the others update from main and review them one at a time. Note usage and total time.
+steps:
+  - title: Orca, agents signed in
+    who: you
+  - title: Three jobs, no shared files
+    who: you
+  - title: Three worktrees started
+    who: agent
+  - title: First done, comment, merge
+    who: you
+  - title: Others update from main
+    text: Then one at a time
+    who: you
+source: Exercise 4, steps 1 to 10
+:::
+
 ## Done when
 
 - [ ] Three jobs ran at the same time in three worktrees
@@ -75,6 +119,22 @@ src: /learn/video/agent-build-line/bl-ex4-reveal.mp4
 captions: /learn/video/agent-build-line/bl-ex4-reveal.vtt
 poster: /learn/video/agent-build-line/bl-ex4-reveal.jpg
 transcript: Here's the Rolling Ledger parallel run. Three worktrees, two agents, one screen. The tests finish first, get one comment, and merge. The summary page updates from main and merges next, then the upload. Three pull requests live in seventy minutes, each one reviewed on its own.
+:::
+
+:::figure
+id: result
+kind: stats
+eyebrow: How the run went
+title: Three jobs, live in 70 minutes
+alt: For Rolling Ledger, Codex built receipt upload while Claude Code built the monthly summary and portal tests. The tests finished first, in 18 minutes, and one comment about a test checking the wrong owner took two minutes to fix. All three were live in 70 minutes, using about a third of the day's Claude allowance and a quarter of Codex's.
+items:
+  - value: 18 min
+    label: First job done, the tests
+  - value: 70 min
+    label: All three live
+  - value: About 1/3
+    label: Of the day's Claude allowance
+source: Exercise 4, Rolling Ledger example
 :::
 :::
 

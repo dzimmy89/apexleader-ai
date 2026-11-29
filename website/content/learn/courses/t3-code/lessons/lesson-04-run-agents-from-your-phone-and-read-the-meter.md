@@ -21,6 +21,28 @@ transcript: Two last pieces make the desk pay off. First, your phone becomes a r
 With T3 Code, your computer does the work and your phone is only a remote. You can start a job on the Rolling Ledger site from a café and approve the diff from the queue at the bank, while the agents run at home. The Usage page then shows, across all your plans, how much each one did. A short weekly review turns those numbers into a decision: keep, upgrade or drop each plan.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: T3 Code · Lesson 4 of 4
+title: From agents waiting on your desk to a remote and a meter
+alt: Agents stall while they wait on you, and without one view of usage you guess whether each plan earns its keep. The lesson pairs your phone safely as a remote for the host computer, keeps approval on away from your desk, reads T3 Code's Usage page and its API-equivalent cost, and writes a Friday report that decides to keep, upgrade or drop each plan.
+start:
+  title: Jobs wait for your desk
+  text: And plan choices are a guess.
+steps:
+  - title: Pair your phone
+    text: Private network first
+  - title: Approve from anywhere
+    text: Supervised stays on
+  - title: Read the meter
+    text: Tokens, cost, by plan
+end:
+  big: Keep, upgrade, drop
+  text: A Friday decision for each plan, from your own numbers.
+source: T3 Code, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Connect your phone or another computer to T3 Code safely
@@ -38,6 +60,29 @@ T3 Code runs on one computer, the **host**. That's the computer where your agent
 
 You can connect a client in three ways, as of version 0.1.6:
 
+:::figure
+id: connect
+kind: picker
+eyebrow: Your phone is a remote
+title: How should your phone reach the host?
+alt: Three ways to connect a client as of version 0.1.6. Your home network pairs while both devices share Wi-Fi, for working around the house. Tailscale is a private network between your own devices, for working away from home privately. T3 Connect is Ping Labs' managed Cloudflare tunnel, the quickest setup, free for now for up to 3 hosts, but it adds a service in the middle.
+question: Where will you be when you approve work?
+options:
+  - name: Home network
+    tag: Private
+    when: Around the house
+    text: Pair on the same Wi-Fi
+  - name: Tailscale
+    tag: Private
+    when: Away from home
+    text: npx t3@latest pair --tailscale
+  - name: T3 Connect
+    tag: Quickest
+    when: You want the fastest setup
+    text: A managed tunnel. Free for up to 3 hosts, for now.
+source: Lesson 4, Your phone is a remote
+:::
+
 | Way | How | Best for |
 |---|---|---|
 | Your home network | Pair while both devices are on the same Wi-Fi | Working around the house |
@@ -46,14 +91,28 @@ You can connect a client in three ways, as of version 0.1.6:
 
 To pair, the host creates a link and a QR code (`npx t3@latest pair`, or from **Settings → Connections**). You open the link or scan the code with the T3 Code app on iOS or Android, or open it in a browser.
 
-:::infographic
-id: fig-1
-type: diagram
-title: Your phone is the remote
-shows: On the left, the host computer at home with Claude Code, Codex and Cursor running and the Rolling Ledger project. On the right, a phone and a laptop browser as clients. Between them, a private connection labelled Tailscale or home Wi-Fi, with T3 Connect shown as an optional route. A paper tag on the pairing link says "Treat like a password".
-data: none
-image: /learn/figures/t3-code/lesson-04-fig-1.webp
-alt: The host computer at home runs the agents and the project. A phone and a browser connect to it over Tailscale or home Wi-Fi, with T3 Connect as an option. The pairing link should be treated like a password.
+:::figure
+id: remote
+kind: flow
+eyebrow: Host and clients
+title: Your computer works, your phone is the remote
+alt: The host computer at home runs Claude Code, Codex and Cursor and holds the Rolling Ledger project. It creates a pairing link and QR code. A phone or laptop browser scans it and connects over home Wi-Fi or Tailscale, with T3 Connect as an option. You queue jobs and approve diffs from the phone, while the host stays awake and does all the work.
+steps:
+  - title: Host at home
+    text: Agents and the project, awake
+    icon: monitor
+  - title: Pairing link and QR
+    text: Treat it like a password
+    icon: qr-code
+    tone: bad
+  - title: Phone connects
+    text: Home Wi-Fi or Tailscale
+    icon: smartphone
+  - title: You queue and approve
+    text: Read the diff before you tap
+    icon: check-check
+    who: you
+source: Lesson 4, Your phone is a remote
 :::
 
 ### Keep it safe
@@ -62,6 +121,28 @@ alt: The host computer at home runs the agents and the project. A phone and a br
 - **Prefer a private network.** Use your home network or Tailscale first. T3 Connect is fine, but it adds a managed service in the middle.
 - **Keep Supervised mode on.** Approval on your phone is still approval. Read the diff before you tap.
 - **Check who's connected.** **Settings → Connections** lists authorized clients. Remove any you don't recognise, and any old phone.
+
+:::figure
+id: safe
+kind: checklist
+eyebrow: Keep it safe
+title: Four rules for a paired phone
+alt: Treat the pairing link like a password, since anyone who has it can run commands in your projects. Prefer your home network or Tailscale over a managed service. Keep Supervised mode on, because approval on your phone is still approval. Check Settings, Connections and remove any client you don't recognise or an old phone.
+items:
+  - status: no
+    title: Share the pairing link
+    text: Not in a post, chat, screenshot or email
+  - status: pass
+    title: Private network first
+    text: Home Wi-Fi or Tailscale
+  - status: pass
+    title: Supervised mode on
+    text: Read the diff before you tap
+  - status: check
+    title: Settings, Connections
+    text: Remove old phones and unknown clients
+source: Lesson 4, Keep it safe
+:::
 
 :::video
 id: t3-l4-pairing
@@ -83,6 +164,29 @@ T3 Code's **Usage** page, as of version 0.1.6, combines usage for Codex, Claude 
 - See how much prompt caching saved
 
 Two cautions:
+
+:::figure
+id: meter
+kind: compare
+eyebrow: Reading the meter
+title: What the Usage page's "cost" is, and isn't
+alt: The Usage page combines Codex, Claude and Grok usage from threads on your host, by tokens or cost, by provider, model or day, with caching savings. Its cost is API-equivalent, what the same work would cost at API prices, not your bill. It only counts work run through T3 Code on this host, so check each provider's own usage screen for limits.
+before:
+  label: It isn't
+  title: Your bill
+  items:
+    - On a plan, you pay the plan price
+    - Work in other apps isn't counted
+    - Plan limits live on each provider's screen
+after:
+  label: It is
+  title: API-equivalent value
+  items:
+    - $180 of work on a $20 plan is good value
+    - By provider, model or day
+    - Caching savings shown
+source: Lesson 4, Reading the meter
+:::
 
 - **"Cost" means API-equivalent.** It's what the same work would have cost at API prices. It's not your bill. On a subscription you pay the plan price, whatever this number says. It's still useful: if a $20 plan shows $180 of API-equivalent work in a week, it's good value.
 - **It only counts what ran through T3 Code on this host.** Work you did in the Claude app, Cursor's own window or the ChatGPT app isn't included. For plan limits, check each provider's own usage screen too. A Limits tab that shows each plan's quota windows is being built in T3 Code but wasn't released as of November 4, 2026.
@@ -112,14 +216,20 @@ Then decide each row with three rules of thumb:
 
 Feed the report into the weekly review you'll run in the Capstone, Run the Company for a Week.
 
-:::infographic
-id: fig-2
-type: anatomy
-title: The Friday usage report
-shows: A report card with three example rows for Claude Pro, ChatGPT Plus and Cursor Plus, columns for price, tokens, limit hits, API-equivalent value and a decision pill (Keep, Upgrade, Drop) with the word written in each pill. Below, three rules: upgrade if limits hit more than twice, drop if under a third used two weeks running, otherwise keep. Marked "example".
-data: Example only. Claude Pro $20, 2 limit hits, Keep. ChatGPT Plus $20, 3 limit hits, Upgrade. Cursor Plus $8, 0 limit hits and few jobs, Drop.
-image: /learn/figures/t3-code/lesson-04-fig-2.webp
-alt: An example Friday report. Claude Pro at $20 hit its limit twice, so keep. ChatGPT Plus at $20 hit it three times, so upgrade. Cursor Plus at $8 had almost no jobs, so drop. The rules: upgrade after more than two limit hits, drop under a third used two weeks running, otherwise keep.
+:::figure
+id: report
+kind: table
+eyebrow: The Friday usage report
+title: Keep, upgrade or drop, one row per plan
+alt: An example Friday report. Claude Pro at 20 dollars hit its limit twice, so keep it. ChatGPT Plus at 20 dollars hit its limit three times, so upgrade. Cursor Plus at 8 dollars had almost no jobs and no limit hits, so drop it. Rules of thumb are upgrade after more than two limit hits, drop under a third used two weeks running, otherwise keep.
+columns: Plan | Price | Limit hits | Decision
+rows:
+  - Claude Pro | $20 | 2 | Keep
+  - ChatGPT Plus | $20 | 3 | Upgrade
+  - Cursor Plus | $8 | 0, few jobs | Drop
+takeaway: Upgrade after more than 2 hits. Drop under a third used two weeks running. Otherwise keep.
+note: Example only
+source: Lesson 4, The Friday usage report
 :::
 
 :::warning

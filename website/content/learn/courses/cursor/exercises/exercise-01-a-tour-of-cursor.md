@@ -13,6 +13,28 @@ You'll install Cursor, set a safe run mode, and use Plan Mode to turn your busin
 
 **Time:** 25 minutes · **You'll need:** A computer (macOS, Windows or Linux), a Cursor account on any tier, your business description (or the sample business) · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 25 minutes
+title: Where you start, and what you'll have in 25 minutes
+alt: You start with a computer, a Cursor account on any tier and a description of your business. You finish with Cursor installed and your tier noted, a safe run mode set, a project folder you can open in both the Agents Window and Editor, and a SPEC.md for a one-page site with an Out of scope list that every later exercise builds from.
+before:
+  label: Where you start
+  title: An account and an idea
+  items:
+    - A Cursor account, any tier
+    - Your business description, or Rolling Ledger
+after:
+  label: What you'll have
+  title: A safe setup and a spec
+  items:
+    - Auto-review or an empty Allowlist
+    - A project folder you can navigate
+    - SPEC.md with an Out of scope list
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -57,6 +79,37 @@ Only create SPEC.md. Don't create any other files.
 
 8. **Review the change.** Open the diff, read `SPEC.md`, and edit anything that's wrong by hand or by asking. Find the checkpoint in the chat timeline so you know where you could roll back to.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 25 minutes, step by step
+alt: Install Cursor, sign in and note your tier. Set the run mode to Auto-review or an empty Allowlist. Make the project folder and open the Agents Window and Editor. Start an agent in Plan Mode with the one-page site prompt, answer its questions and push back on scope. Save the agreed plan as SPEC.md only, then read the diff and find the checkpoint.
+steps:
+  - title: Install, note your tier
+    time: 4 min
+    who: you
+  - title: Set the run mode
+    text: Never Run Everything
+    time: 2 min
+    who: you
+  - title: Folder, both views
+    text: Agents Window and Editor
+    time: 4 min
+  - title: Plan Mode prompt
+    text: Up to five questions first
+    time: 5 min
+  - title: Answer and push back
+    text: Keep it one page
+    time: 5 min
+    who: you
+  - title: Save SPEC.md, review
+    text: Find the checkpoint
+    time: 5 min
+source: Exercise 1, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Cursor is installed, signed in, and your tier is noted
@@ -79,3 +132,28 @@ Only create SPEC.md. Don't create any other files.
 - Check the access list for anything touching money or customer data
 - Sanity-check the tier choice against how much you'll actually build
 :::
+
+:::figure
+id: result
+kind: annotated
+eyebrow: Finished example
+title: Rolling Ledger's SPEC.md, the parts that matter
+alt: Rolling Ledger's finished SPEC.md names the audience, independent US food truck owners reading on phones, and one page goal, booking a 15-minute call. It lists sections in order with one line each, ending in the booking button, and an Out of scope list of no checkout, no logins and no tracking that stops later agents adding them.
+lang: text
+code: |
+  Audience: independent US food truck owners, on phones [1]
+  Page goal: book a 15-minute call [2]
+  Sections: Hero, Problem, How it works, Pricing, FAQ, Book a call [3]
+  Out of scope: no checkout, no logins, no tracking [4]
+notes:
+  - title: Audience
+    text: Every agent writes for this person.
+  - title: One goal
+    text: Every section points at the booking button.
+  - title: Sections in order
+    text: One line each, so you can check the page against it.
+  - title: Out of scope
+    text: The list that stops agents adding extras.
+source: Exercise 1, Rolling Ledger example
+:::
+

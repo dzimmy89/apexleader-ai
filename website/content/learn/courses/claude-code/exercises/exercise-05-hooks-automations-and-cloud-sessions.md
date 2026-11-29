@@ -13,6 +13,29 @@ You'll add two hooks (a notification and a protected-files block), create a copy
 
 **Time:** 35 minutes · **You'll need:** Claude Code, your website repo on GitHub from Exercise 4, a Pro or Max plan · **Builds on:** Lesson 5
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 5 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with your website repo on GitHub, where rules live only in CLAUDE.md and Claude works only while you watch. You finish with a PreToolUse hook you saw block a .env edit, a read-only copy-checker subagent with findings, a cloud session pull request you merged, and a weekly scheduled health check scoped to one repository that has run once.
+before:
+  label: Where you start
+  title: Rules on paper, Claude while you watch
+  items:
+    - The repo from Exercise 4
+    - Guidance in CLAUDE.md only
+after:
+  label: What you'll have
+  title: Enforced rules and a weekly helper
+  items:
+    - A hook that blocked a .env edit
+    - A copy-checker subagent
+    - A cloud-session PR, merged
+    - A weekly task on one repo
+source: Exercise 5
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -66,6 +89,37 @@ Approve the plan, let it work (close your laptop if you like), then review the d
 8. Schedule the weekly health check. Run `/schedule` in the terminal, or go to claude.ai/code/routines and click **New task**. Select only this repository and no extra connectors. Use the scheduled task prompt from Lesson 5.
 9. Run the scheduled task once on demand and review what it produced.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 5 · route map
+title: Your 35 minutes, step by step
+alt: On a guardrails branch, add the protected-files hook and test it by asking for a .env file. Add a notification hook to your personal settings. Create the copy-checker subagent and run it on every page. Commit, open a pull request and merge it. Run a cloud session for an FAQ page in Plan mode and merge its PR. Schedule the weekly health check on one repository and run it once.
+steps:
+  - title: Protected-files hook
+    text: Test it with a .env file
+    time: 7 min
+  - title: Notification hook
+    text: Personal settings, your OS
+    time: 3 min
+    who: you
+  - title: copy-checker subagent
+    text: A table of findings
+    time: 6 min
+  - title: Merge the guardrails PR
+    time: 3 min
+    who: you
+  - title: Cloud session, FAQ page
+    text: Plan mode, then Create PR
+    time: 10 min
+  - title: Weekly task, run once
+    text: One repo, no connectors
+    time: 6 min
+    who: you
+source: Exercise 5, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A PreToolUse hook blocks edits to .env and secrets files, and you saw it block one
@@ -87,3 +141,19 @@ Approve the plan, let it work (close your laptop if you like), then review the d
 - Check that every automation proposes and never merges, sends or pays
 - Help you decide what to automate next and what to keep manual
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: Finished example
+title: Rolling Ledger's guardrails and autopilot
+alt: At the end, Rolling Ledger's project has a PreToolUse hook that blocks edits to .env, .git and secret files, a notification hook in personal settings, a read-only copy-checker subagent that flags invented claims and jargon, and a Monday 7am scheduled task on the website repo only that opens pull requests for broken links and small text and never merges.
+columns: Piece | Where it lives | What it does
+rows:
+  - Protected-files hook | .claude/settings.json | Blocks .env, .git/, "secret" files
+  - Notification hook | ~/.claude/settings.json | Alerts you when Claude waits
+  - copy-checker | .claude/agents/ | Flags invented claims and jargon. Read only.
+  - Monday 7am check | claude.ai/code, one repo | Opens PRs. Never merges.
+source: Exercise 5, Rolling Ledger example
+:::
+

@@ -11,6 +11,28 @@ template: v2
 Cowork is Claude doing whole tasks, not just answering: it plans the steps, reads and writes files, runs code, uses your connected apps and hands back finished documents. Give it one folder, one clear outcome and the right permission mode, and it works like a careful clerk you supervise.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Claude for Founders · Lesson 5 of 5
+title: From hours of file chores to a clerk you supervise
+alt: Founders lose hours renaming downloads and merging notes into reports. The lesson starts a Cowork task with one folder and one finish line, writes folder instructions, picks a permission mode, and schedules recurring work while knowing what it can reach. You finish with clerk jobs done end to end, inside boundaries you set.
+start:
+  title: Hours of file chores
+  text: Renaming, merging notes, building spreadsheets by hand.
+steps:
+  - title: One folder, one finish line
+    text: Review the plan before it runs
+  - title: Pick a permission mode
+    text: Manual first, Auto when checked
+  - title: Schedule it
+    text: Knowing what it can reach
+end:
+  big: 1 clerk
+  text: Whole tasks done while you work on something else. Nothing deleted or sent without you.
+source: Claude for Founders, Lesson 5
+:::
+
 ## What you'll be able to do
 
 - Start a Cowork task and review Claude's plan before it runs
@@ -34,9 +56,62 @@ Cowork has changed fast, so here is the current picture:
 
 If you need everything to stay on your machine, Anthropic points you to Claude Code in the desktop app instead (covered in the Claude Code course).
 
+:::figure
+id: where
+kind: org
+eyebrow: What Cowork is in October 2026
+title: Tasks run in the cloud, your folders stay home
+alt: Since October 6, 2026, Cowork tasks on Pro and Max run on Anthropic's servers and keep going when you close your laptop. Your folders stay on your computer. Claude reaches only the folders you connect, through the Claude Desktop app while it is open, fetching a copy of just the file a task needs. Connectors and cloud files are reachable any time. Cowork needs a paid plan.
+top:
+  title: A Cowork task
+  text: Runs in the cloud on Pro and Max, keeps going when your laptop closes
+  icon: cloud
+nodes:
+  - role: Local
+    name: Connected folders
+    text: Only through the desktop app, while it's open
+    gate: App open
+    tone: signal
+  - role: Cloud
+    name: Connectors and cloud files
+    text: Gmail, Drive and the rest, any time
+    gate: Always
+  - role: Not reachable
+    name: Everything else on your computer
+    text: Only folders you connect
+    gate: Never
+    tone: muted
+takeaway: Need everything to stay on your machine? Use Claude Code in the desktop app instead.
+source: Claude help center, Cowork on web, desktop and mobile
+asof: October 2026
+:::
+
 ## Your first task: one folder, one outcome
 
 The best Cowork tasks have a clear finish line. Compare:
+
+:::figure
+id: finishline
+kind: compare
+eyebrow: Your first task
+title: Name the finish line, not the chore
+alt: Clean up my files gives Cowork no finish line. A good task names the folder, the renaming pattern YYYY-MM-DD_source_topic, the subfolders Clients, Marketing, Admin and Unsure, the index spreadsheet it should produce with old name, new name, folder and summary, and the rule do not delete anything.
+before:
+  label: No finish line
+  title: '"Clean up my files."'
+  items:
+    - Which folder? Which pattern?
+    - What should exist when it's done?
+after:
+  label: A clear finish line
+  title: One folder, named results
+  items:
+    - Rename as YYYY-MM-DD_source_topic
+    - Sort into Clients, Marketing, Admin, Unsure
+    - Build index.xlsx with a summary per file
+    - Do not delete anything
+source: Lesson 5, Your first task
+:::
 
 ```text
 Clean up my files.
@@ -74,6 +149,30 @@ This folder holds working files for Rolling Ledger.
 
 Choose the mode in the message box before you start. It applies to the whole conversation, and you can change it or stop Claude at any time.
 
+:::figure
+id: modes
+kind: picker
+eyebrow: Permission modes
+title: How much rope to give
+alt: Manual asks before each action and suits first runs, sensitive folders and email or web tasks. Auto, the default on Pro, Max and Team, acts alone while safety checks block risky actions, for routine work in a checked folder. Skip has no prompts or checks and is almost never right. Every mode asks before permanently deleting files.
+question: Have you checked this folder, and does the task touch email, the web or money?
+options:
+  - name: Manual
+    tag: Start here
+    when: First runs, sensitive folders, email or the web
+    text: Claude asks before each action
+  - name: Auto
+    tag: Default on Pro, Max, Team
+    when: Routine file work in a folder you've checked
+    text: Safety checks review and block risky actions
+  - name: Skip
+    tag: Almost never
+    when: Fully trusted work, nothing to lose
+    text: No prompts and no automatic checks
+takeaway: In every mode, Claude asks before permanently deleting files on your computer.
+source: Claude help center, Get started with Cowork
+:::
+
 | Mode | What happens | Use it when |
 | --- | --- | --- |
 | Manual | Claude asks before each action; you click Allow or Deny | First runs, sensitive folders, anything touching email or the web |
@@ -109,6 +208,22 @@ voice from project knowledge. Save it to /Reports/ as a PowerPoint file.
 
 Recurring clerk work can run on its own. Type `/schedule` in a task, or choose **Scheduled** in the left sidebar. Scheduled tasks run in the cloud, so your computer can be off, but remember that local folders are only reachable while the desktop app is open. Pair schedules with connectors or cloud files, or keep the app running.
 
+:::figure
+id: schedule
+kind: table
+eyebrow: Schedule it
+title: What a scheduled task can reach, and when
+alt: Scheduled tasks run in the cloud, so your computer can be off. Connectors like Gmail and cloud files are always reachable. Local folders are reachable only while the Claude Desktop app is open on your computer. A nightly task that reads a laptop folder fails when the app is closed, so pair schedules with connectors or cloud files, or keep the app running.
+columns: Source | Reachable by a scheduled task?
+rows:
+  - Gmail, Calendar and other connectors | Yes, any time
+  - Cloud files | Yes, any time
+  - A folder on your laptop | Only while the desktop app is open
+highlight: A folder on your laptop
+action: 'A good first schedule: Monday 8am, a draft-only brief of unanswered customer emails.'
+source: Lesson 5, Schedule it
+:::
+
 A good first schedule:
 
 ```text
@@ -124,6 +239,31 @@ and a suggested reply for each. Draft only. Do not send anything.
 - **Forbid what you fear.** "Do not delete," "Do not send," "Do not contact anyone."
 - **Watch for injection.** Files and web pages can contain hidden instructions. If Claude proposes something you didn't ask for, stop the task.
 - **Check computer use separately.** Computer use (beta, Pro and Max) lets Claude click and type on your screen without the permission checks that gate other tools. Read Anthropic's guidance before turning it on.
+
+:::figure
+id: habits
+kind: checklist
+eyebrow: Safety habits that scale
+title: Five habits for every Cowork task
+alt: Five Cowork habits. Start narrow with one folder in Manual mode, then widen. Name the finish line, the files that should exist at the end. Forbid what you fear in the prompt, do not delete, send or contact anyone. Watch for injection, stopping any task that proposes something you did not ask for. And read Anthropic's guidance before turning on computer use, which skips the permission checks other tools have.
+items:
+  - title: Start narrow
+    text: One folder, Manual mode, then widen
+    status: pass
+  - title: Name the finish line
+    text: Exactly which files should exist at the end
+    status: pass
+  - title: Forbid what you fear
+    text: '"Do not delete." "Do not send." "Do not contact anyone."'
+    status: pass
+  - title: An action you didn't ask for
+    text: Possible injection. Stop the task.
+    status: fail
+  - title: Computer use
+    text: Skips the checks other tools have. Read the guidance first.
+    status: ask
+source: Lesson 5, Safety habits that scale
+:::
 
 :::try-it
 Make a folder called "Cowork Inbox," drop in five harmless files (old drafts, screenshots, notes), connect it, set Manual mode, and ask Claude to rename and sort them. Approve or deny each step and see how it works.

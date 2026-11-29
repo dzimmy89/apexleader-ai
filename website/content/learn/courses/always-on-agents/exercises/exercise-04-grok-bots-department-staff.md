@@ -13,6 +13,29 @@ You'll design a small Grok Bot department (up to three Bots) with a shared-login
 
 **Time:** 35 minutes · **You'll need:** A plan that includes Grok Bot (SuperGrok tiers or a paid Cursor plan) for the full path, or any AI chat for the planning path; one web app you use weekly · **Builds on:** Lesson 4
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with weekly chores in websites that have no AI connector. You finish with a Department Sheet of up to three Bots, each with one job, a schedule, sites, a login role and a gate, every shared login past the any-Bot test with no money logins, Ask first rules on sends, posts, deletes, settings and purchases, and one routine scripted and taught.
+before:
+  label: Where you start
+  title: Portal chores by hand
+  items:
+    - Five weekly web chores
+    - Sites with no connector
+after:
+  label: What you'll have
+  title: A small department
+  items:
+    - Up to three Bots, one job each
+    - Logins safe for any Bot
+    - Ask first rules
+    - One routine, scripted and taught
+source: Exercise 4
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -64,6 +87,36 @@ ROUTINE: [name], runs [day/time]
 
 8. **Save** the Department Sheet, rules and routine script together.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 4 · route map
+title: Your 35 minutes, step by step
+alt: List five weekly web chores. Design up to three Bots with a job, schedule, sites, login role and gate. Run the shared-login test and drop any job that fails. Set Ask first rules and keep local execution off. Script the most valuable routine, teach it to the Bot, and watch two runs, checking for Expired approval cards.
+steps:
+  - title: Five web chores
+    time: 4 min
+    who: you
+  - title: Design the department
+    time: 6 min
+    who: you
+  - title: Shared-login test
+    text: Drop what fails
+    time: 4 min
+    who: you
+  - title: Ask first rules
+    time: 4 min
+    who: you
+  - title: Script, then teach
+    time: 10 min
+    who: you
+  - title: Watch two runs
+    text: Check for Expired cards
+    time: 7 min
+source: Exercise 4, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Each Bot has one job, a schedule, sites, a login role and a gate
@@ -86,3 +139,20 @@ ROUTINE: [name], runs [day/time]
 - Debug any routine that failed or drifted
 - Decide which Bot to promote, retrain or retire
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 3 looks like
+title: Rolling Ledger's shared-login test
+alt: Rolling Ledger's shared-login test. The invoicing site with a read or export role passes, since any Bot could safely use it. The booking tool with draft-only email passes. The public web needs no login. The bank login fails, as do payroll, payment and tax logins, so those jobs are dropped. Every Bot can use every login on the shared computer.
+columns: Login | Any Bot could use it? | Keep
+rows:
+  - Invoicing site, export role | pass | yes
+  - Booking tool, draft-only email | pass | yes
+  - Public web, no login | pass | yes
+  - Bank, payroll, payments, tax | fail | no
+takeaway: Money logins always fail. Every Bot could use that session.
+source: Exercise 4, step 3
+:::
+

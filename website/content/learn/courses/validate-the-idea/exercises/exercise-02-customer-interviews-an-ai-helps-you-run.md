@@ -13,6 +13,29 @@ You'll write a Mom Test style script, book and run at least five customer interv
 
 **Time:** 45 minutes · **You'll need:** Your Validated Offer Doc, an AI chat, a way to record and transcribe calls (Google Meet note-taking on an eligible plan, a phone recorder, or a transcription app), a notebook tool such as Gemini Notebook · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 45 minutes of prep, plus your calls
+title: Where you start, and what you'll have
+alt: You start with three risky assumptions from Part 1. You finish with Part 2 holding a Mom Test script, at least five interviews recorded with consent and transcribed, a synthesis table with a supported, mixed or not supported verdict on each assumption backed by quotes, who already pays for a solution, and what you'd change about the idea.
+before:
+  label: Where you start
+  title: Three risky assumptions
+  items:
+    - Your Part 1 ranking
+    - No customer evidence
+after:
+  label: What you'll have
+  title: Part 2, Customer Evidence
+  items:
+    - A Mom Test script
+    - Five or more interviews, transcribed
+    - A verdict per assumption, with quotes
+    - What you'd change
+source: Exercise 2
+:::
+
 The 45 minutes covers prep and synthesis. Book the interviews themselves over the next week.
 
 ## Warm-up
@@ -53,6 +76,28 @@ Using only these interview transcripts:
 
 8. **Check the quotes** against the transcripts, then paste the table, verdicts and best quotes into Part 2. Add a line: "What I'd change about the idea based on this."
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: From script to scored assumptions
+alt: Write the script and have AI flag questions a strict Mom Test reviewer would reject. Build a list of 15 people, warm intros first. Draft outreach with AI and send it yourself. Run at least five interviews with consent, writing three surprises after each. Strip sensitive details from transcripts, synthesize them in one notebook, and check every quote before scoring.
+steps:
+  - title: Script, Mom Test checked
+    who: you
+  - title: List of 15 people
+    text: Warm intros first
+    who: you
+  - title: Outreach, sent by you
+    who: you
+  - title: Five interviews
+    text: Consent, then three surprises
+    who: you
+  - title: Strip, synthesize, check quotes
+    who: tool
+source: Exercise 2, steps 1 to 8
+:::
+
 ## Done when
 
 - [ ] Part 2 holds your final Mom Test script
@@ -75,3 +120,19 @@ Using only these interview transcripts:
 - Check whether your verdicts match the evidence or your hopes
 - Help you decide: go to offer, adjust the idea, or change customer
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 7 looks like
+title: A synthesis table, first names only
+alt: A sample synthesis table for Rolling Ledger with first names only. Maria does her books at midnight each quarter, spends about 6 hours, uses a spreadsheet, and says she dreads tax season. Dev uses QuickBooks and his cousin helps, about 3 hours a month. Sam paid a general bookkeeper last year and says they didn't get food trucks. Your table comes from your own transcripts.
+columns: Name | Today | Pain, in their words
+rows:
+  - Maria | Spreadsheet, at midnight, quarterly | '"I dread tax season"'
+  - Dev | QuickBooks, a cousin helps | '"I never know what''s left"'
+  - Sam | Paid a general bookkeeper | '"They didn''t get food trucks"'
+takeaway: Sam has already paid. That's the strongest signal on the page.
+source: Exercise 2, sample synthesis
+:::
+

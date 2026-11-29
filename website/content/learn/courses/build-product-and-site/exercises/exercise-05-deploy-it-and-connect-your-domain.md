@@ -13,6 +13,29 @@ You'll deploy your GitHub repository to a host, connect your own domain with the
 
 **Time:** 40 minutes · **You'll need:** your GitHub repository from Exercise 4, a domain you own (from Name It and Check It, or buy one now), login to your registrar with two-factor authentication on · **Builds on:** Lesson 5
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 5 · 40 minutes, plus DNS wait time
+title: Where you start, and what you'll have
+alt: You start with a GitHub repository and a domain you own. You finish with the landing page loading at your domain over HTTPS with the padlock, www and the bare domain both working with one redirecting, http redirecting to https with no mixed content, RUNBOOK.md listing DNS records before and after, and a merged pull request updating the live site on its own.
+before:
+  label: Where you start
+  title: A repo and a domain
+  items:
+    - The repo from Exercise 4
+    - Registrar login, two-factor on
+after:
+  label: What you'll have
+  title: Live on your domain
+  items:
+    - HTTPS with the padlock
+    - www and bare domain both work
+    - DNS before and after in RUNBOOK.md
+    - Merge equals publish
+source: Exercise 5
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -59,6 +82,30 @@ Why: Hosts change their values and some give each project its own. The dashboard
 
 8. **Prove the pipeline.** Have an agent make a one-word copy change by pull request. Merge it. Watch the live site update.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 5 · route map
+title: From DNS snapshot to a live merge
+alt: Snapshot your current DNS records in RUNBOOK.md before changing anything. Choose a host, GitHub Pages by default. Deploy to the free address and click every link. Add the domain at the host first, then add the exact DNS records at your registrar. Turn on HTTPS once checks pass. Run the launch check. Then prove the pipeline with a one-word change merged by pull request.
+steps:
+  - title: Snapshot DNS
+    text: Your undo button
+    who: you
+  - title: Host, free address
+    who: you
+  - title: Domain at the host first
+    who: you
+  - title: DNS records, then HTTPS
+    text: Minutes to hours
+    who: you
+  - title: Launch check
+    who: agent
+  - title: One-word change, merged
+    who: you
+source: Exercise 5, steps 1 to 8
+:::
+
 ## Done when
 
 - [ ] Your landing page loads at https://yourdomain.com with a valid certificate (padlock showing)
@@ -81,3 +128,19 @@ Why: Hosts change their values and some give each project its own. The dashboard
 - Test the site live on several devices with you
 - Agree the launch announcement and who it goes to (you send it, not an agent)
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 1 and step 5 record
+title: RUNBOOK.md, DNS before and after
+alt: A sample RUNBOOK.md entry for a GitHub Pages launch. Before launch, the bare domain had the registrar's parked A record and www pointed at a parking page. After launch, the bare domain has GitHub's four A records, www is a CNAME to the github.io address, and the GitHub verification TXT record stays in place.
+columns: Record | Before launch | After launch
+rows:
+  - '@ A | Registrar parking | GitHub''s four A records'
+  - www CNAME | Parking page | your-username.github.io
+  - TXT | None | GitHub verification, kept
+takeaway: The before column is your undo button.
+source: Exercise 5, sample RUNBOOK.md
+:::
+

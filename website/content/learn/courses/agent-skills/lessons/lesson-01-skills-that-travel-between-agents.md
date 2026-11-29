@@ -21,6 +21,28 @@ transcript: Every time you explain how you like things done, your agent forgets 
 A **skill** is a folder with a `SKILL.md` file: a name, a one-line description of when to use it, and the steps to follow. Your agent reads the descriptions of every skill it has, and loads the full steps only when a job matches. A **plugin** is a bundle of skills, commands and helper agents you install in one go, and a **marketplace** is a list of plugins you can install from. Skills follow an open standard, so one skill can serve several agents. Think of a skill as a standard operating procedure pinned to the wall: any contractor who walks in reads it before starting that job.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Agent Skills · Lesson 1 of 4
+title: From re-explaining procedures to skills every agent reads
+alt: Rules files load every session so they must stay short, and a procedure that lives in one agent gets done differently in another. The lesson separates rules files, skills, plugins and marketplaces, installs a plugin in Claude Code and Codex, installs single skills into any agent with npx skills, and runs five checks before trusting a skill. You finish with procedures every agent follows the same way.
+start:
+  title: Procedures in your head
+  text: And each agent does them differently.
+steps:
+  - title: Know the pieces
+    text: Rules, skill, plugin, marketplace
+  - title: Install for each agent
+    text: /plugin, codex plugin, npx skills
+  - title: Trust before install
+    text: Five checks
+end:
+  big: One procedure
+  text: The same skill serves Claude Code, Codex, Cursor and OpenCode.
+source: Agent Skills, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Explain the difference between a skill, a plugin, a marketplace and a project file like `CLAUDE.md`
@@ -34,6 +56,22 @@ You've already written rules for your agents: a `CLAUDE.md` in the Claude Code c
 
 The second reason is that you probably use more than one agent now. If your spec process lives only in Claude Code, Codex will do it differently. A skill in the shared format fixes that: one procedure, every agent.
 
+:::figure
+id: pieces
+kind: table
+eyebrow: Rules files, skills and plugins
+title: Four pieces, and when each one loads
+alt: Rules files like CLAUDE.md, AGENTS.md and Cursor rules load every session and hold project facts and always-on rules. A skill is a folder with SKILL.md that loads only when a job matches its description, for repeat procedures. A plugin bundles skills, commands, helper agents, hooks or connectors to install a kit at once. A marketplace is a catalog of plugins that never loads.
+columns: Piece | Loads | Good for
+rows:
+  - CLAUDE.md, AGENTS.md, rules | Every session | Project facts, always-on rules
+  - Skill, a SKILL.md folder | When a job matches | A procedure you repeat
+  - Plugin | Its parts, as above | A whole kit at once
+  - Marketplace | Never, it's a catalog | Finding and updating plugins
+takeaway: Rules files stay short. Everything you need only sometimes becomes a skill.
+source: Lesson 1, Rules files, skills and plugins
+:::
+
 ## Rules files, skills and plugins
 
 | Piece | What it is | Loads | Good for |
@@ -43,14 +81,25 @@ The second reason is that you probably use more than one agent now. If your spec
 | Plugin | A bundle of skills, commands, helper agents, hooks or connectors | Its parts load the same way as above | Installing a whole kit at once |
 | Marketplace | A list of plugins, usually a GitHub repo | Never; it's a catalog | Finding and updating plugins |
 
-:::infographic
-id: fig-1
-type: diagram
-title: One skill, every agent
-shows: A single paper card labeled SKILL.md in the middle, with its three parts listed (name, when to use, steps). Lines run from it to four agent cards around it: Claude Code, Codex, Cursor and OpenCode. A small note at the bottom says the agent reads only the description until a job matches.
-data: none
-image: /learn/figures/agent-skills/lesson-01-fig-1.webp
-alt: One SKILL.md file, with a name, a when-to-use line and steps, connects to Claude Code, Codex, Cursor and OpenCode. Each agent reads only the description until a job matches.
+:::figure
+id: travel
+kind: annotated
+eyebrow: One skill, every agent
+title: What's inside a SKILL.md
+alt: A SKILL.md starts with a name and a one-line description of when to use it, followed by the steps. Every agent reads only the descriptions of the skills it has, and loads the full steps when a job matches. Because skills follow an open standard, one file serves Claude Code, Codex, Cursor and OpenCode.
+lang: markdown
+code: |
+  name: rolling-ledger-specs [1]
+  description: Use when writing a spec for any new page or feature. [2]
+  1. Run /grill-me until the goal and done-when are settled. [3]
+notes:
+  - title: Name
+    text: Under 64 characters.
+  - title: When to use
+    text: The only line every agent reads until a job matches.
+  - title: Steps
+    text: Loaded in full only when needed. Read by Claude Code, Codex, Cursor and OpenCode.
+source: Lesson 1, Agent Skills open standard
 :::
 
 ## A shared collection: wshobson/agents
@@ -58,6 +107,21 @@ alt: One SKILL.md file, with a name, a when-to-use line and steps, connects to C
 The most widely shared collection is **wshobson/agents** on GitHub. As of November 2026 it lists 94 plugins holding 202 helper agents, 185 skills and 105 commands, under the MIT license. The plugins cover code review, testing, JavaScript and TypeScript, Python, security scanning, infrastructure and more. The same source is adapted for Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Antigravity and Pi.
 
 You don't want all 94. Pick the one or two that match how you build. For a founder whose site is HTML, CSS and JavaScript, like the Rolling Ledger site, start with:
+
+:::figure
+id: install
+kind: table
+eyebrow: Installing wshobson/agents
+title: Three ways in, one collection
+alt: To install from the wshobson/agents collection in Claude Code, add the marketplace with /plugin marketplace add, then /plugin install javascript-typescript@claude-code-workflows. In Codex, run codex plugin marketplace add and codex plugin add. For a single skill in any agent, npx skills add wshobson/agents with --skill, or gh skill install, copies just the skill without commands or hooks.
+columns: Agent | Add the source | Install
+rows:
+  - Claude Code | /plugin marketplace add wshobson/agents | /plugin install javascript-typescript@claude-code-workflows
+  - Codex | codex plugin marketplace add wshobson/agents | codex plugin add javascript-typescript@claude-code-workflows
+  - Any agent, one skill | None needed | npx skills add wshobson/agents --skill <name>
+takeaway: "Pick one or two plugins that match how you build, not all 94."
+source: Lesson 1, A shared collection
+:::
 
 | Plugin | Use it for |
 |---|---|
@@ -114,14 +178,28 @@ A skill is instructions your agent will follow, and some skills include scripts 
 4. **Install per project when you can.** A skill installed into one project can't wander into the others.
 5. **Keep approval on.** A skill doesn't change your permission mode. Supervised or ask-first stays on, as you set in The One-Person Company.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: trust
+kind: checklist
+eyebrow: Trust before you install
 title: Five checks before a skill goes in
-shows: Five small cards left to right, each with a Lucide icon and two to three words: read the SKILL.md, look for scripts, check the source, install per project, keep approval on. The last card is the paper card.
-data: none
-image: /learn/figures/agent-skills/lesson-01-fig-2.webp
-alt: Five checks in order: read the SKILL.md, look for scripts, check the source, install per project, and keep approval on.
+alt: Before installing a skill, read the SKILL.md and skip it if you can't tell what it does. Look for a scripts folder or commands and ask your agent to list every command and file change. Prefer known sources such as claude-plugins-official. Install per project when you can. And keep approval on, since a skill doesn't change your permission mode.
+items:
+  - status: check
+    title: Read the SKILL.md
+    text: Can't tell what it does? Don't install.
+  - status: check
+    title: Look for scripts
+    text: '"List every command it would run"'
+  - status: check
+    title: Check the source
+    text: Official directory, known maintainers, recent updates
+  - status: pass
+    title: Install per project
+  - status: pass
+    title: Keep approval on
+    text: A skill doesn't change your permission mode
+source: Lesson 1, Trust before you install
 :::
 
 :::video

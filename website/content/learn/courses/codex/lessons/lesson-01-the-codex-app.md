@@ -11,6 +11,28 @@ template: v2
 Codex is OpenAI's agent for building software, and in 2026 it can also browse, make images and operate other apps on your computer. Since July 2026 it lives inside the ChatGPT desktop app, where you switch between ChatGPT Work for general business tasks and Codex for building things. You give it a project folder and a clear brief; it works, shows you the changes, and waits for your approval.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Codex · Lesson 1 of 4
+title: From small software jobs waiting on a developer to a builder on staff
+alt: If you pay for ChatGPT you already have a capable builder, but small software jobs still wait on a developer. The lesson finds Codex inside the ChatGPT desktop app, explains token-based billing, sets up a project folder with an AGENTS.md, runs a first quote-calculator brief, and shows how to review changes and pick local, worktree or cloud. You finish with jobs done and reviewed by you.
+start:
+  title: Jobs wait on a developer
+  text: A landing page, a calculator, a cleanup script.
+steps:
+  - title: Find Codex
+    text: In the ChatGPT desktop app
+  - title: A project and AGENTS.md
+    text: A folder, a standing brief
+  - title: Brief, review, commit
+    text: Summary, changes, your check
+end:
+  big: On staff
+  text: Small tools built from a brief, reviewed by you.
+source: Codex, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Install the ChatGPT desktop app and find Codex in it
@@ -32,9 +54,52 @@ Codex has moved fast this year. The facts that matter:
 
 You may still see the Codex name and icon, and OpenAI's docs still describe "the Codex app." It's the same thing: the Codex side of the ChatGPT desktop app. Codex is also available on the web, in the ChatGPT mobile app, in a terminal tool and in code editors.
 
+:::figure
+id: year
+kind: timeline
+eyebrow: Where Codex lives in 2026
+title: Three updates that changed Codex this year
+alt: On April 16, 2026 the Codex for almost everything update added computer use, an in-app browser, image generation, memory, 90-plus plugins and automations. On July 9 ChatGPT Work launched and the Codex app merged into a new ChatGPT desktop app for Mac and Windows. On August 11 a Linux preview followed, without native computer use. Codex is also on the web, mobile, terminal and editors.
+items:
+  - when: Apr 16
+    title: Codex for (almost) everything
+    text: Computer use, browser, images, memory, plugins, automations
+  - when: Jul 9
+    title: One ChatGPT desktop app
+    text: Switch between ChatGPT Work and Codex
+  - when: Aug 11
+    title: Linux preview
+    text: No native computer use at launch
+takeaway: The Codex name and icon remain. It's the Codex side of the ChatGPT app.
+source: Lesson 1, Where Codex lives in October 2026
+:::
+
 ## How Codex is billed
 
 Since April 2026, Codex usage on Plus, Pro, Business and Enterprise plans is priced by tokens: each task uses credits depending on the model and how much it reads and writes. OpenAI's help center says Codex, ChatGPT Work and some other agents share one usage and credit pool. Check the **Usage** panel in Codex settings to see what's left, and read OpenAI's Codex pricing article before turning on auto-reload. Models change often too; for example, an older model was retired from Codex on October 14, 2026. Use the default model unless you have a reason not to. If you also pay for Claude or Cursor, the T3 Code course shows how to watch Codex usage next to your other plans in one place.
+
+:::figure
+id: billing
+kind: flow
+eyebrow: How Codex is billed
+title: Where your credits go
+alt: Since April 2026 each Codex task uses credits priced by tokens, depending on the model and how much it reads and writes. Codex, ChatGPT Work and some other agents share one usage and credit pool. Check the Usage panel in Codex settings, read OpenAI's pricing article before turning on auto-reload, and use the default model unless you have a reason not to.
+steps:
+  - title: A task runs
+    text: Reads and writes tokens
+    icon: play
+  - title: Credits used
+    text: By model and size of the job
+    icon: coins
+  - title: One shared pool
+    text: Codex, ChatGPT Work, other agents
+    icon: layers
+  - title: Check Usage
+    text: Before auto-reload
+    icon: gauge
+    who: you
+source: Lesson 1, How Codex is billed. OpenAI help center
+:::
 
 ## Your first project
 
@@ -56,6 +121,33 @@ changes in plain English". Show me the file before saving it.
 
 Then a small real job:
 
+:::figure
+id: agentsmd
+kind: annotated
+eyebrow: Your first project
+title: The standing brief every Codex task reads
+alt: Rolling Ledger's first AGENTS.md has a two-line business summary, a rule to build simple tools a non-developer can run, never put passwords, keys or client data in files, ask before installing anything or using the internet, and explain changes in plain English. The same file works in Cursor and GitHub Copilot. A project is a folder Codex may work in and nothing else.
+lang: text
+code: |
+  Monthly bookkeeping for independent food truck owners. [1]
+  Build simple tools a non-developer can run. [2]
+  Never put passwords, API keys or client data in files. [3]
+  Ask before installing anything or using the internet. [4]
+  Explain changes in plain English. [5]
+notes:
+  - title: Who you are
+    text: Two lines is enough.
+  - title: How you build
+    text: Stops overbuilt tools.
+  - title: Off limits
+    text: Secrets stay out of every file.
+  - title: Ask first
+    text: Installs and the network need your yes.
+  - title: Plain English
+    text: So you can review what changed.
+source: Lesson 1, Your first project
+:::
+
 ```text
 Build a one-page price quote calculator as a single HTML file. Inputs:
 number of monthly transactions and number of bank accounts. Output: our
@@ -66,6 +158,28 @@ browser and test three examples. Show me the results and the changes.
 ## Reviewing what Codex did
 
 Every task ends with changes you can inspect. Get in the habit of:
+
+:::figure
+id: review
+kind: checklist
+eyebrow: Reviewing what Codex did
+title: Four checks before you keep a change
+alt: After every Codex task, read the summary first and check it matches the brief and only the brief. Open the changes panel, green added and red removed, and ask about anything unexpected. Check visual work yourself in the in-app browser and comment on parts of the page. Then commit good work with a clear message or open a pull request.
+items:
+  - status: check
+    title: Read the summary
+    text: The brief, and only the brief
+  - status: check
+    title: Open the changes panel
+    text: Ask about anything unexpected
+  - status: check
+    title: Check it yourself
+    text: In-app browser, comment on the page
+  - status: pass
+    title: Commit or open a PR
+    text: A clear message
+source: Lesson 1, Reviewing what Codex did
+:::
 
 - **Reading the summary first.** Does it match the brief, and only the brief?
 - **Opening the changes panel.** Added lines in green, removed in red. Ask about anything you didn't expect.
@@ -83,6 +197,29 @@ Codex can work in three places, and choosing well keeps your files safe:
 | Cloud | A workspace on OpenAI's servers, connected to a GitHub repo | Longer jobs that should keep going after you close the laptop (Lesson 2) |
 
 Local and worktree tasks run with the permissions you set in Codex's settings. Leave the defaults that ask before Codex runs commands outside its sandbox or uses the network, at least until you've seen how it works.
+
+:::figure
+id: where
+kind: picker
+eyebrow: Local, worktree or cloud
+title: Where should Codex do this job?
+alt: Local edits your project folder directly and suits small quick changes you are watching. Worktree uses a separate copy of a Git project so your main folder stays untouched, for risky tries or two tasks at once. Cloud is a workspace on OpenAI's servers connected to a GitHub repo, for longer jobs that keep going after you close the laptop. Keep the default approval prompts on.
+question: Are you watching, experimenting, or walking away?
+options:
+  - name: Local
+    tag: Watching
+    when: A small, quick change
+    text: Edits your folder directly
+  - name: Worktree
+    tag: Experimenting
+    when: Something risky, or two tasks at once
+    text: A separate copy. Main folder untouched.
+  - name: Cloud
+    tag: Walking away
+    when: A longer job, laptop closed
+    text: OpenAI's servers and a GitHub repo. Lesson 2.
+source: Lesson 1, Local, worktree or cloud
+:::
 
 :::warning
 Point Codex at a project folder that contains only what the job needs, not your whole Documents folder. Never paste passwords, API keys or client data into the chat or into `AGENTS.md`. Keep approval prompts on, and say no to anything you don't understand. Codex can be wrong with confidence; you are the reviewer.

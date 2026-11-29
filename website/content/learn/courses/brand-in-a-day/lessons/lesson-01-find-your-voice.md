@@ -11,6 +11,28 @@ template: v2
 Your brand voice is a short set of rules for how your business sounds: who you are, who you are not, the words you use and the words you never use. Claude can help you find it from your own writing and your customers' words, but you choose it. Once it's written down, every agent you hire can write like you.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Brand in a Day · Lesson 1 of 3
+title: From generic AI polish to a voice every agent can copy
+alt: Without a voice guide, every agent writing for you defaults to the same polished, generic AI tone, and your business sounds like everyone else's. The lesson gathers your own writing and your customers' words, has Claude find the pattern without inventing, writes a one-page voice guide with this-not-that traits and word lists, and tests it by rewriting real copy.
+start:
+  title: Generic polish
+  text: Every agent sounds the same.
+steps:
+  - title: Gather raw material
+    text: Your words, theirs, anti-examples
+  - title: Claude finds the pattern
+    text: Analyze, don't invent
+  - title: A one-page guide
+    text: Then test it on real copy
+end:
+  big: Your voice
+  text: One page every agent reads before it writes.
+source: Brand in a Day, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Collect the raw material that reveals your natural voice: your writing and your customers' words
@@ -33,6 +55,29 @@ If you don't have a business yet, use the sample from this program: Rolling Ledg
 | Example | Plain-spoken, warm, practical | Upbeat in a welcome email; calm and direct in a tax deadline reminder |
 | Where it lives | Top of your voice guide | A short "tone by situation" table |
 
+:::figure
+id: voicetone
+kind: compare
+eyebrow: Voice versus tone
+title: The personality stays, the moment changes
+alt: Voice is your personality and doesn't change, such as plain-spoken, warm and practical, and it sits at the top of your voice guide. Tone is how that personality adjusts to the moment, upbeat in a welcome email, calm and direct in a tax deadline reminder, lighter on Instagram. It lives in a short tone by situation table.
+before:
+  label: Tone, shifts
+  title: How it adjusts
+  items:
+    - Upbeat in a welcome email
+    - Calm and direct before a tax deadline
+    - Lighter on Instagram
+after:
+  label: Voice, constant
+  title: Who you are
+  items:
+    - Plain-spoken
+    - Warm
+    - Practical
+source: Lesson 1, Voice versus tone
+:::
+
 ## Step 1: Gather your raw material
 
 Your voice already exists. It's in how you talk about your business and how your customers talk about their problem. Collect, in one document:
@@ -42,6 +87,28 @@ Your voice already exists. It's in how you talk about your business and how your
 - **Anti-examples:** two or three pieces of writing in your market that make you cringe.
 
 Customer words are the most valuable part. "I do my books at 11pm after I hose down the truck" tells you more about how to sound than any adjective.
+
+:::figure
+id: raw
+kind: cards
+eyebrow: Step 1 · Gather your raw material
+title: Three piles that reveal your voice
+alt: Collect three piles in one document. Your own words, three to five emails you're proud of, a voice memo explaining your business, your LinkedIn about section. Your customers' words, interview quotes, competitor reviews and community posts, the most valuable pile. And two or three anti-examples from your market that make you cringe. Remove names and private details first.
+items:
+  - title: Your own words
+    text: Proud emails, a voice memo, your about section.
+    icon: pen-line
+  - title: Your customers' words
+    tag: Most valuable
+    text: '"I do my books at 11pm after I hose down the truck."'
+    icon: quote
+    key: true
+  - title: Anti-examples
+    text: Two or three that make you cringe.
+    icon: thumbs-down
+takeaway: Keep the quote, drop the identity.
+source: Lesson 1, Step 1
+:::
 
 :::warning
 Remove names, emails, phone numbers and anything private before pasting customer messages or call notes into any AI tool. Keep the quote, drop the identity. If a customer told you something in confidence, leave it out.
@@ -65,6 +132,30 @@ Base everything on the material. Quote it. Don't flatter me.
 ```
 
 You'll get a draft. Now do the founder's job: push back. Cut any trait that every business claims ("professional," "innovative"). Keep traits that would make a competitor's copywriter say "we couldn't say it that way."
+
+:::figure
+id: traits
+kind: compare
+eyebrow: Step 2 · Push back on the draft
+title: Traits every business claims, and traits that are yours
+alt: Cut traits every business claims, like professional, innovative and customer-focused, because they don't change what an agent writes. Keep this-not-that traits a competitor's copywriter couldn't use, like plain, not dumbed down, warm, not cute, practical, not preachy, and honest, not hyped. Each gives a rule an agent can follow and you can check.
+before:
+  label: Cut
+  title: What everyone says
+  items:
+    - Professional
+    - Innovative
+    - Customer-focused
+after:
+  label: Keep
+  title: This, not that
+  items:
+    - Plain, not dumbed down
+    - Warm, not cute
+    - Practical, not preachy
+    - Honest, not hyped
+source: Lesson 1, Step 2
+:::
 
 ## Step 3: Write the one-page voice guide
 
@@ -104,6 +195,33 @@ After: "Send us your receipts. We'll send you your numbers by the 5th."
 
 Keep it to one page. If it grows past that, agents (and you) stop reading it closely.
 
+:::figure
+id: guide
+kind: annotated
+eyebrow: Step 3 · The one-page voice guide
+title: Rolling Ledger's guide, the parts that do the work
+alt: Rolling Ledger's voice guide names who it sounds like, a sharp friend who's good with numbers. Its traits are this-not-that rules, such as plain, not dumbed down, explaining money terms in five words or fewer. It lists words to use, books and receipts, and words to avoid, leverage and seamless. A before and after shows the change. Rules for AI writers ban invented quotes and numbers.
+lang: text
+code: |
+  Who we sound like: a sharp friend who's good with numbers. [1]
+  Plain, not dumbed down. Money terms in five words or fewer. [2]
+  Use: books, receipts. Avoid: leverage, seamless, solutions. [3]
+  After: "Send us your receipts. We'll send your numbers by the 5th." [4]
+  Never invent customer quotes, numbers, prices or results. [5]
+notes:
+  - title: A person, not an adjective
+    text: Easier to imitate than a list.
+  - title: Trait plus a rule
+    text: Something an agent can check.
+  - title: Word lists
+    text: From customer calls, updated monthly.
+  - title: Before and after
+    text: The fastest way to show the voice.
+  - title: Rules for AI writers
+    text: Unknowns get a [CHECK].
+source: Lesson 1, Step 3
+:::
+
 ## Step 4: Test it on real copy
 
 A guide is only good if it changes the output. Run a quick test in a fresh chat:
@@ -117,6 +235,25 @@ After each, list which rules in the guide you applied and any you weren't sure h
 ```
 
 Read the results aloud. Do they sound like you on a good day? Where Claude was unsure, the guide is vague: tighten that line. Two rounds is usually enough.
+
+:::figure
+id: test
+kind: loop
+eyebrow: Step 4 · Test it on real copy
+title: Rewrite, read aloud, tighten
+alt: Test the guide in a fresh chat. Claude rewrites your landing page hero, an old cold email and a new caption in the voice, then lists which rules it applied and where it was unsure. Read the results aloud. Wherever Claude was unsure, the guide is vague, so tighten that line and run it again. Two rounds is usually enough.
+steps:
+  - title: Claude rewrites real copy
+    icon: pen-line
+  - title: It lists rules it was unsure of
+    icon: circle-question-mark
+  - title: You read it aloud
+    icon: volume-2
+  - title: Tighten the vague line
+    icon: wrench
+center: Two rounds
+source: Lesson 1, Step 4
+:::
 
 ## Make it a team habit
 

@@ -13,6 +13,29 @@ You'll set up the Gemini app with a business profile, connect only the apps you 
 
 **Time:** 25 minutes · **You'll need:** A Google account (Google AI Pro recommended, free works with limits), access to gemini.google.com · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 25 minutes
+title: Where you start, and what you'll have in 25 minutes
+alt: You start with a Google account and a Gemini that knows nothing about your business. You finish with a Business Profile Doc under 200 words, the profile in Customize so every chat starts with it, a written note of which apps you connected and why, and a default model picked from a side-by-side test.
+before:
+  label: Where you start
+  title: A Gemini that doesn't know you
+  items:
+    - A Google account
+    - Generic answers
+after:
+  label: What you'll have
+  title: Your first staff member
+  items:
+    - A Business Profile under 200 words
+    - The profile in Customize
+    - Apps connected on purpose
+    - A default model, tested
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -46,6 +69,32 @@ Using my business profile, write the three questions a skeptical first-time cust
 
 8. **Compare.** In your Doc, add a short table: model, what it did well, what it got wrong, which you'd use for this job.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 25 minutes, step by step
+alt: Check which models your plan shows. Let Gemini interview you with eight questions and write a profile under 200 words. Save it as a Business Profile Doc and add it to Customize. Connect only the apps you'll use and note why. Then run the same customer-questions prompt on Flash and Pro or Argon, and compare them in a small table.
+steps:
+  - title: Check your plan
+    time: 3 min
+    who: you
+  - title: Eight-question interview
+    text: A profile under 200 words
+    time: 8 min
+  - title: Save it, add to Customize
+    time: 4 min
+    who: you
+  - title: Connect apps on purpose
+    time: 3 min
+    who: you
+  - title: Flash vs Pro, same prompt
+    text: Compare in a table
+    time: 7 min
+source: Exercise 1, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] You have a "Business Profile" Google Doc under 200 words
@@ -67,3 +116,18 @@ Using my business profile, write the three questions a skeptical first-time cust
 - Review your AI use policy against your client contracts and data
 - Recommend the plan (personal vs. Workspace) that fits where your business is now
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 8 looks like
+title: A model comparison for Rolling Ledger
+alt: A sample comparison table for Rolling Ledger. Flash answered the three skeptical customer questions fast and plainly but gave a generic answer on pricing. Pro tied its answers to the profile, such as food truck receipts and seasonal cash flow, but ran longer. The pick for this job is Flash, with Pro for pricing or contract questions. Your own results will differ.
+columns: Model | Did well | Got wrong | Use for
+rows:
+  - Flash | Fast, plain answers | Generic on pricing | Default
+  - Pro | Tied to food truck receipts | Ran long | Pricing, contracts
+takeaway: Start on Flash. Step up when the answer is thin.
+source: Exercise 1, sample result
+:::
+

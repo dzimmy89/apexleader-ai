@@ -13,6 +13,29 @@ You'll turn one recurring chore into an always-on job spec with a trigger, actio
 
 **Time:** 25 minutes · **You'll need:** Any AI chat, your Delegation Map from The One-Person Company course if you have it · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 25 minutes
+title: Where you start, and what you'll have in 25 minutes
+alt: You start with moments last month when you wished someone had noticed something first. You finish with Always-On Job Spec 1, with all seven fields filled, a specific trigger, every app given a route and the lowest access level that works, a gate covering sends, posts, deletes and money, and a plan for urgent items that land between checks.
+before:
+  label: Where you start
+  title: Things nobody noticed
+  items:
+    - A late invoice, a missed email
+    - No written job for an agent
+after:
+  label: What you'll have
+  title: Always-On Job Spec 1
+  items:
+    - Seven fields, a specific trigger
+    - Lowest access per app
+    - A gate on sends, posts, deletes, money
+    - A plan for gaps between checks
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -57,6 +80,33 @@ between the agent's checks. Suggest fixes. Keep it under 200 words.
 
 7. **Save** as "Always-On Job Spec 1".
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 25 minutes, step by step
+alt: List five trigger moments from last month. Choose one that repeats weekly and touches no money. Write the seven-field spec, name, trigger, action, gate, report, apps and access level. Pressure-test it with an AI chat for unapproved sends, extra access, money and vague triggers. Apply the fixes and save it.
+steps:
+  - title: Five trigger moments
+    time: 5 min
+    who: you
+  - title: Choose one
+    text: Weekly, no money
+    time: 2 min
+    who: you
+  - title: Write the spec
+    text: Seven fields
+    time: 8 min
+    who: you
+  - title: Pressure-test it
+    time: 5 min
+  - title: Fix and save
+    time: 5 min
+    who: you
+source: Exercise 1, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] The spec has all seven fields filled in
@@ -79,3 +129,28 @@ between the agent's checks. Suggest fixes. Keep it under 200 words.
 - Match each spec to Duet, a dot or a Grok Bot
 - Pick which one goes live this week
 :::
+
+:::figure
+id: result
+kind: annotated
+eyebrow: What step 4 looks like
+title: Rolling Ledger's first job spec
+alt: A sample spec for Rolling Ledger. The trigger is every weekday at 7 a.m. The action finds invoices over 14 days late and drafts a reminder for each. Apps are Gmail by connector at draft level and the invoicing site by computer use at read level. The gate says never send, delete or touch payments, and drafts wait for approval.
+lang: text
+code: |
+  TRIGGER: Every weekday 7 a.m. [1]
+  ACTION: Find invoices 14+ days late. Draft a reminder for each. [2]
+  APPS: Gmail (connector, draft). Invoicing site (computer use, read). [3]
+  GATE: Never send, delete or touch payments. Drafts wait for me. [4]
+notes:
+  - title: A specific time
+    text: Not "regularly".
+  - title: Steps in plain words
+    text: One job, no extras.
+  - title: Route and access per app
+    text: The lowest level that works.
+  - title: The gate
+    text: Sends and money stay with you.
+source: Exercise 1, sample result
+:::
+

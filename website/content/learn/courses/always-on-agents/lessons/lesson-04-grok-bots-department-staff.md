@@ -11,6 +11,28 @@ template: v2
 Grok Bot from SpaceXAI gives you persistent agents, each with a name, a job and growing context, working on a cloud computer with a browser, files and a terminal. You can run several Bots in parallel, have them hand work to each other, and teach each one a routine that repeats on a schedule. Think of them as a small department, with one catch: all your Bots share one computer and its logins.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Always-On Agents · Lesson 4 of 5
+title: From weekly portal chores to a small department of Bots
+alt: Many small-business tools have no good connector, like a niche booking system or a supplier portal. Grok Bots work in them by logging in and clicking, then repeat the routine weekly. The lesson covers plans and beta status, creating a Bot with a job, teaching a routine, setting Ask first rules and handling logins, and organizing several Bots without over-sharing the one computer they share.
+start:
+  title: Portal chores
+  text: Sites with no connector, every week.
+steps:
+  - title: Create a Bot
+    text: A name, a job, a stop
+  - title: Teach a routine
+    text: Once, then on schedule
+  - title: Ask first rules
+    text: And logins handed to you
+end:
+  big: Department
+  text: Bots that share one computer, planned so that's safe.
+source: Always-On Agents, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Know which plans include Grok Bot and what is still beta
@@ -41,6 +63,30 @@ The flow is short: create a Bot, describe the job, and grant access when it asks
 
 A job message:
 
+:::figure
+id: create
+kind: flow
+eyebrow: Create a Bot and give it a job
+title: Four steps to a working Bot
+alt: Install the Grok Bot app and sign in, which uses Cursor authentication. Create a Bot named after its role, such as Ops-Billing. Describe its job in one message, explicit about where it must stop. When it needs an app it asks, using a connector where one exists or opening the site in its browser and handing you the login.
+steps:
+  - title: Install and sign in
+    icon: download
+    who: you
+  - title: Name it by role
+    text: Ops-Billing
+    icon: tag
+    who: you
+  - title: One job message
+    text: Including where it stops
+    icon: message-square
+    who: you
+  - title: It asks for access
+    text: Connector, or a login you complete
+    icon: key-round
+source: Lesson 4, Create a Bot
+:::
+
 ```text
 Your name is Ops-Billing. Your job: every Monday, log in to our invoicing
 site, export last week's paid and unpaid invoices to a spreadsheet in
@@ -55,6 +101,29 @@ email clients, change records or touch payment settings. If a login,
 Grok Bot's most useful feature for a founder is the routine: you walk a Bot through a multi-step workflow once, it saves the steps as a skill, and you rerun it on a schedule. Background work and routines continue when your app, laptop or phone is closed.
 
 How to teach well:
+
+:::figure
+id: routine
+kind: timeline
+eyebrow: Teach a routine
+title: From one walkthrough to a trusted schedule
+alt: Do the task once with the Bot, narrating each step and why. Ask it to write the steps back as a checklist and fix anything wrong. Save it as a skill and set the schedule. Watch the first two scheduled runs closely before trusting it. Pause the routine whenever the website or your process changes. Routines keep running when your devices are closed.
+items:
+  - when: Once
+    title: Do it together, narrating why
+  - when: Then
+    title: It writes the steps back
+    text: You fix anything wrong
+  - when: Save
+    title: Skill plus schedule
+  - when: Runs 1 and 2
+    title: Watch closely
+    tone: signal
+  - when: Site changes
+    title: Pause and re-teach
+    tone: muted
+source: Lesson 4, Teach a routine
+:::
 
 1. Do the task once together, narrating each step and the "why".
 2. Ask the Bot to write back the steps as a checklist and fix anything wrong.
@@ -72,6 +141,28 @@ How to teach well:
 
 When a Bot asks, you choose **Allow once**, **Always allow** (which can save a rule) or **Deny**. Prefer Allow once for anything sensitive. Approvals from work that started without you (a routine, a trigger, or another Bot) expire after about 10 minutes, and the action does not run. Ask the Bot to try again when you are back.
 
+:::figure
+id: review
+kind: compare
+eyebrow: Auto-review
+title: Ask first versus Allow automatically
+alt: Grok Bot's auto-review has two kinds of rule. Allow automatically lets matching actions proceed only if the review finds no other reason to stop. Ask first always stops matching actions for your approval, and wins if both match. When asked, choose Allow once for anything sensitive. Approvals from unattended work expire after about 10 minutes and the action doesn't run.
+before:
+  label: Allow automatically
+  title: Proceeds if review agrees
+  items:
+    - Narrow, low-risk actions only
+    - Review can still stop it
+after:
+  label: Ask first
+  title: Always stops for you
+  items:
+    - Wins when both rules match
+    - Choose Allow once for anything sensitive
+    - Unattended approvals expire in ~10 min
+source: Lesson 4, Approvals
+:::
+
 Starter Ask first rules:
 
 ```text
@@ -84,7 +175,53 @@ Ask first: accepting terms or anything that looks like a purchase.
 
 **Logins.** Bots hand passwords, passkeys, two-factor codes, CAPTCHAs and payment confirmations back to you. Select **Take over** in the conversation (or open the computer and **Take control**), complete the step, select **I'm done**, then tell the Bot to continue. Never send passwords or codes in chat.
 
+:::figure
+id: takeover
+kind: flow
+eyebrow: Logins
+title: How a login gets handed back to you
+alt: When a Bot hits a password, passkey, two-factor code, CAPTCHA or payment confirmation, it hands the step to you. Select Take over in the conversation or open the computer and Take control. Complete the step yourself, select I'm done, and tell the Bot to continue. Never send passwords or codes in chat.
+steps:
+  - title: Bot hits a login
+    text: Password, 2FA, CAPTCHA
+    icon: lock
+  - title: Take over
+    icon: hand
+    who: you
+  - title: You complete it
+    icon: key-round
+    who: you
+  - title: I'm done, continue
+    icon: play
+takeaway: Never send passwords or codes in chat.
+source: Lesson 4, Logins
+:::
+
 **The shared computer.** This is the most important thing to understand. All your Bots share one cloud computer: files, browser sessions and app logins. Each Bot gets its own screen and its own conversation, but a login one Bot uses is available to every Bot. SpaceXAI's docs say plainly: do not treat separate Bots as a security boundary.
+
+:::figure
+id: shared
+kind: org
+eyebrow: The shared computer
+title: Separate Bots, one computer and its logins
+alt: All your Bots share one cloud computer, with its files, browser sessions and app logins. Ops-Billing logs into the invoicing site, Ops-Leads uses the booking tool and draft-only email, and Ops-Research browses the public web. Each has its own screen and conversation, but any login one Bot uses is available to every Bot, so separate Bots are not a security boundary.
+top:
+  title: One shared cloud computer
+  text: Files, browser sessions, logins
+  icon: server
+nodes:
+  - name: Ops-Billing
+    role: Invoicing site
+    text: Read or export role
+  - name: Ops-Leads
+    role: Booking tool, email
+    text: Draft-only
+  - name: Ops-Research
+    role: Public web
+    text: Can still reach every login above
+takeaway: Separate Bots are not a security boundary.
+source: Lesson 4, SpaceXAI docs
+:::
 
 **Your laptop.** Running on your local computer is a separate setting, **Execution on Local Computer**, with Ask every time, Always allow or Never allow. Unless a job needs your machine, choose Never allow or Ask every time.
 

@@ -13,6 +13,29 @@ You'll run one real job three times from the same starting point: plain, with Gr
 
 **Time:** 60 minutes · **You'll need:** Claude Code, Python 3.10 or later, `uv`, your repo · **Builds on:** Lesson 5
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 5 · 60 minutes
+title: Where you start, and what you'll have in 60 minutes
+alt: You start with an often-repeated job and no measured baseline. You finish with one job run three ways from the same starting point, notes with usage for each run and a quality check, a dated keep or drop decision for Graphify and Headroom, and the test branches deleted.
+before:
+  label: Where you start
+  title: Vendor claims, no baseline
+  items:
+    - One job you do often
+    - Claude Code and Python
+after:
+  label: What you'll have
+  title: Your own numbers
+  items:
+    - Three runs, same start
+    - Usage and quality noted
+    - Keep or drop, dated
+    - Test branches deleted
+source: Exercise 5
+:::
+
 :::video
 id: bl-ex5-setup
 kind: exercise-setup
@@ -53,6 +76,35 @@ Why: Only the tool should change between runs. And a cheaper result that's worse
 
 9. **Clean up.** Delete the three test branches. If you're dropping Headroom, run `headroom unwrap claude`.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 5 · route map
+title: One job, three runs
+alt: Pick a job you do often. Run it plain on a token-plain branch, noting usage before and after. Install Graphify, build the graph and run the job again on token-graph. Install Headroom and run it a third time with both on token-both. Compare quality across all three, decide keep or drop for each tool, and delete the test branches.
+steps:
+  - title: Run 1, plain
+    text: token-plain
+    time: 12 min
+    who: agent
+  - title: Run 2, Graphify
+    text: token-graph
+    time: 18 min
+    who: agent
+  - title: Run 3, plus Headroom
+    text: token-both
+    time: 15 min
+    who: agent
+  - title: Compare quality
+    time: 8 min
+    who: you
+  - title: Decide, clean up
+    time: 7 min
+    who: you
+source: Exercise 5, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] One job ran three ways from the same starting point
@@ -73,6 +125,21 @@ src: /learn/video/agent-build-line/bl-ex5-reveal.mp4
 captions: /learn/video/agent-build-line/bl-ex5-reveal.vtt
 poster: /learn/video/agent-build-line/bl-ex5-reveal.jpg
 transcript: Here are the Rolling Ledger numbers. Graphify cut file reading from fifteen files to six and saved about a third. Headroom saved a bit more on test output. Same quality on all three. The founder kept both, with notes on when each helps, and a date to test again.
+:::
+
+:::figure
+id: result
+kind: table
+eyebrow: What the founder decided
+title: Rolling Ledger's token test, about 40 files
+alt: On the Rolling Ledger portal of about 40 files, the plain run used the most. With Graphify the agent opened six files instead of fifteen and used about a third less. Headroom added a smaller saving on top, mostly from test output. All three passed the tests. The founder kept Graphify with the commit hook and Headroom only for long test and build runs, and will retest in three months.
+columns: Run | Result | Kept?
+rows:
+  - Plain | Most usage, 15 files opened | Baseline
+  - Graphify | 6 files, about a third less | yes
+  - Plus Headroom | A bit less, mostly test output | maybe
+takeaway: All three passed the tests. Retest in three months as the project grows.
+source: Exercise 5, Rolling Ledger example
 :::
 :::
 

@@ -11,6 +11,28 @@ template: v2
 Gemini is Google's AI assistant, and the plan you pay for decides which models you can pick. Use the fast model for everyday work and the stronger model for hard thinking. Give it your business context once, and it becomes a useful junior teammate who already knows your Google account.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Google Gemini · Lesson 1 of 5
+title: From a generic chatbot to a junior teammate who knows your account
+alt: Google changed which models each plan gets in October 2026, so it's easy to judge Gemini on the wrong model or overpay. The lesson picks a plan, matches the model to the job from Flash-Lite to Gemini 4 Argon, teaches Gemini your business through Customize, connected apps and attached files, and writes prompts that get usable first drafts. You finish with a teammate that knows your work.
+start:
+  title: A generic chatbot
+  text: The wrong model, or the wrong plan.
+steps:
+  - title: Pick the plan
+    text: AI Pro for most founders
+  - title: Pick the model
+    text: Start on Flash, step up
+  - title: Teach it your business
+    text: Customize, apps, real files
+end:
+  big: Teammate
+  text: A junior who already knows your Google account.
+source: Google Gemini, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Choose the right Gemini plan for a one-person business without overpaying
@@ -36,6 +58,23 @@ Google sells Gemini on two tracks: personal plans tied to a regular Google accou
 
 Prices change often, so check the current [Google AI plans page](https://gemini.google/subscriptions/) before you buy. A good default for a founder: Google AI Pro on your personal account while you're exploring, then a Workspace business plan once you have a business domain and customer data. Lesson 5 covers the business plans and Gemini Enterprise in more detail.
 
+:::figure
+id: plans
+kind: table
+eyebrow: The plans in plain terms
+title: Which Gemini plan gets which models, October 2026
+alt: Free gets Flash-Lite only, since Flash and Pro were removed for free users from October 9, 2026. Google AI Plus adds Flash. Google AI Pro, right for most solo founders, adds Pro and Gemini 4 Argon. Ultra has everything with the highest limits. Workspace business plans build Gemini into Gmail, Docs and Sheets with business data protections. Start on AI Pro, then move to Workspace with customer data.
+columns: Plan | Models in the app | Good for
+rows:
+  - Free | Flash-Lite only | Trying it out
+  - Google AI Plus | Flash-Lite, Flash | Light daily use
+  - Google AI Pro | Adds Pro and Gemini 4 Argon | Most solo founders
+  - Google AI Ultra | Everything, highest limits | Heavy agent and video use
+  - Workspace business | Built into Gmail, Docs, Sheets | Customer data, your domain
+takeaway: AI Pro while you explore, a Workspace plan once you hold customer data.
+source: Lesson 1, Google AI plans page, October 2026
+:::
+
 Usage is compute-based. Heavier models and longer tasks use more of your allowance, and higher plans have higher limits.
 
 ## Pick the right model for the job
@@ -51,9 +90,56 @@ Google has also said it is adding low, medium and high effort settings for each 
 
 A simple rule: start on Flash. If the answer is shallow or wrong, rerun the same prompt on Pro or Argon and compare. You'll quickly learn which jobs need the bigger model.
 
+:::figure
+id: models
+kind: bars
+eyebrow: Pick the right model
+title: Start on Flash, step up when it's thin
+alt: Four Gemini models from lightest to strongest. Flash-Lite handles quick answers and rewording cheaply. Flash, currently 3.6, is the everyday workhorse for summaries and drafts. Pro handles harder reasoning like pricing and contracts. Gemini 4 Argon is for long multi-step work where a wrong answer is expensive, and uses the most allowance. Start on Flash and rerun on Pro or Argon if shallow.
+unit: relative depth
+items:
+  - label: Flash-Lite, quick rewording
+    value: 1
+    display: Light
+  - label: Flash, everyday drafts
+    value: 2
+    display: Start here
+    tone: ok
+  - label: Pro, pricing and contracts
+    value: 3
+    display: Harder
+  - label: Gemini 4 Argon, multi-step work
+    value: 4
+    display: Most careful
+note: Heavier models use more of your allowance
+source: Lesson 1, Pick the right model
+:::
+
 ## Teach Gemini your business
 
 A generic assistant gives generic answers. Fix that in three places.
+
+:::figure
+id: teach
+kind: cards
+eyebrow: Teach Gemini your business
+title: Three places to fix generic answers
+alt: Fix generic answers in three places. Customize, in the left menu since October 2026, holds a short business profile every chat starts with. Connected apps such as Gmail, Drive, Calendar and 40-plus others let it read your work, so connect only what you'll use. Attaching the real file, like the proposal, beats asking from memory.
+items:
+  - title: Customize
+    tag: Every chat
+    text: A five-line business profile. Who you serve, what you sell, your voice.
+    icon: user-cog
+  - title: Connect apps
+    tag: Only what you'll use
+    text: Gmail, Drive, Calendar, and 40-plus others.
+    icon: plug
+  - title: Attach the real thing
+    tag: Plus button
+    text: The proposal itself beats Gemini's memory.
+    icon: paperclip
+source: Lesson 1, Teach Gemini your business
+:::
 
 **1. Customize.** In October 2026 Google added a Customize option in the left menu of the Gemini app. This is where you set how Gemini responds, add skills (reusable instructions, covered in Lesson 5), and connect apps. Write a short business profile there so every chat starts with it:
 
@@ -90,6 +176,31 @@ Give me two versions: one warm, one more direct.
 ```
 
 Then refine in the same chat: "Shorter." "Less formal." "Add a line offering a 10-minute call." Gemini keeps the context, so you don't start over.
+
+:::figure
+id: prompt
+kind: annotated
+eyebrow: Prompts that produce usable work
+title: Role, goal, context, output
+alt: A strong prompt names the role, client-success assistant, the goal, getting a food truck owner who missed two months of receipts to send them this week without sounding annoyed, the context, a good busy client who pays on time, and the output, a subject and email under 120 words with one ask and a Friday deadline, in two versions. Then refine in the same chat.
+lang: text
+code: |
+  You're my client-success assistant. [1]
+  Goal: get her missed receipts this week, without sounding annoyed. [2]
+  Context: a good client, busy season, pays on time. [3]
+  Output: under 120 words, one ask, Friday deadline. Two versions. [4]
+notes:
+  - title: Role
+    text: Who Gemini is for this job.
+  - title: Goal
+    text: The result, and the tone to avoid.
+  - title: Context
+    text: What it can't know on its own.
+  - title: Output
+    text: Length, the ask, a deadline, and options to choose from.
+takeaway: Then refine in the same chat, "Shorter." "Less formal."
+source: Lesson 1, Prompts that produce usable work
+:::
 
 Two other habits help:
 

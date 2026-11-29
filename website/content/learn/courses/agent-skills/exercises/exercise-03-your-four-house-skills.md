@@ -13,6 +13,30 @@ You'll write the four house skills for your business, voice, design system, spec
 
 **Time:** 60 minutes · **You'll need:** Claude Code with `skill-creator` installed (Exercise 2), a GitHub account, your Brand in a Day kit, five pieces of your own writing, your SPEC.md from Build the Product and Site · **Builds on:** Lesson 3
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 60 minutes
+title: Where you start, and what you'll have in 60 minutes
+alt: You start with your Brand in a Day kit, five pieces of your writing and your SPEC.md, scattered across files. You finish with a private house-skills repo holding voice, design system, specs and mistakes skills, a voice before-and-after test, at least one dated rule, no secrets in any skill, and the skills installed in two agents.
+before:
+  label: Where you start
+  title: Your brand, scattered
+  items:
+    - Brand in a Day kit
+    - Five pieces you wrote
+    - SPEC.md
+after:
+  label: What you'll have
+  title: Four house skills, everywhere
+  items:
+    - A private house-skills repo
+    - Voice tested before and after
+    - A first dated mistakes rule
+    - Installed in two agents
+source: Exercise 3
+:::
+
 :::video
 id: sk-ex3-setup
 kind: exercise-setup
@@ -55,6 +79,32 @@ Why: Every mistake that could happen again becomes one dated rule, in the skill 
 
 10. **Test triggering.** In a fresh session in each agent, ask for a short customer email. Check that the voice skill loads.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 3 · route map
+title: Your 60 minutes, step by step
+alt: Create a private house-skills repo. Write the voice skill with skill-creator from your guide and writing, and test it on a dull paragraph. Write the design system and specs skills. Start the mistakes skill with one dated rule. Check every name, description and that no secrets appear, then commit, push and install in two agents, and test that the voice skill loads for an email.
+steps:
+  - title: Private repo
+    time: 4 min
+    who: you
+  - title: Voice, then test it
+    time: 15 min
+  - title: Design system and specs
+    time: 14 min
+  - title: Mistakes, one dated rule
+    time: 6 min
+  - title: Check, commit, push
+    text: No secrets anywhere
+    time: 8 min
+    who: you
+  - title: Install in two, test
+    time: 13 min
+source: Exercise 3, steps 1 to 10
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A private `house-skills` repo holds four skills in `skills/`
@@ -76,6 +126,21 @@ src: /learn/video/agent-skills/sk-ex3-reveal.mp4
 captions: /learn/video/agent-skills/sk-ex3-reveal.vtt
 poster: /learn/video/agent-skills/sk-ex3-reveal.jpg
 transcript: Here's a finished house skills repo for Rolling Ledger. Four folders: voice, design system, specs and mistakes. The voice test turned a hype line into a plain one a truck owner would trust. The design skill keeps the brand's cream and coral on purpose. The mistakes skill has its first rule: never change prices without asking. And when the founder asked two different agents for a reminder email, both used the same voice.
+:::
+
+:::figure
+id: result
+kind: table
+eyebrow: Finished example
+title: Rolling Ledger's four house skills
+alt: Rolling Ledger's voice skill is 18 lines with two before-and-after examples. Its design system skill lists Ink 1F2A37, Coral E8664A and Cream FFF8F0 and notes cream and coral are deliberate. Its specs skill starts with /grill-me. Its mistakes skill begins with 2026-11-02, never change prices without asking. Claude Code and Codex both loaded the voice skill for a reminder email.
+columns: Skill | What it holds
+rows:
+  - rolling-ledger-voice | 18 lines, two before-and-afters
+  - rolling-ledger-design-system | Ink, Coral, Cream, kept on purpose
+  - rolling-ledger-specs | Starts with /grill-me
+  - 'rolling-ledger-mistakes | "2026-11-02: Never change prices without asking."'
+source: Exercise 3, Rolling Ledger example
 :::
 :::
 

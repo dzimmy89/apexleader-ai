@@ -13,6 +13,29 @@ You'll write an `AGENTS.md` for your project, add two Cursor project rules with 
 
 **Time:** 30 minutes · **You'll need:** Cursor, your site project from Exercise 2 · **Builds on:** Lesson 3
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a working site and three corrections you keep making to agents. You finish with an AGENTS.md under 60 lines with About, How we build, Never and Reference sections, one always-apply and one file-scoped project rule, a docs-reference folder, and a fresh-chat test that shows agents follow the rules without being told.
+before:
+  label: Where you start
+  title: The same three corrections
+  items:
+    - A site from Exercise 2
+    - Rules only in your head
+after:
+  label: What you'll have
+  title: A handbook every agent reads
+  items:
+    - AGENTS.md under 60 lines
+    - An always rule and a content rule
+    - A docs-reference folder
+    - A test that proves it works
+source: Exercise 3
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -75,6 +98,37 @@ Check: Did it explain first? Did it avoid putting prices outside `content/pricin
 
 7. **Commit the handbook** on a branch with the message "Add agent handbook and rules".
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 3 · route map
+title: Your 30 minutes, step by step
+alt: Write down three things you had to correct. Draft AGENTS.md with an agent and cut vague lines. Add an always-apply rule with /create-rule, then a rule scoped to content/**/*.md. Set up docs-reference with one document. Test everything in a fresh chat with a vague Pricing teaser task, tighten any rule that failed, and commit on a branch.
+steps:
+  - title: List three corrections
+    time: 3 min
+    who: you
+  - title: Draft AGENTS.md
+    text: Then cut what's vague
+    time: 7 min
+  - title: Always-apply rule
+    text: Explain first, list files after
+    time: 4 min
+  - title: Content rule
+    text: globs content/**/*.md
+    time: 4 min
+  - title: docs-reference
+    text: One real document
+    time: 4 min
+    who: you
+  - title: Fresh-chat test, commit
+    text: Tighten what failed
+    time: 8 min
+    who: you
+source: Exercise 3, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] `AGENTS.md` exists, under 60 lines, with About, How we build, Never and Reference sections
@@ -97,3 +151,28 @@ Check: Did it explain first? Did it avoid putting prices outside `content/pricin
 - Check for sensitive details that shouldn't live in a repository
 - Diagnose the ignored rule and show how to scope it better
 :::
+
+:::figure
+id: result
+kind: checklist
+eyebrow: What step 6 checks
+title: Did the rules hold on a vague task?
+alt: The step 6 test asks a fresh chat for a Pricing teaser with a sentence on plans and one on tax deductions. A passing result explains the change first, puts no prices outside content/pricing.md, ends the tax sentence with General information, not tax advice, and lists the files changed. If any check fails, tighten that rule and run the test again.
+items:
+  - status: pass
+    title: Explained the change first
+    text: The always-apply rule
+  - status: pass
+    title: No prices outside content/pricing.md
+    text: AGENTS.md and the content rule
+  - status: pass
+    title: Tax sentence has the disclaimer
+    text: '"General information, not tax advice."'
+  - status: pass
+    title: Listed files changed
+  - status: ask
+    title: Any check failed?
+    text: Tighten that rule, run it again
+source: Exercise 3, step 6
+:::
+

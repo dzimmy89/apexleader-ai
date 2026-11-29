@@ -21,6 +21,28 @@ transcript: A design problem caught on the canvas costs one sentence to fix. The
 A **design review** is a check of a screen against a short list of rules, done before it's built. Run it on the canvas, where every fix is cheap. Use **two reviewers**: a checklist you run yourself (phone width, contrast, one clear action, brand values) and a **fresh agent** with your design skills that hasn't seen the design being made, so it has no reason to defend it. Then write a **handoff note**: the frame, the decisions, and how you'll know the build matches.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Build the Product and the Site · Lesson 8 of 8
+title: From "I like it" to "build it", through one gate
+alt: A design problem caught on the canvas costs one sentence, after it's built a pull request, and after it's live it costs customers. The lesson runs a ten-point check at desktop and phone width, gets a critique from a fresh agent with your design skills, acts only on what serves the goal, and writes a handoff note that becomes the build spec.
+start:
+  title: '"I like it"'
+  text: Agents build the broken parts too.
+steps:
+  - title: Ten-point check
+    text: Desktop and 390 wide
+  - title: A fresh reviewer
+    text: Five biggest problems
+  - title: The handoff note
+    text: Becomes the build spec
+end:
+  big: Build it
+  text: Every fix made while it cost one sentence.
+source: Build the Product and the Site, Lesson 8
+:::
+
 ## What you'll be able to do
 
 - Run a ten-point design check on a screen before it's built
@@ -52,14 +74,50 @@ Run these on the Paper frame, at desktop width and at 390 wide. Ask the agent to
 
 You don't need to measure contrast by eye. Ask the agent: "Check every text and background pair in frame E against a 4.5 to 1 contrast ratio and list any that fail." Rolling Ledger's coral on cream, for example, is fine for a big button but too light for small body text, so small text stays ink.
 
-:::infographic
-id: fig-1
-type: diagram
-title: The ten-point check
-shows: A phone-sized frame card on the left showing a simple pricing page, with small numbered coral markers on the button, the price and the body text. On the right, a list of the ten checks in two columns with checkmarks, and two marked with a red cross: tap size and contrast. The list is on the paper card.
-data: none
-image: /learn/figures/build-product-and-site/lesson-08-fig-1.webp
-alt: A phone-width pricing page checked against ten points: one clear action, phone first, tap size, contrast, brand values, voice, line length, real content, states and nothing extra. Two checks fail and get fixed before code.
+:::figure
+id: contrast
+kind: compare
+eyebrow: Contrast
+title: Coral on cream, where it works and where it doesn't
+alt: Contrast rules are stricter for small text. Rolling Ledger's coral on cream passes for a big button, where large text needs 3 to 1. It fails for small body text, which needs 4.5 to 1, so small text stays in ink. Ask the agent to check every text and background pair rather than judging by eye.
+before:
+  label: Small body text
+  title: Coral on cream fails
+  items:
+    - Needs 4.5 to 1
+    - Set it in ink instead
+after:
+  label: A big button
+  title: Coral on cream passes
+  items:
+    - Large text needs 3 to 1
+    - Keeps the brand accent
+source: Lesson 8, WCAG contrast
+:::
+
+:::figure
+id: ten
+kind: checklist
+eyebrow: The ten-point check
+title: Frame E at 390 wide, before code
+alt: Rolling Ledger's frame E at phone width checked against ten points. One clear action passes. Phone first fails, the comparison table pushes Start below the fold. Tap size passes at 44 pixels. Contrast fails, coral body text is too light. Brand values, voice, line length, real content and states pass, and nothing extra is checked by removing one thing. The two failures are fixed on the canvas.
+items:
+  - status: pass
+    title: 1. One clear action
+  - status: fail
+    title: 2. Phone first
+    text: Table pushes Start below the fold
+  - status: pass
+    title: 3. Tap size, 44 px
+  - status: fail
+    title: 4. Contrast
+    text: Coral body text too light, set it in ink
+  - status: pass
+    title: 5 to 9. Brand, voice, line length, content, states
+  - status: check
+    title: 10. Nothing extra
+    text: Remove one thing. Missed?
+source: Lesson 8, The ten-point check
 :::
 
 ## A second reviewer that wasn't in the room
@@ -75,6 +133,28 @@ important first, each with one concrete fix. Don't redesign it.
 ```
 
 "Don't redesign it" matters: you want a list of problems, not version F. Then decide. Take the points that serve the goal, skip the ones that are just taste, and write down why you skipped any.
+
+:::figure
+id: fresh
+kind: compare
+eyebrow: A second reviewer
+title: Why the critique comes from a new session
+alt: The agent that drew the design has spent an hour agreeing with you and has reasons to defend it. A fresh session with your frontend-design and design system skills sees only the screenshots and the goal, so it spots problems the first agent talked itself past. Ask for the five biggest problems with one fix each, and tell it not to redesign.
+before:
+  label: The agent that drew it
+  title: An hour agreeing with you
+  items:
+    - Defends its choices
+    - Talks itself past problems
+after:
+  label: A fresh session
+  title: Screenshots and the goal only
+  items:
+    - Five biggest problems, one fix each
+    - '"Don''t redesign it"'
+    - You keep what serves the goal
+source: Lesson 8, A second reviewer
+:::
 
 :::video
 id: bp-l8-fresh-review
@@ -103,14 +183,31 @@ Done when:
 
 The agent builds from the frame and the note, opens a pull request, and you run the same ten checks on the preview. If the build and the frame disagree, the frame wins unless the note says otherwise.
 
-:::infographic
-id: fig-2
-type: flow
-title: The design gate
-shows: A left-to-right flow. Merged frame, your ten-point check, fresh agent critique, fix on the canvas, handoff note, build and pull request. A gate icon sits between "handoff note" and "build". The handoff note card is the paper card.
-data: none
-image: /learn/figures/build-product-and-site/lesson-08-fig-2.webp
-alt: The merged frame passes your ten-point check and a fresh agent's critique, gets fixed on the canvas, and is written up as a handoff note before the agent builds it and opens a pull request.
+:::figure
+id: gate
+kind: flow
+eyebrow: The design gate
+title: From merged frame to pull request
+alt: The merged frame passes your ten-point check and a fresh agent's critique. Fixes are made on the canvas where they cost a sentence. You write a handoff note under a page, the frame, decisions, out of scope and done when, which becomes the build spec. The agent builds and opens a pull request, and you run the same ten checks on the preview.
+steps:
+  - title: Ten-point check
+    icon: list-checks
+    who: you
+  - title: Fresh critique
+    icon: eye
+    who: agent
+  - title: Fix on the canvas
+    icon: pen-tool
+    who: agent
+  - title: Handoff note
+    text: The build spec
+    icon: file-text
+    who: you
+  - title: Build, PR, same ten checks
+    icon: git-pull-request
+    who: agent
+takeaway: If the build and the frame disagree, the frame wins.
+source: Lesson 8, The handoff note
 :::
 
 :::warning

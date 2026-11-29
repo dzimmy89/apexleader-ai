@@ -13,6 +13,28 @@ You'll set up T3 Code, connect two agents you already pay for, and ask both the 
 
 **Time:** 40 minutes · **You'll need:** A Mac, Windows or Linux computer, at least two of Claude Code, Codex or Cursor installed and signed in, your site's folder (or the Rolling Ledger site from Build the Product and Site) · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with two or more coding agents installed and signed in, each in its own app. You finish with T3 Code connected to at least two of them in Supervised mode, both agents' answers to the same read-only question in notes/t3-first-run.md with token totals, three lines comparing them, and no other files changed.
+before:
+  label: Where you start
+  title: Two agents, two apps
+  items:
+    - Claude Code, Codex or Cursor, signed in
+    - Your site's folder
+after:
+  label: What you'll have
+  title: One desk and a first comparison
+  items:
+    - Two providers ready, Supervised mode
+    - Both answers with token totals
+    - Three lines comparing them
+source: Exercise 1
+:::
+
 :::video
 id: t3-ex1-setup
 kind: exercise-setup
@@ -61,6 +83,35 @@ Plain English, one line each. Don't change any files.
 
 10. **Compare.** Add three lines at the bottom: which answer was more useful, which caught something the other missed, and which used fewer tokens.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 40 minutes, step by step
+alt: Check each agent is signed in, install T3 Code and note its version. Connect at least two providers and switch to Supervised mode, with a screenshot of each. Add the project. Ask Claude Code and Codex the same read-only question in two threads. Save both answers in notes/t3-first-run.md with token totals, then write three lines comparing them.
+steps:
+  - title: Check sign-ins, install
+    text: Note the version
+    time: 8 min
+    who: you
+  - title: Providers and Supervised
+    text: Two screenshots
+    time: 6 min
+    who: you
+  - title: Add the project
+    time: 2 min
+  - title: Same question, two threads
+    text: Claude Code, then Codex
+    time: 12 min
+  - title: Save answers and tokens
+    time: 6 min
+  - title: Compare in three lines
+    time: 6 min
+    who: you
+source: Exercise 1, steps 1 to 10
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A screenshot shows at least two providers ready
@@ -82,6 +133,28 @@ src: /learn/video/t3-code/t3-ex1-reveal.mp4
 captions: /learn/video/t3-code/t3-ex1-reveal.vtt
 poster: /learn/video/t3-code/t3-ex1-reveal.jpg
 transcript: Here's a finished result for Rolling Ledger. Both agents listed the same five pages. Claude Code spotted the unexplained word reconciliation on the pricing page. Codex spotted the confusing business entity question on the booking form. In this example Codex used fewer tokens, so the founder made it the default for quick checks and kept Claude Code for wording. Your numbers will be different, and that's the point. You now have your own.
+:::
+
+:::figure
+id: result
+kind: compare
+eyebrow: Finished example
+title: Same question, two agents, two different catches
+alt: For Rolling Ledger, both agents found the same five pages. Claude Code flagged that the pricing page says reconciliation with no explanation. Codex flagged that the booking form asks for a business entity type most food truck owners won't know, and used fewer tokens. The founder made Codex the default for quick site checks and Claude Code the choice for wording.
+before:
+  label: Claude Code
+  title: Caught the jargon
+  items:
+    - '"Reconciliation" on pricing, unexplained'
+    - Default for anything about wording
+after:
+  label: Codex
+  title: Caught the form field
+  items:
+    - '"Business entity type" on booking'
+    - Fewer tokens in this run
+    - Default for quick site checks
+source: Exercise 1, Rolling Ledger example
 :::
 :::
 

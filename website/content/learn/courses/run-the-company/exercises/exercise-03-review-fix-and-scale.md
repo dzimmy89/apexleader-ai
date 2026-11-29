@@ -13,6 +13,29 @@ You'll turn your week of logs into a one-page company review, a report card for 
 
 **Time:** 45 minutes · **You'll need:** your Scorecard, Decision Log, Triage Log and Corrections doc from Exercises 1 and 2, access to each agent's settings and activity history · **Builds on:** Lesson 3
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 45 minutes
+title: Where you start, and what you'll have in 45 minutes
+alt: You start with the week's Scorecard, Decision Log, Triage Log and Corrections doc. You finish with a report card row and verdict for every agent, every correction labeled with a fix applied and tested, a current access table with unused access removed, and next Monday's starting point written where the session will see it.
+before:
+  label: Where you start
+  title: A week of logs
+  items:
+    - Scorecard, Decision Log
+    - Triage Log, Corrections
+after:
+  label: What you'll have
+  title: A better company next week
+  items:
+    - A verdict per agent
+    - Every correction fixed and tested
+    - Unused access removed
+    - Next Monday's starting point
+source: Exercise 3
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -46,6 +69,34 @@ Why: An agent that costs more of your time than it saves for three weeks is a ne
 
 8. **Set next Monday.** At the top of your reports place, write: what changed in each agent, what you're testing, any scorecard target changes, and next week's draft priorities.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 3 · route map
+title: Your 45 minutes, step by step
+alt: Have Duet draft the review and check every number. Score each agent on the report card. Label each correction as instruction, access or process. Have agents propose instruction fixes, edit and approve them, then test each on a safe input. Audit access and remove anything unused. Make the scale calls by your written rules and write next Monday's starting point.
+steps:
+  - title: Draft the review
+    time: 6 min
+  - title: Report cards
+    time: 8 min
+    who: you
+  - title: Label corrections
+    time: 4 min
+    who: you
+  - title: Fix and test
+    text: Safe input first
+    time: 12 min
+  - title: Access audit
+    time: 7 min
+    who: you
+  - title: Scale calls, next Monday
+    time: 8 min
+    who: you
+source: Exercise 3, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Every agent has a report card row with a verdict
@@ -67,3 +118,19 @@ Why: An agent that costs more of your time than it saves for three weeks is a ne
 - Check your access table and approval rules one last time for gaps
 - Pressure-test the 90-day plan against your scorecard and cash
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 2 looks like
+title: Report cards with verdicts
+alt: Sample report cards for Rolling Ledger. The Expense Bot had clean output and boundaries with corrections falling, so it scales by one step. The Marketing Bot had strong output but posted one comment reply without approval, a boundary problem, so it gets an instruction and Ask first fix and no new scope this week. The Sales Bot needed a process fix to report before the brief.
+columns: Agent | Boundaries | Verdict
+rows:
+  - Expense Bot | pass | Scale one step
+  - Marketing Bot | fail | Fix, no new scope
+  - Sales Bot | pass | Process fix, keep
+takeaway: A boundary problem means no new scope this week, however good the results.
+source: Exercise 3, sample report cards
+:::
+

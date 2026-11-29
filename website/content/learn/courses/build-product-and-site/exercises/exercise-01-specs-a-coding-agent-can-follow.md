@@ -13,6 +13,29 @@ You'll set up your site's project folder and write a one-page SPEC.md, with your
 
 **Time:** 30 minutes · **You'll need:** a Claude account (any plan), a text editor, your Validated Offer Doc from Find and Validate the Idea if you have it · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a business in one sentence and no written brief. You finish with a project folder holding a one-page SPEC.md with all six headings, a content folder with hero, problem, how-it-works, price and FAQ copy in your words, rules that forbid invented testimonials, numbers and tracking, done-when checks that return pass or fail, and no more than two minor ambiguities.
+before:
+  label: Where you start
+  title: An idea and a sentence
+  items:
+    - Your offer, or Rolling Ledger
+    - Nothing written for an agent
+after:
+  label: What you'll have
+  title: A spec an agent can follow
+  items:
+    - SPEC.md, six headings, one page
+    - Your real copy in content/
+    - Guardrails against invented proof
+    - Pass or fail done checks
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -71,6 +94,31 @@ Why: "Done when" items must be checks an agent can run and report pass or fail o
 
     Fix SPEC.md for every item that matters. Repeat once.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 30 minutes, step by step
+alt: Pick your business and write one sentence on who it's for and what they should do. Make a project folder with a content subfolder. Run the Claude interview to write SPEC.md. Draft each copy file with Claude, then rewrite it in your own words. Add the guardrail lines to the rules. Then stress-test the spec in a fresh chat for ambiguities.
+steps:
+  - title: One sentence
+    time: 3 min
+    who: you
+  - title: Folder and content/
+    time: 2 min
+    who: you
+  - title: The interview
+    text: SPEC.md written
+    time: 12 min
+  - title: Copy in your words
+    time: 7 min
+    who: you
+  - title: Guardrails, stress test
+    time: 6 min
+source: Exercise 1, steps 1 to 6
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A project folder exists with SPEC.md and a content/ folder holding at least hero, problem, how-it-works, price and faq files
@@ -94,3 +142,28 @@ Why: "Done when" items must be checks an agent can run and report pass or fail o
 - Pick the strongest hero option with you and test it out loud against your customer
 - Check that every claim on the page is one you can back up
 :::
+
+:::figure
+id: result
+kind: org
+eyebrow: What you'll have
+title: The rolling-ledger-site folder after Exercise 1
+alt: After Exercise 1, the rolling-ledger-site folder holds SPEC.md, one page with goal, audience, sections, rules, out of scope and done when, and a content folder with five copy files in your words, hero, problem, how it works, price at 149 dollars a month, and FAQ. The images folder stays empty until Exercise 3.
+top:
+  title: rolling-ledger-site/
+  text: Out of any folder with personal or financial files
+  icon: folder
+nodes:
+  - name: SPEC.md
+    role: Six headings, one page
+  - name: content/hero.md
+    role: Headline, button
+  - name: content/problem.md
+    role: Three pains
+  - name: content/price.md
+    role: $149 a month
+  - name: content/faq.md
+    role: Five questions
+source: Exercise 1, Rolling Ledger example
+:::
+

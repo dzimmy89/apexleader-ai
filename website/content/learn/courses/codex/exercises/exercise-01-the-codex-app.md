@@ -13,6 +13,29 @@ You'll set up a Codex project with an `AGENTS.md` brief, then have Codex build a
 
 **Time:** 25 minutes · **You'll need:** The ChatGPT desktop app with Codex, a ChatGPT plan that includes Codex, your pricing (or the sample below) · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 25 minutes
+title: Where you start, and what you'll have in 25 minutes
+alt: You start with the ChatGPT desktop app, a plan that includes Codex and your pricing, quoted by hand on sales calls. You finish with a tools project folder holding AGENTS.md, pricing-rules.md and a single-file quote calculator that gets three test cases right, one checked by you, plus one change made by commenting in the browser and a first Git commit.
+before:
+  label: Where you start
+  title: Quotes worked out by hand
+  items:
+    - The ChatGPT desktop app with Codex
+    - Your pricing, or the sample
+after:
+  label: What you'll have
+  title: A quote calculator for sales calls
+  items:
+    - AGENTS.md and pricing-rules.md
+    - quote-calculator.html, three cases right
+    - One browser-comment change
+    - A first commit
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -70,6 +93,35 @@ Show me the results next to what pricing-rules.md says they should be.
 
 8. **Save a version.** Ask: "Make this folder a git repository and commit everything with a clear message. Don't push anywhere yet."
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 25 minutes, step by step
+alt: Install the app, switch to Codex and find the Usage panel. Create an empty tools folder and add pricing-rules.md. Write AGENTS.md with Codex and edit it to sound like you. Build the calculator and test three cases in the in-app browser. Work out one case by hand. Comment on one visual detail in the browser, then make the folder a Git repository and commit.
+steps:
+  - title: Install, find Usage
+    time: 3 min
+    who: you
+  - title: Folder and pricing rules
+    time: 3 min
+    who: you
+  - title: AGENTS.md with Codex
+    text: Edit it to sound like you
+    time: 5 min
+  - title: Build and test three cases
+    text: In the in-app browser
+    time: 7 min
+  - title: One case by hand
+    time: 3 min
+    who: you
+  - title: Comment, then commit
+    time: 4 min
+    who: you
+source: Exercise 1, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your tools project folder has `AGENTS.md`, `pricing-rules.md` and `quote-calculator.html`
@@ -92,3 +144,19 @@ Show me the results next to what pricing-rules.md says they should be.
 - Check the calculator against tricky cases
 - Help you decide where the tool should live and who can use it
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: Finished example
+title: The three test cases, against the sample pricing rules
+alt: Using the sample Rolling Ledger pricing, one bank account and 100 transactions costs the 149 dollar base fee. Three accounts and 220 transactions costs 149 plus 50 for two extra accounts plus 50 for 151 to 300 transactions, 249 dollars. Two accounts and 450 transactions costs 149 plus 25 plus 100, 274 dollars. The calculator should match all three.
+columns: Case | Breakdown | Monthly fee
+rows:
+  - 1 account, 100 transactions | Base fee only | $149
+  - 3 accounts, 220 transactions | $149 + 2 x $25 + $50 | $249
+  - 2 accounts, 450 transactions | $149 + $25 + $100 | $274
+takeaway: Work one out by hand. If it differs, tell Codex which rule it got wrong.
+source: Exercise 1, sample pricing rules
+:::
+

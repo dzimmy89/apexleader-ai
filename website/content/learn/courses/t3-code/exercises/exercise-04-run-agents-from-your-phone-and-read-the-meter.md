@@ -13,6 +13,29 @@ You'll pair your phone with T3 Code over a private connection, start and approve
 
 **Time:** 35 minutes · **You'll need:** T3 Code from the earlier exercises, a phone with the T3 Code app (or a second computer with a browser), about a week of agent work in T3 Code, your plan prices · **Builds on:** Lesson 4
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with a week of agent work in T3 Code, approvals that wait for your desk, and plan decisions made by guess. You finish with your phone paired privately and listed in Settings, Connections, a pull request approved or opened from the phone, a usage report with one row and one decision per plan you pay for, and a weekly Friday reminder.
+before:
+  label: Where you start
+  title: Desk-bound, guessing
+  items:
+    - A week of work in T3 Code
+    - Your plan prices
+after:
+  label: What you'll have
+  title: A remote and a Friday report
+  items:
+    - Phone paired privately
+    - A PR approved from the phone
+    - A decision for every plan
+    - A weekly reminder
+source: Exercise 4
+:::
+
 :::video
 id: t3-ex4-setup
 kind: exercise-setup
@@ -60,6 +83,37 @@ Count limit hits from your memory and each provider's own usage screen. Use T3 C
 
 9. **Set a reminder.** Add a weekly Friday reminder in your calendar, or ask your chief of staff agent from Always-On Agents to remind you.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 4 · route map
+title: Your 35 minutes, step by step
+alt: Install the T3 Code app and pair it privately on the same network or Tailscale, then confirm the phone appears in Settings, Connections. Start a small footer job from the phone in Supervised mode and approve its diff there. Open the Usage page for 7 days by provider. Fill the report with one row per plan, decide each with the three rules, and set a Friday reminder.
+steps:
+  - title: Install and pair privately
+    text: Never send the link by chat
+    time: 6 min
+    who: you
+  - title: Check Connections
+    text: Screenshot
+    time: 2 min
+  - title: Job and approval by phone
+    text: Supervised, read the diff
+    time: 8 min
+    who: you
+  - title: Usage, 7 days, by provider
+    time: 4 min
+  - title: Fill the report, decide
+    text: Three rules
+    time: 12 min
+    who: you
+  - title: Friday reminder
+    time: 3 min
+    who: you
+source: Exercise 4, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A screenshot shows your phone in Settings → Connections
@@ -81,6 +135,21 @@ src: /learn/video/t3-code/t3-ex4-reveal.mp4
 captions: /learn/video/t3-code/t3-ex4-reveal.vtt
 poster: /learn/video/t3-code/t3-ex4-reveal.jpg
 transcript: Here's an example report for Rolling Ledger. The phone is paired over Tailscale and listed under Connections, and the footer change was approved from the phone. In the report, Claude Pro hit its limit twice and gave about four times its price in value, so keep. ChatGPT Plus hit its limit three times, so upgrade next month if it happens again. Cursor Plus had almost no jobs, so drop it. Ten minutes, one decision per plan.
+:::
+
+:::figure
+id: result
+kind: table
+eyebrow: Finished example
+title: Rolling Ledger's first Friday report
+alt: For a week of Rolling Ledger work, Claude Pro hit its limit twice and showed about four times its price in API-equivalent value, so keep. ChatGPT Plus hit its limit three times and cost half a day waiting for a reset, so upgrade to Pro at 100 dollars if it happens again. Cursor Plus at 8 dollars had almost no jobs on the routing card, so drop it.
+columns: Plan | Week | Decision
+rows:
+  - Claude Pro, $20 | 2 hits, about 4x value | Keep
+  - ChatGPT Plus, $20 | 3 hits, half a day lost | Upgrade if it repeats
+  - Cursor Plus, $8 | Almost no jobs | Drop
+note: Example numbers. Your report will differ.
+source: Exercise 4, Rolling Ledger example
 :::
 :::
 

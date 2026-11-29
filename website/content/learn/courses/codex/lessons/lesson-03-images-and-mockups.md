@@ -11,6 +11,28 @@ template: v2
 Codex can generate and edit images in the same place it writes code, so you can sketch a screen, agree on the look, then have Codex build it and compare the result in its browser. Pictures settle taste questions in minutes that words can't. Use mockups to decide, and real assets (icons, social images) to ship.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Codex · Lesson 3 of 4
+title: From "make it look friendly" to a picture you both agree on
+alt: Clean and friendly means something different to you and to an agent. The lesson generates two or three mockups of an intake form, picks and refines one, builds it in plain HTML and CSS and compares it in the in-app browser, makes real assets like icons and a social image, and checks every image for text, detail, honesty and size. You settle taste in minutes, before any rework.
+start:
+  title: Words for a look
+  text: '"Clean and friendly" means different things.'
+steps:
+  - title: Mock up first
+    text: Three directions, pick one
+  - title: Build and compare
+    text: Mockup, build, compare, comment
+  - title: Make and check assets
+    text: Icons, share image, favicon
+end:
+  big: One prompt
+  text: Changing a picture costs one prompt. Changing a built page costs a rework.
+source: Codex, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Generate two or three mockups of a screen and pick a direction before any code is written
@@ -30,6 +52,30 @@ Codex can generate and edit images in the same place it writes code, so you can 
 - **See your page.** The in-app browser shows what Codex built, and you can comment on parts of the page to request changes.
 
 Image work uses your Codex credits like any other task, and image-heavy sessions use them faster. Keep an eye on the Usage panel.
+
+:::figure
+id: can
+kind: cards
+eyebrow: What Codex can do with images
+title: Four image skills in the same thread as the code
+alt: Codex can generate and revise images, added in April 2026. Since late September 2026 it can make transparent backgrounds for icons and logos. It can edit images you attach, such as a screenshot or photo. And it can see your built page in the in-app browser, where you comment on parts of it. Image-heavy sessions use credits faster.
+items:
+  - title: Generate and revise
+    tag: Since April
+    icon: image
+  - title: Transparent backgrounds
+    tag: Since September
+    text: For icons and logos.
+    icon: layers
+  - title: Edit what you attach
+    text: Screenshots, photos, earlier images.
+    icon: image-plus
+  - title: See your page
+    text: Comment on parts of it in the browser.
+    icon: eye
+takeaway: Image-heavy sessions use credits faster. Watch the Usage panel.
+source: Lesson 3, What Codex can do with images
+:::
 
 ## Step 1: Mock up before you build
 
@@ -56,6 +102,27 @@ Save as /mockups/intake-B-v2.png.
 
 Two or three rounds is normal. Stop when you'd be happy to show it to a client.
 
+:::figure
+id: mock
+kind: picker
+eyebrow: Step 1 · mock up before you build
+title: Three directions for Rolling Ledger's intake form
+alt: Codex generates three phone-size mockups of Rolling Ledger's client intake form with real labels. Direction A is warm with a cream background and rounded fields. Direction B is clean and white with a strong teal accent. Direction C asks one question per screen with a progress bar. The founder picks B and refines it with a full-width Submit button, the headache question first and a privacy note.
+question: Which direction would you show a client?
+options:
+  - name: A, warm
+    when: Cream background, rounded fields
+    text: Friendly and soft
+  - name: B, clean teal
+    tag: Chosen
+    when: White with a strong teal accent
+    text: 'Then: full-width Submit, headache question first, privacy note'
+  - name: C, one per screen
+    when: One question at a time, a progress bar
+    text: Calm, but more taps
+source: Lesson 3, Step 1, Rolling Ledger example
+:::
+
 ## Step 2: Build from the mockup and compare
 
 Hand the chosen picture to Codex as the target:
@@ -70,11 +137,46 @@ take a screenshot, and list every difference from the mockup.
 
 Then look for yourself in the in-app browser. Comment directly on anything that's off, like "this field is too close to the label." That loop, mockup, build, compare, comment, is how you get a result that matches your taste without reading code.
 
+:::figure
+id: loop
+kind: loop
+eyebrow: Step 2 · build from the mockup
+title: Mockup, build, compare, comment
+alt: Hand the chosen mockup to Codex as the target. It builds intake/index.html in plain HTML and CSS with real text, not text in an image, and a thanks message instead of sending data. It screenshots the page at phone width and lists every difference from the mockup. You comment directly on anything off in the in-app browser, and the loop repeats until it matches your taste.
+center: Until it matches
+steps:
+  - title: Mockup is the target
+    text: intake-B-v2.png
+  - title: Codex builds it
+    text: Real text. Sends no data yet.
+  - title: Compare
+    text: Screenshot plus a list of differences
+  - title: You comment on the page
+    text: '"This field is too close to the label"'
+    who: you
+source: Lesson 3, Step 2
+:::
+
 Note the line about not sending data. Connecting a form to your inbox or CRM is a separate, deliberate step you approve, covered in Lesson 4's approval rules.
 
 ## Step 3: Make real assets
 
 A small business site needs a short list of images. Generate each at the size you'll use:
+
+:::figure
+id: assets
+kind: table
+eyebrow: Step 3 · make real assets
+title: The short list of images a small site needs
+alt: A small business site needs a social share image at 1200 by 630 pixels with a short headline at most, three to six square feature icons with transparent backgrounds in the same style and line weight, a favicon started at 512 by 512 pixels transparent and simple, and hero or section images at about 16 by 9 with no text inside.
+columns: Asset | Size | Notes
+rows:
+  - Social share image | 1200 x 630 | A short headline is fine
+  - Feature icons | 3 to 6, square, transparent | Same style and line weight
+  - Favicon | 512 x 512 to start, transparent | Detail vanishes when small
+  - Hero or section image | About 16:9 | No text inside the image
+source: Lesson 3, Step 3
+:::
 
 | Asset | Size | Notes |
 |---|---|---|
@@ -94,14 +196,37 @@ report, tax-time ready. Same style, 2px teal lines, transparent background,
 
 Two minutes per image, every time:
 
+:::figure
+id: check
+kind: checklist
+eyebrow: Step 4 · check every image
+title: Two minutes per image, every time
+alt: Check every generated image. Zoom in on text for misspellings and regenerate or use HTML text instead. Look at hands, faces and melting objects. Allow no real people, brands, logos or living artists' styles. Make sure nothing implies a team, office or customers you don't have. Compress it for the web and add short alt text.
+items:
+  - status: check
+    title: Text
+    text: Zoom in. Wrong letters, regenerate or use HTML.
+  - status: check
+    title: Details
+    text: Hands, faces, melting objects
+  - status: no
+    title: Real people, brands or logos
+    text: Nothing "in the style of" a living artist
+  - status: no
+    title: A team, office or customers you don't have
+  - status: pass
+    title: Compressed, with alt text
+source: Lesson 3, Step 4
+:::
+
 - **Text:** zoom in. Misspellings still happen. Wrong letters mean regenerate, or remove the text and use real HTML text instead.
-- **Details:** hands, paws, faces, objects that melt into each other.
+- **Details:** hands, faces, objects that melt into each other.
 - **No real people, brands or logos:** no recognizable faces, no real company logos on props, nothing "in the style of" a living artist.
 - **Honesty:** nothing that implies a big team, an office or customers you don't have.
 - **Size and alt text:** compressed for the web, with a short plain description.
 
 :::warning
-Don't generate images of real, identifiable people or real brands, and don't upload photos of clients, their pets or their documents without permission. Mockups of forms should use made-up sample data, never a real client's details. If you plan to trademark a logo, talk to a lawyer before relying on a purely AI-generated design; protection for AI-generated images is limited and varies by country. This is general information, not legal advice.
+Don't generate images of real, identifiable people or real brands, and don't upload photos of clients, their trucks or their documents without permission. Mockups of forms should use made-up sample data, never a real client's details. If you plan to trademark a logo, talk to a lawyer before relying on a purely AI-generated design; protection for AI-generated images is limited and varies by country. This is general information, not legal advice.
 :::
 
 :::try-it

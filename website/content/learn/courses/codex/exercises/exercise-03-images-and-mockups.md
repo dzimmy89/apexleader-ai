@@ -13,6 +13,29 @@ You'll generate three mockups of a client intake form, refine one, have Codex bu
 
 **Time:** 30 minutes · **You'll need:** Codex, your tools project from Exercises 1 and 2 · **Builds on:** Lesson 3
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with the tools project and only a description of the intake form you want. You finish with three mockups and one refined final design, a working intake form in real HTML that matches it and sends no data yet, four matching icons with transparent backgrounds under 20 KB each, every image checked, and everything merged through a pull request.
+before:
+  label: Where you start
+  title: An idea for a form
+  items:
+    - The tools project
+    - No design, no assets
+after:
+  label: What you'll have
+  title: A form and a small brand kit
+  items:
+    - intake-final.png from three mockups
+    - /intake/index.html, sends no data
+    - Four icons under 20 KB
+    - Merged through a PR
+source: Exercise 3
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -67,6 +90,35 @@ background, 512 x 512. Save to /images/icons, then make web copies under
 
 8. **Commit and open a pull request.** Ask Codex to commit on the branch, push, and open a pull request that lists the files added. Review it on GitHub and merge.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 3 · route map
+title: Your 30 minutes, step by step
+alt: Create an intake-form branch. Generate three phone-size mockups with made-up sample entries. Pick one and refine it for up to three rounds. Build the form to match, with real HTML text and no data sent. Compare side by side and comment on two things. Make four matching icons, check every image, then commit, open a pull request and merge.
+steps:
+  - title: Branch, three mockups
+    time: 5 min
+  - title: Pick and refine
+    text: Three rounds at most
+    time: 6 min
+    who: you
+  - title: Build to match
+    text: Real text, sends no data
+    time: 6 min
+  - title: Compare and comment
+    text: Two things in the browser
+    time: 4 min
+    who: you
+  - title: Four icons, check all
+    time: 6 min
+  - title: Commit, PR, merge
+    time: 3 min
+    who: you
+source: Exercise 3, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Three mockups were generated and one was refined into `intake-final.png`
@@ -89,3 +141,23 @@ background, 512 x 512. Save to /images/icons, then make web copies under
 - Review the data plan for privacy and collection you don't need
 - Help you plan a short test with two or three real customers
 :::
+
+:::figure
+id: result
+kind: cards
+eyebrow: Finished example
+title: What Rolling Ledger's intake branch holds
+alt: Rolling Ledger's intake-form branch holds the three mockups and intake-final.png in /mockups, the working form at /intake/index.html with a privacy note and a thanks message that sends no data, and four 2 pixel teal line icons for bank feeds, receipt photos, monthly report and tax-time ready, each under 20 KB for the web.
+items:
+  - title: /mockups
+    text: A, B, C and intake-final.png. Made-up sample entries.
+    icon: image
+  - title: /intake/index.html
+    text: Real HTML text, privacy note, "Thanks, we'll be in touch". Sends nothing.
+    icon: file-code
+  - title: /images/icons
+    text: Bank feeds, receipt photos, monthly report, tax-time ready. Under 20 KB.
+    icon: shapes
+source: Exercise 3, Rolling Ledger example
+:::
+

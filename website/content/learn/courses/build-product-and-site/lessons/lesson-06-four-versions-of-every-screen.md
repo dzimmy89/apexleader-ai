@@ -21,6 +21,28 @@ transcript: When you ask an agent for one design, you get one guess, and you eit
 **Paper** is a design app whose canvas is made of real HTML and CSS, so what you design is already close to code. Its **MCP server** lets an agent create frames, set text and styles, take screenshots of what it drew, and read any frame back as code. The method: ask for **four different versions** of one screen, all inside your brand, then **pick and merge** the best parts of two. Choosing between options is much easier than describing what you want from nothing.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Build the Product and the Site · Lesson 6 of 8
+title: From one guess to the best parts of four
+alt: Ask an agent for one design and you get one guess to accept or redo. The lesson connects Paper, a design canvas of real HTML and CSS, to your coding agent, has it draw four named, genuinely different versions of one screen on brand with the same content, merges the best parts into a fifth version, checks it at phone width, and builds it from the frame.
+start:
+  title: One guess
+  text: Accept it or start over.
+steps:
+  - title: Connect Paper
+    text: Its MCP server
+  - title: Four named versions
+    text: Same content, on brand
+  - title: Merge the parts
+    text: Version E
+end:
+  big: Version E
+  text: Built from the frame, reviewed next to it.
+source: Build the Product and the Site, Lesson 6
+:::
+
 ## What you'll be able to do
 
 - Install Paper and connect it to Claude Code, Codex or Cursor
@@ -72,14 +94,50 @@ Label each frame. Screenshot each when done and tell me what you'd pick.
 
 Three things make this work. The design system skill keeps all four on brand, so you're comparing layouts, not colour schemes. The **same content** in each means you judge the design, not the copy. And **named directions** stop the agent from drawing four near-identical pages.
 
-:::infographic
-id: fig-1
-type: comparison
+:::figure
+id: why
+kind: checklist
+eyebrow: What makes four versions useful
+title: Three rules for the request
+alt: Three things make four versions work. The design system skill keeps all four on brand, so you compare layouts rather than colour schemes. The same content in each means you judge the design, not the copy. And named directions, like price first or story first, stop the agent drawing four near-identical pages.
+items:
+  - status: pass
+    title: Design system skill
+    text: Compare layouts, not colours
+  - status: pass
+    title: Same content in all four
+    text: Judge the design, not the copy
+  - status: pass
+    title: Named directions
+    text: No four near-identical pages
+source: Lesson 6, Four versions
+:::
+
+:::figure
+id: four
+kind: cards
+eyebrow: Four versions, on brand
 title: Four directions, one brand
-shows: Four small wireframe frames in a row, labeled A price first, B story first, C comparison, D short. Each uses the same ink, coral and cream blocks. Frame A's large price block and frame C's comparison block are circled, with an arrow to a fifth frame on the paper card labeled "merged".
-data: none
-image: /learn/figures/build-product-and-site/lesson-06-fig-1.webp
-alt: Four versions of the pricing page in the same brand colours: price first, story first, comparison and short. The big price from A and the comparison from C are merged into a fifth version.
+alt: Four versions of the Rolling Ledger pricing page in the same brand colours with the same content. A puts the price first, very large. B tells one truck's month first, price after. C compares the service with doing the books yourself. D is as short as possible, everything above the fold. The founder merges A's big price and C's comparison into version E.
+items:
+  - title: A, price first
+    tag: Keep the header
+    text: Very large.
+    icon: tag
+    key: true
+  - title: B, story first
+    text: One truck's month, price after.
+    icon: book-open
+  - title: C, comparison
+    tag: Keep the table
+    text: Versus doing the books yourself.
+    icon: columns-2
+    key: true
+  - title: D, short
+    text: Everything above the fold.
+    icon: minimize-2
+takeaway: Pick parts, not a winner. A's price plus C's table becomes E.
+source: Lesson 6, Rolling Ledger pricing page
 :::
 
 ## Pick and merge
@@ -119,14 +177,30 @@ pull request when it's done.
 
 Then review it the way you review everything: open the preview and compare it with the frame, side by side.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: flow
+kind: flow
+eyebrow: From frame to code
 title: From four versions to a pull request
-shows: A left-to-right flow. Ask for four named directions, review them on the canvas, merge the best parts into version E, check E at phone width, agent reads frame E and builds it, review the preview next to the frame. The last card is the paper card.
-data: none
-image: /learn/figures/build-product-and-site/lesson-06-fig-2.webp
-alt: Ask for four named directions, review them on the canvas, merge the best parts into one version, check it at phone width, have the agent build it from the frame, and review the preview next to the frame.
+alt: Ask for four named directions and review them on the Paper canvas. Merge the best parts into version E, then check E at 390 pixels wide, where most problems show first. The agent reads frame E as code and builds it in plain HTML and CSS, then opens a pull request. You review the preview side by side with the frame.
+steps:
+  - title: Four named directions
+    icon: layout-grid
+    who: agent
+  - title: Merge into E
+    icon: combine
+    who: you
+  - title: Check at 390 wide
+    icon: smartphone
+    who: you
+  - title: Build from the frame
+    text: Plain HTML and CSS
+    icon: code
+    who: agent
+  - title: Review next to the frame
+    icon: git-pull-request
+    who: you
+source: Lesson 6, From frame to code
 :::
 
 :::warning

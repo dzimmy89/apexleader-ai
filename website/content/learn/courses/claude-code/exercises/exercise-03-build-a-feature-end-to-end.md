@@ -13,6 +13,29 @@ You'll build the Pricing page you planned in Exercise 2, including an interactiv
 
 **Time:** 45 minutes · **You'll need:** Claude Code, your website project with CLAUDE.md and PLAN-pricing.md from Exercise 2 · **Builds on:** Lesson 3
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 45 minutes
+title: Where you start, and what you'll have in 45 minutes
+alt: You start with CLAUDE.md and PLAN-pricing.md from Exercise 2 and no Pricing page. You finish with a Pricing page linked from the home page that reads well on a phone, a savings calculator that passes tests for your known cases with output you saw, one practiced rewind, and a written list of placeholders to fill in.
+before:
+  label: Where you start
+  title: A plan, no page
+  items:
+    - CLAUDE.md and PLAN-pricing.md
+    - A one-page site
+after:
+  label: What you'll have
+  title: A tested feature
+  items:
+    - Pricing page, linked and phone-ready
+    - A calculator with passing tests
+    - A rewind practiced
+    - A placeholder list to fill in
+source: Exercise 3
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -63,6 +86,38 @@ or has text under 16px, then fix it and tell me what you changed.
 9. Run the finish prompt from Lesson 3 and save the list of placeholders it gives you.
 10. Run `/clear` to end the task.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 3 · route map
+title: Your 45 minutes, step by step
+alt: Build step 1, the page structure and copy, then give two pieces of specific feedback. Build the calculator with known answers and a test file, then read the output and try it yourself. Check it at 375px. Ask for a change you dislike and rewind it. Review every changed file, run the finish prompt to get the placeholder list, and /clear.
+steps:
+  - title: Step 1, page and copy
+    text: Then two specific notes
+    time: 10 min
+  - title: Step 2, the calculator
+    text: Known answers and a test file
+    time: 12 min
+  - title: Read the output, try it
+    text: Same numbers, plus two of yours
+    time: 5 min
+    who: you
+  - title: Check at 375px
+    text: Overflow, overlap, small text
+    time: 5 min
+  - title: Practice a rewind
+    text: Esc twice or /rewind
+    time: 4 min
+    who: you
+  - title: Review, finish, /clear
+    text: Save the placeholder list
+    time: 9 min
+    who: you
+source: Exercise 3, steps 1 to 10
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] The Pricing page exists, is linked from the home page and reads well on a phone
@@ -84,3 +139,31 @@ or has text under 16px, then fix it and tell me what you changed.
 - Check the numbers, copy and any data the feature collects
 - Help you decide what is ready to go live and what needs another pass
 :::
+
+:::figure
+id: result
+kind: annotated
+eyebrow: Finished example
+title: The evidence Rolling Ledger's calculator should show you
+alt: The finished test output for the Rolling Ledger savings calculator shows four passing cases. Ten hours at 50 dollars gives 500 dollars a month. Zero hours gives 0 dollars with no error. An empty input shows a friendly message. Twenty-five hours at 50 dollars shows 1,250 dollars with a comma. Four of four tests pass and the fee constant sits at the top of the script.
+lang: text
+code: |
+  PASS 10 hours at $50 -> $500 per month [1]
+  PASS 0 hours -> $0, no error [2]
+  PASS empty input -> "Enter your hours to see the cost" [3]
+  PASS 25 hours at $50 -> $1,250 [4]
+  4 of 4 tests passed [5]
+notes:
+  - title: The known answer
+    text: The case you'd check by hand first.
+  - title: Zero is safe
+    text: No error, no blank.
+  - title: Never NaN
+    text: A customer sees a sentence, not a glitch.
+  - title: Money formatting
+    text: Dollar sign and commas.
+  - title: The proof
+    text: Read this line before you accept "it works".
+source: Exercise 3, Rolling Ledger example
+:::
+

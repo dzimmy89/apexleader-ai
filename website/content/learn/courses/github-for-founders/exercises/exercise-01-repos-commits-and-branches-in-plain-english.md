@@ -13,6 +13,29 @@ You'll create a secure GitHub account and a private "playbook" repository with h
 
 **Time:** 25 minutes · **You'll need:** A GitHub account (free), an authenticator app or passkey, a password manager · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 25 minutes
+title: Where you start, and what you'll have in 25 minutes
+alt: You start with a free GitHub account, or none, and no rules for agents. You finish with two-factor on and recovery codes stored, a private playbook repo with house rules for every agent on main, a branch holding a file main doesn't have, the ability to read a commit's added and removed lines, and unfamiliar app access removed.
+before:
+  label: Where you start
+  title: An account and no rules
+  items:
+    - A free GitHub account
+    - An authenticator app or passkey
+after:
+  label: What you'll have
+  title: Your company's code home
+  items:
+    - Two-factor on, codes saved
+    - A private playbook with house rules
+    - A branch main doesn't have
+    - App access you've reviewed
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -70,6 +93,36 @@ At the commit step, choose **Create a new branch for this commit**, name it `add
 
 8. **Check app access.** Go to Settings, then Applications. Look at **Authorized OAuth Apps** and **Installed GitHub Apps**. Remove anything you don't recognize. This is where you'll later scope Cursor, Codex and Copilot to selected repos only.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 25 minutes, step by step
+alt: Turn on two-factor and save recovery codes. Create a private playbook repo with a README. Write the house rules on main. Add a decisions log on a new add-decisions-log branch and switch between branches to see it only exists there. Read the commit history and branch list. Finally review authorized apps and remove anything unfamiliar.
+steps:
+  - title: Two-factor, codes saved
+    time: 4 min
+    who: you
+  - title: Private playbook repo
+    time: 3 min
+    who: you
+  - title: House rules on main
+    time: 5 min
+    who: you
+  - title: Decisions log on a branch
+    text: Then switch to prove it
+    time: 5 min
+    who: you
+  - title: Read history and branches
+    time: 4 min
+    who: you
+  - title: Review app access
+    time: 4 min
+    who: you
+source: Exercise 1, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Two-factor authentication is on and recovery codes are stored safely
@@ -93,3 +146,25 @@ At the commit step, choose **Create a new branch for this commit**, name it `add
 - Review the access plan for over-broad app permissions
 - Help you decide which repos should ever be public
 :::
+
+:::figure
+id: result
+kind: compare
+eyebrow: What step 6 shows
+title: Two branches, two versions of the same repo
+alt: After step 6, Rolling Ledger's playbook has two branches. main, the live version, holds the README with house rules for every agent. The add-decisions-log branch holds that README plus notes/decisions.md, which main doesn't have until you approve it through a pull request in Exercise 2.
+before:
+  label: main, the live version
+  title: README with house rules
+  items:
+    - Never commit to main
+    - The founder merges
+after:
+  label: add-decisions-log, a draft
+  title: README plus notes/decisions.md
+  items:
+    - Chose GitHub as the home for all code
+    - Every change goes through a pull request
+source: Exercise 1, Rolling Ledger example
+:::
+

@@ -11,6 +11,28 @@ template: v2
 An always-on agent is an AI worker with its own cloud computer, access to your apps, a memory of your work, and a schedule. It checks things, does work, and messages you when something needs a decision. Claude Duet, OpenAI dots and Grok Bot all share these parts, so if you understand the parts, you can manage any of them.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Always-On Agents · Lesson 1 of 5
+title: From a chat that stops when you stop, to a worker that keeps going
+alt: A chat assistant stops when you stop typing. An always-on agent keeps going, so work happens when you aren't looking. The lesson names the six parts every always-on agent shares, shows how agents reach your apps through connectors or computer use, walks through a day with approval gates, and sets out the limits. You finish able to manage Duet, dots or Grok Bot.
+start:
+  title: A chat that stops
+  text: Nothing happens until you type.
+steps:
+  - title: The six parts
+    text: Same in every product
+  - title: How it reaches apps
+    text: Connectors, then computer use
+  - title: The approval gate
+    text: Where you protect the business
+end:
+  big: Managed
+  text: You can run any always-on agent, because you know the parts.
+source: Always-On Agents, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Name the six parts every always-on agent has
@@ -35,6 +57,35 @@ A chat assistant stops when you stop typing. An always-on agent keeps going: it 
 
 Notice the pattern. The names differ, but every product has a computer, access, memory, triggers, approvals and a channel.
 
+:::figure
+id: parts
+kind: cards
+eyebrow: The six parts
+title: Every always-on agent has the same six parts
+alt: Every always-on agent has six parts. A cloud computer so work continues when your device is off. App access through connectors, plugins or a browser. Memory that builds over time. Triggers that start work, such as a schedule or your request. Approvals where it stops for you. And a channel where you talk to it, such as a phone app or Slack.
+items:
+  - title: Cloud computer
+    text: Keeps working when your laptop is shut.
+    icon: server
+  - title: App access
+    text: Connectors first, a browser otherwise.
+    icon: plug
+  - title: Memory
+    text: Context that builds over time.
+    icon: brain
+  - title: Triggers
+    text: A schedule, an email, your request.
+    icon: alarm-clock
+  - title: Approvals
+    text: Where it stops for you.
+    icon: shield-check
+    key: true
+  - title: Channel
+    text: Phone app, web, Slack or Teams.
+    icon: message-square
+source: Lesson 1, The six parts
+:::
+
 ## How agents reach your apps
 
 There are two routes, and the difference matters for safety.
@@ -44,6 +95,30 @@ There are two routes, and the difference matters for safety.
 **Computer use.** Where no connector exists, the agent opens a browser on its cloud computer and clicks through the website like a person. This works on almost any site, but sites can block automation, expire sessions or demand a CAPTCHA. When that happens, the agent hands the step back to you. Grok Bot calls this **Take over**; dots let you **Take over** and then **Return control**; Duet gives you a separate form so your password goes straight to its browser.
 
 Rule of thumb: prefer connectors, and use computer use for the apps that have none.
+
+:::figure
+id: routes
+kind: compare
+eyebrow: How agents reach your apps
+title: Connectors first, computer use for the rest
+alt: Computer use means the agent opens a browser and clicks through a website like a person. It works almost anywhere, but sites block automation, expire sessions or demand a CAPTCHA, and the step comes back to you. A connector is an official integration approved on the app's own sign-in screen. The agent never sees your password, it is faster and more reliable, and you can revoke it.
+before:
+  label: Computer use
+  title: Clicks like a person
+  items:
+    - Works on almost any site
+    - Blocks, expired sessions, CAPTCHAs
+    - Logins handed back to you
+after:
+  label: Connector
+  title: An official integration
+  items:
+    - Approved on the app's own screen
+    - Never sees your password
+    - Revoke it in the app's settings
+takeaway: Prefer connectors. Use computer use only for apps with none.
+source: Lesson 1, How agents reach your apps
+:::
 
 ## How it works when you are away
 
@@ -57,12 +132,59 @@ Here is a typical day for an always-on agent at a small bookkeeping business:
 
 This is why the approval rule matters most. The agent will do everything up to the gate. The gate is where you protect the business.
 
+:::figure
+id: day
+kind: timeline
+eyebrow: How it works when you are away
+title: A day for an always-on agent at a bookkeeping business
+alt: Early morning the agent scans email and calendar and builds a brief. Through the day it checks apps every few hours, so urgent email can land between checks. When you text a task, such as drafting reminders for invoices over 14 days late, it works on its cloud computer. Sending needs approval, so it stops at the gate. Then it reports when work is done or needs a decision.
+items:
+  - when: 6 a.m.
+    title: Morning brief
+    text: Email and calendar scanned
+  - when: Every few hours
+    title: Checks your apps
+    text: Urgent mail can land between checks
+    tone: muted
+  - when: You text it
+    title: Drafts overdue reminders
+  - when: The gate
+    title: Sending waits for you
+    tone: signal
+  - when: Done
+    title: It reports back
+takeaway: The agent does everything up to the gate. The gate is where you protect the business.
+source: Lesson 1, How it works when you are away
+:::
+
 ## The limits to plan around
 
 - **Mistakes.** Every vendor says so. Anthropic: Duet "might misread a thread or miscalibrate what's urgent." OpenAI: dots "can still make mistakes." SpaceXAI: ask a Bot to check the current source rather than trusting memory for important decisions.
 - **Usage.** Background work costs usage. Duet's brief and check-ins count toward your Claude limits. Grok Bot has weekly usage. Dots had extended limits during the first month after launch.
 - **Stopping is not undoing.** Pausing or deleting an agent does not reverse emails sent or records changed.
 - **Preview status.** Claude Duet is a research preview. Grok Bot launched in beta on August 11, 2026. Specialist dots for companies are in a pilot preview, and the dots texting channel is a limited beta for US Pro users.
+
+:::figure
+id: limits
+kind: checklist
+eyebrow: The limits to plan around
+title: Four things to expect before you trust one
+alt: Plan for four limits. Every vendor says its agent makes mistakes, such as misreading a thread or misjudging urgency. Background work uses your plan's limits. Stopping an agent doesn't undo emails sent or records changed. And all three are early, Duet a research preview and Grok Bot in beta since August 11, 2026.
+items:
+  - status: ask
+    title: Mistakes
+    text: Misread threads, wrong urgency
+  - status: check
+    title: Usage
+    text: Briefs and checks count toward limits
+  - status: fail
+    title: Stopping is not undoing
+    text: Sent stays sent
+  - status: ask
+    title: Preview and beta
+    text: Features change quickly
+source: Lesson 1, The limits to plan around
+:::
 
 :::try-it
 Write the six parts as headings on a page: computer, access, memory, triggers, approvals, channel. Under "triggers", list three moments in your week when you wish someone had noticed something before you did. Those are jobs for an always-on agent.
@@ -82,6 +204,30 @@ anything you could not match to an invoice.
 ```
 
 If you cannot name the trigger, it is not an always-on job yet. Use a chat or desktop tool instead.
+
+:::figure
+id: job
+kind: annotated
+eyebrow: Writing a job for an always-on agent
+title: Trigger, action, gate, report
+alt: A good always-on job has four parts. The trigger, every weekday morning and when a client emails. The action, checking unpaid invoices over 14 days and drafting a polite reminder for each. The gate, do not send, drafts go to the approval queue and payments are never touched. The report, the morning brief lists overdue invoices, drafts waiting and anything unmatched.
+lang: text
+code: |
+  TRIGGER: Every weekday morning, and when a client emails. [1]
+  ACTION: Draft a reminder for each invoice over 14 days late. [2]
+  GATE: Do not send. Drafts to my queue. Never touch payments. [3]
+  REPORT: Overdue invoices, drafts waiting, anything unmatched. [4]
+notes:
+  - title: Trigger
+    text: No trigger, no always-on job.
+  - title: Action
+    text: One job, named in plain words.
+  - title: Gate
+    text: Where it stops for you.
+  - title: Report
+    text: What you see in the morning.
+source: Lesson 1, Writing a job
+:::
 
 :::warning
 Always-on agents can read everything in the apps you connect, all day. Connect only what the job needs, and keep anything that moves money (bank, payroll, payment wallets) disconnected. Agents never move money.

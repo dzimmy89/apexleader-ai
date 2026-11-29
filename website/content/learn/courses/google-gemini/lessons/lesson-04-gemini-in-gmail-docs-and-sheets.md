@@ -11,6 +11,28 @@ template: v2
 The fastest AI help is the kind you don't have to leave your work to get. Gemini sits inside Gmail, Docs and Sheets, where it can read the email, document or spreadsheet in front of you and your related Drive files. Use it to summarize, draft and organize, then you review and send.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Google Gemini · Lesson 4 of 5
+title: From copy-and-paste chatbots to help inside your work
+alt: Copying text into a separate chatbot and pasting answers back is slow and leaks context. The lesson checks which accounts get Gemini inside Gmail, Docs and Sheets, then summarizes threads and drafts replies in Gmail, turns notes and Drive files into first drafts in Docs, and builds tables and classifies messy data with the AI function in Sheets. A 20-minute job becomes a 3-minute review.
+start:
+  title: Copy, paste, repeat
+  text: Slow, and context leaks.
+steps:
+  - title: Gmail
+    text: Summaries and drafts
+  - title: Docs
+    text: Notes to first draft
+  - title: Sheets
+    text: Tables and the AI function
+end:
+  big: 3 minutes
+  text: A 20-minute job becomes a review. You stay the editor.
+source: Google Gemini, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Check which of your accounts gets Gemini inside Gmail, Docs and Sheets
@@ -55,6 +77,21 @@ Find emails from the last 30 days where a customer asked about pricing. List sen
 
 Read every draft before you send. Gemini can get names, dates and amounts wrong, and it doesn't know what you promised on the phone.
 
+:::figure
+id: gmail
+kind: table
+eyebrow: Gmail
+title: Three inbox jobs, three prompts
+alt: In Gmail, summarize a long thread from the Gemini side panel and ask what the client wants and by when. Draft a reply by giving the facts, yes to Thursday at 2pm but send three bank statements first, under 80 words. Ask across the inbox to list customers who asked about pricing in 30 days. Read every draft, because Gemini can get names, dates and amounts wrong.
+columns: Job | Prompt
+rows:
+  - Summarize a thread | What is this client asking, and by when?
+  - Draft a reply | Yes to Thursday 2pm, but I need 3 bank statements first. Under 80 words.
+  - Ask the inbox | Customers who asked about pricing in the last 30 days
+takeaway: Read every draft. Gemini doesn't know what you promised on the phone.
+source: Lesson 4, Gmail
+:::
+
 ## Docs: from notes to first draft
 
 Gemini in Docs can write from a prompt and pull in your Drive files. Use it for proposals, onboarding guides, SOPs and blog drafts.
@@ -66,6 +103,30 @@ Plain language, short paragraphs.
 ```
 
 Typing @ lets you reference a specific file in many Gemini prompts in Workspace. If @ doesn't work in your version, open the file and attach it in the side panel instead.
+
+:::figure
+id: docs
+kind: annotated
+eyebrow: Docs
+title: From two Drive files to a client welcome guide
+alt: In Docs, a prompt references two Drive files with @, Client onboarding notes and Service description, and asks for a one-page welcome guide. It names four sections, week 1, what I need from you, how to reach me and what we don't do, and sets the style, plain language and short paragraphs. If @ doesn't work in your version, attach the files in the side panel.
+lang: text
+code: |
+  Using @Client onboarding notes and @Service description, [1]
+  draft a one-page welcome guide for a new client. [2]
+  Sections: week 1, what I need from you, how to reach me, what we don't do. [3]
+  Plain language, short paragraphs. [4]
+notes:
+  - title: '@ your Drive files'
+    text: The real source, not Gemini's memory.
+  - title: One page
+    text: A length you can review fast.
+  - title: Named sections
+    text: The shape you want, in order.
+  - title: Your style
+    text: For a client, not an accountant.
+source: Lesson 4, Docs
+:::
 
 Other Docs jobs that work well:
 
@@ -91,6 +152,28 @@ Create a lead tracker with columns: name, business, city, source, first contact 
 
 Fill it down the column, then filter or count by category. Check a sample of rows by hand before trusting the totals. Check the [Sheets help center](https://support.google.com/docs/) for the function's current limits.
 
+:::figure
+id: sheets
+kind: flow
+eyebrow: Sheets
+title: Messy messages to counted categories
+alt: Paste customer messages into column B. In C2 write the AI function asking Gemini to classify the message as a pricing question, booking request, complaint or other, replying with the category only. Fill it down the column, then filter or count by category. Check a sample of rows by hand before trusting the totals.
+steps:
+  - title: Messages in column B
+    icon: table
+  - title: =AI(...) in C2
+    text: Pricing, booking, complaint, other
+    icon: sparkles
+  - title: Fill down
+    icon: arrow-down-to-line
+  - title: Count by category
+    icon: chart-column
+  - title: Check a sample by hand
+    icon: search-check
+    who: you
+source: Lesson 4, Sheets
+:::
+
 **Ask questions about the sheet.**
 
 ```text
@@ -102,6 +185,26 @@ Which lead source brought the most "won" customers this quarter? Show me the num
 Google keeps moving Gemini from "helper in one app" to "assistant across apps." In September 2026 Google announced you can create content, schedule events and coordinate tasks across Workspace from whichever app you're in. In October 2026 it announced you'll be able to @mention Gemini in Gmail, Docs, Sheets, Slides and Chat to hand it bigger jobs (Lesson 5 covers this agent). Skills, which are reusable instructions, are also rolling out to Workspace apps.
 
 These arrive gradually and some start in preview. If a feature isn't in your account yet, it's probably still rolling out.
+
+:::figure
+id: cross
+kind: timeline
+eyebrow: The newer cross-app features
+title: From helper in one app to assistant across apps
+alt: In September 2026 Google announced creating content, scheduling events and coordinating tasks across Workspace from whichever app you're in. On September 30 it announced skills, reusable instructions rolling out to Workspace apps. In October 2026 it announced you'll be able to @mention Gemini in Gmail, Docs, Sheets, Slides and Chat to hand it bigger jobs. Features arrive gradually, some in preview.
+items:
+  - when: September
+    title: Work across apps from any app
+    text: Content, events, tasks
+  - when: Sep 30
+    title: Skills announced
+    text: Rolling out to Workspace apps
+  - when: October
+    title: '@mention Gemini anywhere'
+    text: Bigger jobs, Lesson 5
+takeaway: Not in your account yet? It's probably still rolling out.
+source: Lesson 4, The newer cross-app features
+:::
 
 :::try-it
 Open the longest unread thread in your inbox. Ask Gemini: "Summarize this in three bullets and tell me what reply is needed." Then have it draft the reply and edit one sentence before you send.

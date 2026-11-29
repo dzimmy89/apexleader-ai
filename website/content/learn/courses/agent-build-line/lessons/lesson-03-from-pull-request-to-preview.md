@@ -21,6 +21,28 @@ transcript: Reading code isn't how a founder should review an agent's work. Clic
 A **preview deployment** is a private, working copy of your site built from one pull request, at its own web address. Vercel makes one automatically for every pull request. The **GitHub MCP server** lets an agent create branches, open pull requests, read review comments and check whether tests passed. Put them together and you get a build line: the agent ships a change as a pull request, Vercel turns it into a link, and you review the link, not the code. **The agent can open a pull request; only you merge it.**
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: The Agent Build Line · Lesson 3 of 6
+title: From reading the change to clicking the preview
+alt: The portal has sign-in, a database and a Stripe webhook, server code whose only real test is running it. The lesson moves the site to Vercel for a preview per pull request, sets sandbox keys on previews and live keys on production, connects the GitHub MCP server with a one-repository token, takes away the merge button, and lets the agent read failed build logs.
+start:
+  title: Reading the change
+  text: Server code can't be judged by eye.
+steps:
+  - title: A preview per PR
+    text: Sandbox keys only
+  - title: GitHub MCP
+    text: One repository
+  - title: No merge button
+    text: A deny rule, a branch rule
+end:
+  big: Click to review
+  text: The agent ships to a preview. You ship to live.
+source: The Agent Build Line, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Move a site with server code to Vercel and get a preview per pull request
@@ -52,14 +74,46 @@ This is the part to get right. In the project's environment variables, set each 
 
 Now a preview can never charge a real card or read a real customer, however broken the change is. You set these values yourself in the Vercel dashboard.
 
-:::infographic
-id: fig-1
-type: flow
-title: The build line
-shows: A left-to-right flow of five cards. Agent writes the change on a branch, GitHub MCP opens the pull request, Vercel builds a preview with sandbox keys, you click through the preview on your phone, you merge and it goes live. The "you merge" card is the paper card.
-data: none
-image: /learn/figures/agent-build-line/lesson-03-fig-1.webp
-alt: The agent writes a change on a branch, opens a pull request through the GitHub MCP server, Vercel builds a preview with sandbox keys, you click through it on your phone, and you merge it to go live.
+:::figure
+id: envs
+kind: table
+eyebrow: Keys per environment
+title: Preview gets sandbox keys, production gets live
+alt: In Vercel's environment variables, each key is set separately for Preview and Production. Previews use the rolling-ledger-dev Supabase project, the Stripe sandbox key and the sandbox webhook. Production uses the live rolling-ledger project, the live Stripe key and the live webhook. You set these yourself, so a preview can never charge a real card or read a real customer.
+columns: Variable | Preview | Production
+rows:
+  - Supabase | rolling-ledger-dev | rolling-ledger, live
+  - Stripe secret key | Sandbox | Live
+  - Stripe webhook | Sandbox | Live
+takeaway: Never put live keys in Preview, not even to test one thing.
+source: Lesson 3, Keys per environment
+:::
+
+:::figure
+id: line
+kind: flow
+eyebrow: The build line
+title: From a branch to live, with your click last
+alt: The agent writes a change on a branch and opens a pull request through the GitHub MCP server. Vercel builds a private preview with sandbox keys and posts the link on the pull request. You click through it on your phone, testing checkout with a sandbox card. Then you merge, and Vercel deploys main to production.
+steps:
+  - title: Change on a branch
+    icon: git-branch
+    who: agent
+  - title: Pull request
+    text: Via GitHub MCP
+    icon: git-pull-request
+    who: agent
+  - title: Preview, sandbox keys
+    icon: monitor
+    who: tool
+  - title: You click through it
+    text: On your phone
+    icon: smartphone
+    who: you
+  - title: You merge, it goes live
+    icon: git-merge
+    who: you
+source: Lesson 3, Previews on Vercel
 :::
 
 ## Connect the GitHub MCP server
@@ -72,6 +126,30 @@ GitHub runs a hosted MCP server at `https://api.githubcopilot.com/mcp/`. You con
 4. Set an expiry, 90 days is fine, and save the token in your password manager.
 
 Then, in a terminal (not inside Claude Code), with the token in an environment variable:
+
+:::figure
+id: token
+kind: checklist
+eyebrow: Connect the GitHub MCP server
+title: A fine-grained token, limited to one repo
+alt: Create a fine-grained personal access token limited to only the rolling-ledger-site repository. Give Contents, Pull requests and Issues read and write. Give Actions and Commit statuses read only. Grant nothing else. Set an expiry such as 90 days and keep the token in your password manager.
+items:
+  - status: pass
+    title: Only select repositories
+    text: rolling-ledger-site
+  - status: pass
+    title: Contents, Pull requests, Issues
+    text: Read and write
+  - status: pass
+    title: Actions, Commit statuses
+    text: Read
+  - status: no
+    title: Everything else
+  - status: check
+    title: An expiry, 90 days
+    text: Saved in your password manager
+source: Lesson 3, GitHub MCP server
+:::
 
 ```bash
 claude mcp add-json github '{"type":"http","url":"https://api.githubcopilot.com/mcp/","headers":{"Authorization":"Bearer '"$GITHUB_PAT"'"}}'
@@ -93,6 +171,26 @@ A token that can write pull requests can usually merge them too. So block mergin
 
 Commit the file. Now the agent can open, update and comment on pull requests, and it's refused if it tries to merge. Add the same rule as a line in your `mistakes` house skill from the Agent Skills course, so other agents know it too. And on GitHub, turn on a branch rule for `main` that requires a pull request before merging, so nobody, agent or human, pushes straight to live.
 
+:::figure
+id: deny
+kind: annotated
+eyebrow: Take away the merge button
+title: A deny rule is a lock, not a request
+alt: A token that can write pull requests can usually merge them, so block merging in Claude Code's project settings. The deny list names the GitHub MCP merge tool, so the agent is refused if it tries. Commit the file so it applies every session. Add the rule to your mistakes skill for other agents, and require pull requests for main with a GitHub branch rule.
+lang: json
+code: |
+  { "permissions": { [1]
+      "deny": ["mcp__github__merge_pull_request"] [2]
+  } }
+notes:
+  - title: .claude/settings.json
+    text: Committed, so it applies every session.
+  - title: The merge tool, denied
+    text: Refused even if a prompt asks.
+takeaway: Also turn on a branch rule so main only changes through a pull request.
+source: Lesson 3, Take away the merge button
+:::
+
 :::video
 id: bl-l3-pr-to-preview
 kind: inline
@@ -113,14 +211,27 @@ claude mcp add --transport http vercel https://mcp.vercel.com
 
 Sign in through `/mcp`. Then: "The preview for my latest pull request failed. Read the build logs and fix it on the same branch." Two cautions: the Vercel connection has the same access as your Vercel account, including changing environment variables and domains, so keep approval on and deny the tools you'd never want it to use, the same way you denied merging. Changing environment variables is your job.
 
-:::infographic
-id: fig-2
-type: comparison
+:::figure
+id: can
+kind: compare
+eyebrow: Who does what
 title: What the agent can and can't do
-shows: Two columns. Left, "agent can": create a branch, open and update a pull request, read review comments and test results, read Vercel build logs. Right, "only you": merge to main, set live keys, change domains. The right column is the paper card.
-data: none
-image: /learn/figures/agent-build-line/lesson-03-fig-2.webp
-alt: The agent can create branches, open and update pull requests, read review comments and test results, and read build logs. Only you merge to main, set live keys and change domains.
+alt: The agent can create branches, open and update pull requests, read review comments and test results, and read Vercel build logs to fix a failed preview on the same branch. Only you merge to main, set live keys in the Vercel dashboard and change domains. Turn on deployment protection so only your team sees previews.
+before:
+  label: Only you
+  title: Live, keys and domains
+  items:
+    - Merge to main
+    - Set live keys
+    - Change domains
+after:
+  label: The agent
+  title: Branches and previews
+  items:
+    - Branches and pull requests
+    - Read reviews and test results
+    - Read build logs, fix on the branch
+source: Lesson 3, What the agent can and can't do
 :::
 
 :::warning

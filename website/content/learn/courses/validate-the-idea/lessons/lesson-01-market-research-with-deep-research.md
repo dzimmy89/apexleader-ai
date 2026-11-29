@@ -11,6 +11,28 @@ template: v2
 Before you build anything, find out who already solves this problem, what they charge, and what customers complain about. A Deep Research tool can do the first pass in minutes. You then check its sources and turn what's still uncertain into questions for real customers.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Validate the Idea · Lesson 1 of 4
+title: From a hopeful idea to the three assumptions that could kill it
+alt: Most new businesses fail because not enough people wanted the thing at that price, and research is the cheapest place to find that out. The lesson writes a Deep Research brief that tries to kill the idea, sizes the market from the bottom up with numbers you can defend, checks every source, and ends with a ranked list of risky assumptions to test with real customers in Lesson 2.
+start:
+  title: A hopeful idea
+  text: Nobody has told you why it won't work.
+steps:
+  - title: A brief that tries to kill it
+    text: The case against, too
+  - title: Size it bottom-up
+    text: Numbers you can defend
+  - title: Check every source
+    text: Open it, date it, count it
+end:
+  big: Top 3 risks
+  text: The assumptions to test in customer interviews.
+source: Validate the Idea, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Write a research brief that tests your idea instead of flattering it
@@ -47,6 +69,29 @@ Output: one-paragraph verdict, competitor table, customer quotes, market count w
 
 When the plan appears, click **Edit plan** and tighten it. Cut anything that doesn't serve the decision ("history of food truck"). Add anything missing ("find two food truck owner business coaches and what tools they recommend").
 
+:::figure
+id: brief
+kind: compare
+eyebrow: Write a brief that tries to kill the idea
+title: A question that invites yes, or a brief that tests the idea
+alt: Asking whether there's a market for bookkeeping for food truck owners invites an enthusiastic yes. A brief that tests the idea asks who already serves the customer and at what price, what owners say about money admin in their own words, how many potential customers exist with a source and year, and the strongest reasons the idea would fail, ending in eight questions for real owners.
+before:
+  label: Invites a yes
+  title: '"Is there a market for this?"'
+  items:
+    - An enthusiastic report
+    - Nothing to test
+after:
+  label: Tests the idea
+  title: The case for and against
+  items:
+    - Competitors with prices
+    - Owners' words, quoted and linked
+    - Customer counts with source and year
+    - The strongest reasons it fails
+source: Lesson 1, Write a brief
+:::
+
 ## Size the market from the bottom up
 
 AI reports love big top-down numbers: "the food truck market is worth billions." That number won't help you. What helps is a bottom-up estimate you can explain in one line:
@@ -68,6 +113,34 @@ Show each assumption on its own line with its source, and give a low, middle and
 
 If the high case can't pay you a salary, you've learned something valuable for free.
 
+:::figure
+id: size
+kind: funnel
+eyebrow: Size the market from the bottom up
+title: From every food truck to your year-one revenue
+alt: Start from a cited count of food truck businesses in your target area. Narrow to the share that fit, such as independent trucks with 1 to 5 staff, not chains. Then the share you can realistically reach in year one, 1 to 3 percent for a solo founder. Multiply those customers by the annual price from competitor research. Write each assumption down so you can change it.
+sources:
+  - label: Business counts
+    icon: building-2
+  - label: Competitor prices
+    icon: tag
+stages:
+  - n: All
+    label: Food trucks in your area
+    note: From a cited source, with its year
+  - n: Fit
+    label: Independent, 1 to 5 staff
+    note: Not chains
+  - n: 1 to 3%
+    label: Reached in year one
+    note: Honest for a solo founder
+  - n: x price
+    label: Year-one revenue range
+    note: Low, middle and high case
+action: If the high case can't pay you a salary, you've learned something for free.
+source: Lesson 1, Size the market
+:::
+
 ## Check before you believe
 
 Every claim you'll use in your Validated Offer Doc needs to pass three checks:
@@ -85,6 +158,28 @@ Mark anything you inferred rather than read directly.
 
 Competitor prices change, so open each pricing page yourself and record the date you checked.
 
+:::figure
+id: check
+kind: checklist
+eyebrow: Check before you believe
+title: Three checks for every claim you'll use
+alt: Every claim headed for your Validated Offer Doc passes three checks. Open the source and confirm it really says that. Check the date, because prices and counts from 2022 are leads, not facts. Count the sources, because one blog post isn't a trend. Then ask the tool to list every number and quote with its link and date, marking anything inferred.
+items:
+  - status: check
+    title: Open the source
+    text: Does it really say that?
+  - status: check
+    title: Check the date
+    text: 2022 numbers are leads, not facts
+  - status: check
+    title: Count the sources
+    text: One blog post isn't a trend
+  - status: ask
+    title: Ask it to audit itself
+    text: Every number with link and date
+source: Lesson 1, Check before you believe
+:::
+
 ## From research to assumptions
 
 The real output of research isn't the report. It's a list of **riskiest assumptions**: the beliefs that, if wrong, kill the business. For Rolling Ledger they might be:
@@ -95,6 +190,22 @@ The real output of research isn't the report. It's a list of **riskiest assumpti
 - You can reach them through food truck owner communities.
 
 Rank them by "how deadly if wrong" and "how little evidence we have." The top three become the focus of your customer interviews in Lesson 2.
+
+:::figure
+id: risks
+kind: table
+eyebrow: From research to assumptions
+title: Rolling Ledger's riskiest assumptions, ranked
+alt: Rolling Ledger's riskiest assumptions, ranked by how deadly if wrong and how little evidence there is. Owners find bookkeeping painful enough to pay someone is deadly and weakly evidenced. That they don't already have a relative or cheap bookkeeper is also deadly with little evidence. Paying at least general bookkeeper rates is deadly with some evidence. Reaching them through owner communities is serious but partly evidenced.
+columns: Assumption | Deadly if wrong | Evidence so far
+rows:
+  - Painful enough to pay someone | yes | no
+  - No relative or cheap bookkeeper already | yes | no
+  - Will pay general bookkeeper rates | yes | maybe
+  - Reachable through owner communities | maybe | maybe
+takeaway: The top three become the focus of your customer interviews.
+source: Lesson 1, From research to assumptions
+:::
 
 :::try-it
 Open your assistant's deep research mode and type only the first line of the brief above with your own idea. Before starting, read the plan and write down one thing you'd cut and one you'd add. That habit alone improves every report.

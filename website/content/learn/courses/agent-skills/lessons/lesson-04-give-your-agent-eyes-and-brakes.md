@@ -21,6 +21,28 @@ transcript: Skills tell your agent how to work. Plugins can also change what it 
 An agent without plugins works like a builder with no level and no inspector: it guesses whether things are straight and whether they're safe. Three plugins fix that. A **language server (LSP) plugin** gives it **eyes**: it sees errors and connections in the code as it edits. The **security guidance** plugin is the **brakes**: it flags risky changes before they land. **Context7** is the **manual**: it fetches the current docs for any library before the agent uses it.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Agent Skills · Lesson 4 of 4
+title: From quiet failures to an agent that checks its work
+alt: Agent code fails quietly, using outdated instructions for a tool or writing something that works but isn't safe, and you'd only catch it by reading closely. The lesson installs a language server plugin so the agent sees its own errors, the security guidance plugin with your own rules to flag risky edits, and Context7 for current docs, and shows when to turn each off.
+start:
+  title: Quiet failures
+  text: Outdated docs, unsafe code, both look fine.
+steps:
+  - title: Eyes
+    text: A language server plugin
+  - title: Brakes
+    text: security-guidance plus your rules
+  - title: The manual
+    text: Context7, current docs
+end:
+  big: Checked
+  text: The close reading done for you, before you review.
+source: Agent Skills, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Install a language server plugin and see the agent catch its own errors
@@ -32,14 +54,27 @@ An agent without plugins works like a builder with no level and no inspector: it
 
 The two most common ways agent code goes wrong are quiet ones. It uses an old version of a tool's instructions, because that's what it learned, so the code looks right and fails. Or it writes something that works but isn't safe, like a form that trusts whatever a visitor types. You'd only catch either if you read the code closely, and the point of having agents is that you don't have to. These plugins do the close reading for you.
 
-:::infographic
-id: fig-1
-type: diagram
-title: Eyes, brakes and a manual
-shows: One agent card in the centre with three cards around it. Eyes: language server, sees errors and connections as it edits. Brakes: security guidance, flags risky edits before they land. Manual: Context7, reads current docs before using a library. The brakes card is the paper card.
-data: none
-image: /learn/figures/agent-skills/lesson-04-fig-1.webp
-alt: Three plugins around one agent: a language server lets it see errors as it edits, security guidance flags risky edits before they land, and Context7 gives it current docs before it uses a library.
+:::figure
+id: three
+kind: cards
+eyebrow: Eyes, brakes and a manual
+title: Three plugins around one agent
+alt: Three plugins give an agent what a builder needs. Eyes are a language server plugin, so it sees errors and connections as it edits. Brakes are the security guidance plugin, which flags risky edits before they land. The manual is Context7, which fetches current docs for a library before the agent uses it.
+items:
+  - title: Eyes
+    tag: Language server
+    text: Sees errors and connections as it edits.
+    icon: eye
+  - title: Brakes
+    tag: security-guidance
+    text: Flags risky edits before they land.
+    icon: shield-alert
+    key: true
+  - title: Manual
+    tag: Context7
+    text: Current docs before it uses a library.
+    icon: book-open
+source: Lesson 4, Eyes, brakes and a manual
 :::
 
 ## 1. Eyes: a language server plugin
@@ -60,6 +95,20 @@ Then in Claude Code:
 ```
 
 The plugin only connects Claude Code to the language server; the second command installs the server itself. If you skip it, the plugin has nothing to talk to.
+
+:::figure
+id: lsp
+kind: table
+eyebrow: Eyes
+title: Two installs, not one
+alt: For JavaScript or TypeScript, including plain .js files, install the typescript-lsp plugin and then the server with npm install -g typescript-language-server typescript. For Python, install pyright-lsp and then npm install -g pyright. The plugin only connects Claude Code to the language server, so without the second install it has nothing to talk to.
+columns: Your code | Plugin | Also install
+rows:
+  - JavaScript or TypeScript | typescript-lsp | npm install -g typescript-language-server typescript
+  - Python | pyright-lsp | npm install -g pyright
+takeaway: Skip the second command and the plugin has nothing to talk to.
+source: Lesson 4, Eyes
+:::
 
 ## 2. Brakes: the security guidance plugin
 
@@ -92,14 +141,27 @@ Write rules specific to your business in `.claude/claude-security-guidance.md` i
 
 The reviews send your changes, and these rules, to the model on every review, so never put secrets in this file.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: brakes
+kind: timeline
+eyebrow: Brakes
 title: Three checks before risky code lands
-shows: A left-to-right flow of one change. First an edit is checked against known patterns (instant, free). Then, when the agent finishes, a model reviews the diff and sends findings back to fix. Then, on commit, a reviewer reads related files. The last step, "you review a cleaner change", is the paper card.
-data: none
-image: /learn/figures/agent-skills/lesson-04-fig-2.webp
-alt: A change passes three checks: a pattern check on each edit, a model review when the agent finishes, and a deeper review on commit. Then you review a cleaner change.
+alt: The security guidance plugin checks one change three times. On each edit, an instant, free pattern check matches about 25 dangerous patterns like hardcoded secrets. When the agent finishes, a fast model reviews the diff and sends serious findings back to fix. On commit, a reviewer reads related files for problems across files. Then you review a cleaner change.
+items:
+  - when: Each edit
+    title: Pattern warnings
+    text: About 25 patterns. Instant and free.
+  - when: Agent finishes
+    title: A model reviews the diff
+    text: Serious findings go back to fix
+  - when: On commit
+    title: A reviewer reads related files
+    text: Catches problems across files
+  - when: Then
+    title: You review a cleaner change
+    tone: ok
+takeaway: A second pair of eyes, not a guarantee. You still review every pull request.
+source: Lesson 4, Brakes. security-guidance 2.0.17
 :::
 
 ### What it costs and when to turn it off
@@ -109,6 +171,20 @@ alt: A change passes three checks: a pattern check on each edit, a model review 
 - **Kill switch.** `SECURITY_GUIDANCE_DISABLE=1` turns the whole plugin off.
 
 It's a second pair of eyes, not a guarantee. You still review every pull request before it goes live.
+
+:::figure
+id: cost
+kind: table
+eyebrow: What it costs and when to turn it off
+title: Three settings to know
+alt: The second and third security review layers use your Claude Code plan, so watch usage for the first week. If several agents share one folder, set ENABLE_STOP_REVIEW=0 so reviews don't trip over each other, and keep the commit review on. SECURITY_GUIDANCE_DISABLE=1 turns the whole plugin off.
+columns: Situation | Setting | Effect
+rows:
+  - A busy first week | None, just watch usage | Reviews use your plan
+  - Parallel agents, one folder | ENABLE_STOP_REVIEW=0 | Commit review stays on
+  - Turn it all off | SECURITY_GUIDANCE_DISABLE=1 | The kill switch
+source: Lesson 4, What it costs
+:::
 
 :::video
 id: sk-l4-security-guidance
@@ -150,6 +226,29 @@ Check the form service's current docs before writing any code. use context7
 ```
 
 To make it automatic for one project, add a line to `CLAUDE.md`: "Always use Context7 for library or API documentation, setup or configuration steps."
+
+:::figure
+id: ctx7
+kind: flow
+eyebrow: The manual
+title: How Context7 keeps the agent current
+alt: Run npx ctx7 setup --claude once, which signs you in, creates a free key and installs a skill. When a job involves a library, such as a booking form for your form service, the skill fetches that library's current, version-specific docs from Context7, or you add use context7 to the request. The agent writes code from those docs instead of what it learned before training ended.
+steps:
+  - title: npx ctx7 setup --claude
+    text: Free key and a skill
+    icon: terminal
+    who: you
+  - title: A job touches a library
+    text: A booking form for your form service
+    icon: package
+  - title: Fetch current docs
+    text: Automatic, or "use context7"
+    icon: book-open
+  - title: Code from today's docs
+    text: Not what it learned in training
+    icon: code
+source: Lesson 4, The manual. Context7 by Upstash
+:::
 
 :::video
 id: sk-l4-context7
