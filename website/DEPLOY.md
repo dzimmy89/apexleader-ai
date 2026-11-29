@@ -20,7 +20,9 @@ Live at https://fromaitobusiness.com (also https://apexleader-ai-38118386790.us-
 3. **Google Workspace mailbox** for the brand. Until then `ADMIN_EMAIL` (admin Google sign-in, sender) is hello@defiuniversity.xyz.
 4. **Mail, calendar and Meet.** A site service account key in Secret Manager as `GOOGLE_SERVICE_ACCOUNT_KEY`, with domain-wide delegation for Gmail send, Calendar, Drive read-only and Docs read-only, plus `COACH_CALENDAR_ID`. Bookings also must not clash with `COACH_BUSY_CALENDAR_IDS` (set in the deploy workflow); each of those calendars has to share "See only free/busy" with the sender address, or booking stops and hello@ gets an alert email. Turn on Meet recording and transcription.
 5. **Stripe** (Blocksqozen LLC account). Add `STRIPE_SECRET_KEY` (a live secret key) to Secret Manager, then run the **Coaching setup** workflow (dry run, then apply). It creates the products, prices and the `<SITE_URL>/api/webhooks/stripe` webhook, and writes the `STRIPE_PRICE_*` and `STRIPE_WEBHOOK_SECRET` secrets. Its objects are tagged `fatb_source=coaching` and checkouts carry `site=fromaitobusiness.com`, so a Stripe account shared with another site is safe on this side: the webhook ignores the other site's events.
-6. **Postal address** in `content/site.ts` (`POSTAL_ADDRESS`) and the `MAILING_ADDRESS` secret. Until then marketing email is held (`MARKETING_SENDS_ENABLED=false`).
+6. **Postal address.** Done: `POSTAL_ADDRESS` in `content/site.ts` is the Wyoming office, 30 N Gould Street, Suite R, Sheridan, WY 82801. Marketing email (including the lesson follow-up series in `lib/lesson-series`) sends only while `MARKETING_SENDS_ENABLED=true` in the deploy workflow. It is on (owner approved 2026-11-11); set it to `false` there to hold all marketing email again.
+7. **Dashboard summary feed.** Nothing to set up on this side. `GET /api/internal/dashboard-summary?days=7` returns totals only (leads, pipeline, discovery calls, sessions, payments, emails) and answers only the scheduled "Dashboard collect" workflow on the main branch of the private `defi-university-gtm` repository. That workflow sends the identity token GitHub signs for each run; `lib/dashboard-auth.ts` checks the signature, audience, repository id and branch, and everything else gets 403. No token or secret exists for it.
+8. **Texts (Twilio).** Add `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM_NUMBER` (E.164) to Secret Manager; the deploy mounts them when they exist. Set the number's "A message comes in" webhook to `<SITE_URL>/api/webhooks/twilio-sms` (HTTP POST) so STOP replies and real replies are handled. Once toll-free verification is approved, set `SMS_SENDS_ENABLED=true` in the deploy workflow. Until then every text step is skipped cleanly.
 
 ## What a deploy does
 
@@ -51,3 +53,31 @@ CI also runs the Firestore rules tests in the emulator (`firebase-tools@15.31.0`
 - `<SITE_URL>/api/health`
 - `curl -sf <SITE_URL>/api/version` returns the commit SHA
 - `<SITE_URL>/coaching` and `<SITE_URL>/coaching/book`
+
+## Recorded discovery calls and the written one-page plan
+
+Every discovery call booked on the site gets a Google Meet room that records and
+transcribes itself, and after the call the cron (`/api/cron/process-flows`)
+turns the transcript into a one-page plan and emails it to the prospect, with a
+copy to the coach. Code: `lib/coaching/meet-space.ts`, `lib/coaching/call-plans.ts`.
+
+One-time setup in Google Admin → Security → API controls → Domain-wide
+delegation, on the site's service account, add these scopes next to the ones
+already there:
+
+- `https://www.googleapis.com/auth/meetings.space.created`
+- `https://www.googleapis.com/auth/meetings.space.settings`
+- `https://www.googleapis.com/auth/drive.readonly` and
+  `https://www.googleapis.com/auth/documents.readonly` (already needed for the
+  syllabus intake)
+
+Also turn on the Google Meet REST API in the Google Cloud project. Until the
+Meet scopes are in place bookings still work with an ordinary Meet link, and
+the call is only transcribed if recording or transcription is started by hand
+(or switched on by default in Google Admin → Apps → Google Workspace → Google
+Meet → Meet video settings).
+
+Switches: `CALL_PLAN_MODE=review` sends each plan to the coach only, to forward
+by hand. `MEET_AUTO_RECORD=off` goes back to ordinary Meet links. The plan step
+only runs when something calls the cron route on a schedule (Cloud Scheduler
+with the `CRON_SECRET` header); every 15 to 30 minutes is enough.

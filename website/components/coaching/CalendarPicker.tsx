@@ -53,7 +53,20 @@ interface CalendarPickerProps {
   onBooked?: (booking: BookedSession) => void;
   /** Parchment (the default, for /coaching/book) or the charcoal panel on /account. */
   surface?: "parchment" | "dark";
+  /**
+   * ISO start of a time the visitor already tapped (the homepage's open-times
+   * list). The picker opens on that day with the time selected if it is still free.
+   */
+  initialSlot?: string;
+  /** Editable starting values (a lesson reader's own details), unlike the read-only defaults. */
+  prefillName?: string;
+  prefillEmail?: string;
+  prefillPhone?: string;
+  /** Public discovery booking: also offer an optional mobile and one question. */
+  askQuestion?: boolean;
 }
+
+const BOOKING_QUESTION = "What do you want AI to take off your plate first?";
 
 type Status = "idle" | "loading-slots" | "submitting" | "booked" | "error";
 type ViewStatus = "form" | "success";
@@ -116,9 +129,16 @@ export function CalendarPicker({
   rescheduleSessionId,
   onBooked,
   surface = "parchment",
+  initialSlot,
+  prefillName,
+  prefillEmail,
+  prefillPhone,
+  askQuestion = false,
 }: CalendarPickerProps) {
-  const [name, setName] = useState(defaultName ?? "");
-  const [email, setEmail] = useState(defaultEmail ?? "");
+  const [name, setName] = useState(defaultName ?? prefillName ?? "");
+  const [email, setEmail] = useState(defaultEmail ?? prefillEmail ?? "");
+  const [phone, setPhone] = useState(prefillPhone ?? "");
+  const [note, setNote] = useState("");
   const [viewerTimezone, setViewerTimezone] = useState(COACH_TIMEZONE);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [slots, setSlots] = useState<Slot[]>([]);
@@ -184,6 +204,23 @@ export function CalendarPicker({
     }
   }, [selectedDate, loadSlots]);
 
+  // A time carried over from the homepage: open its day, then select it once
+  // that day's times have loaded (and only if it is still open).
+  const [pendingSlot, setPendingSlot] = useState<string | null>(null);
+  useEffect(() => {
+    if (!initialSlot) return;
+    const at = new Date(initialSlot);
+    if (Number.isNaN(at.getTime()) || at.getTime() < Date.now()) return;
+    setPendingSlot(at.toISOString());
+    setSelectedDate(startOfDay(at));
+  }, [initialSlot]);
+  useEffect(() => {
+    if (!pendingSlot || slots.length === 0) return;
+    const match = slots.find((s) => new Date(s.start).toISOString() === pendingSlot);
+    if (match) setSelectedSlot(match);
+    setPendingSlot(null);
+  }, [pendingSlot, slots]);
+
   const canBook = Boolean(selectedSlot) && (accountBooking || Boolean(email));
 
   async function handleBook() {
@@ -220,6 +257,7 @@ export function CalendarPicker({
               timezone: viewerTimezone,
               title: eventTitle,
               applicationId,
+              ...(askQuestion ? { phone, note } : {}),
             }),
           });
       if (!res.ok) {
@@ -333,7 +371,7 @@ export function CalendarPicker({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 readOnly={Boolean(defaultName)}
-                placeholder="Jane Trader"
+                placeholder="Jane Smith"
                 autoComplete="name"
                 className="input"
               />
@@ -353,6 +391,41 @@ export function CalendarPicker({
               />
               <p className="field-hint">The calendar invite and Google Meet link go here.</p>
             </div>
+            {askQuestion ? (
+              <>
+                <div className="field">
+                  <label htmlFor="booking-phone">
+                    Mobile <span className={cn("font-normal", muted)}>(optional)</span>
+                  </label>
+                  <input
+                    id="booking-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="(555) 123-4567"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    className="input"
+                  />
+                  <p className="field-hint">Only so David can reach you if the Meet link fails. No marketing texts.</p>
+                </div>
+                <div className="field">
+                  <label htmlFor="booking-note">
+                    {BOOKING_QUESTION} <span className={cn("font-normal", muted)}>(optional)</span>
+                  </label>
+                  <textarea
+                    id="booking-note"
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    maxLength={500}
+                    rows={3}
+                    placeholder="Answering email, chasing invoices, writing posts…"
+                    className="input min-h-[96px] py-2"
+                  />
+                  <p className="field-hint">One line is plenty. David reads it before the call.</p>
+                </div>
+              </>
+            ) : null}
           </div>
         )}
 

@@ -1,4 +1,4 @@
-import { google } from "googleapis";
+import { google, type calendar_v3 } from "googleapis";
 import { SENDER_EMAIL, getSiteOrigin } from "@/lib/env";
 import { coachBusyCalendarIds, coachWriteCalendarId } from "@/lib/coaching/coach-calendars";
 import {
@@ -13,6 +13,7 @@ import {
   type AvailabilitySlot,
   type BusyInterval,
 } from "@/lib/coaching/availability";
+import { conferenceDataForSpace, createRecordedMeetSpace } from "@/lib/coaching/meet-space";
 import { recountClientSessions, sessionDocId } from "@/lib/coaching/session-sync";
 import { getDb } from "@/lib/firebase-admin";
 import { sendEmail } from "@/lib/gmail";
@@ -29,9 +30,11 @@ import {
   leadFlowUserId,
 } from "@/lib/lead-flows";
 import { exitFlowsForUser } from "@/lib/flows";
+import { LESSON_FLOW_TYPES } from "@/lib/lesson-series/messages";
 import { automatedSendBlockedByManualOnly } from "@/lib/crm/contacts";
 import { stampLeadPublicFormSignup } from "@/lib/crm/leads";
 import { BRAND } from "@/lib/brand";
+import { escapeHtml } from "@/lib/html";
 
 export class CalendarUnavailableError extends Error {
   constructor(message = "Calendar unavailable") {
@@ -61,6 +64,10 @@ export interface CreateBookingInput {
   title?: string;
   timezone?: string;
   applicationId?: string;
+  /** Mobile from the booking form, E.164. Saved on the booking, never used for marketing texts. */
+  phone?: string;
+  /** Their answer to the one booking question. */
+  note?: string;
 }
 
 export type BookingErrorCode = "slot_taken" | "calendar_unavailable" | "invalid";
@@ -397,6 +404,7 @@ export async function createBooking(
       name: input.name || "",
       packageContext,
       prepUrl,
+      note: input.note,
     });
     await stampLeadPublicFormSignup({
       email: input.email,
@@ -408,26 +416,44 @@ export async function createBooking(
     );
 
     try {
-      const event = await calendar.events.insert({
-        calendarId: coachWriteCalendarId(),
-        conferenceDataVersion: 1,
-        sendUpdates: notify.sendUpdates,
-        requestBody: {
-          summary: title,
-          description,
-          start: { dateTime: start.toISOString(), timeZone: COACH_TIMEZONE },
-          end: { dateTime: end.toISOString(), timeZone: COACH_TIMEZONE },
-          ...(notify.includeAttendee
-            ? { attendees: [{ email: input.email, displayName: input.name }] }
-            : {}),
-          conferenceData: {
-            createRequest: {
-              requestId: `apex-${Date.now()}`,
-              conferenceSolutionKey: { type: "hangoutsMeet" },
-            },
+      const insert = (conferenceData: calendar_v3.Schema$ConferenceData) =>
+        calendar.events.insert({
+          calendarId: coachWriteCalendarId(),
+          conferenceDataVersion: 1,
+          sendUpdates: notify.sendUpdates,
+          requestBody: {
+            summary: title,
+            description,
+            start: { dateTime: start.toISOString(), timeZone: COACH_TIMEZONE },
+            end: { dateTime: end.toISOString(), timeZone: COACH_TIMEZONE },
+            ...(notify.includeAttendee
+              ? { attendees: [{ email: input.email, displayName: input.name }] }
+              : {}),
+            conferenceData,
           },
+        });
+      const plainMeet: calendar_v3.Schema$ConferenceData = {
+        createRequest: {
+          requestId: `apex-${Date.now()}`,
+          conferenceSolutionKey: { type: "hangoutsMeet" },
         },
-      });
+      };
+      // Discovery calls get a room that records itself, so the written plan
+      // can be built from the transcript. Any failure falls back to a plain link.
+      const space = await createRecordedMeetSpace().catch(() => null);
+      let autoRecord = Boolean(space);
+      let event;
+      if (space) {
+        try {
+          event = await insert(conferenceDataForSpace(space));
+        } catch (e) {
+          console.error("[createBooking] recorded room rejected by Calendar; using a plain Meet link", e);
+          autoRecord = false;
+          event = await insert(plainMeet);
+        }
+      } else {
+        event = await insert(plainMeet);
+      }
 
       const eventId = event.data.id || "";
       const meetUrl =
@@ -448,6 +474,7 @@ export async function createBooking(
                 packageContext,
                 prepUrl,
                 meetUrl,
+                note: input.note,
               }),
             },
           });
@@ -456,7 +483,7 @@ export async function createBooking(
         }
       }
 
-      await writeBookingToCrm({ eventId, input, meetUrl, htmlLink });
+      await writeBookingToCrm({ eventId, input, meetUrl, htmlLink, autoRecord });
       try {
         await sendBookingConfirmationEmail({
           input,
@@ -511,10 +538,18 @@ async function writeBookingToCrm(args: {
   input: CreateBookingInput;
   meetUrl?: string;
   htmlLink?: string;
+  /** The Meet room was created with recording and transcript switched on. */
+  autoRecord?: boolean;
 }): Promise<void> {
   const db = getDb();
+  // Marks the call for the written one-page plan (lib/coaching/call-plans.ts).
+  const callPlan = { callPlanState: "pending", autoRecord: Boolean(args.autoRecord) };
   const email = args.input.email.trim().toLowerCase();
   const now = new Date().toISOString();
+  const answers = {
+    ...(args.input.phone ? { phone: args.input.phone } : {}),
+    ...(args.input.note ? { bookingNote: args.input.note } : {}),
+  };
 
   try {
     if (args.input.applicationId) {
@@ -527,6 +562,8 @@ async function writeBookingToCrm(args: {
           discoveryCallAt: args.input.startTime,
           meetUrl: args.meetUrl ?? null,
           htmlLink: args.htmlLink ?? null,
+          ...callPlan,
+          ...answers,
           updatedAt: now,
         });
 
@@ -563,12 +600,30 @@ async function writeBookingToCrm(args: {
       discoveryCallAt: args.input.startTime,
       meetUrl: args.meetUrl ?? null,
       htmlLink: args.htmlLink ?? null,
+      ...callPlan,
+      ...answers,
       ...(typeof closeValue === "number" ? { closeValue } : {}),
       createdAt: now,
       updatedAt: now,
     });
   } catch (e) {
     console.error("[writeBookingToCrm] failed", e);
+  }
+
+  // They are talking to David now: stop the lesson series and the nurture
+  // emails, which both end with "book a free call".
+  await stopPreCallFlows(email);
+}
+
+/** Exit the flows that ask for a call. Never throws: the booking already stands. */
+export async function stopPreCallFlows(email: string): Promise<void> {
+  const userId = leadFlowUserId(email);
+  for (const flowType of ["coaching_nurture", ...LESSON_FLOW_TYPES] as const) {
+    try {
+      await exitFlowsForUser(userId, flowType, "booked_discovery_call");
+    } catch (e) {
+      console.error("[stopPreCallFlows]", flowType, e);
+    }
   }
 }
 
@@ -882,4 +937,82 @@ export async function rescheduleCoachingSession(input: {
     console.error("[rescheduleCoachingSession] confirmation email failed", e);
   }
   return { ok: true, eventId, meetUrl: meetUrl || undefined };
+}
+
+/**
+ * A client cancels one of their own booked sessions from /account, at least
+ * 24 hours ahead (the agreement's notice period), so it does not use up a
+ * session. The calendar event is deleted (the invite is withdrawn), the row
+ * is marked cancelled, sessions are recounted and both sides get an email.
+ */
+export async function cancelCoachingSession(input: {
+  clientEmails: string[];
+  sessionId: string;
+}): Promise<{ ok: true } | { ok: false; code: BookingErrorCode; error: string }> {
+  const db = getDb();
+  const ref = db.collection("coaching_sessions").doc(input.sessionId);
+  const snap = await ref.get();
+  const data = (snap.data() || {}) as Record<string, unknown>;
+  const owner = String(data.clientId || "").toLowerCase();
+  if (!snap.exists || !input.clientEmails.map((e) => e.toLowerCase()).includes(owner)) {
+    return { ok: false, code: "invalid", error: "That session isn't in your account." };
+  }
+  if (data.status !== "scheduled" || data.cancelledAt) {
+    return { ok: false, code: "invalid", error: "Only booked sessions can be cancelled." };
+  }
+  const eventId = String(data.calendarEventId || "");
+  const current = Date.parse(String(data.scheduledAt || ""));
+  if (!eventId || !Number.isFinite(current)) return { ok: false, code: "invalid", error: "This session can't be cancelled online." };
+  if (current - Date.now() < RESCHEDULE_NOTICE_MS) {
+    return {
+      ok: false,
+      code: "invalid",
+      error: `This session is less than 24 hours away, so it can't be cancelled online. Email ${BRAND.email}.`,
+    };
+  }
+
+  const removed = await cancelBooking(eventId);
+  if (!removed.ok && !/not found|deleted|410|404/i.test(removed.error || "")) {
+    return { ok: false, code: "calendar_unavailable", error: "We couldn't cancel it on the calendar. Try again in a minute." };
+  }
+
+  const nowIso = new Date().toISOString();
+  await ref.set({ status: "cancelled", cancelledAt: nowIso, lateCancel: false, cancelledBy: "client", updatedAt: nowIso }, { merge: true });
+  await recountClientSessions(db, owner);
+
+  const when = new Date(current).toLocaleString("en-US", {
+    timeZone: COACH_TIMEZONE,
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  });
+  const accountUrl = `${getSiteOrigin()}/account`;
+  try {
+    await sendEmail({
+      to: owner,
+      purpose: "transactional",
+      subject: `Coaching session cancelled: ${when}`,
+      text: `Your coaching session with ${BRAND.coachFirstName} on ${when} is cancelled. It doesn't count against your package, so you can book another time whenever you're ready.\n\n${accountUrl}`,
+      html: `<p>Your coaching session with ${BRAND.coachFirstName} on <strong>${when}</strong> is cancelled. It doesn't count against your package, so you can book another time whenever you're ready.</p><p><a href="${accountUrl}">Book from your account</a></p>`,
+      log: { source: "coaching_session_cancelled" },
+    });
+  } catch (e) {
+    console.error("[cancelCoachingSession] client email failed", e);
+  }
+  try {
+    await sendEmail({
+      to: SENDER_EMAIL,
+      purpose: "transactional",
+      subject: `${owner} cancelled their session on ${when}`,
+      text: `${owner} cancelled their coaching session on ${when} from their account. The calendar event has been removed.`,
+      html: `<p>${escapeHtml(owner)} cancelled their coaching session on <strong>${when}</strong> from their account. The calendar event has been removed.</p>`,
+      log: { source: "coaching_session_cancelled" },
+    });
+  } catch (e) {
+    console.error("[cancelCoachingSession] coach notice failed", e);
+  }
+  return { ok: true };
 }
