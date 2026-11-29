@@ -21,6 +21,30 @@ transcript: Search has two front doors now. One is the familiar list of links. T
 Every search result, a blue link or a line in an AI answer, comes from the same four steps: a crawler finds your page, the search engine stores it in its index, a ranking system decides it's the best match, and the result is shown as a link or quoted in an answer. Google says its AI features are built on its core Search ranking systems, so the work that gets you ranked is the work that gets you cited. Two free consoles, Google Search Console and Bing Webmaster Tools, show you what happens at each step.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 1 of 12 · free
+title: From guessing why nobody finds you to seeing every step
+alt: You start with a site you can't see inside search. The lesson explains the four steps every page goes through, sets up the two free consoles, and has your builder agent check the basics. You finish able to see which step is broken for any page.
+start:
+  title: A site in the dark
+  text: No idea which pages Google or Bing even know about.
+steps:
+  - title: Learn the four steps
+    text: Crawl, index, rank, show
+  - title: Set up the free stack
+    text: Search Console, Bing Webmaster Tools, IndexNow
+  - title: Let an agent check the plumbing
+    text: robots.txt, sitemap, titles, canonicals, read-only
+end:
+  big: Day one
+  text: Both consoles verified, sitemap submitted, and the first broken step found.
+source: Get Found, Lesson 1
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Explain the four steps every page goes through before anyone can find it
@@ -41,13 +65,29 @@ A solo founder can't buy attention for long. Search is the one channel that keep
 
 ChatGPT, Perplexity and Claude run their own search crawlers and also lean on search indexes, which is why Bing matters more than its market share suggests. Module 3 covers how those assistants pick sources.
 
-:::infographic
-id: fig-1
-type: flow
-title: One index feeds links and AI answers
-shows: Four steps left to right: crawl (a bot reaches the page), index (the page is stored), rank (it's picked as the best match), show. The last step splits into two outputs: a blue link on a results page and a cited source under an AI answer. A paper card underneath says "Fix the earliest broken step first".
-data: none
-alt: A page is crawled, indexed and ranked, and then shown either as a search link or as a cited source in an AI answer. The same four steps feed both.
+:::figure
+id: four-steps
+kind: flow
+track: marketing
+eyebrow: How every result happens
+title: One index feeds both links and AI answers
+alt: A page goes through four steps. A crawler such as Googlebot or Bingbot fetches it, the engine stores it in the index, ranking systems pick it as the best match, and it is shown as a blue link or a cited source in an AI answer. Fix the earliest broken step first.
+steps:
+  - title: Crawl
+    text: Googlebot or Bingbot fetches the page. robots.txt or a login wall stops it here
+    icon: bug
+  - title: Index
+    text: The page is stored. Thin or duplicate pages can be left out
+    icon: database
+  - title: Rank
+    text: The most helpful page wins. Experience, clear answers, trust
+    icon: list-ordered
+  - title: Show
+    text: A blue link, a rich result, or a cited source in an AI answer
+    icon: message-square-quote
+takeaway: Google says its AI features run on its core ranking systems. The work that gets you ranked is the work that gets you cited.
+action: Fix the earliest broken step first. If a page isn't indexed, nothing after it can happen.
+source: Lesson 1, The four steps
 :::
 
 :::video
@@ -83,13 +123,51 @@ transcript: Here's why one plan covers both front doors. Google's AI Overviews a
 - **AI Performance**, added in February 2026, shows total citations in Copilot and Bing AI answers, which pages were cited, and the **grounding queries**: the short phrases the AI used to find your content. A citation isn't a click, so treat it as a visibility trend.
 - **IndexNow** pings participating engines when you publish. Many hosts and site builders have it built in. Google does not use IndexNow, so keep your sitemap submitted in Search Console too.
 
-:::infographic
-id: fig-2
-type: comparison
+:::figure
+id: day-one
+kind: checklist
+track: marketing
+eyebrow: Day one · about 30 minutes
+title: Set up the free stack today
+alt: Six setup steps. Verify Search Console with a DNS record or HTML tag, submit your sitemap, import the site into Bing Webmaster Tools, turn on IndexNow, run a site search to see roughly how many pages are indexed, and check your most important page in URL Inspection.
+items:
+  - title: Verify Search Console
+    text: DNS record or an HTML tag added through a pull request you approve
+    status: ok
+  - title: Submit yoursite.com/sitemap.xml
+    text: In Search Console, Sitemaps
+    status: ok
+  - title: Import into Bing Webmaster Tools
+    text: From Search Console, which verifies it in one step
+    status: ok
+  - title: Turn on IndexNow
+    text: Many hosts and site builders have it built in
+    status: ok
+  - title: Search site:yourdomain.com
+    text: A rough count of indexed pages
+  - title: URL Inspection on your key page
+    text: Indexed? Last crawled? Can Google render it?
+action: Never hand an agent your registrar or hosting password to do any of this.
+source: Lesson 1, Your free stack
+:::
+
+:::figure
+id: consoles
+kind: table
+track: marketing
+eyebrow: Your free stack
 title: What each free console shows
-shows: Two columns, Google Search Console and Bing Webmaster Tools. Rows: indexing (Pages report vs Site Explorer), queries (Performance vs Search Performance), AI visibility (Generative AI performance: impressions in AI Overviews, AI Mode, Discover vs AI Performance: citations and grounding queries in Copilot), fast indexing (sitemap only vs IndexNow). A paper card says "Verify both on day one".
-data: Generative AI performance report launched June 2026. Bing AI Performance launched February 2026.
-alt: Search Console shows indexing, queries and AI-feature impressions for Google. Bing Webmaster Tools shows indexing, queries, Copilot citations and grounding queries, and adds IndexNow. Verify both on day one.
+alt: Both consoles are free. Search Console shows indexing in the Pages report, queries in Performance, AI visibility as impressions in AI Overviews, AI Mode and Discover, and relies on your sitemap. Bing Webmaster Tools shows indexing, queries, Copilot and Bing AI citations with grounding queries, and adds IndexNow for fast indexing.
+columns: Job | Google Search Console | Bing Webmaster Tools
+rows:
+  - Indexing | Pages report, with the reason a page is left out | Site Explorer
+  - Queries | Performance, with clicks and position | Search Performance
+  - AI visibility | Generative AI performance, impressions in AI Overviews, AI Mode and Discover | AI Performance, citations and grounding queries in Copilot
+  - Fast indexing | Submit your sitemap | IndexNow pings on publish
+  - Cost | Free | Free
+action: Verify both on day one. Bing can import your site from Search Console in one step.
+source: Lesson 1, Your free stack
+asof: Jun 2026
 :::
 
 :::video
@@ -114,6 +192,35 @@ Check our site's search basics. Tell me in plain English:
 4. Do canonical links point at our real domain, not a preview or hosting URL?
 Change nothing. List each problem with the file and the fix you propose.
 ```
+
+:::figure
+id: basics
+kind: annotated
+track: marketing
+eyebrow: Ask your builder agent
+title: What each line of the basics check catches
+alt: The basics check asks the builder agent four read-only questions. Whether robots.txt blocks anything important, whether the sitemap lists every public page on the real domain, whether every page has its own title and description, and whether canonical links point at the real domain. It ends with change nothing, so you get a list, not edits.
+file: prompt
+code: |
+  Check our site's search basics. Tell me in plain English:
+  1. Does /robots.txt exist, and does it block anything important? [1]
+  2. Does /sitemap.xml exist, list every public page, and use our real domain? [2]
+  3. Does every page have a unique <title> and meta description? [3]
+  4. Do canonical links point at our real domain, not a preview URL? [4]
+  Change nothing. List each problem with the file and the fix you propose. [5]
+notes:
+  - title: Crawl blockers
+    text: One bad line can hide the whole site.
+  - title: The map for crawlers
+    text: Deleted pages or a preview domain here waste crawls.
+  - title: Duplicate titles
+    text: Every page looks like the same answer.
+  - title: The wrong home
+    text: A hosting or preview address quietly takes your rankings.
+  - title: Read-only first
+    text: You get a list to approve, not surprise edits.
+source: Lesson 1, Let your builder agent check the basics
+:::
 
 :::warning
 Verification gives a tool access to your site's search data, not to your site. Still, verify with the method that leaves the least behind: a DNS record or an HTML tag added through a pull request you approve. Never hand an agent your domain registrar or hosting password to do it.

@@ -23,13 +23,27 @@ poster: /learn/video/get-found/gf-ex4-setup.jpg
 transcript: In this exercise you'll make your business easy to trust. Write one version of your details and fix any profile that differs. Set up Google Business Profile only if you meet customers in person. Send five honest review requests, with no incentives. Then write a fact sheet about your real experience, have Claude turn it into an author page, remove anything you can't prove, and publish it through a pull request.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
+:::figure
+id: start
+kind: checklist
+track: marketing
+eyebrow: Exercise 4 · 40 minutes
 title: Your blank trust checklist
-shows: A paper checklist with six rows and empty boxes: one version of business details written, profiles checked and fixed, business listing (or "not eligible" noted), five review requests sent, author fact sheet written, author page published with Person markup.
-data: none
-alt: Six trust tasks to tick off: write one version of your details, fix your profiles, set up a listing if eligible, send review requests, write a fact sheet and publish the author page.
+alt: Six trust tasks to tick off. Write one version of your business details, check and fix your profiles, set up a business listing or note that you're not eligible, send five review requests, write a fact sheet and publish an author page with Person markup.
+items:
+  - title: One version of your details
+    text: A Business Details doc
+  - title: Profiles checked and fixed
+    text: Every one you control matches
+  - title: Business listing
+    text: Or "Not eligible" noted
+  - title: Five review requests sent
+    text: From your own email, no incentives
+  - title: Fact sheet written
+    text: Only facts you can prove
+  - title: Author page live
+    text: Linked from the footer, with Person markup
+source: Exercise 4
 :::
 
 ## Warm-up
@@ -69,6 +83,41 @@ Why: Trust signals only work if they're true and checkable. A vague or false cla
 
 9. **Publish it.** Ask your builder agent to add the page, link it from the site footer and from every article's author line, and add Person structured data that matches the page. Review the pull request and merge.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 4 · route map
+title: Your 40 minutes, step by step
+alt: Three minutes to write your one version of the details, eight to find and fix your profiles, four for a business listing if eligible, eight to send five review requests, five for a fact sheet, eight to draft and check the author page, and four to publish it with Person markup.
+steps:
+  - title: Write your one version
+    text: Name, line, contact, founder
+    time: 3 min
+  - title: Find and fix profiles
+    text: An agent lists them, you update the ones you control
+    time: 8 min
+  - title: Business listing
+    text: Only if you meet customers in person or in an area
+    time: 4 min
+  - title: Send five review requests
+    text: Drafted by AI, sent by you
+    time: 8 min
+    who: you
+  - title: Write a fact sheet
+    text: Years, roles, numbers you can prove
+    time: 5 min
+  - title: Draft and make it true
+    text: Remove anything you can't prove, add a real photo
+    time: 8 min
+    who: you
+  - title: Publish it
+    text: Footer link, author lines, Person markup
+    time: 4 min
+source: Exercise 4, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your `Business Details` doc exists and every profile you control matches it
@@ -91,13 +140,27 @@ poster: /learn/video/get-found/gf-ex4-reveal.jpg
 transcript: Here's the Rolling Ledger result. Nine profiles found, four with an old tagline, all now fixed or requested. It's online-only, so no Business Profile, and that's noted. Five honest review requests brought two reviews in a week. The author page went from "we're passionate about small business" to forty trucks over nine years, with a real photo, profile links and Person markup that passes the test.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
+:::figure
+id: result
+kind: stats
+track: marketing
+eyebrow: Example result · Rolling Ledger
 title: A finished trust checklist
-shows: The same six-row checklist, now ticked: details doc written, 9 profiles checked and 4 fixed, "Not eligible: online only" for the listing, 5 requests sent with 2 reviews in, fact sheet written, author page live with Person markup passing. A small preview of the author page sits beside it.
-data: 9 profiles, 4 fixed, 5 requests, 2 reviews.
-alt: Every trust task ticked for Rolling Ledger: consistent details on 9 profiles, a note that it's not eligible for a listing, 2 new reviews from 5 requests, and a live author page with Person markup.
+alt: Rolling Ledger found 9 profiles and 4 had an old tagline. 5 review requests brought 2 reviews in a week. It's sold online so it isn't eligible for a Business Profile. The author page is live with Person markup.
+items:
+  - value: "9"
+    label: Profiles found
+    note: 4 had an old tagline. 3 fixed by her, 1 change requested
+  - value: 2 of 5
+    label: Review requests answered
+    note: Within a week, with no incentive
+    key: true
+  - value: Live
+    label: Author page
+    note: 40 food trucks over 9 years, LinkedIn linked, Person markup passing
+takeaway: "Business listing: not eligible, because Rolling Ledger is sold online."
+source: Exercise 4, example result
+note: Example numbers
 :::
 :::
 

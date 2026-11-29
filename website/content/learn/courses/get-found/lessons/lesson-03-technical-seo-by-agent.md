@@ -21,6 +21,30 @@ transcript: Technical SEO sounds like a developer's job, and it used to be. Now 
 Technical SEO is making sure search engines and AI crawlers can reach, read and trust every page. For a small site it comes down to eight checks: crawl access, a sitemap, one canonical address per page, unique titles and descriptions, a clear heading structure, fast pages, structured data that matches what's on the page, and no broken links. Your builder agent can audit all eight and propose fixes. You approve them through a pull request, the same way as any other change.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 3 of 12 · free
+title: From an expert's job to a 30-minute monthly check
+alt: You start with technical problems you can't see. The lesson names eight checks, has a builder agent audit them read-only, and fixes them through small pull requests you approve. You finish with a site crawlers can reach, read and trust.
+start:
+  title: Invisible technical problems
+  text: A preview canonical, a stale sitemap, every page with the same title.
+steps:
+  - title: Know the eight checks
+    text: And what good looks like for each
+  - title: Audit read-only with an agent
+    text: Plus PageSpeed Insights for speed
+  - title: Fix through pull requests
+    text: One group per pull request. You review, then merge
+end:
+  big: 30 minutes
+  text: A month, instead of a hire.
+source: Get Found, Lesson 3
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Name the eight technical checks and what "good" looks like for each
@@ -45,13 +69,39 @@ Most small sites lose search traffic to boring technical problems: a preview add
 | Structured data | JSON-LD that describes only what's visible on the page | [Rich Results Test](https://search.google.com/test/rich-results), [Schema Markup Validator](https://validator.schema.org/) |
 | Links | No broken internal links; every important page linked from at least one other page | Agent audit, Ahrefs Webmaster Tools Site Audit |
 
-:::infographic
-id: fig-1
-type: anatomy
-title: The eight technical checks
-shows: A web page drawn as a card with eight numbered callouts: 1 robots.txt at the door, 2 sitemap as a map, 3 canonical as a single address label, 4 title and description on the tab, 5 one H1 and H2s down the page, 6 a speed gauge with LCP, INP and CLS, 7 a JSON-LD tag matching the visible text, 8 links in and out.
-data: Core Web Vitals good thresholds: LCP 2.5 s, INP 200 ms, CLS 0.1.
-alt: The eight technical checks on one page: crawl access, sitemap, canonical address, unique title and description, headings, speed, structured data that matches the page, and working links.
+:::figure
+id: eight
+kind: cards
+track: marketing
+eyebrow: The eight checks
+title: Eight checks cover technical SEO for a small site
+alt: The eight checks. Crawl access through robots.txt, a sitemap of every public page, one canonical address per page, unique titles and descriptions, one H1 with H2 sections, fast pages that pass Core Web Vitals, structured data that matches the page, and no broken internal links.
+items:
+  - title: 1. Crawl access
+    text: robots.txt lets search crawlers in, private areas out
+    icon: door-open
+  - title: 2. Sitemap
+    text: Every public page on your real domain, nothing deleted
+    icon: map
+  - title: 3. Canonical
+    text: One https address per page, on your real domain
+    icon: link
+  - title: 4. Titles and descriptions
+    text: Unique per page, title around 60 characters
+    icon: heading
+  - title: 5. Headings
+    text: One H1 that matches the question, H2s per section
+    icon: list-tree
+  - title: 6. Speed
+    text: Core Web Vitals in the good range on mobile
+    icon: gauge
+  - title: 7. Structured data
+    text: JSON-LD that describes only what's visible
+    icon: braces
+  - title: 8. Links
+    text: No broken links, every key page linked from another
+    icon: waypoints
+source: Lesson 3, The eight checks
 :::
 
 :::video
@@ -84,6 +134,27 @@ For each problem: the file, why it matters, and the smallest fix you propose.
 
 Then check speed yourself: paste your home page and one key page into [PageSpeed Insights](https://pagespeed.web.dev/) and note the mobile Core Web Vitals. Field data from real visitors appears only once a page has enough traffic; until then, use the lab score as a guide.
 
+:::figure
+id: vitals
+kind: stats
+track: marketing
+eyebrow: Check 6 · Core Web Vitals
+title: What good looks like on mobile
+alt: Core Web Vitals counts as good when Largest Contentful Paint is under 2.5 seconds, Interaction to Next Paint is under 200 milliseconds and Cumulative Layout Shift is under 0.1.
+items:
+  - value: "< 2.5 s"
+    label: LCP, Largest Contentful Paint
+    note: How fast the main content appears. Often a big hero image
+  - value: "< 200 ms"
+    label: INP, Interaction to Next Paint
+    note: How fast the page reacts to a tap
+  - value: "< 0.1"
+    label: CLS, Cumulative Layout Shift
+    note: How much the page jumps while it loads
+action: Paste your home page and one key page into PageSpeed Insights and note the mobile numbers.
+source: Lesson 3, Run the audit
+:::
+
 ## Structured data, the useful kinds
 
 Structured data is a block of JSON-LD that tells search engines what a page is about. For a small business, four types cover most needs:
@@ -95,13 +166,53 @@ Structured data is a block of JSON-LD that tells search engines what a page is a
 
 Two warnings. First, structured data must describe what's visible on the page; adding things that aren't there breaks Google's guidelines. Second, some rich results have been cut back: Google shows FAQ rich results only for a small set of well-known government and health sites, and has dropped HowTo rich results. You can still use FAQ markup, but don't expect it to change how your result looks. Google also says structured data isn't required for AI features.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: schema
+kind: table
+track: marketing
+eyebrow: Structured data
+title: The four types worth adding, and two that stopped paying
+alt: Four structured data types cover most small businesses. Organization or LocalBusiness on the home page, Person on the about page, Article on posts and answer pages, and Product or Service where you sell. FAQ rich results now show only for some government and health sites, and HowTo rich results were dropped.
+columns: Type | Where it goes | What it says
+rows:
+  - Organization or LocalBusiness | Home page | Name, logo, URL, contact, sameAs profiles
+  - Person | About page | The founder, linked from articles as author
+  - Article | Posts and answer pages | Author, date published and modified
+  - Product or Service | Sales pages | Real prices
+  - FAQ | Optional | No rich result for most sites now
+  - HowTo | Skip | Google dropped the rich result
+action: Describe only what's visible on the page, then test it in the Rich Results Test before it goes live.
+source: Lesson 3, Structured data
+:::
+
+:::figure
+id: pr-flow
+kind: flow
+track: marketing
+eyebrow: Fix it safely
 title: The agent proposes, you approve
-shows: A left-to-right flow: the agent audits (read-only report), you pick which fixes to make, the agent opens a pull request with a plain-English summary, automatic checks and a preview run, you read the summary and the preview, and you merge. A paper card says "Robots.txt and canonical changes always get a second look".
-data: none
-alt: The agent audits read-only, you choose the fixes, the agent opens a pull request with a summary and a preview, and you check it before you merge. Robots.txt and canonical changes always get a second look.
+alt: The agent audits read-only and reports. You pick which fixes to make. The agent opens one pull request per group with a plain-English summary. Automatic checks and a preview run. You read the summary and check the preview, then merge and request indexing.
+steps:
+  - title: Audit, read-only
+    text: A report of OK or problem for each check
+    icon: clipboard-list
+  - title: Pick the fixes
+    text: Crawl and indexing first, then canonicals and titles, then speed
+    who: you
+  - title: Agent opens a pull request
+    text: One per group, with a plain-English summary
+    icon: git-pull-request
+  - title: Checks and a preview run
+    text: Automatically, before anything goes live
+    icon: monitor-check
+  - title: Read it, then merge
+    text: Check one page on the preview yourself
+    who: you
+  - title: Request indexing
+    text: URL Inspection on the changed pages
+    icon: refresh-cw
+takeaway: robots.txt and canonical changes always get a second look. A wrong one can drop the whole site.
+source: Lesson 3, Fix it through a pull request
 :::
 
 :::video

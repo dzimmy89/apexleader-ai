@@ -21,6 +21,30 @@ transcript: Search engines and AI assistants both ask the same question about yo
 Trust signals are the evidence that a real, qualified person stands behind your site. Google's quality guidelines call this E-E-A-T: experience, expertise, authoritativeness and trust, and trust matters most. For a solo founder that means a complete business listing where you're eligible for one, honest reviews on the sites your buyers check, the same name, description and contact details everywhere, and an author page that shows first-hand experience. AI assistants rely on the same evidence when they decide whom to name.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 4 of 12 · free
+title: From an unknown name to evidence a real person stands behind the site
+alt: You start as a one-person business nobody knows. The lesson sets up a business listing if you're eligible, asks for honest reviews, makes your details match everywhere and writes an author page with real experience. You finish with trust signals that help in Maps, search and AI answers.
+start:
+  title: Nobody knows you yet
+  text: Big companies get trust for free. You have to show it.
+steps:
+  - title: A business listing, if eligible
+    text: Google Business Profile and Bing Places
+  - title: Honest reviews
+    text: Ask everyone, no incentives, no gating
+  - title: The same details everywhere, and an author page
+    text: Checkable experience, linked from every article
+end:
+  big: Cheap and compounding
+  text: The same profile and reviews help in Maps, search and AI answers.
+source: Get Found, Lesson 4
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Decide whether your business can have a Google Business Profile, and set it up if so
@@ -44,13 +68,43 @@ Large companies get trust for free: everyone already knows them. A one-person co
 
 If you're eligible, fill in everything: the right primary category, services, hours, photos of real work, and a description in your own words. Add **Bing Places**, which can import from Google.
 
-:::infographic
-id: fig-1
-type: diagram
-title: Trust signals around one business
-shows: A central card for the business with six signals around it, each linked by a line: business listing (Google Business Profile, Bing Places), reviews on the platforms buyers check, consistent name, description and contact details, an author page showing experience, mentions on other sites (Lesson 11), and Organization and Person structured data (Lesson 3). A paper card says "Trust matters most".
-data: none
-alt: Six trust signals around one business: a business listing, honest reviews, consistent details, an author page, mentions elsewhere, and structured data. Trust matters most.
+:::figure
+id: signals
+kind: org
+track: marketing
+eyebrow: E-E-A-T · trust matters most
+title: Six trust signals around one business
+alt: Six trust signals surround one business. A business listing in Google and Bing, honest reviews on the sites buyers check, the same name and details everywhere, an author page with first-hand experience, mentions on other sites, and Organization and Person structured data.
+top:
+  title: Your business
+  text: Evidence that a real, qualified person stands behind the site
+  icon: store
+nodes:
+  - role: Listing
+    name: Business Profile, Bing Places
+    text: Only if you meet customers in person or in an area
+    gate: Lesson 4
+  - role: Reviews
+    name: Where buyers check
+    text: Honest, from real customers, every one answered
+    gate: Lesson 4
+  - role: Consistency
+    name: Same details everywhere
+    text: Name, one-line description, contact, founder
+    gate: Lesson 4
+  - role: Author page
+    name: Checkable experience
+    text: Years, numbers and results you can stand behind
+    gate: Lesson 4
+  - role: Mentions
+    name: Other sites naming you
+    text: Earned, not bought
+    gate: Lesson 11
+  - role: Structured data
+    name: Organization and Person
+    text: Ties the profiles together
+    gate: Lesson 3
+source: Lesson 4, Trust signals
 :::
 
 :::video
@@ -74,6 +128,32 @@ Two sets of rules apply:
 
 Ask your marketing agent to draft the request, and send it yourself:
 
+:::figure
+id: reviews
+kind: compare
+track: marketing
+eyebrow: Reviews · Google policy and the FTC rule
+title: The honest way, and what gets you in trouble
+alt: Against the rules. Offering anything for a review, asking only happy customers or filtering them first, which is review gating, buying reviews, and undisclosed reviews from staff or family. The honest way. Ask every customer right after a result, send a direct link, send it yourself, and reply to every review calmly and specifically.
+before:
+  label: Breaks the rules
+  title: Review tricks
+  items:
+    - A discount or gift in exchange for a review
+    - Asking only happy customers, or filtering first (gating)
+    - Bought reviews, or reviews from non-customers
+    - Staff or family reviews without disclosure
+after:
+  label: The honest way
+  title: Ask everyone, at the best moment
+  items:
+    - Ask every customer right after a job or result
+    - A direct link to the review form
+    - The agent drafts, you send it yourself
+    - Reply to every review, good or bad, calmly and specifically
+source: Lesson 4, Reviews; FTC rule in force since Oct 2024
+:::
+
 ```text
 Draft a short review request to a customer who just [result]. Thank them
 for one specific thing. Ask for an honest review and include this link:
@@ -90,6 +170,26 @@ Search engines and assistants connect mentions of you by matching details. Pick 
 - **Website, email and phone** (and address, if you show one)
 - **Founder name and title**
 
+:::figure
+id: same-everywhere
+kind: checklist
+track: marketing
+eyebrow: Consistency
+title: Pick one version and use it everywhere
+alt: Four details to keep identical on every profile and directory. Your business name exactly as you want it shown, a one-line description of what you do and for whom, your website, email and phone, and the founder's name and title.
+items:
+  - title: Name
+    text: Exactly as you want it shown
+  - title: One-line description
+    text: What you do and for whom
+  - title: Website, email and phone
+    text: And address, if you show one
+  - title: Founder name and title
+    text: The same on LinkedIn, X and your about page
+action: Ask an agent to list every profile it finds and flag any that differ.
+source: Lesson 4, Consistency everywhere
+:::
+
 Ask an agent to check: "Search for [business name] and list every profile or directory page you find, with the name, description and contact details each shows. Flag any that differ from these: [your details]."
 
 ## The about and author page
@@ -102,13 +202,31 @@ An author page proves experience. It's linked from every article you write and m
 4. **How to check you**: links to your LinkedIn, X or other official profiles
 5. **How to reach you**
 
-:::infographic
-id: fig-2
-type: comparison
+:::figure
+id: about
+kind: compare
+track: marketing
+eyebrow: The about and author page
 title: A thin about page versus a strong one
-shows: Two page cards side by side. Thin: "We're passionate about helping businesses grow", a stock photo, no names. Strong: a real photo, "I ran the books for 40 food trucks over 9 years", the reason the business exists, links to official profiles, a contact line, and a "Last updated" date. Checkmarks beside each strong element.
-data: none
-alt: A thin about page says nothing checkable. A strong one has a real photo, specific experience, the reason for the business, links to official profiles and a way to get in touch.
+alt: A thin about page says we're passionate about helping businesses grow, uses a stock photo and names nobody. A strong one has a real photo, specific experience such as running the books for 40 food trucks over 9 years, the reason the business exists, links to official profiles, a way to get in touch and a last updated date.
+before:
+  label: Thin
+  title: Nothing anyone can check
+  items:
+    - '"We''re passionate about helping businesses grow"'
+    - A stock photo
+    - No names, no numbers
+after:
+  label: Strong
+  title: Rolling Ledger's founder page
+  items:
+    - A real photo of the founder
+    - '"I ran the books for 40 food trucks over 9 years"'
+    - Why she started the business
+    - Links to her official profiles
+    - A contact line and a "Last updated" date
+source: Lesson 4, The about and author page
+note: Example business
 :::
 
 :::video

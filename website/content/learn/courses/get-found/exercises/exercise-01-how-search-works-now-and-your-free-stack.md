@@ -23,13 +23,27 @@ poster: /learn/video/get-found/gf-ex1-setup.jpg
 transcript: In this exercise you'll switch on the two free consoles every site needs. Verify your domain in Google Search Console, submit your sitemap, then import the site into Bing Webmaster Tools and turn on IndexNow. Have your builder agent check robots.txt, the sitemap and canonical links. Finish by saving a baseline tab in your marketing sheet: pages indexed, top queries, and any AI-feature numbers. Every later lesson measures against it.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
+:::figure
+id: start
+kind: checklist
+track: marketing
+eyebrow: Exercise 1 · 35 minutes
 title: Your starting checklist
-shows: A paper checklist with six empty boxes: Search Console verified (domain property), sitemap submitted, Bing imported from Search Console, IndexNow on, agent check of robots.txt and canonicals, baseline tab saved. Each box has the console icon beside it.
-data: none
-alt: Six setup steps to tick off: verify Search Console, submit the sitemap, import into Bing, turn on IndexNow, have an agent check robots.txt and canonicals, and save a baseline.
+alt: Six setup tasks to tick off in 35 minutes. Verify a Search Console domain property, submit the sitemap, import the site into Bing, turn on IndexNow, have an agent check robots.txt and canonicals, and save a dated Search Baseline tab.
+items:
+  - title: Search Console verified
+    text: A domain property, through a DNS TXT record
+  - title: Sitemap submitted
+    text: sitemap.xml, listing every public page
+  - title: Bing imported from Search Console
+    text: Verifies it and copies the sitemap
+  - title: IndexNow on
+    text: Built into your host, or a pull request for it
+  - title: Agent check run
+    text: robots.txt, sitemap, titles, canonicals, read-only
+  - title: Baseline tab saved
+    text: Today's numbers, even if some are zero
+source: Exercise 1
 :::
 
 ## Warm-up
@@ -70,6 +84,40 @@ Why: A domain property, verified with a DNS record, collects data for all versio
 
 8. **Set a reminder.** Put a 15-minute recurring calendar event on the first Monday of each month called "Search check". Lesson 12 fills in what to do in it.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 1 · route map
+title: Your 35 minutes, step by step
+alt: Ten minutes to add a Search Console domain property and its DNS record, three to submit the sitemap, three to import into Bing, five for IndexNow, five for the agent check, seven to save a baseline and two to set a monthly reminder.
+steps:
+  - title: Verify Search Console
+    text: Domain property, TXT record, a pull request if DNS lives in code
+    time: 10 min
+    who: you
+  - title: Submit the sitemap
+    text: Or have the agent generate one
+    time: 3 min
+  - title: Import into Bing
+    text: Import from Google Search Console
+    time: 3 min
+  - title: Turn on IndexNow
+    text: Check your host first, else an agent pull request
+    time: 5 min
+  - title: Run the agent check
+    text: List problems, don't fix yet
+    time: 5 min
+  - title: Save a baseline
+    text: Indexed, top queries, AI impressions, Bing citations
+    time: 7 min
+  - title: Set a monthly reminder
+    text: First Monday, 15 minutes, "Search check"
+    time: 2 min
+source: Exercise 1, steps 1 to 8
+note: DNS can take up to an hour
+:::
+
 ## Done when
 
 - [ ] Search Console shows your domain property as verified, with a sitemap submitted
@@ -93,13 +141,27 @@ poster: /learn/video/get-found/gf-ex1-reveal.jpg
 transcript: Here's a finished setup for Rolling Ledger. Search Console is verified as a domain property, with 14 pages indexed and 3 left out for good reasons. Bing imported the site in one click and IndexNow is on. The agent check found one real problem: canonical links pointed at the hosting preview address. And the baseline tab records today's numbers, including 210 impressions for "bookkeeping for food truck owners" at position 18. That's the starting line.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
-title: A finished baseline
-shows: A sheet tab named Search Baseline with one dated row: 14 indexed, 3 not indexed, top query "bookkeeping for food truck owners" 210 impressions at position 18, AI-feature impressions 0, Bing citations 0. A sticky note lists the agent's one problem: canonicals point at the preview address.
-data: 14 indexed, 3 not indexed, 210 impressions, position 18, 0 AI impressions, 0 Bing citations.
-alt: The Rolling Ledger baseline: 14 pages indexed, 3 not indexed, a top query with 210 impressions at position 18, no AI impressions or citations yet, and one problem to fix.
+:::figure
+id: result
+kind: stats
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: Rolling Ledger's search baseline
+alt: The Rolling Ledger baseline. 14 pages indexed and 3 not indexed, two old test pages and a thank-you page that is correctly noindexed. The top query, bookkeeping for food truck owners, has 210 impressions at an average position of 18. AI-feature impressions and Bing citations are both 0. The agent found canonicals pointing at the preview address.
+items:
+  - value: "14"
+    label: Pages indexed
+    note: 3 not indexed, two old test pages and a noindexed thank-you page
+  - value: "210"
+    label: Impressions for the top query
+    note: '"bookkeeping for food truck owners", average position 18'
+    key: true
+  - value: "0"
+    label: AI impressions and Bing citations
+    note: The number later lessons try to move
+action: "First problem for Lesson 3: canonical links point at the hosting preview address."
+source: Exercise 1, example result
+note: Example numbers
 :::
 :::
 
