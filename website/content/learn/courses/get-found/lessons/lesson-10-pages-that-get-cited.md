@@ -21,6 +21,30 @@ transcript: When an assistant writes an answer, it looks for passages that settl
 A citable page gives an assistant something it can quote and stand behind: the answer in the first sentences, specifics such as numbers, prices, dates and named options, a clear structure where each section answers one sub-question, a visible author and "last updated" date, and something nobody else has, such as original data or first-hand results. Comparison pages with real specifics and pages with original data are the two formats a small business can win most often.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 10 of 12 · free
+title: From general advice to a page an assistant can quote
+alt: You start with pages of general advice that support no claim in particular. The lesson shows the shape of a citable page, builds an honest comparison page, and turns your own numbers into original data. You finish with pages that give assistants something specific to quote.
+start:
+  title: General advice
+  text: It supports nothing in particular, so nothing cites it.
+steps:
+  - title: The shape of a citable page
+    text: Answer first, one sub-question per section, specifics
+  - title: An honest comparison page
+    text: Real attributes, the date checked, fair to competitors
+  - title: Original data
+    text: Small, honest numbers nobody else has
+end:
+  big: Specifics
+  text: The cheapest advantage a small business has.
+source: Get Found, Lesson 10
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Spot what makes a passage quotable
@@ -44,13 +68,38 @@ An assistant cites a few sources per answer, and it picks the ones that support 
 
 All of this is text on the page. Don't put key facts only in images or video, and don't hide them behind tabs that need a click to load.
 
-:::infographic
-id: fig-1
-type: anatomy
-title: Anatomy of a citable page
-shows: A page with seven numbered callouts: 1 the question as H1, 2 a two-sentence answer box at the top, 3 H2 sub-questions each opening with its answer, 4 specifics highlighted (a price with a date, a number with a unit), 5 a comparison table, 6 author line with "Last checked" date, 7 linked sources. A quote mark icon beside the answer box and the table: "what gets quoted".
-data: none
-alt: A citable page puts the question in the H1, the answer first, one sub-question per section, specifics and a table in text, an author and date, and linked sources. The answer box and the table are what gets quoted.
+:::figure
+id: anatomy
+kind: annotated
+track: marketing
+eyebrow: Anatomy of a citable page
+title: What gets quoted, line by line
+alt: A citable page puts the buyer's question in the H1, a two or three sentence answer first, one sub-question per H2 with its answer at the top, specifics such as a price with a date, a comparison table in real HTML, and an author line with a last checked date and linked sources.
+file: page outline
+code: |
+  # What bookkeeping software should a food truck owner use? [1]
+  Short answer: two or three sentences a reader could stop at. [2]
+  ## Which apps handle cash sales? [3]
+  Answer first, then the detail.
+  App A: fuel tracked automatically, $15 a month, checked 1 Nov 2026. [4]
+  | App | Cash sales | Fuel | Quarterly estimates | Best for | [5]
+  By the founder, 9 years keeping truck books. Last checked 1 Nov 2026. [6]
+notes:
+  - title: The question as the H1
+    text: In the buyer's own words.
+  - title: The answer first
+    text: What gets quoted.
+  - title: One sub-question per section
+    text: Each H2 answers one thing, answer on top.
+  - title: Specifics
+    text: A price with a date, a number with a unit, named options.
+  - title: A real table
+    text: Text, not an image of a table.
+  - title: Author, date, sources
+    text: Who knows, when it was checked, links for facts that aren't yours.
+takeaway: Keep key facts in text. Not only in images, video, or tabs that need a click.
+source: Lesson 10, The shape of a citable page
+note: Example app and price
 :::
 
 :::video
@@ -82,6 +131,29 @@ Then write a 2-sentence verdict per type of buyer. Be fair to competitors.
 
 Check every cell against the vendor's own page before you publish. A comparison with one wrong fact about a competitor costs you more trust than it ever earns.
 
+:::figure
+id: comparison
+kind: checklist
+track: marketing
+eyebrow: The honest comparison page
+title: Five rules that keep a comparison citable
+alt: Compare on what buyers decide on, not what flatters you. One row per option and one column per attribute, with units and the date checked. Include yourself honestly with who each option is best for. Link every vendor's pricing page. Write not stated where a source doesn't say.
+items:
+  - title: Buyers' attributes, not flattering ones
+    text: From your question bank
+  - title: One row per option, units and date
+    text: One column per attribute
+  - title: Include yourself honestly
+    text: Say who each option is best for, even when it isn't you
+  - title: Link each vendor's pricing page
+    text: Re-check when you refresh
+  - title: '"Not stated" beats a guess'
+    text: One wrong fact about a competitor costs more than it earns
+    status: ask
+    tag: Always
+source: Lesson 10, The honest comparison page
+:::
+
 ## Original data
 
 Assistants and journalists love numbers nobody else has. You have some: from your customers, your own operations, or a small survey.
@@ -92,13 +164,50 @@ Assistants and journalists love numbers nobody else has. You have some: from you
 
 Rules: get consent, never publish anything that identifies a customer without permission, say how many people or cases the number covers, and describe the method in a sentence. Small, honest data beats big, vague claims.
 
-:::infographic
-id: fig-2
-type: comparison
-title: Vague versus specific
-shows: Two passages side by side. Vague: "Many apps can help food truck owners with taxes and are affordable." Specific: "App A tracks fuel and mileage automatically and costs $15 a month (checked 1 Nov 2026); App B needs manual entries." The specific passage has a quote mark and "cited" stamp; the vague one has "skipped".
-data: none
-alt: A vague sentence about apps being affordable gets skipped. A specific sentence naming the app, the feature, the price and the date checked gets cited.
+:::figure
+id: original-data
+kind: cards
+track: marketing
+eyebrow: Original data
+title: Three kinds of numbers nobody else has
+alt: Three sources of original data. Your operations, such as a median month-end close of 6 hours before switching and 1.8 after across 40 trucks. A small survey of 50 customers with three questions. A benchmark timing five tools on the same task. Each needs consent, a count and a one-line method.
+items:
+  - title: Your operations
+    text: '"Across 40 trucks, month-end close took a median of 6 hours before switching and 1.8 after."'
+    icon: chart-no-axes-column
+    key: true
+  - title: A small survey
+    text: Three questions to 50 customers, published with the method
+    icon: clipboard-list
+  - title: A benchmark
+    text: Five tools timed on the same task, method included
+    icon: timer
+action: Get consent, never identify a customer without permission, say how many cases the number covers, and describe the method in a sentence.
+source: Lesson 10, Original data
+:::
+
+:::figure
+id: vague
+kind: compare
+track: marketing
+eyebrow: Vague versus specific
+title: Which sentence would an assistant quote?
+alt: A vague sentence saying many apps can help food truck owners with taxes and are affordable gets skipped. A specific one saying App A tracks fuel and mileage automatically and costs 15 dollars a month, checked on 1 November 2026, while App B needs manual entries, gets cited.
+before:
+  label: Skipped
+  title: '"Many apps can help food truck owners with taxes and are affordable."'
+  items:
+    - No app named
+    - No feature, no price, no date
+after:
+  label: Cited
+  title: '"App A tracks fuel and mileage automatically and costs $15 a month (checked 1 Nov 2026). App B needs manual entries."'
+  items:
+    - Named options
+    - A feature, a price and the date checked
+    - A precise claim an answer can stand behind
+source: Lesson 10
+note: Example apps
 :::
 
 :::video

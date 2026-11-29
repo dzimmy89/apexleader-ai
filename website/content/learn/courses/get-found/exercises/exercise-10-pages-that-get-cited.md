@@ -23,13 +23,28 @@ poster: /learn/video/get-found/gf-ex10-setup.jpg
 transcript: In this exercise you'll publish the two kinds of page assistants cite most. First a comparison: pick an "X or Y" question from your bank, build a table on what buyers decide on, check every cell against the vendor's own page, and be fair. Then original data: pick one number from your business, check you have consent, describe the method, and publish it as a short page. Answer first on both.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
-title: Where you start
-shows: Two empty page outlines side by side. Left: a comparison page with an H1 question, an empty answer box and an empty table with option rows and attribute columns. Right: a data page with an H1, an empty headline-number box, a method line and a chart placeholder.
-data: none
-alt: Two empty page outlines: a comparison page waiting for its answer and table, and a data page waiting for its headline number, method and chart.
+:::figure
+id: start
+kind: compare
+track: marketing
+eyebrow: Exercise 10 · 45 minutes
+title: Two empty outlines, two pages assistants can quote
+alt: You start with two empty outlines, a comparison page waiting for its answer and table, and a data page waiting for its headline number, method and chart. You finish with both published, a dated comparison table you checked cell by cell, an honest verdict, and one original number with its method.
+before:
+  label: Where you start
+  title: Two empty outlines
+  items:
+    - A comparison page with no answer and an empty table
+    - A data page with no headline number, method or chart
+after:
+  label: What you'll have
+  title: Two published, linked pages
+  items:
+    - A comparison table checked cell by cell, with a date
+    - A verdict by buyer type, fair to competitors
+    - One number only you have, with its method
+    - Both linked from your pillar page, indexing requested
+source: Exercise 10
 :::
 
 ## Warm-up
@@ -62,6 +77,41 @@ Why: Every cell must be verifiable. A wrong fact about a competitor costs more t
 
 9. **Publish both.** Ask your builder agent to publish both pages with Article markup, link them from your pillar page, and open a pull request. Review and merge, then request indexing.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 10 · route map
+title: Your 45 minutes, step by step
+alt: Four minutes to pick the comparison and its attributes, six to gather vendor sources, four to build the table, eight to check every cell yourself, eight to write the comparison page, ten to pick your number and write the data page, and five to publish both through one pull request.
+steps:
+  - title: Pick the question and attributes
+    text: '"X or Y?" and the 4 to 6 things buyers decide on'
+    time: 4 min
+  - title: Gather sources
+    text: Each option's pricing and feature pages, with links
+    time: 6 min
+  - title: Build the table
+    text: The Lesson 10 comparison prompt
+    time: 4 min
+  - title: Check every cell
+    text: Against the vendor's page, then date it
+    time: 8 min
+    who: you
+  - title: Write the comparison page
+    text: Answer first, verdict by buyer type
+    time: 8 min
+  - title: Pick your number, write the data page
+    text: Consent, the count, the method in two sentences
+    time: 10 min
+    who: you
+  - title: Publish both
+    text: Article markup, linked from the pillar page
+    time: 5 min
+source: Exercise 10, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your comparison page is live with a table checked cell by cell and dated
@@ -84,13 +134,27 @@ poster: /learn/video/get-found/gf-ex10-reveal.jpg
 transcript: Here are the two Rolling Ledger pages. The comparison checks four options on five attributes, all dated. Checking each cell caught a wrong price and a feature the vendor doesn't actually list. The verdict even recommends a competitor for large fleets. The data page leads with one number: month-end went from a median of 6 hours to 1.8 across 40 trucks, with the method in two sentences. Both are answer-first and linked from the pillar page.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
+:::figure
+id: result
+kind: stats
+track: marketing
+eyebrow: Example result · Rolling Ledger
 title: The two finished pages
-shows: Two page cards. Left: the comparison page with a 2-sentence answer, a 4 by 5 table dated "checked 1 Nov 2026", and a verdict by buyer type (single truck, multi-truck, truck plus catering, multi-location) where one pick is a competitor. Right: the data page with the headline "6 hours to 1.8 hours", "40 truck clients, Jan to Sep 2026", a two-line method, and a simple bar chart.
-data: 4 options x 5 attributes; median month-end 6 hours before, 1.8 after, 40 trucks.
-alt: Rolling Ledger's finished comparison page, with a dated four-option table and an honest verdict, and its data page showing month-end falling from 6 hours to 1.8 across 40 trucks.
+alt: Rolling Ledger's comparison page compares four options on five attributes, checked on one date. Checking every cell caught one wrong price and one feature the vendor didn't list, and the verdict recommends a competitor for large fleets. The data page reports month-end falling from a median of 6 hours to 1.8 across 40 truck clients.
+items:
+  - value: 4 × 5
+    label: Options by attributes
+    note: Cash sales, fuel, quarterly estimates, price, setup time
+  - value: "2"
+    label: Errors caught by checking cells
+    note: A wrong price, and a "yes" the vendor didn't list
+  - value: 6 h → 1.8 h
+    label: Median month-end, before and after
+    note: 40 truck clients, with consent and a two-sentence method
+    key: true
+takeaway: The verdict recommends a competitor for large multi-truck fleets. Fairness is what makes the page citable.
+source: Exercise 10, example result
+note: Example numbers
 :::
 :::
 

@@ -23,13 +23,27 @@ poster: /learn/video/get-found/gf-ex12-setup.jpg
 transcript: In this final exercise you'll build the dashboard that tells you if all this is working. Fix ten to twenty panel questions and run them across five assistants in fresh sessions. Add this month's Google AI impressions, Bing citations and AI referral visits. Put it all on one page with a note of what you changed. Then decide: stay manual, or trial the cheapest tracker that covers your buyers' assistants.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
+:::figure
+id: start
+kind: checklist
+track: marketing
+eyebrow: Exercise 12 · 45 minutes · where you start
 title: An empty dashboard
-shows: A one-page dashboard with four empty blocks: panel score, Google AI impressions, Bing citations, AI referrals. Below, an empty "What we changed" box and a "Tracker decision" box with two options: stay manual, trial a tracker.
-data: none
-alt: An empty one-page dashboard with blocks for the prompt panel, Google AI impressions, Bing citations and AI referrals, plus boxes for what you changed and your tracker decision.
+alt: An empty one-page dashboard with four blocks to fill, the prompt panel score, Google AI impressions, Bing citations and AI referrals, plus a box for what you changed this month and a tracker decision between staying manual and starting a trial.
+items:
+  - title: Panel score
+    text: Mentions and links from a fixed panel
+  - title: Google AI impressions
+    text: Generative AI performance report
+  - title: Bing citations
+    text: AI Performance, with grounding queries
+  - title: AI referrals
+    text: Visits and sign-ups by assistant
+  - title: What we changed
+    text: From Exercises 6 to 11
+  - title: Tracker decision
+    text: Stay manual, or trial a tracker
+source: Exercise 12
 :::
 
 ## Warm-up
@@ -64,6 +78,41 @@ Why: Answers vary from run to run. One missed citation is noise until it repeats
 
 10. **Hand it to your agent.** Add the dashboard numbers to your weekly SEO agent's brief from Exercise 8, monthly, and put the panel run in your monthly Search check.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 12 · route map
+title: Your 45 minutes, step by step
+alt: Five minutes to fix the panel wording, eighteen to run and record it across five assistants, six to pull Google, Bing and analytics numbers, eight to build the dashboard with simple formulas, three to write what you changed, three to decide on a tracker and two to hand it to your weekly agent.
+steps:
+  - title: Fix the panel
+    text: 10 to 20 questions, wording locked
+    time: 5 min
+  - title: Run and record it
+    text: Five assistants, fresh sessions, one row per answer
+    time: 18 min
+  - title: Pull Google, Bing, analytics
+    text: Impressions, citations, referral visits
+    time: 6 min
+  - title: Build the dashboard
+    text: Four blocks, formulas from Claude or Gemini in Sheets
+    time: 8 min
+  - title: Write what you changed
+    text: Published, refreshed, earned
+    time: 3 min
+    who: you
+  - title: Decide on a tracker
+    text: Under an hour? Stay manual
+    time: 3 min
+    who: you
+  - title: Hand it to your agent
+    text: Monthly numbers in the Monday brief
+    time: 2 min
+source: Exercise 12, steps 1 to 10
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your `Prompt Panel` has 10 to 20 fixed questions and this month's answers from five assistants
@@ -86,13 +135,30 @@ poster: /learn/video/get-found/gf-ex12-reveal.jpg
 transcript: Here's the Rolling Ledger dashboard after month one. Sixty answers: mentioned in seven, linked in four, mostly for the comparison page. Twelve hundred forty AI-feature impressions in Google, thirty-eight Copilot citations in Bing, and seventeen visits from assistants with four trial sign-ups. The panel took forty minutes, so it stays manual for now. The notes say what changed, so next month we'll know what moved the numbers.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
+:::figure
+id: result
+kind: stats
+track: marketing
+eyebrow: Example result · Rolling Ledger · month one
 title: The dashboard after month one
-shows: The dashboard filled: panel score 7 mentions and 4 links out of 60 answers; Google AI impressions 1,240 with the comparison page top; Bing 38 citations, top grounding query "food truck bookkeeping fuel"; AI referrals 11 from perplexity.ai and 6 from chatgpt.com with 4 trial sign-ups. Notes: comparison and data pages published, 3 pages refreshed, 1 directory listing. Tracker decision: stay manual, revisit at 20 questions.
-data: 60 answers, 7 mentions, 4 links; 1,240 AI impressions; 38 Copilot citations; 17 AI referral visits; 4 trial sign-ups.
-alt: Rolling Ledger's first-month dashboard: 7 mentions and 4 links in 60 answers, 1,240 Google AI impressions, 38 Copilot citations, 17 visits from assistants with 4 trial sign-ups, and a decision to stay manual for now.
+alt: Rolling Ledger's first month. Mentioned in 7 and linked in 4 of 60 panel answers, mostly for the comparison page. 1,240 Google AI-feature impressions with the comparison page on top. 38 Copilot citations. 17 visits from assistants, 11 from Perplexity and 6 from ChatGPT, with 4 trial sign-ups. The panel took 40 minutes, so it stays manual.
+items:
+  - value: 7 / 60
+    label: Panel mentions, 4 linked
+    note: Perplexity and ChatGPT, mostly the comparison page
+  - value: 1,240
+    label: Google AI-feature impressions
+    note: The comparison page on top
+  - value: "38"
+    label: Copilot citations
+    note: 'Top grounding query: "food truck bookkeeping fuel"'
+  - value: "4"
+    label: Trial sign-ups from AI referrals
+    note: From 17 visits, 11 Perplexity and 6 ChatGPT
+    key: true
+takeaway: "Tracker decision: the panel took 40 minutes, so stay manual. Revisit at 20 questions or the spring launch."
+source: Exercise 12, example result
+note: Example numbers
 :::
 :::
 

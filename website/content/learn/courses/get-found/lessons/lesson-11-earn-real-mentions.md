@@ -21,6 +21,30 @@ transcript: When an assistant recommends a business, it often isn't quoting that
 A mention is any page on another site that names your business, ideally with a link and an accurate description. Assistants lean on sources they already trust, so the mentions that count are the ones in places they cite for your topic. Earn them by being useful: answer questions as yourself, share your data, appear on niche podcasts and newsletters, get listed in the directories your buyers use, and ask customers for reviews. Never buy, fake or hide your connection to a mention.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 11 of 12 · free
+title: From your site talking about itself to a second opinion everywhere
+alt: You start with only your own site vouching for you. The lesson asks the assistants which sources they use, works five channels a one-person company can run, and writes pitches that get a yes. You finish with a 90-day mention plan aimed where assistants already look.
+start:
+  title: Only you vouch for you
+  text: Assistants and buyers both want a second opinion.
+steps:
+  - title: Find the sources assistants use
+    text: Ask five assistants your five key questions
+  - title: Work five channels
+    text: Directories, reviews, newsletters, podcasts, communities
+  - title: Pitch so editors say yes
+    text: Short, specific, about their audience
+end:
+  big: Years
+  text: How long each earned mention keeps working, in search, AI answers and referrals.
+source: Get Found, Lesson 11
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Find which outside sources assistants cite for your buyers' questions
@@ -46,13 +70,35 @@ Run it in ChatGPT, Gemini, Perplexity, Claude and Copilot for your five most imp
 
 The sources that come up again and again are your target list.
 
-:::infographic
-id: fig-1
-type: diagram
-title: The mention map
-shows: Your business in the centre. Around it, five clusters of outside sources, each with example icons and how often assistants cited them in your test: review sites, industry directories and associations, trade newsletters and publications, podcasts and YouTube, forums and communities (Reddit, groups). Thick lines to the most-cited clusters. A paper card says "Go where assistants already look".
-data: none
-alt: Your business surrounded by five kinds of outside sources: review sites, directories, publications, podcasts and YouTube, and communities. Lines are thicker to the ones assistants cite most. Go where they already look.
+:::figure
+id: mention-map
+kind: org
+track: marketing
+eyebrow: The mention map
+title: Go where assistants already look
+alt: Your business sits at the centre of five kinds of outside sources. Review sites, industry directories and associations, trade newsletters and publications, podcasts and YouTube, and forums and communities. The ones that come up again and again when you ask assistants your buyers' questions become your target list.
+top:
+  title: Your business
+  text: Named, linked and described accurately elsewhere
+  icon: store
+nodes:
+  - role: Reviews
+    name: Review sites
+    text: Where your buyers check before buying
+  - role: Directories
+    name: Industry directories and associations
+    text: The 2 or 3 your buyers actually use
+  - role: Publications
+    name: Trade newsletters
+    text: Niche editors who want your data
+  - role: Audio and video
+    name: Podcasts and YouTube
+    text: One question answered with a story and a number
+  - role: Communities
+    name: Reddit, groups, Slack, X
+    text: Unfiltered questions, and assistants cite them
+action: Run your five key questions in ChatGPT, Gemini, Perplexity, Claude and Copilot. Sources that repeat are your target list.
+source: Lesson 11, Find the sources assistants use
 :::
 
 :::video
@@ -84,6 +130,33 @@ Reddit, Facebook groups, Slack and Discord communities and X are where buyers as
 - **Answer the question fully first.** Mention your product only if it's genuinely relevant, and not every time.
 - **Never use extra accounts, paid posters or AI bots** to post or upvote. Communities ban it, Google's spam policies work against it, and it can break consumer-protection rules on undisclosed endorsements.
 
+:::figure
+id: communities
+kind: compare
+track: marketing
+eyebrow: Communities, done right
+title: What gets you trusted, and what gets you banned
+alt: Banned fast are extra accounts, paid posters, AI bots that post or upvote, a hidden connection to the business, and mentioning your product every time. Trusted are a real name or labelled business account, reading each community's rules, answering the question fully first, and mentioning your product only when it's genuinely relevant.
+before:
+  label: Gets you banned
+  title: Fake promotion
+  items:
+    - Extra accounts, paid posters or AI bots
+    - Hiding that you run the business
+    - Your product in every answer
+    - Ignoring a community's self-promotion rules
+after:
+  label: Gets you trusted
+  title: Answering as yourself
+  items:
+    - Your real name, or a labelled business account
+    - Your affiliation stated when you mention it
+    - The question answered fully first
+    - Your product only when it's genuinely relevant
+takeaway: Agents can draft. You post, under your name, after reading it.
+source: Lesson 11, Communities, done right
+:::
+
 ## The pitch that gets a yes
 
 Editors and hosts get pitched constantly. A good pitch is short, specific and about their audience:
@@ -98,13 +171,31 @@ Under 120 words. No flattery, no attachments, one clear ask.
 
 You send it, from your own email, after you've read it and checked the recent piece is real.
 
-:::infographic
-id: fig-2
-type: timeline
-title: A 90-day mention plan
-shows: A 13-week timeline with five lanes: directories (weeks 1 to 2: 3 listings), reviews (every week: ask each new customer), newsletters (pitches in weeks 2, 4, 6, 8, 10, 12), podcasts (pitches in weeks 3, 7, 11), communities (2 answers each week). A marker at week 13: "Re-run the source hunt".
-data: 3 listings, 6 newsletter pitches, 3 podcast pitches, about 26 community answers over 13 weeks.
-alt: A 90-day plan: three directory listings in the first two weeks, review requests every week, six newsletter and three podcast pitches spread across the quarter, two community answers a week, and a fresh source hunt at week 13.
+:::figure
+id: plan
+kind: timeline
+track: marketing
+eyebrow: A 90-day mention plan
+title: One quarter of mentions, about an hour a week
+alt: A 13-week plan. Three directory listings in weeks 1 and 2, review requests to every customer every week, six newsletter pitches across the quarter, three podcast pitches, two community answers a week, and a fresh source hunt in week 13.
+items:
+  - when: Weeks 1-2
+    title: 3 directory listings
+    text: With your one-version description
+  - when: Every week
+    title: Reviews and 2 community answers
+    text: Ask each new customer, answer as yourself
+  - when: Weeks 2, 4, 6, 8, 10, 12
+    title: 6 newsletter pitches
+    text: One specific idea or your original data
+  - when: Weeks 3, 7, 11
+    title: 3 podcast pitches
+    text: One question their audience asks
+  - when: Week 13
+    title: Re-run the source hunt
+    text: Same five questions, five assistants
+    you: true
+source: Lesson 11, Five channels
 :::
 
 :::video

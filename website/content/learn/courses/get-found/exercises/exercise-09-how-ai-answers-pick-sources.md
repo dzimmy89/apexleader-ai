@@ -23,13 +23,24 @@ poster: /learn/video/get-found/gf-ex9-setup.jpg
 transcript: In this exercise you'll make sure every AI search crawler can reach you. Fill a crawler table with robots.txt status, firewall status and log visits for each bot. Write down your training-crawler decision and why. Fix anything blocking a search crawler through a pull request. And keep the log search so you can repeat it next month.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
+:::figure
+id: start
+kind: table
+track: marketing
+eyebrow: Exercise 9 · 35 minutes · where you start
 title: Your blank crawler table
-shows: A table with one row per crawler (Googlebot, Bingbot, OAI-SearchBot, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot, Google-Extended) and empty columns: job (search or training), robots.txt, firewall or CDN, visits in logs, non-200 responses, decision.
-data: none
-alt: An empty crawler table with a row for each AI and search bot, and columns for its job, robots.txt status, firewall status, log visits, errors and your decision.
+alt: A Crawler Access table with one row per crawler, Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot, GPTBot, ClaudeBot and Google-Extended, with its job filled in and robots.txt, firewall, logs and decision still blank.
+columns: Crawler | Job | robots.txt | Firewall or CDN | Logs | Decision
+rows:
+  - Googlebot | Search | ? | ? | ? | ?
+  - Bingbot | Search | ? | ? | ? | ?
+  - OAI-SearchBot | Search | ? | ? | ? | ?
+  - PerplexityBot | Search | ? | ? | ? | ?
+  - Claude-SearchBot | Search | ? | ? | ? | ?
+  - GPTBot, ClaudeBot | Training | ? | ? | ? | ?
+  - Google-Extended | Training | ? | ? | ? | ?
+takeaway: You finish with every search crawler reaching your pages, and a written reason for each training decision.
+source: Exercise 9
 :::
 
 ## Warm-up
@@ -60,6 +71,41 @@ Why: Copilot's answers are grounded in Bing's index, so Bingbot access and Bing 
 
 8. **Save the log search.** Save the agent's instructions for repeating the log search in `notes/ai-bot-log-check.md`, and add it to your monthly Search check.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 9 · route map
+title: Your 35 minutes, step by step
+alt: Five minutes to create the table and check robots.txt, five for firewall and CDN bot settings, eight to search the logs, four to mark the blocks, four to decide on training crawlers, six to fix robots.txt through a pull request and change firewall settings yourself, and three to save the log search.
+steps:
+  - title: Table and robots.txt
+    text: Allowed or blocked, per crawler
+    time: 5 min
+  - title: Firewall and CDN settings
+    text: Look for options like block AI scrapers
+    time: 5 min
+  - title: Search the logs
+    text: Visits and non-200 responses. No logs? Skip ahead
+    time: 8 min
+  - title: Find the blocks
+    text: Disallowed, firewalled, or getting 403 and 429
+    time: 4 min
+  - title: Decide on training
+    text: Allow or block, with one sentence on why
+    time: 4 min
+    who: you
+  - title: Fix it
+    text: robots.txt by pull request, firewall in your host's dashboard
+    time: 6 min
+    who: you
+  - title: Save the log search
+    text: Into your monthly Search check
+    time: 3 min
+source: Exercise 9, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Every crawler row in `Crawler Access` is filled in
@@ -82,13 +128,24 @@ poster: /learn/video/get-found/gf-ex9-reveal.jpg
 transcript: Here's the Rolling Ledger crawler table. Robots.txt looked fine, but the logs showed PerplexityBot refused 43 times by a default "block AI scrapers" setting. That's fixed. Search crawlers are all allowed. GPTBot and ClaudeBot are blocked for training, with the reason written down. A week later, PerplexityBot is reading the pillar page. Nothing technical stands in the way of a citation now.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
-title: A finished crawler table
-shows: The Crawler Access table filled: all search crawlers green (allowed, firewall OK, visiting), PerplexityBot marked "403 x43 fixed" with a strikethrough, GPTBot and ClaudeBot marked "blocked for training" with a one-line reason, Google-Extended "blocked for training". A note: "Log search saved for monthly check".
-data: PerplexityBot 43 responses with status 403 before the fix.
-alt: Rolling Ledger's finished table: every search crawler allowed and visiting after a firewall fix, and two training crawlers blocked on purpose with the reason recorded.
+:::figure
+id: result
+kind: table
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: robots.txt said yes, the logs said 403
+alt: Rolling Ledger's robots.txt allowed every crawler, but PerplexityBot got 43 responses with status 403 in a week from a block AI scrapers setting the host turned on by default. After turning it off, PerplexityBot fetched the pillar page with 200 responses. GPTBot, ClaudeBot and Google-Extended are blocked for training on purpose.
+columns: Crawler | Before | After | Decision
+rows:
+  - Googlebot, Bingbot | ok, visiting | ok, visiting | Allow
+  - OAI-SearchBot, Claude-SearchBot | ok, visiting | ok, visiting | Allow
+  - PerplexityBot | fail, 43 responses with 403 | ok, 200 on the pillar page | Allow
+  - GPTBot, ClaudeBot | Allowed | Blocked | Block for training
+  - Google-Extended | Allowed | Blocked | Block for training
+highlight: 2
+takeaway: "Why block training: the help articles are the product's edge. Unknown bots are still blocked at the firewall."
+source: Exercise 9, example result
+note: Example numbers
 :::
 :::
 

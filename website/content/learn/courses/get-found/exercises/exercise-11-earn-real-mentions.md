@@ -23,13 +23,28 @@ poster: /learn/video/get-found/gf-ex11-setup.jpg
 transcript: In this exercise you'll go where the assistants already look. Ask five assistants your five most important questions and collect every source they cite. Group them, and pick the ones that come up most. Build a 90-day plan across directories, reviews, newsletters, podcasts and communities. Then send three real requests: a listing, a newsletter pitch and one more. You send everything yourself.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
-title: Where you start
-shows: An empty Sources tab with columns: question, assistant, source cited, type, link. Beside it, an empty 13-week grid with five channel lanes.
-data: none
-alt: An empty sources table to fill from five assistants, and an empty 13-week plan with a lane for each mention channel.
+:::figure
+id: start
+kind: compare
+track: marketing
+eyebrow: Exercise 11 · 45 minutes
+title: From an empty sources tab to three requests sent
+alt: You start with an empty sources table and an empty 13-week plan. You finish with 25 assistant answers logged, the top 10 sources ranked, a 90-day mention plan, and three requests sent from your own email, a listing, a pitch and one more of your choice.
+before:
+  label: Where you start
+  title: No idea where assistants look
+  items:
+    - An empty Mention Sources tab
+    - An empty 13-week plan with five channel lanes
+after:
+  label: What you'll have
+  title: A ranked target list and a plan in motion
+  items:
+    - 25 answers logged from five assistants
+    - Your top 10 sources, ranked by how often they're cited
+    - A 13-week plan on your calendar
+    - Three requests sent, by you
+source: Exercise 11
 :::
 
 ## Warm-up
@@ -64,6 +79,41 @@ Why: Mentions only work if they're honest and disclosed. Agents can draft; you c
 
 10. **Put it on the calendar.** Add the plan's weekly tasks to your calendar, and a reminder at week 13 to re-run the source hunt.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 11 · route map
+title: Your 45 minutes, step by step
+alt: Three minutes to pick five questions, twelve to ask five assistants and log 25 answers, five to group and rank the sources, eight to build the 13-week plan and check your description, twelve to send a listing, a pitch and one more request, and five to put it on your calendar.
+steps:
+  - title: Pick five questions
+    text: At least two at comparison or purchase stage
+    time: 3 min
+  - title: Ask five assistants, log it
+    text: 25 answers into Mention Sources
+    time: 12 min
+  - title: Group and rank
+    text: Top 10 sources into Targets
+    time: 5 min
+  - title: Build the plan
+    text: 13 weeks, five channels, your one-version description
+    time: 8 min
+  - title: Send a listing and a pitch
+    text: Read it, check the piece you mention, send it yourself
+    time: 9 min
+    who: you
+  - title: Send one more
+    text: A pitch, review requests or a disclosed community answer
+    time: 3 min
+    who: you
+  - title: Put it on the calendar
+    text: Weekly tasks, and week 13's source hunt
+    time: 5 min
+source: Exercise 11, steps 1 to 10
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your `Mention Sources` tab has 25 answers' worth of sources, grouped by type
@@ -86,13 +136,31 @@ poster: /learn/video/get-found/gf-ex11-reveal.jpg
 transcript: Here's the Rolling Ledger result. Twenty-five answers cited thirty-one sources, and the same few kept coming up: two association directories, a review site, one trade newsletter and two Reddit threads. Rolling Ledger was in none. The 90-day plan is on the calendar, and three requests went out in week one: a directory application, a data pitch to the newsletter, and one disclosed Reddit answer in the allowed thread.
 :::
 
-:::infographic
-id: fig-2
-type: timeline
-title: A finished 90-day plan
-shows: The 13-week grid filled in for Rolling Ledger: week 1 association directory application, newsletter pitch and a Reddit answer (all ticked as sent); directory listings in weeks 1 to 2; pitches spread across weeks 2 to 12; review requests every week; community answers twice a week; "re-run source hunt" at week 13. A side panel lists the top 5 targets with citation counts 14, 9, 6, 5, 5.
-data: 31 sources from 25 answers; top targets cited 14, 9, 6, 5 and 5 times.
-alt: Rolling Ledger's 90-day mention plan, with three requests sent in week one, pitches and community answers spread across the quarter, and its top targets ranked by how often assistants cited them.
+:::figure
+id: result
+kind: bars
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: Where assistants looked, in 25 answers
+alt: Rolling Ledger's 25 answers cited 31 sources and named Rolling Ledger in none. Two food truck associations' vendor directories appeared in 14 answers, a software review site in 9, one trade newsletter in 6 and two Reddit threads in 5. Week 1 sent a directory application, a newsletter pitch and a disclosed Reddit answer.
+unit: answers
+items:
+  - label: Association vendor directories
+    value: 14
+    key: true
+    note: Week 1, applied to the larger one
+  - label: Software review site
+    value: 9
+    note: Review requests every week
+  - label: Trade newsletter
+    value: 6
+    note: Week 1, pitched the month-end data page
+  - label: Two Reddit threads
+    value: 5
+    note: Week 1, one disclosed answer in the weekly tools thread
+takeaway: 31 sources cited, and Rolling Ledger named in none. That's the starting line.
+source: Exercise 11, example result
+note: Example numbers
 :::
 :::
 
