@@ -13,6 +13,29 @@ You'll prepare everything Claude Duet needs to act as your chief of staff: the w
 
 **Time:** 30 minutes · **You'll need:** A Claude Pro or Max account (Duet path) or any Claude plan (fallback path), Gmail and Google Calendar, your Job Spec from Exercise 1 · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with your Job Spec and a Claude account. You finish on the Duet waitlist or the fallback path, with only email and calendar connected and no payment tools, a morning brief spec, interrupt rules, three first tasks that each end with a gate, a safety note, and one brief already run with an improvement noted.
+before:
+  label: Where you start
+  title: A job spec, no chief of staff
+  items:
+    - Your Job Spec from Exercise 1
+    - A Claude account
+after:
+  label: What you'll have
+  title: A chief of staff, briefed
+  items:
+    - Email and calendar only
+    - A brief spec and interrupt rules
+    - Three tasks, each with a gate
+    - One brief run, one fix noted
+source: Exercise 2
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -57,6 +80,32 @@ needs my approval. Everything else waits for tomorrow's brief.
 
 8. **Run it once** (in Duet or the fallback) and note one thing to change.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 30 minutes, step by step
+alt: Check eligibility and join the waitlist with your Claude email, or choose the fallback path. Connect only Gmail and Calendar. Write the morning brief spec and interrupt rules. Write three first tasks that each end with a gate, plus a safety note. Then run the brief once, in Duet or as a Claude chat prompt, and note one change.
+steps:
+  - title: Waitlist or fallback
+    time: 4 min
+    who: you
+  - title: Email and calendar only
+    time: 3 min
+    who: you
+  - title: Brief spec, interrupt rules
+    time: 8 min
+    who: you
+  - title: Three tasks, safety note
+    text: Every task ends with a gate
+    time: 8 min
+    who: you
+  - title: Run it once
+    time: 7 min
+source: Exercise 2, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] You joined the waitlist with your Claude email, or chose the fallback path
@@ -79,3 +128,26 @@ needs my approval. Everything else waits for tomorrow's brief.
 - Review the new connector's access and the task's gate
 - Decide whether it is ready for a second job
 :::
+
+:::figure
+id: result
+kind: compare
+eyebrow: Two paths, same setup
+title: Duet, or the fallback until you're admitted
+alt: Two paths. On the Duet path, for US Claude Pro and Max accounts on the waitlist, Duet builds the brief on its own each morning and interrupts only by your rules. On the fallback path, outside the US or not yet admitted, you paste the brief spec into Claude chat with Gmail and Calendar each morning. Both keep the same rules and gates and move over unchanged.
+before:
+  label: Fallback path
+  title: Claude chat, each morning
+  items:
+    - Paste the brief spec yourself
+    - Same interrupt rules and gates
+after:
+  label: Duet path
+  title: US Pro or Max, admitted
+  items:
+    - The brief arrives on its own
+    - Interrupts only by your rules
+    - Moves over unchanged
+source: Exercise 2, steps 1 and 7
+:::
+

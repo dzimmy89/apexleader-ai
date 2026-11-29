@@ -13,6 +13,29 @@ You'll pick the right always-on agent for each of your job specs and build a Sup
 
 **Time:** 30 minutes · **You'll need:** Your job specs and setups from Exercises 1 to 4, any AI chat · **Builds on:** Lesson 5
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 5 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with job specs and setups from Exercises 1 to 4. You finish with an Agent Supervision Kit, an assignment table giving every job exactly one agent or a non-agent tool, a five-line daily check, a weekly scorecard and Friday block per agent, promotion rules that keep sends and money behind approval, and an incident runbook.
+before:
+  label: Where you start
+  title: Specs and setups
+  items:
+    - Job specs from Exercises 1 to 4
+    - No supervision routine
+after:
+  label: What you'll have
+  title: Agent Supervision Kit
+  items:
+    - One agent per job
+    - Daily check, weekly scorecard
+    - Promotion rules
+    - An incident runbook
+source: Exercise 5
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -74,6 +97,34 @@ Retrain when a miss repeats. Remove after a miss survives two retrains.
 
 8. **Save** it all as "Agent Supervision Kit" next to your AI Org Chart.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 5 · route map
+title: Your 30 minutes, step by step
+alt: Assign each job to Duet, a dot, a Grok Bot or a non-agent tool, using the three choice questions. Make the assignment table. Write a daily check for only the agents you run. Copy the weekly scorecard and book a Friday block. Write promotion rules and the incident runbook. Fill in one scorecard now and save it all.
+steps:
+  - title: Assign each job
+    time: 6 min
+  - title: Assignment table
+    time: 4 min
+    who: you
+  - title: Daily check
+    time: 3 min
+    who: you
+  - title: Scorecard, Friday block
+    time: 4 min
+    who: you
+  - title: Promotion rules, runbook
+    time: 8 min
+    who: you
+  - title: Score one tool now
+    time: 5 min
+    who: you
+source: Exercise 5, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Every job has exactly one assigned agent or a non-agent tool, with preview or beta status noted
@@ -96,3 +147,20 @@ Retrain when a miss repeats. Remove after a miss survives two retrains.
 - Walk the incident drill with you and fill gaps
 - Set your next 30-day agent plan
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 2 looks like
+title: Rolling Ledger's assignment table
+alt: A sample assignment table for Rolling Ledger. The morning brief and client follow-ups go to Claude Duet, on the waitlist, gated so nothing sends without approval. The weekly pipeline page goes to an OpenAI dot, planned. The Monday invoice export goes to a Grok Bot named Ops-Billing, live with read-only access. Monthly tax prep stays with a chat tool and the founder.
+columns: Job | Agent | Status
+rows:
+  - Morning brief, follow-ups | Claude Duet | Waitlist
+  - Weekly Pipeline page | OpenAI dot | Planned
+  - Monday invoice export | Grok Bot, Ops-Billing | Live, read-only
+  - Tax prep | Chat tool, founder | Not an agent job
+takeaway: One agent per job, and status noted for anything in preview.
+source: Exercise 5, sample result
+:::
+

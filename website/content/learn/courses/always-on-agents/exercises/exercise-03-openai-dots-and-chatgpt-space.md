@@ -13,6 +13,29 @@ You'll write a complete Custom rules set for a dot, decide which plugins it gets
 
 **Time:** 30 minutes · **You'll need:** ChatGPT Pro or Business Premium with a dot (full path) or any ChatGPT plan (planning path), your Job Spec from Exercise 1 · **Builds on:** Lesson 3
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with your Job Spec and ChatGPT. You finish with a dot rulebook where sends, shares and deletes are Ask before and money, logins and signatures are Hand off to me, only the plugins the job needs connected, a Weekly Pipeline Space page with a verified Monday schedule, and knowing what Pause does not stop.
+before:
+  label: Where you start
+  title: ChatGPT, no rules
+  items:
+    - Your Job Spec from Exercise 1
+    - Default dot settings
+after:
+  label: What you'll have
+  title: A dot with a rulebook
+  items:
+    - Four behaviors, every rule
+    - Only the plugins you need
+    - A Weekly Pipeline page, scheduled
+    - Your off switches, found
+source: Exercise 3
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -62,6 +85,35 @@ name, source, last contact, next step. Do not contact anyone.
 
 8. **Planning path.** No dot yet? Save the rulebook and the page prompt. In a regular ChatGPT project, paste the rulebook into the project instructions and run the page prompt manually.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 3 · route map
+title: Your 30 minutes, step by step
+alt: Check eligibility and create your dot. Connect only the plugins your Job Spec needs. Write a rulebook using the four behaviors and enter it under Custom rules. Build a Weekly Pipeline page in Space. Ask in chat to schedule the Monday refresh, then check it under Scheduled. Find Pause, Activity and Scheduled and note what each stops.
+steps:
+  - title: Create the dot
+    time: 3 min
+    who: you
+  - title: Only needed plugins
+    time: 4 min
+    who: you
+  - title: Write and enter rules
+    time: 9 min
+    who: you
+  - title: Weekly Pipeline page
+    time: 5 min
+  - title: Schedule, then verify
+    text: Under Scheduled
+    time: 5 min
+    who: you
+  - title: Find the off switches
+    time: 4 min
+    who: you
+source: Exercise 3, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Every rule uses one of the four behaviors, and sends, shares and deletes are "Ask before"
@@ -84,3 +136,19 @@ name, source, last contact, next step. Do not contact anyone.
 - Review the page for accuracy against your records
 - Help you decide whether a dot or another agent owns this job long term
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 7 finds
+title: Your off switches, and what each one stops
+alt: Pause in the profile menu stops the current main task, but not delegated tasks or scheduled runs. Activity is where you stop delegated tasks and answer waiting requests. Scheduled is where you change or turn off recurring runs like the Monday refresh. Delete removes the dot's memory and tasks, but doesn't undo anything already done in your apps.
+columns: Switch | Stops | Doesn't stop
+rows:
+  - Pause | The current main task | Delegated tasks, scheduled runs
+  - Activity | Delegated tasks, waiting asks | Scheduled runs
+  - Scheduled | Recurring runs | Work in progress
+  - Delete | Memory, tasks, conversations | Changes already made
+source: Exercise 3, step 7
+:::
+
