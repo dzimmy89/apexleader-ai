@@ -47,7 +47,7 @@ type: flow                # flow | comparison | timeline | diagram | chart | ana
 title: Agents draft, you approve
 shows: Three cards left to right: the research agent finds 30 food truck owners, the sales agent drafts one email each, and you approve on the paper card.
 data: none                # or the numbers it plots
-image: /learn/figures/agent-skills/lesson-01-fig-1.webp
+image: /learn/figures/_sample/agents-draft-you-approve.webp
 alt: A research agent finds 30 food truck owners, a sales agent drafts one email each, and nothing sends until you approve.
 :::
 ```

@@ -44,6 +44,8 @@
   font-family: var(--fg-font-body);
   font-size: 15px;
   line-height: 1.38;
+  /* Long tokens (env vars, commands, paths) wrap instead of clipping on phones. */
+  overflow-wrap: anywhere;
 }
 .fg-marketing { --fg-track: var(--fg-marketing); }
 .fg-sales { --fg-track: var(--fg-sales); }

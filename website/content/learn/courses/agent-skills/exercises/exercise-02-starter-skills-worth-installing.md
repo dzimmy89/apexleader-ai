@@ -13,6 +13,28 @@ You'll take one small idea for your site through all three starter skills: `/gri
 
 **Time:** 50 minutes · **You'll need:** Claude Code installed and signed in, your site's folder (or the Rolling Ledger site), one small idea for the site · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 50 minutes
+title: Where you start, and what you'll have in 50 minutes
+alt: You start with Claude Code and one small idea for your site in a single sentence. You finish with a one-page plan from a grilling session with your question counts, one screen built on its own branch with the generic AI tells removed, and a new-page skill that starts every future page with a grilling session, with nothing changed on main.
+before:
+  label: Where you start
+  title: One sentence
+  items:
+    - Claude Code, your site
+    - '"A page to book a free 15-minute call"'
+after:
+  label: What you'll have
+  title: A plan, a screen and a skill
+  items:
+    - A one-page plan from /grill-me
+    - A screen on its own branch, no tells
+    - A new-page skill you can reuse
+source: Exercise 2
+:::
+
 :::video
 id: sk-ex2-setup
 kind: exercise-setup
@@ -61,6 +83,33 @@ Approve the plan, let it build, and open the page in your browser.
 
 9. **Test the skill.** Start a fresh session and say "new page for our FAQ." Check that it starts by grilling you.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 50 minutes, step by step
+alt: Install the three starter skills and run the setup once. Write one sentence and run /grill-me until nothing is open. Save the plan and count the questions. Build the screen on a booking-page branch with frontend-design. List and fix any generic tells. Turn the process into a new-page skill with skill-creator and test it in a fresh session.
+steps:
+  - title: Install the three
+    time: 5 min
+  - title: /grill-me your sentence
+    text: Until nothing is open
+    time: 12 min
+    who: you
+  - title: Save the plan, count
+    time: 5 min
+  - title: Build on a branch
+    text: frontend-design, your brand
+    time: 12 min
+  - title: Find and fix the tells
+    time: 6 min
+    who: you
+  - title: new-page skill, test it
+    time: 10 min
+source: Exercise 2, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] `notes/booking-page-plan.md` exists and holds your question counts
@@ -82,6 +131,25 @@ src: /learn/video/agent-skills/sk-ex2-reveal.mp4
 captions: /learn/video/agent-skills/sk-ex2-reveal.vtt
 poster: /learn/video/agent-skills/sk-ex2-reveal.jpg
 transcript: Here's a finished result for Rolling Ledger. Grill me asked 11 questions over three rounds, and six of them were things the founder hadn't thought about, like evening slots. The first build had two generic tells, an all-caps label and fade-ins everywhere, and both came out. The page now looks like a chalkboard menu, not a software template. And the new page skill starts every future page the same way: with a grilling session.
+:::
+
+:::figure
+id: result
+kind: stats
+eyebrow: Finished example
+title: Rolling Ledger's booking page, by the numbers
+alt: For Rolling Ledger, /grill-me took three rounds and asked 11 questions, 6 of which the founder hadn't considered, such as whether evening calls are offered. The first build had 2 generic tells, an all-caps BOOK NOW label and fade-ins on every section, both removed. The result was 1 new-page skill whose first step is running /grill-me.
+items:
+  - value: "3"
+    label: Grilling rounds
+  - value: "11"
+    label: Questions asked
+  - value: "6"
+    label: You hadn't considered
+  - value: "2"
+    label: Generic tells removed
+takeaway: The new-page skill's first step is "Run /grill-me until the goal and done-when are settled."
+source: Exercise 2, Rolling Ledger example
 :::
 :::
 
