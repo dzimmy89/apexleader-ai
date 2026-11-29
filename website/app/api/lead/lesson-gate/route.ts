@@ -12,9 +12,13 @@ import { findLesson, getCourse } from "@/lib/learn/catalog";
 import { applyReaderCookie, createReaderSession } from "@/lib/learn/reader";
 import { normalizePhone } from "@/lib/phone";
 import { MOBILE_REQUIRED } from "@/lib/learn/gate-policy";
+import { FREE_LESSON_COOKIE, parseFreeLesson } from "@/lib/learn/lesson-meter";
 
-/** The exercise form, or the same form asking for a lesson's cheat sheet. */
-const SOURCES = new Set(["lesson_gate", "lesson_cheatsheet"]);
+/**
+ * The exercise form, the same form asking for a lesson's cheat sheet, or the
+ * one-free-lesson meter's "keep reading" ask.
+ */
+const SOURCES = new Set(["lesson_gate", "lesson_cheatsheet", "lesson_read_gate"]);
 
 async function existingLead(email: string): Promise<{ exists: boolean; phone: string | null }> {
   try {
@@ -28,7 +32,8 @@ async function existingLead(email: string): Promise<{ exists: boolean; phone: st
 /**
  * POST from the exercise form on a lesson, in two steps:
  * - { step: "email", email, emailConsent, courseId, lessonSlug, website } saves
- *   the lead with the lesson and first-touch attribution. Nothing opens yet.
+ *   the lead with the lesson and first-touch attribution. With the mobile
+ *   optional (MOBILE_REQUIRED false) it also sets the reader cookie.
  * - { step: "mobile", email, phone, emailConsent, smsConsent, ... } adds the
  *   mobile and text consent and sets the reader cookie that opens exercises.
  * A body without `step` is the one-step form and is treated as "mobile".
@@ -68,6 +73,17 @@ export async function POST(request: NextRequest) {
   const nowIso = new Date().toISOString();
   const attribution = parseAttribution(request.cookies.get(ATTRIBUTION_COOKIE)?.value);
   const lessonPath = `/university/${course.id}/lessons/${found.lesson.slug}`;
+  // The series follows the lesson that brought them in: at the "keep reading"
+  // ask that is the free lesson they read first (usually the one linked on X).
+  let series = { courseId: course.id, lessonSlug: found.lesson.slug, title: found.lesson.title };
+  if (SOURCE === "lesson_read_gate") {
+    const free = parseFreeLesson(request.cookies.get(FREE_LESSON_COOKIE)?.value);
+    const freeCourse = free ? getCourse(free.courseId) : null;
+    const freeFound = freeCourse && free ? findLesson(freeCourse, free.lessonSlug) : null;
+    if (freeCourse && freeFound) {
+      series = { courseId: freeCourse.id, lessonSlug: freeFound.lesson.slug, title: freeFound.lesson.title };
+    }
+  }
   const before = await existingLead(email);
 
   let captured: Awaited<ReturnType<typeof captureLead>>;
@@ -76,7 +92,7 @@ export async function POST(request: NextRequest) {
       email,
       source: SOURCE,
       // Same magnet for the cheat sheet, so the lead gets the lesson's series; `source` tells them apart.
-      leadMagnet: `lesson:${course.id}/${found.lesson.slug}`,
+      leadMagnet: `lesson:${series.courseId}/${series.lessonSlug}`,
       ...(phone
         ? {
             phone,
@@ -88,7 +104,7 @@ export async function POST(request: NextRequest) {
             },
           }
         : {}),
-      lesson: { courseId: course.id, lessonSlug: found.lesson.slug, title: found.lesson.title, at: nowIso },
+      lesson: { ...series, at: nowIso },
       utm: attribution.utm,
       referrer: attribution.referrer,
       landingPath: attribution.landingPath || lessonPath,
@@ -118,7 +134,17 @@ export async function POST(request: NextRequest) {
   if (step === "email") {
     await countFunnelStep("email_given", ctx);
     if (!before.exists) await sendLeadAlert({ ...alert, step: "email" });
-    return NextResponse.json({ ok: true, step: "email" });
+    const emailResponse = NextResponse.json({ ok: true, step: "email" });
+    // With the mobile optional, the email alone opens lessons and exercises.
+    if (!MOBILE_REQUIRED) {
+      try {
+        applyReaderCookie(emailResponse, await createReaderSession(email));
+      } catch (e) {
+        console.error("[lead/lesson-gate] reader cookie failed", e);
+        return NextResponse.json({ error: "We saved your email but could not open the lesson. Try again." }, { status: 500 });
+      }
+    }
+    return emailResponse;
   }
 
   if (phone) {

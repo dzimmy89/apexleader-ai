@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
 import { CheatSheetLink } from "@/components/learn/CheatSheetLink";
+import { FreeLessonMarker } from "@/components/learn/FreeLessonMarker";
 import { ExerciseGate, FunnelBeacon, GateBar } from "@/components/learn/ExerciseGate";
 import { LessonBody } from "@/components/learn/LessonBody";
 import { LessonStrip } from "@/components/learn/LessonStrip";
@@ -16,6 +18,7 @@ import { exerciseOffer, lessonDescription, lessonPromise, splitAfterFirstSection
 import { BRAND } from "@/lib/brand";
 import { canPlayClips, courseLock, exerciseLock, getViewer } from "@/lib/learn/gate";
 import { getProgress, recordVisit } from "@/lib/learn/progress";
+import { FREE_LESSON_COOKIE, lessonReadLock } from "@/lib/learn/lesson-meter";
 import { withSignedLearnVideos, withoutLearnVideoSlots } from "@/lib/learn/video-urls";
 
 interface PageProps {
@@ -77,8 +80,12 @@ export default async function LessonPage({ params }: PageProps) {
   // a promise under the title, an early ask after the first section, and a
   // pinned bar on phones. Everyone with access sees the lesson as before.
   const outsider = lock !== "open";
-  const gated = exLock === "gate" && !!lesson.exercise;
-  const { head, rest } = gated ? splitAfterFirstSection(shown) : { head: shown, rest: "" };
+  // One free lesson, then an email (lib/learn/lesson-meter).
+  const thisKey = lessonKey(course.id, lesson.slug);
+  const freeLesson = (await cookies()).get(FREE_LESSON_COOKIE)?.value;
+  const readLocked = lessonReadLock(viewer, thisKey, freeLesson ? decodeURIComponent(freeLesson) : null) === "email";
+  const gated = !readLocked && exLock === "gate" && !!lesson.exercise;
+  const { head, rest } = gated || readLocked ? splitAfterFirstSection(shown) : { head: shown, rest: "" };
   const exerciseRaw = lesson.exercise ? readPiece(course.id, "exercises", lesson.exercise) : null;
   const offer = exerciseRaw
     ? exerciseOffer(exerciseRaw, `Exercise ${lesson.number}`)
@@ -125,14 +132,16 @@ export default async function LessonPage({ params }: PageProps) {
       hideBreadcrumbOnPhone={outsider}
     >
       <FunnelBeacon step="lesson_view" courseId={course.id} lessonSlug={lesson.slug} />
+      {!viewer.email && !viewer.reader && !freeLesson ? <FreeLessonMarker lesson={thisKey} /> : null}
       <LessonBody body={head} />
+      {readLocked ? <ExerciseGate variant="read" {...gateProps} /> : null}
       {gated && rest ? (
         <>
           <ExerciseGate variant="early" {...gateProps} />
           <LessonBody body={rest} />
         </>
       ) : null}
-      {figureCount ? (
+      {figureCount && !readLocked ? (
         <CheatSheetLink
           href={cheatSheetHref(course.id, lesson.slug)}
           lessonNumber={lesson.number}
