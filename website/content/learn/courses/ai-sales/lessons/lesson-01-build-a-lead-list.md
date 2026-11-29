@@ -21,6 +21,29 @@ transcript: Five thousand scraped names nobody wanted to hear from, or thirty bu
 A lead list is only as good as the definition behind it. Write down exactly who you sell to, then have an AI research assistant find public businesses that match, fill in a fixed set of columns, and cite where every fact came from. You review the list before a single message goes out.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: sales
+eyebrow: AI Sales · Lesson 1 of 9
+title: From "post more and hope" to 30 sourced prospects
+alt: You start with no list, just posting more and hoping. The lesson writes a five-part customer profile with a why-now signal, has an AI researcher return fixed columns with a source for every fact, then scores and trims the list with a formula. You finish with 20 to 30 sourced prospects that every later lesson runs from.
+start:
+  title: Post more and hope
+  text: No list, or a scraped file nobody asked to be on.
+steps:
+  - title: Write the profile first
+    text: Five parts plus a why-now signal
+  - title: Research with sources
+    text: Fixed columns, "unknown" allowed
+  - title: Score, trim, keep it alive
+    text: Fit + Signal, monthly refresh
+end:
+  big: 20-30
+  text: Sourced prospects, each with a reason you picked them. The Sales Bot, CRM and proposals all build on this list.
+source: AI Sales, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Write an ideal customer profile (ICP) that an AI tool can actually follow
@@ -46,14 +69,37 @@ Your ICP needs five parts:
 | Pain signal | Cash-heavy sales, catering inquiries handled by DM, no posted catering menu, owner does admin, recently added a truck |
 | Disqualifier | Franchise trucks and trucks run by restaurant groups (they have corporate accounting), commissary kitchens |
 
-:::infographic
-id: fig-1
-type: diagram
-title: A five-part profile, plus why now
-shows: Five stacked cards with Lucide icons: Who (independent truck owners), Where (two metro areas), Size (1 to 3 trucks), Pain (owner does the admin), Disqualifier (franchises, restaurant groups). Below, a highlighted paper card: Why now (second truck, hiring post, new catering menu).
-data: none
-image: /learn/figures/ai-sales/lesson-01-fig-1.webp
-alt: A five-part customer profile: who, where, size, pain signal and disqualifier, using the food truck example. Under it, a why-now line lists recent events, such as a second truck, a hiring post or a new catering menu, that make a prospect likelier to buy this month.
+:::figure
+id: icp
+kind: cards
+track: sales
+eyebrow: Step 1 · The profile
+title: Five parts an AI researcher can follow, plus why now
+alt: A customer profile has five parts, shown with the food truck example. Who is independent truck owners. Where is two metro areas you know. Size is 1 to 3 trucks and 1 to 10 staff. Pain is cash-heavy sales and the owner doing admin. Disqualifier is franchises and restaurant groups. A sixth card, why now, lists a second truck, a hiring post or a new catering menu.
+items:
+  - title: Who
+    text: Independent food truck owners, single trucks and small multi-truck operators
+    icon: users
+  - title: Where
+    text: In the US, starting with two metro areas you know
+    icon: map-pin
+  - title: Size signal
+    text: 1 to 3 trucks, 1 to 10 staff
+    icon: ruler
+  - title: Pain signal
+    text: Cash-heavy sales, catering by DM, owner does the admin
+    icon: flame
+  - title: Disqualifier
+    text: Franchise trucks, restaurant groups, commissary kitchens
+    icon: ban
+  - title: Why now
+    text: A new truck, a hiring post, a new catering menu, a price change
+    icon: clock
+    tag: The reason to reach out this month
+    key: true
+action: Write "Why now" as its own line under the profile. It turns a list into a reason to write.
+source: Lesson 1, Step 1
+note: Rolling Ledger sample business
 :::
 
 If you don't have a business idea locked in yet, use this sample business for the whole course. Every exercise works with it.
@@ -95,6 +141,35 @@ Rules:
 
 Paste the result into a Google Sheet called "Lead list." Then spot-check five rows by clicking the source links yourself. If two of the five are wrong, the list is not ready. Tighten the prompt and run it again.
 
+:::figure
+id: spotcheck
+kind: flow
+track: sales
+eyebrow: Step 2 · Research, then check
+title: Five rows decide whether the list is ready
+alt: Paste the research prompt with the profile and fixed columns. The assistant returns a table with a source URL for every fact and unknown where it cannot confirm. Paste it into a sheet called Lead list. Click the source links on five rows yourself. If two of the five are wrong, tighten the prompt and run it again.
+steps:
+  - title: Run the prompt
+    text: Profile, fixed columns, rules
+    icon: search
+  - title: Get a sourced table
+    text: A source URL per fact, "unknown" allowed
+    icon: table
+  - title: Paste into "Lead list"
+    text: One Google Sheet
+    icon: sheet
+  - title: Spot-check 5 rows
+    text: Click the source links yourself
+    icon: mouse-pointer-click
+    who: you
+  - title: 2 of 5 wrong?
+    text: Tighten the prompt and rerun
+    icon: rotate-ccw
+    who: you
+takeaway: The list is ready when the facts you click hold up, not when the table looks full.
+source: Lesson 1, Step 2
+:::
+
 ## Step 3: Score the list with a formula, not a feeling
 
 Add three columns: Fit (1 to 3), Signal (0 to 2), and Score (Fit plus Signal). You can fill Fit and Signal by hand in ten minutes for 30 rows. Or, if your Google account includes Gemini in Sheets, use the AI function to suggest a first pass:
@@ -105,19 +180,67 @@ Add three columns: Fit (1 to 3), Signal (0 to 2), and Score (Fit plus Signal). Y
 
 Google's help page notes the AI function can only see the cells you point it at, generates a limited number of cells per run, and can be wrong. Treat its numbers as a suggestion and override anything that looks off. Then sort by Score and keep the top 20 to 30.
 
-:::infographic
-id: fig-2
-type: diagram
-title: Score = Fit + Signal
-shows: Three tiles in a row: Fit 1 to 3, plus, Signal 0 to 2, equals, Score up to 5 (highlighted). Under it: sort by Score, keep the top 20 to 30. A small note: AI scores are a first pass you review.
-data: Fit 1-3, Signal 0-2, Score 1-5, keep 20-30
-image: /learn/figures/ai-sales/lesson-01-fig-2.webp
-alt: Each prospect gets a Fit score from 1 to 3 and a Signal score from 0 to 2. Add them for a Score of up to 5, sort, and keep the top 20 to 30. Treat any AI-suggested score as a first pass you review.
+:::figure
+id: score
+kind: bars
+track: sales
+eyebrow: Step 3 · Score with a formula
+title: Score = Fit (1 to 3) + Signal (0 to 2)
+alt: Example scores for four prospects. A two-truck taco operator that just posted a hiring ad scores 5, fit 3 plus signal 2. A single truck with a new catering menu scores 4. A single truck with no signal scores 2. A franchise truck is excluded with a score of 0. Sort by score and keep the top 20 to 30.
+unit: score out of 5
+items:
+  - label: Two trucks, hiring post
+    value: 5
+    note: Fit 3 + Signal 2
+    key: true
+  - label: One truck, new catering menu
+    value: 4
+    note: Fit 3 + Signal 1
+  - label: One truck, no signal
+    value: 2
+    note: Fit 2 + Signal 0
+  - label: Franchise truck
+    value: 0
+    note: Marked EXCLUDE
+    tone: muted
+action: Sort by Score and keep the top 20 to 30. Treat any =AI() score as a first pass you override.
+source: Lesson 1, Step 3
+note: Illustrative prospects
 :::
 
 ## Step 4: Know where the lines are
 
 This step keeps you out of trouble.
+
+:::figure
+id: lines
+kind: checklist
+track: sales
+eyebrow: Step 4 · Where the lines are
+title: Five rules that keep the list clean
+alt: Five rules. Public business contact details are fine. Personal cell numbers from data brokers are out. Scraping LinkedIn with bots or extensions is out, because its terms ban it. Bought email lists are out. Record the source of every contact. If you sell into the EU or UK, keep personal data minimal and ask a lawyer before scaling.
+items:
+  - title: Published business contact details
+    text: A truck's contact email or form from its own site
+    status: pass
+  - title: Personal numbers from a data broker
+    text: You do not need them
+    status: no
+  - title: Bots or extensions on LinkedIn
+    text: Banned by LinkedIn's User Agreement. Read profiles by hand.
+    status: no
+  - title: Bought email lists
+    text: They hurt sender reputation and skip consent
+    status: no
+  - title: A source for every contact
+    text: '"From the contact page on your website."'
+    status: pass
+  - title: Selling into the EU or UK
+    text: Keep personal data minimal and check with a lawyer before scaling
+    status: ask
+takeaway: Never send to an address you cannot trace to something the business published.
+source: Lesson 1, Step 4
+:::
 
 - **Public business information only.** A truck's published contact email is fine to note. A personal cell number from a data broker is not something you need.
 - **Don't scrape LinkedIn.** LinkedIn's User Agreement and its help page on prohibited software ban bots, scrapers and automation tools that collect data or act on the site for you. Read profiles yourself if you want, and add notes by hand. Don't point your own agents or browser extensions at LinkedIn to harvest names. Lesson 7 covers the one LinkedIn automation this course teaches, Origami's Sequencer, along with the account risk and the limits to use if you choose it.

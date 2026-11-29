@@ -35,14 +35,28 @@ Why: The FTC's guide says the law makes no exception for business-to-business em
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to hire a Sales Bot
-shows: Seven numbered steps: 1 Outreach queue, 2 Footer, 3 Domain basics, 4 Create the Bot, 5 Lock it down (highlighted), 6 Run and review, 7 Send yourself.
-data: none
-image: /learn/figures/ai-sales/exercise-02-fig-1.webp
-alt: Seven steps. 1. Outreach queue: a tab in the lead list. 2. Footer: name, address, opt-out. 3. Domain basics: SPF, DKIM, DMARC. 4. Create the Bot: drafted, never sent. 5. Lock it down: own login, Ask first. 6. Run and review: 5 drafts, a note each. 7. Send yourself: approved ones only.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 2 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with a 25-row lead list and outreach you have not written. You finish with an Outreach queue tab, a compliant footer, SPF, DKIM and DMARC confirmed, a Sales Bot with a written job and an Ask first rule, and five reviewed drafts, with only the approved ones sent by you.
+before:
+  label: Where you start
+  title: A list, no outreach
+  items:
+    - Your 25-row Lead list from Exercise 1
+    - A business email on your own domain
+after:
+  label: What you'll have
+  title: A draft-and-approve outreach system
+  items:
+    - An Outreach queue tab and a compliant footer
+    - SPF, DKIM and DMARC confirmed, or fixed before sending
+    - A Sales Bot that drafts and never sends
+    - Five reviewed drafts, the approved ones sent by you
+source: Exercise 2
 :::
 
 1. **Add the Outreach queue.** In your Lead list workbook, add a tab called "Outreach queue" with columns:
@@ -77,6 +91,43 @@ Not interested? Reply "no thanks" and I won't email again.
 
 9. **Send the approved ones yourself**, from your own email, one at a time. Update Status in the Lead list to "Contacted."
 
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 2 · route map
+title: Your 40 minutes, step by step
+alt: Three minutes for the Outreach queue tab and footer, eight to check SPF, DKIM and DMARC, seven to create the Bot and paste its job, four to lock it down with its own account and an Ask first rule, three to run it once, ten to review and teach it, and five to send the approved drafts yourself.
+steps:
+  - title: Queue tab and footer
+    text: 8 columns, name, address, opt-out
+    time: 3 min
+  - title: Check domain basics
+    text: SPF, DKIM, DMARC, Yes or No
+    time: 8 min
+    who: you
+  - title: Create the Bot
+    text: Job, limits, Do not contact, "Never send"
+    time: 7 min
+  - title: Lock it down
+    text: Own account, Ask first on any send
+    time: 4 min
+    who: you
+  - title: Run it once
+    text: Five drafts, then it stops
+    time: 3 min
+  - title: Review and teach
+    text: A status and note each, edit at least one
+    time: 10 min
+    who: you
+  - title: Send approved ones
+    text: From your own email, one at a time
+    time: 5 min
+    who: you
+source: Exercise 2, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your Bot has a written job description with a clear stopping point (drafted, never sent)
@@ -99,14 +150,32 @@ poster: /learn/video/ai-sales/sales-ex2-reveal.jpg
 transcript: For Rolling Ledger, five drafts became four sends, and the Bot sent none of them. Here's the example. The domain check found one gap: DKIM wasn't turned on in Google Workspace. The founder turned it on and added a DMARC record at p equals none before sending anything. SPF was already fine. The Bot took the five top leads with a score of four or five, confirmed each email on the truck's own website, and drafted five first emails under a hundred and twenty words. Three were approved as written. One was edited: the question was too big, so it became a single yes or no. And one was rejected, because it quoted a menu item from an old review site. The founder sent the four approved drafts by hand, and those leads now say contacted. Her edits went back to the Bot: never cite review sites for personal details.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger Sales Bot, first five
-shows: Under "Rolling Ledger outreach" tagged example: domain checks SPF yes, DKIM fixed, DMARC added. Five draft cards: 3 approved, 1 edited, 1 rejected (old review site). Footer: 4 sent by the founder, 0 by the Bot.
-data: example numbers: 5 drafts, 3 approved, 1 edited, 1 rejected, 4 sent
-image: /learn/figures/ai-sales/exercise-02-fig-2.webp
-alt: Example first run for Rolling Ledger: SPF was already set, DKIM was turned on and DMARC added before sending. Of five drafts, 3 were approved, 1 edited and 1 rejected for quoting an old review site. The founder sent 4 by hand and the Bot sent none.
+:::figure
+id: result
+kind: bars
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: First run, five drafts, four sent by hand
+alt: Rolling Ledger's first Sales Bot run produced five drafts. Three were approved as written, one was edited so its question became a single yes or no, and one was rejected for quoting a menu item from an old review site. The founder sent four by hand. The Bot sent none. Before sending, DKIM was turned on and a DMARC record was added at p=none.
+unit: drafts
+items:
+  - label: Approved as written
+    value: 3
+    tone: ok
+  - label: Edited, then approved
+    value: 1
+    note: Question cut to a single yes or no
+    tone: ok
+  - label: Rejected
+    value: 1
+    note: Detail came from an old review site
+    tone: bad
+  - label: Sent by the Bot
+    value: 0
+    key: true
+takeaway: "Domain check first: SPF was set, DKIM was off and turned on, DMARC added at p=none."
+source: Exercise 2, example result
+note: Example numbers
 :::
 
 | Lead | Personal detail (source) | Decision | Note |

@@ -424,7 +424,7 @@ function Bars({ f }: { f: FigureData }) {
             <span className="fg-h">
               <T>{it.label}</T>
             </span>
-            <span className="fg-bars-val">{it.display ?? `${it.value}${f.unit ? ` ${f.unit}` : ""}`}</span>
+            <span className="fg-bars-val">{it.display ?? `${it.value}${f.unit ? ` ${unitFor(it.value, f.unit)}` : ""}`}</span>
           </div>
           <div className="fg-bars-track">
             <span style={{ width: `${Math.max(2, (Number(it.value) / max) * 100)}%`, background: toneVar(it.tone) }} />
@@ -798,4 +798,10 @@ function Stats({ f }: { f: FigureData }) {
       ))}
     </ul>
   );
+}
+
+/** "1 replies" reads wrong: a value of exactly 1 takes the singular of the unit's last word. */
+function unitFor(value: unknown, unit: string): string {
+  if (Number(value) !== 1) return unit;
+  return unit.replace(/(\w+)$/, (w) => (/ies$/.test(w) ? w.slice(0, -3) + "y" : /[^s]s$/.test(w) ? w.slice(0, -1) : w));
 }

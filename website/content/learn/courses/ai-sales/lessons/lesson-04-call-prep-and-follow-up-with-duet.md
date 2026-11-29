@@ -21,6 +21,29 @@ transcript: Founders lose deals in two places around a call: walking in unprepar
 Claude Duet is Anthropic's proactive agent: it checks your connected apps, sends you a morning brief, and messages you when something needs attention. Use it as your sales assistant around every call. It prepares a one-page brief before, drafts the follow-up and CRM notes after, and asks for your approval before anything is sent.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: sales
+eyebrow: AI Sales · Lesson 4 of 9
+title: From unprepared and three days late to briefed and followed up in an hour
+alt: Founders lose deals around calls, walking in unprepared and following up three days late. The lesson connects only what calls need to Claude Duet, gets a one-page brief before every call, turns your notes into a follow-up and CRM update within the hour, and asks Duet to keep watch. You finish with every call briefed and followed up, and every send waiting for your click.
+start:
+  title: Unprepared, then late
+  text: No brief before the call, follow-up three days after.
+steps:
+  - title: Connect four apps
+    text: Calendar, email, CRM, notes
+  - title: A brief before every call
+    text: One page, an hour ahead
+  - title: Follow-up within the hour
+    text: Email and CRM update, you approve
+end:
+  big: 1 hour
+  text: From hanging up to a follow-up you approved, with reminders if the next step slips.
+source: AI Sales, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Set up Claude Duet with the apps a sales call depends on
@@ -47,6 +70,31 @@ Anthropic launched Claude Duet on October 21, 2026, as a research preview. Here'
 
 Because it's a research preview, features and availability will change quickly. Check Anthropic's current Duet page before you rely on any specific behavior. If you aren't off the waitlist yet, every prompt in this lesson also works in regular Claude with the same connectors, or in Claude Cowork as a scheduled task. You just trigger it yourself.
 
+:::figure
+id: duet
+kind: stats
+track: sales
+eyebrow: Meet Claude Duet
+title: What is confirmed at launch
+alt: Claude Duet launched on October 21, 2026, as a research preview. Access is by waitlist for Claude Pro and Max subscribers in the United States. It sends a morning brief and checks your connected apps every few hours, running in the cloud so your computer can be off. It asks before sending, paying, signing or deleting, and background checks count toward your plan's usage.
+items:
+  - value: Oct 21, 2026
+    label: Research preview
+    note: Web and an iOS app
+  - value: US Pro, Max
+    label: Waitlist access
+    note: Not off it yet? Same prompts in Claude or Cowork.
+  - value: Every few hours
+    label: Checks your apps
+    note: In the cloud, so your computer can be off
+  - value: Asks first
+    label: Before sends, payments, signatures, deletes
+    key: true
+takeaway: Background checks count toward your Claude plan's usage limits.
+source: MacRumors, Oct 21, 2026
+asof: October 2026
+:::
+
 ## Step 1: Connect only what calls need
 
 A sales assistant needs four things: your calendar (who and when), your email (the history), your CRM (stage and notes), and your notes folder. Connect those to your Claude account and nothing more. Skip your bank, your accounting app and personal accounts. If your CRM is the Google Sheet from Lesson 3, connect Google Drive. If it's HubSpot, connect the HubSpot connector.
@@ -69,19 +117,64 @@ Brief format:
 After calls: When I send you notes from a call, draft (a) a follow-up email and (b) CRM updates. Don't send or update anything until I approve.
 ```
 
-:::infographic
-id: fig-1
-type: diagram
-title: A one-page call brief
-shows: A page outline with six numbered parts: 1 Who, 2 History, 3 Their business (3 sourced facts), 4 Likely needs (labelled guesses), 5 My goal: one next step (highlighted), 6 Three questions.
-data: none
-image: /learn/figures/ai-sales/lesson-04-fig-1.webp
-alt: A call brief in six parts: who they are, the history of every email and meeting, three sourced facts about their business, two likely needs labelled as guesses, your goal as one next step, and three questions to ask.
+:::figure
+id: brief
+kind: cards
+track: sales
+eyebrow: Step 1 · The brief format
+title: A one-page brief in six parts
+alt: A call brief has six parts. Who covers name, role, business, how you met and CRM stage. History lists every email and meeting, newest first. Their business gives three facts from their own site, with links. Likely needs gives two guesses, labeled as guesses. My goal is one next step that moves the deal. Then three questions to ask.
+items:
+  - title: 1. Who
+    text: Name, role, business, how you met, CRM stage
+    icon: user
+  - title: 2. History
+    text: Every email and meeting, newest first, one line each
+    icon: history
+  - title: 3. Their business
+    text: Three facts from their own site, with links
+    icon: globe
+  - title: 4. Likely needs
+    text: Two guesses, labeled as guesses
+    icon: lightbulb
+  - title: 5. My goal
+    text: The one next step that moves the deal
+    icon: target
+    key: true
+  - title: 6. Three questions
+    text: To ask on the call
+    icon: message-circle
+action: Connect only calendar, email, CRM and notes. Skip your bank, accounting app and personal accounts.
+source: Lesson 4, Step 1
 :::
 
 ## Step 2: Read the brief like a pilot's checklist
 
 A good brief takes three minutes to read. Before the call, check:
+
+:::figure
+id: preflight
+kind: checklist
+track: sales
+eyebrow: Step 2 · Three-minute preflight
+title: Read the brief like a pilot's checklist
+alt: Before the call, check three things. Is the history complete? If a meeting you remember is missing, the gap is in your connected data, so note it in the CRM. Are the facts sourced? Click one link, because agents mix up businesses with similar names. Is the goal one specific next step, like booking a 30-minute walkthrough next week, rather than build rapport?
+items:
+  - title: History complete?
+    text: A missing meeting means a gap in your connected data. Note it in the CRM.
+    status: check
+  - title: Facts sourced?
+    text: Click one link. Agents mix up businesses with similar names.
+    status: check
+  - title: '"Book a 30-minute walkthrough of their books next week"'
+    text: One specific next step
+    status: pass
+  - title: '"Build rapport"'
+    text: Not a goal
+    status: fail
+action: 'Too long? Tell Duet: "Cut briefs to half a page. Drop section 4 unless the CRM has notes."'
+source: Lesson 4, Step 2
+:::
 
 - **Is the history complete?** If you know you talked at a conference and it's missing, the gap is in your connected data. Note it in the CRM.
 - **Are the facts sourced?** Click one link. Agents can mix up businesses with similar names.
@@ -124,6 +217,31 @@ Draft the follow-up email and the CRM updates.
 
 Duet should return two things. Review both:
 
+:::figure
+id: approve
+kind: compare
+track: sales
+eyebrow: Step 4 · Two drafts to approve
+title: What to check in the email and the CRM update
+alt: Duet returns two drafts. Check the follow-up email restates what they said in their words, confirms the next step and date, promises only what you agreed and has no brochure lines. Check the CRM update proposes the right stage, a dated note, the next step and its date. In the example, send pricing and a sample report by Thursday.
+before:
+  label: The follow-up email
+  title: Restate, confirm, promise nothing new
+  items:
+    - What they said, in their words
+    - The next step and its date
+    - Only what you agreed. Cut brochure lines.
+after:
+  label: The CRM update
+  title: Stage, note, next step, date
+  items:
+    - Stage to Call booked or Proposal sent
+    - A dated note
+    - '"Send pricing and sample report", by Thursday'
+    - Your CRM Keeper picks it up on its next run
+source: Lesson 4, Step 4
+:::
+
 **The email.** Check that it restates what they said in their words, confirms the next step and date, and promises only what you agreed. Cut any line that sounds like a brochure. Then approve the send, or copy it into your own email.
 
 **The CRM update.** It should propose: Stage moves to "Call booked" or "Proposal sent" as appropriate, a dated note, the next step ("Send pricing and sample report"), and a next step date (Thursday). Approve it, and your CRM Keeper from Lesson 3 will see the change on its next run.
@@ -136,14 +254,35 @@ If I haven't sent Dana the pricing by Thursday noon, remind me. If she hasn't re
 
 That's the follow-up habit most founders never build, now running on its own. Every outgoing message still waits for your click.
 
-:::infographic
-id: fig-2
-type: timeline
-title: The call cycle
-shows: A timeline: morning brief; the call; within an hour, notes to Duet; Duet drafts the email and CRM update; you approve (highlighted); then a watch: reminder if the next step slips, check-in draft after 3 quiet business days.
-data: none
-image: /learn/figures/ai-sales/lesson-04-fig-2.webp
-alt: The call cycle: a morning brief, the call, your notes to Duet within the hour, drafts of the follow-up email and CRM update, your approval, and then a watch that reminds you if the next step slips and drafts a check-in after three quiet business days.
+:::figure
+id: cycle
+kind: timeline
+track: sales
+eyebrow: The call cycle
+title: From morning brief to a check-in that waits for you
+alt: The call cycle. Duet sends the brief at least an hour before. You hold the call, asking before you record. Within an hour you send notes and approve the follow-up and CRM drafts. If pricing has not gone by Thursday noon, Duet reminds you. After three quiet business days it drafts a check-in for you to approve.
+items:
+  - when: Morning
+    title: Brief arrives
+    text: At least an hour before the call
+  - when: The call
+    title: Ask before recording
+    text: Only record if they say yes
+    you: true
+  - when: Within 1 hour
+    title: Notes to Duet
+    text: Bullets, a memo or a transcript
+    you: true
+  - when: Same hour
+    title: Approve both drafts
+    text: Follow-up email and CRM update
+    you: true
+  - when: Thursday noon
+    title: Reminder if pricing has not gone
+  - when: 3 quiet business days
+    title: Check-in drafted
+    text: Waits for your click
+source: Lesson 4, Steps 3 and 4
 :::
 
 :::video

@@ -35,14 +35,28 @@ Why: Opt-outs, Lost deals and deletions are judgment calls with legal or busines
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to a self-updating pipeline
-shows: Seven numbered steps: 1 Choose the CRM, 2 Six columns, 3 CRM rules doc (highlighted), 4 Narrow access, 5 Run it once, 6 Schedule it, 7 Friday review.
-data: none
-image: /learn/figures/ai-sales/exercise-03-fig-1.webp
-alt: Seven steps. 1. Choose the CRM: A Pipeline tab is fine. 2. Six columns: stage to notes. 3. CRM rules doc: apply versus propose. 4. Narrow access: pipeline people only. 5. Run it once: spot-check 3 rows. 6. Schedule it: weekdays at 5pm. 7. Friday review: 10 minutes.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 3 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with contacted leads scattered across a lead list and your inbox. You finish with a six-field Pipeline holding every contacted lead, a CRM rules doc that splits apply from propose, an agent that ran once and was spot-checked, a weekday 5pm schedule and a Friday ten-minute review on your calendar.
+before:
+  label: Where you start
+  title: Contacted leads, no pipeline
+  items:
+    - Your Lead list and Outreach queue from Exercises 1 and 2
+    - Stage and next step live in your head
+after:
+  label: What you'll have
+  title: A self-updating pipeline
+  items:
+    - A six-field Pipeline with every contacted lead
+    - A CRM rules doc that splits apply from propose
+    - A weekday 5pm run, spot-checked once
+    - A Friday 10-minute review on your calendar
+source: Exercise 3
 :::
 
 1. **Choose your CRM.** Default: a "Pipeline" tab in your Lead list workbook. If you chose HubSpot, create the six fields as deal properties instead and connect the HubSpot connector to Claude.
@@ -69,6 +83,39 @@ Copy in every lead with Status "Contacted" from Exercise 2. Set their Stage to C
 
 9. **Set your weekly habit.** Add a recurring 10-minute calendar event, "Read CRM report," on Friday afternoons.
 
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 3 · route map
+title: Your 35 minutes, step by step
+alt: Five minutes to build the Pipeline columns and copy in contacted leads, eight for the CRM rules doc and report tab, five to give the agent narrow access, five to paste the job and run it once, seven to spot-check three rows, and five to schedule it for weekdays at 5pm and add a Friday review.
+steps:
+  - title: Build the Pipeline
+    text: Six fields, contacted leads copied in
+    time: 5 min
+  - title: Rules doc and report tab
+    text: Allowed values, apply versus propose
+    time: 8 min
+    who: you
+  - title: Narrow access
+    text: Workbook, email, calendar. Nothing financial.
+    time: 5 min
+    who: you
+  - title: Paste the job, run once
+    text: CRM Keeper prompt, your file names
+    time: 5 min
+  - title: Spot-check 3 rows
+    text: Against real emails, decide each proposal
+    time: 7 min
+    who: you
+  - title: Schedule and review
+    text: Weekdays 5pm, Friday 10 minutes
+    time: 5 min
+source: Exercise 3, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A Pipeline with the six fields exists and contains every contacted lead
@@ -91,14 +138,30 @@ poster: /learn/video/ai-sales/sales-ex3-reveal.jpg
 transcript: For Rolling Ledger, the first run made five changes and asked about three more. Here's the example. The Pipeline tab holds twelve contacted leads, with the six fields and a CRM rules doc beside it. On its first run, the CRM Keeper applied five changes. Three rows got a new last touch date. One moved from contacted to replied, after Curbside Crepes wrote back. And one moved to call booked, because a calendar invite for Thursday now exists. It proposed three changes and made none of them. One owner replied no thanks, so it proposed do not contact, and the founder approved it the same day. Two rows were the same truck under two names, so it proposed a merge, approved. And one deal had been quiet for fourteen days, so it proposed lost. The founder rejected that one and gave it a next step instead. The spot-check of three rows matched the emails.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger CRM Keeper, first run
-shows: Under "Rolling Ledger pipeline" tagged example: 12 contacted leads. Applied 5 (3 last touch, 1 to Replied, 1 to Call booked). Proposed 3 (Do not contact: approved, merge: approved, Lost: rejected, highlighted). Footer: 3 rows spot-checked, all matched.
-data: example numbers: 12 leads, 5 applied, 3 proposed, 2 approved, 1 rejected
-image: /learn/figures/ai-sales/exercise-03-fig-2.webp
-alt: Example first run for Rolling Ledger: 12 contacted leads in the pipeline. The agent applied 5 changes: 3 last touch dates, 1 move to Replied and 1 to Call booked. It proposed 3: Do not contact and a merge, both approved, and Lost, which the founder rejected. Three spot-checked rows matched the emails.
+:::figure
+id: result
+kind: bars
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: First run on 12 contacted leads
+alt: Rolling Ledger's first CRM Keeper run, a week into outreach, covered 12 contacted leads. It applied five changes, three last touch dates, one move to Replied and one to Call booked. It proposed three. Do not contact and a duplicate merge were approved. Lost was rejected, and the founder gave that deal a new next step instead. Three spot-checked rows matched the emails.
+unit: changes
+items:
+  - label: Applied on its own
+    value: 5
+    note: 3 last touch, 1 to Replied, 1 to Call booked
+    tone: ok
+  - label: Proposed, approved
+    value: 2
+    note: Do not contact, merge duplicates
+    tone: ok
+  - label: Proposed, rejected
+    value: 1
+    note: Lost. Got a next step for Nov 12 instead.
+    key: true
+takeaway: All three spot-checked rows matched the real emails.
+source: Exercise 3, example result
+note: Example numbers
 :::
 
 | Change | Type | Evidence | Result |
