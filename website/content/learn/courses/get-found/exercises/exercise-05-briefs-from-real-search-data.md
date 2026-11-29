@@ -23,13 +23,29 @@ poster: /learn/video/get-found/gf-ex5-setup.jpg
 transcript: In this exercise you'll brief your priority one page. Collect the top ten results, People Also Ask, your Search Console queries and your question bank rows. Ask Claude to find what every page covers and what they all miss. Pick your gap. Then have Claude write the brief, and fill in every fact it asks for yourself. If you can't supply a fact, cut that section.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
-title: Where you start
-shows: The priority 1 topic card from the topic map, with its main question and supporting questions, next to an empty brief template with eight labelled sections.
-data: none
-alt: Your priority 1 topic from the topic map, and an empty eight-section brief to fill.
+:::figure
+id: start
+kind: compare
+track: marketing
+eyebrow: Exercise 5 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with the priority 1 topic card from your topic map and an empty brief. You finish with a brief with all eight sections, a gap you can support, every fact filled in or its section cut, and an opening answer of 50 words or fewer.
+before:
+  label: Where you start
+  title: A topic card and a blank brief
+  items:
+    - Your priority 1 topic and its main question
+    - Its supporting questions from the topic map
+    - An empty eight-section brief
+after:
+  label: What you'll have
+  title: A brief ready to write from
+  items:
+    - All eight sections filled
+    - One or two angles you can really support
+    - Every fact supplied, or its section cut
+    - An opening answer of 50 words or fewer
+source: Exercise 5
 :::
 
 ## Warm-up
@@ -62,6 +78,41 @@ Why: The gap is the reason your page deserves to rank and be cited. It comes fro
 
 9. **Check the outline.** Make sure the H1 is the main question and the opening answer is 50 words or fewer. Move anything listed under "Not this page" to your topic map.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 5 · route map
+title: Your 40 minutes, step by step
+alt: Five minutes to pick the question and save the top 10 results, eight for Claude to read the top pages, five to add questions and queries, six to find the gap and pick your angle, four to write the brief, nine to fill every fact yourself and three to check the outline.
+steps:
+  - title: Pick the question, get the top 10
+    text: Private window or your MCP data tool
+    time: 5 min
+  - title: Read the top pages
+    text: Claude lists their H2s. Check two yourself
+    time: 8 min
+  - title: Add questions and queries
+    text: People Also Ask, Search Console, your bank
+    time: 5 min
+  - title: Find the gap, pick your angle
+    text: One sentence on why you, specifically, can
+    time: 6 min
+    who: you
+  - title: Write the brief
+    text: The Lesson 5 prompt, saved as Brief
+    time: 4 min
+  - title: Fill the facts
+    text: Numbers you can prove, examples you lived
+    time: 9 min
+    who: you
+  - title: Check the outline
+    text: H1 is the question, answer in 50 words
+    time: 3 min
+source: Exercise 5, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your brief doc has all eight sections
@@ -84,13 +135,30 @@ poster: /learn/video/get-found/gf-ex5-reveal.jpg
 transcript: Here's the finished Rolling Ledger brief. The top ten pages were all generic app lists. The gap is a comparison on the three things food truck owners actually ask about: cash sales, fuel and quarterly taxes, with a pick for single-truck, multi-truck and catering owners. The founder filled in eleven facts from her own client work and cut the payroll section she couldn't back up. The brief is ready to write.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
-title: A finished brief
-shows: The eight-section brief, filled: reader "a food truck owner choosing their first bookkeeping app", a 46-word opening answer, five must-cover H2s, the gap highlighted (cash sales, fuel, quarterly taxes by truck type), an outline, 11 facts ticked, three internal links, and two questions moved to "not this page".
-data: 46-word answer, 5 must-cover sections, 11 facts, 3 internal links.
-alt: The finished Rolling Ledger brief, with its gap highlighted, eleven facts supplied by the founder, and two questions moved to other pages.
+:::figure
+id: result
+kind: compare
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: "The gap in \"What bookkeeping software should a food truck owner use?\""
+alt: All ten top pages listed general small-business apps with a paragraph each. Rolling Ledger's brief compares how each app handles cash sales, fuel and quarterly tax estimates, recommends one by type of truck, and uses 11 facts from the founder. A payroll section she couldn't support was cut.
+before:
+  label: All ten top pages
+  title: General apps, a paragraph each
+  items:
+    - Small-business apps, not food truck apps
+    - A paragraph per app
+    - Nothing on cash sales, fuel or quarterly taxes
+after:
+  label: Rolling Ledger's gap
+  title: Built for one kind of reader
+  items:
+    - How each app handles cash sales, fuel and quarterly estimates
+    - A pick by truck type, single, multi-truck, truck plus catering
+    - 11 facts from the founder, like month-end time before and after
+    - The payroll section cut, because she couldn't support it
+source: Exercise 5, example result
+note: Example brief
 :::
 :::
 

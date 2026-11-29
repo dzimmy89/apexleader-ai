@@ -21,6 +21,30 @@ transcript: SEO rewards whoever keeps looking. But nobody running a business alo
 A weekly SEO agent is a scheduled job that reads your search data and reports, with limits. It reads Search Console (and later your AI-visibility log), spots changes, and drafts a brief: what moved, what broke, and up to three suggested actions. Every action that changes your site goes back through you as a pull request or an approval. The agent watches; you decide.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: Get Found · Lesson 8 of 12 · free
+title: From nobody noticing to a Monday brief you read in five minutes
+alt: You start with nobody watching when pages drop or new queries appear. The lesson picks one always-on agent, gives it restricted read access, and writes its job description. You finish with a Monday brief and three suggested actions that each need your OK.
+start:
+  title: Nobody's watching
+  text: A page drops out of the index and nobody notices for a month.
+steps:
+  - title: Pick one agent
+    text: Grok Bot, a dot or a scheduled Claude Code session
+  - title: Give it the least access
+    text: Restricted in Search Console, no permission to merge
+  - title: Write its job description
+    text: Read, compare, report. Never change anything
+end:
+  big: 5 minutes
+  text: To read the brief every Monday. The agent watches, you decide.
+source: Get Found, Lesson 8
+note: Free to read
+:::
+
 ## What you'll be able to do
 
 - Pick which always-on agent runs your weekly SEO brief
@@ -44,19 +68,58 @@ Use whichever always-on agent you already set up in Always-On Agents or AI Marke
 
 Pick one. Two agents writing the same brief is noise.
 
+:::figure
+id: agents
+kind: picker
+track: marketing
+eyebrow: Pick the agent
+title: Use the always-on agent you already have
+alt: Three options. Your Marketing Bot on Grok Bot signs in to Search Console in its browser and fits if it already writes your weekly marketing brief. An OpenAI dot reads a Search Console export from a shared folder and fits if you live in ChatGPT. A scheduled Claude Code session reads Search Console through MCP and can also run the technical audit and open pull requests.
+question: Pick one. Two agents writing the same brief is noise
+options:
+  - name: Your Marketing Bot (Grok Bot)
+    when: it already writes your weekly marketing brief
+    text: Signs in to Search Console in its browser, as a routine
+  - name: An OpenAI dot
+    when: you live in ChatGPT and want the brief there
+    text: A scheduled task reads an export you drop in a shared folder
+  - name: Scheduled Claude Code session
+    when: you also want the Lesson 3 audit and pull requests to review
+    text: Reads Search Console through MCP, and your repository
+source: Lesson 8, Pick the agent
+:::
+
 ## Give it the least access
 
 Search Console lets you add users with limited permission. In **Settings → Users and permissions**, add the agent's login as a **Restricted** user: it can view most data but can't change settings or add users. Never give an agent your own Google account, and never make it an Owner.
 
 For a Claude Code session, give it a branch to work on and no permission to merge. Repository changes always arrive as pull requests.
 
-:::infographic
-id: fig-1
-type: flow
-title: The weekly SEO loop
-shows: A loop: Monday 7:00, the agent reads Search Console with Restricted access, compares with last week, runs checks, and drafts the brief. The brief goes to you. You approve or reject each suggested action. Approved actions become a pull request or a task in your content calendar. A gate icon sits between the brief and any change.
-data: none
-alt: Every Monday the agent reads Search Console with restricted access, compares weeks, drafts a brief and sends it to you. Nothing changes until you approve an action, which then becomes a pull request or a calendar task.
+:::figure
+id: loop
+kind: loop
+track: marketing
+eyebrow: The weekly SEO loop
+title: The agent watches, you decide
+alt: Every Monday at 7:00 the agent reads Search Console as a Restricted user, compares this week with last, and drafts a brief under 250 words. You approve or skip each suggested action. Approved actions become a pull request or a content calendar task, and next Monday it reads the results.
+steps:
+  - title: Read, Monday 7:00
+    text: Search Console as a Restricted user, plus the Refresh Log
+    icon: eye
+  - title: Compare and draft
+    text: A brief under 250 words, three suggested actions
+    icon: file-text
+  - title: Approve or skip
+    text: Each action, one by one
+    icon: check-check
+    who: you
+  - title: Act
+    text: A pull request you merge, or a content calendar task
+    icon: git-pull-request
+center:
+  title: Every Monday
+  text: Nothing changes on the site until you say yes.
+source: Lesson 8, The weekly SEO loop
 :::
 
 :::video
@@ -86,13 +149,38 @@ Send me the brief in this format, under 250 words:
 6. Three suggested actions, each one line, each needing my OK
 ```
 
-:::infographic
-id: fig-2
-type: anatomy
-title: The Monday brief
-shows: A one-page brief with six labelled parts: the headline numbers with arrows, movers up and down, problems (one page newly "Crawled, currently not indexed"), new queries (two queries with no target page), refreshed pages with a small trend, and three suggested actions each with Approve and Skip buttons.
-data: none
-alt: The Monday brief: headline numbers, pages that moved, new problems, new queries without a page, how refreshed pages are doing, and three actions waiting for your OK.
+:::figure
+id: job
+kind: annotated
+track: marketing
+eyebrow: The job description
+title: What each line of the job description does
+alt: The job description sets the schedule for Monday at 7:00, says what to read, forbids any change or publishing, asks for headline numbers and movers, flags new queries with 20 or more impressions and no page, and ends with three suggested actions that each need your OK.
+file: weekly SEO agent
+code: |
+  Every Monday at 7:00, prepare the weekly SEO brief for [site]. [1]
+  Read: Performance (last 7 days vs the 7 before), Pages, Generative AI. [2]
+  Never change the site, Search Console settings or the sheet. Never publish. [3]
+  1. Headline: clicks, impressions and AI-feature impressions vs last week
+  2. Movers: up to 3 pages up and 3 down, with the likely reason
+  3. Problems: any page newly not indexed, and Search Console's reason
+  4. New queries: 20+ impressions that no page targets yet [4]
+  5. Refreshed pages: how each one in the Refresh Log has done [5]
+  6. Three suggested actions, each one line, each needing my OK [6]
+notes:
+  - title: A fixed time
+    text: The brief is waiting when your week starts.
+  - title: Read-only sources
+    text: Week over week, so changes stand out.
+  - title: The line it can't cross
+    text: If it ever fixes something itself, stop the routine.
+  - title: Your next page ideas
+    text: Queries asking for a page you don't have.
+  - title: Proof the refresh worked
+    text: Lesson 7's work, tracked for you.
+  - title: Three, each with your OK
+    text: Approve or skip in five minutes.
+source: Lesson 8, The job description
 :::
 
 :::video

@@ -377,7 +377,7 @@ function Chart({ spec, track }: { spec: ChartSpec; track?: string }) {
           {spec.marks!.map((m, i) => (
             <li key={i}>
               <b>{spec.x[m.x]}:</b> {m.label}
-              {m.note ? ` ${m.note}` : ""}
+              {m.note ? `. ${m.note}` : ""}
             </li>
           ))}
         </ul>

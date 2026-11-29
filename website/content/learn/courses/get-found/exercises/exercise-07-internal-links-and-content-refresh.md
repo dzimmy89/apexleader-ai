@@ -23,13 +23,22 @@ poster: /learn/video/get-found/gf-ex7-setup.jpg
 transcript: In this exercise you'll win back traffic you already earned. Compare the last three months with the three before in Search Console and export the Pages tab. Have Claude list the slipping pages. Decide refresh, merge or leave for each. Refresh up to three, add links from your strongest pages, and ship it all in one pull request. Change the last-updated date only on pages you really changed.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
-title: Your decay list
-shows: A table of five slipping pages with clicks before and after and position before and after, and an empty "Decision" column waiting for refresh, merge or leave. The biggest drop is highlighted.
-data: none
-alt: A list of slipping pages with their before-and-after clicks and positions, and a blank column for your decision on each.
+:::figure
+id: start
+kind: table
+track: marketing
+eyebrow: Exercise 7 · 40 minutes · where you start
+title: Your decay list, decisions still blank
+alt: A sample decay list from the Search Console comparison, with clicks and positions before and after for slipping pages, and a blank decision column waiting for refresh, merge or leave on each.
+columns: Page | Clicks before → after | Position before → after | Decision
+rows:
+  - Quarterly taxes | 410 → 242 | 4 → 9 | ?
+  - Fuel and mileage | 180 → 130 | 7 → 11 | ?
+  - Pricing guide | 260 → 190 | 3 → 3 | ?
+  - Two seasonal pages | Down | Steady | ?
+takeaway: You'll fill the Decision column, refresh up to three, and ship it all in one reviewed pull request.
+source: Exercise 7
+note: Sample numbers
 :::
 
 ## Warm-up
@@ -64,6 +73,42 @@ Why: Two pages competing for the same queries split their strength. Merging with
 
 9. **Set the routine.** Add "Run the refresh routine" to your calendar every 3 months.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 7 · route map
+title: Your 40 minutes, step by step
+alt: Four minutes to export the comparison and find the slipping pages, five to decide refresh, merge or leave in a Refresh Log, fourteen to refresh up to three pages, four for any merge with a 301 redirect, five for internal links, six to ship and review one pull request, and two to set a quarterly routine.
+steps:
+  - title: Export and find the slippers
+    text: 3 months vs the 3 before, the Lesson 7 decay prompt
+    time: 4 min
+  - title: Decide in a Refresh Log
+    text: Refresh, merge or leave, with a reason
+    time: 5 min
+    who: you
+  - title: Refresh up to three
+    text: Check every marked change and flagged fact
+    time: 14 min
+    who: you
+  - title: Merge if needed
+    text: Content into the stronger page, a 301 redirect
+    time: 4 min
+  - title: Add internal links
+    text: From your strongest pages
+    time: 5 min
+  - title: One pull request, reviewed
+    text: Click a redirect, merge, request indexing
+    time: 6 min
+    who: you
+  - title: Set the routine
+    text: Every 3 months on your calendar
+    time: 2 min
+source: Exercise 7, steps 1 to 9
+note: New site? Refresh your oldest page instead
+:::
+
 ## Done when
 
 - [ ] Your `Refresh Log` lists each slipping page with a decision and reason
@@ -87,13 +132,23 @@ poster: /learn/video/get-found/gf-ex7-reveal.jpg
 transcript: Here's the Rolling Ledger refresh. Five slipping pages, five decisions. The tax page got this year's deadlines. The fuel page was merged into the truck page with a redirect. The pricing guide got a sharper opening answer. Two seasonal dips were left alone. One pull request carried it all, plus links from the pillar and home pages. Six weeks later the tax page was back above where it started.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
-title: A finished refresh log
-shows: The Refresh Log tab with five rows filled: quarterly tax page (refresh, deadlines out of date), fuel page (merge into truck page, 301), pricing guide (refresh opening answer, AI Overview), two seasonal pages (leave). Done dates filled. A small sparkline beside the tax page shows the recovery.
-data: 5 pages: 2 refreshed, 1 merged, 2 left.
-alt: Rolling Ledger's refresh log with five slipping pages: two refreshed, one merged with a redirect, and two seasonal dips left alone.
+:::figure
+id: result
+kind: table
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: Rolling Ledger's refresh log
+alt: Rolling Ledger's refresh log. The quarterly tax page, down 41 percent, was refreshed with this year's deadlines. The fuel page was merged into the truck deduction page with a 301. The pricing guide got a sharper opening answer because an AI Overview answers it. Two seasonal pages were left alone. Six weeks later the tax page was above its old clicks.
+columns: Page | Decision | Why
+rows:
+  - Quarterly taxes, down 41% | Refresh | This year's deadlines, a new safe-harbour section
+  - Fuel and mileage | Merge, 301 | Into the truck deduction page
+  - Pricing guide | Refresh the opening | An AI Overview now answers its question
+  - Two seasonal pages | Leave | Normal yearly dip, noted
+highlight: 0
+takeaway: Six weeks later, the tax page was back above its old click level.
+source: Exercise 7, example result
+note: Example numbers
 :::
 :::
 

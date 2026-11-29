@@ -109,6 +109,8 @@
 .fg-step-head .fg-ic { color: var(--fg-track); }
 .fg-step.is-you .fg-step-card { border-color: var(--fg-signal); background: color-mix(in oklch, var(--fg-signal) 14%, var(--fg-panel)); }
 .fg-step .fg-pill { margin-top: 4px; }
+/* Long gate text (quoted link text, for example) wraps instead of overflowing on phones. */
+.fg-pill.fg-node-text { max-width: 100%; white-space: normal; line-height: 1.25; }
 @container (min-width: 720px) {
   .fg-flow { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .fg-step { grid-template-columns: 1fr; gap: 8px; }

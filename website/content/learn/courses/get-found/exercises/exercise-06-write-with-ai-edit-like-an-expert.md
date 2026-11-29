@@ -23,13 +23,36 @@ poster: /learn/video/get-found/gf-ex6-setup.jpg
 transcript: In this exercise you'll publish your first pillar page. Give Claude your brief with the drafting rules, so anything it doesn't know becomes a NEED marker. Write the three experience inserts yourself. Run the seven-point edit and fix every failure. Then have your builder agent publish the page with your author line, the date, and Article markup, through a pull request you review.
 :::
 
-:::infographic
-id: fig-1
-type: anatomy
-title: A raw AI draft
-shows: A draft page with flags in the margin: two [NEED] markers in amber, three [EXPERIENCE] markers in blue, a red underline under a filler opening paragraph, and a red circle around the word "affordable". No author line, no date.
-data: 2 NEED markers, 3 EXPERIENCE markers.
-alt: A raw draft with two missing facts, three places for your experience, a filler opening and a vague adjective, and no author or date yet.
+:::figure
+id: start
+kind: checklist
+track: marketing
+eyebrow: Exercise 6 · 45 minutes · where you start
+title: What's wrong with a raw AI draft
+alt: A raw AI draft has two NEED markers for missing facts, three EXPERIENCE markers for your stories, a filler opening paragraph, a vague word like affordable, and no author line or date. Each one gets fixed in this exercise.
+items:
+  - title: Two [NEED] markers
+    text: Facts the brief didn't give it
+    status: fail
+    tag: Fill
+  - title: Three [EXPERIENCE] markers
+    text: Places only your story fits
+    status: ask
+    tag: You write
+  - title: A filler opening
+    text: It would fit a competitor's page unchanged
+    status: fail
+    tag: Cut
+  - title: '"Affordable"'
+    text: An adjective where a price belongs
+    status: fail
+    tag: Specify
+  - title: No author, no date
+    text: Nothing says who stands behind it
+    status: fail
+    tag: Add
+source: Exercise 6
+note: Sample draft
 :::
 
 ## Warm-up
@@ -69,6 +92,42 @@ Why: The drafting rules make missing facts visible. You supply them or cut the s
 
 9. **Log it.** Add the page to your content calendar from AI Marketing as `published`, with two repurposed social posts as `draft`.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 6 · route map
+title: Your 45 minutes, step by step
+alt: Five minutes to draft from the brief, five to fill the NEED markers, ten to write the experience inserts, eight to run the strict edit, five to read it aloud, seven to add name and date and publish through a pull request, and five to check, merge, request indexing and log it.
+steps:
+  - title: Draft from the brief
+    text: The Lesson 6 drafting prompt
+    time: 5 min
+  - title: Fill the NEEDs
+    text: A fact you can prove, or delete the sentence
+    time: 5 min
+    who: you
+  - title: Write the experience inserts
+    text: Two to four sentences each, with a number
+    time: 10 min
+    who: you
+  - title: Run the strict edit
+    text: Fix every sentence Claude quotes
+    time: 8 min
+  - title: Read it aloud
+    text: Rewrite anything you wouldn't say to a customer
+    time: 5 min
+    who: you
+  - title: Name, date, pull request
+    text: Article markup, sitemap, two links in
+    time: 7 min
+  - title: Check, merge, log
+    text: Rich Results Test, request indexing, content calendar
+    time: 5 min
+source: Exercise 6, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] The page is live with no `[NEED]` markers and three experience inserts
@@ -91,13 +150,29 @@ poster: /learn/video/get-found/gf-ex6-reveal.jpg
 transcript: Here's the published Rolling Ledger page. The edit cut it from nineteen hundred words to fourteen fifty, and every number now comes from the founder's own client work. Three short stories, a fuel log, cash sales and a missed tax payment, make it clearly hers. The comparison table picks an app for single-truck, multi-truck and catering owners. Her name, the date and Article markup are on the page, and it's in Search Console's queue.
 :::
 
-:::infographic
-id: fig-2
-type: anatomy
-title: The finished page
-shows: The published page with labelled parts: H1 question, a 48-word direct answer, a comparison table of four apps on cash sales, fuel and quarterly estimates, three experience inserts marked with a person icon, the author line and "Last updated" date, and one link to the Rolling Ledger trial. A green "Article markup valid" badge.
-data: 1,900 words drafted, 1,450 published; 4 apps compared; 3 experience inserts.
-alt: The finished Rolling Ledger pillar page: the question and a short answer, a four-app comparison, three first-hand stories, the founder's name and date, one next step, and valid Article markup.
+:::figure
+id: result
+kind: stats
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: The finished pillar page
+alt: The Rolling Ledger pillar page went from a 1,900-word draft to 1,450 published words. Its two NEED markers became the founder's real month-end times for truck clients, from about 6 hours to under 2. It compares four apps and has three first-hand experience inserts, with valid Article markup.
+items:
+  - value: 1,900 → 1,450
+    label: Words, draft to published
+    note: The edit cut, it didn't pad
+  - value: 6 h → under 2
+    label: Month-end for her truck clients
+    note: The two NEED markers, answered with real numbers
+    key: true
+  - value: "4"
+    label: Apps compared
+    note: On cash sales, fuel and quarterly estimates
+  - value: "3"
+    label: Experience inserts
+    note: Fuel miles, a taco truck's cash sales, a missed quarterly payment
+source: Exercise 6, example result
+note: Example numbers
 :::
 :::
 
