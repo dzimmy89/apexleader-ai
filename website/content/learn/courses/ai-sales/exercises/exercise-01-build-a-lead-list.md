@@ -35,14 +35,28 @@ Why: A "why now" signal is a recent change that creates a need. A second truck m
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: From profile to 25 prospects
-shows: Six numbered steps down the frame: 1 Profile (five parts plus why now), 2 Sheet (12 columns), 3 Research (30 matches, sources), 4 Spot-check 5 rows (2 wrong means rerun), 5 Score and trim (keep the top 25), 6 Do-not-contact tab. Step 4 highlighted.
-data: none
-image: /learn/figures/ai-sales/exercise-01-fig-1.webp
-alt: Six steps: write the five-part profile with a why-now line; create a 12-column sheet; research 30 sourced matches; spot-check 5 rows and rerun if 2 or more are wrong; score and keep the top 25; and add a do-not-contact tab.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 1 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with an offer and no list. You finish with an ICP doc holding a one-sentence offer, a five-part profile and a why-now line, a Lead list sheet of 25 scored prospects each with a source, no guessed emails, and an empty Do not contact tab ready for the Sales Bot.
+before:
+  label: Where you start
+  title: An offer, no list
+  items:
+    - A business, or the Rolling Ledger sample
+    - No written profile, no sheet
+after:
+  label: What you'll have
+  title: 25 scored, sourced prospects
+  items:
+    - An ICP doc with a one-sentence offer and why-now line
+    - A 12-column Lead list sheet, 25 rows, each with a source
+    - "\"unknown\" where a contact could not be confirmed"
+    - An empty Do not contact tab for Exercise 2
+source: Exercise 1
 :::
 
 1. **Pick your business.** Use your own, or the sample business for this course: a monthly bookkeeping service for independent food truck owners, run by one founder. Write one sentence at the top of a new Google Doc called "ICP": "I help [who] with [problem] so they can [outcome]."
@@ -85,6 +99,39 @@ Set Score to `=H2+I2` and fill down. Override any AI score you disagree with.
 
 8. **Add a "Do not contact" tab.** Leave it empty for now. Your Sales Bot will check it before every draft from Exercise 2 on.
 
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 1 · route map
+title: Your 40 minutes, step by step
+alt: Five minutes for the offer sentence and five-part profile, two to create the 12-column sheet, eight to run the research prompt, ten to paste and spot-check five rows, rerunning if two are wrong, ten to score every row and five to trim to 25 and add the Do not contact tab.
+steps:
+  - title: Offer and profile
+    text: One sentence, five parts, why now
+    time: 5 min
+    who: you
+  - title: Create the sheet
+    text: 12 columns in row 1
+    time: 2 min
+  - title: Run the research prompt
+    text: 30 matches, sources, "unknown" allowed
+    time: 8 min
+  - title: Spot-check 5 rows
+    text: 2 or more wrong means tighten and rerun
+    time: 10 min
+    who: you
+  - title: Score every row
+    text: Fit + Signal, override any AI score
+    time: 10 min
+    who: you
+  - title: Trim to 25, add the tab
+    text: Status New, Do not contact tab
+    time: 5 min
+source: Exercise 1, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your ICP doc has a one-sentence offer, a five-part profile and a "Why now" line
@@ -107,14 +154,31 @@ poster: /learn/video/ai-sales/sales-ex1-reveal.jpg
 transcript: For Rolling Ledger, thirty matches became twenty-five prospects, and not one guessed email. Here's the example. The profile targets independent food truck owners in Austin and Denver, with one to three trucks. The researcher returned thirty rows. Three were franchise trucks, marked exclude. The spot-check opened five rows. One listed an owner email that didn't appear on the truck's own pages, so it became unknown. One wrong out of five passes the check. That left twenty-seven rows to score. Six scored five, eleven scored four, eight scored three, and two scored two. The two lowest were cut, leaving twenty-five. Four of them have no public email, so the sheet uses their contact form instead. Every row is marked new, and the do-not-contact tab is ready for exercise two.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger: 30 found, 25 kept
-shows: Under "Rolling Ledger lead list" tagged example: a column of counts. 30 found, minus 3 franchise trucks marked EXCLUDE, gives 27 scored. A score bar: 6 at 5, 11 at 4, 8 at 3, 2 at 2 (cut). Result: 25 kept, all Status New, 4 using a contact form.
-data: example numbers: 30 found, 3 excluded, 27 scored (6, 11, 8, 2), 25 kept, 4 contact forms
-image: /learn/figures/ai-sales/exercise-01-fig-2.webp
-alt: Example Rolling Ledger lead list: the researcher found 30 businesses, 3 were franchise trucks and excluded, and 27 were scored: 6 scored 5, 11 scored 4, 8 scored 3 and 2 scored 2. The 2 lowest were cut, leaving 25, all marked New, with 4 using a contact form because they publish no email.
+:::figure
+id: result
+kind: funnel
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: 30 found, 25 kept
+alt: Rolling Ledger's research returned 30 businesses. 3 franchise trucks were marked exclude and removed, leaving 27 scored. The spot-check found one wrong email out of five, changed to unknown, so the list passed. Scores were six 5s, eleven 4s, eight 3s and two 2s. The two lowest were cut, leaving 25, all Status New, 4 using a contact form.
+sources:
+  - label: Austin, TX
+    icon: map-pin
+  - label: Denver, CO
+    icon: map-pin
+stages:
+  - n: 30
+    label: Researcher returned
+    note: Sourced rows, "unknown" allowed
+  - n: 27
+    label: Scored
+    note: 3 franchise trucks marked EXCLUDE
+  - n: 25
+    label: Kept, Status New
+    note: Two lowest scores cut, 4 use a contact form
+takeaway: The spot-check found 1 wrong email in 5 rows. It became "unknown" and the list passed.
+source: Exercise 1, example result
+note: Example numbers, made-up businesses
 :::
 
 **Offer sentence:** I help independent food truck owners with monthly bookkeeping so they can stop dreading tax season.

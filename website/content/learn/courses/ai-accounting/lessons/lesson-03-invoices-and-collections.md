@@ -21,6 +21,29 @@ transcript: Most late payments aren't hostile. The client forgot, or nobody remi
 Getting paid is a system, not a mood. Set clear terms, let your accounting app draft invoices and send scheduled reminders, and have an agent build a weekly "who owes what" list with suggested follow-ups. You approve every invoice and every personal chase. No agent ever touches refunds, payment details or bank accounts.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: accounting
+eyebrow: AI Accounting · Lesson 3 of 5
+title: From chasing payments by mood to a system that gets you paid
+alt: Most late payments are forgotten invoices, not hostile clients. The lesson sets clear terms, lets QuickBooks or Wave draft invoices and send friendly reminders, has an agent build a Monday who-owes-what list with drafted follow-ups, and keeps hard cases and payment details with you. You finish with a five-minute Monday review and every send waiting for your approval.
+start:
+  title: Chasing by mood
+  text: Work done, money not in, and nobody reminded them.
+steps:
+  - title: Terms first
+    text: Due date, deposit, link, billing contact
+  - title: App drafts and reminds
+    text: Three friendly reminders, timed
+  - title: Monday receivables review
+    text: An agent drafts, you send
+end:
+  big: 5 min
+  text: Each Monday to see who needs a personal follow-up. No agent touches payment details.
+source: AI Accounting, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Write payment terms that make late payment less likely
@@ -35,6 +58,33 @@ For a solo service business, the gap between "work done" and "money in the bank"
 ## Step 1: Set terms before you send the first invoice
 
 Put these in your proposal or contract (Lesson 5 of AI Sales covers proposals) and repeat them on every invoice:
+
+:::figure
+id: terms
+kind: cards
+track: accounting
+eyebrow: Step 1 · Terms before the first invoice
+title: Five terms that prevent most late payments
+alt: Five terms go on every invoice. Due on receipt or Net 14. A deposit for project work, often 30 to 50 percent. A payment link. A late fee only if it is in the signed agreement and allowed in your state. And the name and email of the person who pays bills, not just your main contact.
+items:
+  - title: Due date
+    text: Due on receipt or Net 14. Net 30 is optional.
+    icon: calendar
+  - title: Deposit
+    text: For project work, often 30 to 50 percent up front
+    icon: piggy-bank
+  - title: How to pay
+    text: A payment link. Fewer steps, faster payment.
+    icon: link
+  - title: Late fee
+    text: Only if signed and allowed in your state. Ask first.
+    icon: scale
+  - title: Who receives invoices
+    text: The person who pays bills, not just your contact
+    icon: user-check
+    key: true
+source: Lesson 3, Step 1
+:::
 
 - **Due date.** "Due on receipt" or Net 14 works for most small service businesses. Net 30 is common in larger companies, but you don't have to offer it.
 - **Deposit.** For project work, ask for a deposit up front (many founders use 30 to 50 percent).
@@ -52,6 +102,22 @@ Both common accounting apps now handle the routine part.
 
 Whichever you use, set a reminder schedule and write the reminder text once:
 
+:::figure
+id: apps
+kind: table
+track: accounting
+eyebrow: Step 2 · Let the app draft and remind
+title: What each app automates, and what still waits for you
+alt: In QuickBooks Online, Payments AI drafts recurring invoices on Essentials and up, Invoicing on Autopilot in beta drafts invoices from saved documents and schedules reminders, and overdue reminders run on all plans with limited capacity. You approve in the Business Feed. In Wave, Pro sends reminders 3, 7 and 14 days after the due date and can send invoices automatically. Starter covers invoices you send yourself.
+columns: " | QuickBooks Online | Wave"
+rows:
+  - Drafts invoices | Payments AI, Invoicing on Autopilot (beta) | Sends automatically on Pro
+  - Reminders | Custom automations, all plans | 3, 7 and 14 days after due, Pro
+  - Where you approve | The Business Feed | Before each invoice you send
+source: Lesson 3, Step 2. Intuit and Wave pricing pages
+asof: October 2026
+:::
+
 ```text
 Help me write three short, friendly invoice reminder emails for a one-person bookkeeping service.
 1. Sent 3 days before the due date: a heads-up with the amount and payment link placeholder.
@@ -60,14 +126,31 @@ Help me write three short, friendly invoice reminder emails for a one-person boo
 Each under 80 words. No guilt, no threats, no legal language. Use [Client name], [Invoice number], [Amount], [Due date], [Payment link].
 ```
 
-:::infographic
-id: fig-1
-type: timeline
-title: A reminder schedule that stays friendly
-shows: A timeline around the due date: 3 days before, heads-up; due date; 3 days after, polite nudge; 14 days after, offer a call; then from day 15 the Monday review (highlighted) takes over. The first three are sent by the app, the last needs you.
-data: none
-image: /learn/figures/ai-accounting/lesson-03-fig-1.webp
-alt: Reminder timeline: a heads-up 3 days before the due date, a polite nudge 3 days after, and an offer of a quick call 14 days after, all sent by the app. From day 15 the Monday review takes over and the next step needs you.
+:::figure
+id: reminders
+kind: timeline
+track: accounting
+eyebrow: Step 2 · Reminders that stay friendly
+title: The app handles the timing, you approve the words once
+alt: Three days before the due date the app sends a heads-up with the amount and link. Three days after, a polite nudge that assumes they forgot. Fourteen days after, it asks if anything is blocking payment and offers a call. Each is under 80 words with no threats. From day 15 the Monday review takes over and you act.
+items:
+  - when: 3 days before
+    title: A heads-up
+    text: Amount and payment link
+  - when: Due date
+    title: Invoice due
+  - when: 3 days after
+    title: A polite nudge
+    text: Assumes they forgot
+  - when: 14 days after
+    title: Anything blocking?
+    text: Offers a quick call
+  - when: Day 15 on
+    title: The Monday review takes over
+    text: The next step needs you
+    you: true
+takeaway: Each reminder under 80 words. No guilt, no threats, no legal language.
+source: Lesson 3, Step 2
 :::
 
 Paste the results into your app's reminder templates. You approve the wording once. The app handles the timing.
@@ -103,17 +186,46 @@ Make a one-page summary:
 Never change invoice amounts, due dates, or payment details.
 ```
 
-:::infographic
-id: fig-2
-type: comparison
+:::figure
+id: nextstep
+kind: table
+track: accounting
+eyebrow: Step 3 · The Monday review
 title: Every overdue invoice gets a next step
-shows: Four rows by days overdue: 1 to 14 days, automatic reminders, no action; 15 to 30 days, draft a personal email; over 30 days, a call with talking points; over 60 days (highlighted), you decide on pausing work or a payment plan. Footer: the agent drafts, nothing is sent.
-data: none
-image: /learn/figures/ai-accounting/lesson-03-fig-2.webp
-alt: Next steps by days overdue: 1 to 14 days, automatic reminders handle it; 15 to 30 days, the agent drafts a personal email; over 30 days, it suggests a call and drafts talking points; over 60 days, you decide whether to pause work or offer a payment plan. The agent drafts and never sends.
+alt: Every Monday the agent reads the receivables aging export and gives each overdue invoice a next step. One to 14 days overdue, automatic reminders handle it. Fifteen to 30 days, it drafts a short personal email from you. Over 30 days, it suggests a call with talking points. Over 60 days, you decide on pausing work or a payment plan. It drafts into a Follow-ups doc and never sends.
+columns: Days overdue | Who acts | Next step
+rows:
+  - 1 to 14 | The app | Automatic reminders, no action
+  - 15 to 30 | Agent drafts, you send | A short personal email
+  - Over 30 | You | A call, with drafted talking points
+  - Over 60 | You decide | Pause work or a payment plan
+highlight: Over 60
+takeaway: The agent never changes amounts, due dates or payment details, and never sends.
+source: Lesson 3, Step 3
 :::
 
 The output is a list you read in five minutes and a few drafts you send yourself.
+
+:::figure
+id: fraud
+kind: checklist
+track: accounting
+eyebrow: Block invoice fraud
+title: Changed payment details are the classic attack
+alt: Invoice fraud often works by changing payment details, a new bank account on an invoice or an email asking a client to pay somewhere else. So agents may draft invoices and reminders, but no agent may edit payment instructions, bank details or payment links, and none may issue refunds or credits. Tell clients in your first invoice email to call you to confirm any change to payment details.
+items:
+  - title: Draft invoices and reminders
+    status: pass
+  - title: Edit payment instructions, bank details or links
+    text: Only you, by hand
+    status: no
+  - title: Issue refunds or credits
+    status: no
+  - title: A client gets a "new bank details" message
+    text: They call you to confirm. Say so in your first invoice email.
+    status: check
+source: Lesson 3, Step 3
+:::
 
 :::warning
 Invoice fraud often works by changing payment details: a "new bank account" on an invoice, or an email asking a client to pay somewhere else. Your rule: no agent may edit payment instructions, bank details or payment links, and no agent may issue refunds or credits. If a client ever receives a message about changed payment details, they should call you to confirm. Tell them that in your first invoice email.
@@ -132,6 +244,31 @@ transcript: Automation makes invoicing faster. It also gives fraud a new door. H
 ## Step 4: Handle the hard cases yourself
 
 A few situations should always reach you, not an automation:
+
+:::figure
+id: hard
+kind: cards
+track: accounting
+eyebrow: Step 4 · The hard cases
+title: Four situations that always reach you
+alt: Four cases always reach you rather than an automation. A dispute over the amount or the work means pause reminders and talk. A payment plan request means agree in writing and update the invoice yourself. An invoice over 60 days means decide whether to keep chasing, pause work or write it off with your accountant. Collections or legal steps mean talk to a lawyer first.
+items:
+  - title: A dispute
+    text: Pause reminders on that invoice and talk to them
+    icon: message-circle
+  - title: A payment plan request
+    text: Agree in writing, then update the invoice yourself
+    icon: handshake
+  - title: Over 60 days
+    text: Keep chasing, pause work, or write it off with your accountant
+    icon: hourglass
+    key: true
+  - title: Collections or legal steps
+    text: Talk to a lawyer first
+    icon: gavel
+takeaway: Keep collection messages honest and calm. Never threaten action you won't take.
+source: Lesson 3, Step 4
+:::
 
 - A client disputes the amount or the work. Pause reminders on that invoice and talk to them.
 - A client asks for a payment plan. Agree in writing, then update the invoice yourself.

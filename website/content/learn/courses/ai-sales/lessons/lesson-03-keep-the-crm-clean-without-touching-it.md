@@ -21,6 +21,29 @@ transcript: A CRM is just a list of people and deals, each with a status and a n
 A CRM is just a list of people and deals with a status and a next step. The reason founders' CRMs go stale is that updating them is boring. Give that job to an agent on a schedule: it reads your email, calendar and outreach queue, proposes updates, and applies the safe ones. You read a short weekly report instead of typing into fields.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: sales
+eyebrow: AI Sales · Lesson 3 of 9
+title: From a stale CRM to a ten-minute weekly report
+alt: You start with a CRM three weeks stale that you no longer trust. The lesson picks a CRM you will keep, writes six fields with rules, hires a scheduled CRM Keeper that reads your email and calendar, and splits the changes it applies from the ones it only proposes. You finish reading a ten-minute weekly report instead of typing into fields.
+start:
+  title: Three weeks stale
+  text: You forget who you emailed, so you stop trusting the CRM.
+steps:
+  - title: Six fields with rules
+    text: The rules are the agent's instructions
+  - title: A scheduled CRM Keeper
+    text: Every weekday at 5pm
+  - title: Apply or propose
+    text: Safe changes alone, judgment calls to you
+end:
+  big: 10 min
+  text: A week reading the report. No data entry.
+source: AI Sales, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Pick a CRM that fits a one-person business (HubSpot's free CRM, a Google Sheet, or similar)
@@ -44,6 +67,32 @@ HubSpot offers official connectors for Claude and for ChatGPT. As of October 202
 
 If you're unsure, start with the Google Sheet. Your Sales Bot from Lesson 2 already writes to Sheets, and you can move to a real CRM in an afternoon later. Add a tab called "Pipeline" to your lead list workbook.
 
+:::figure
+id: pick
+kind: picker
+track: sales
+eyebrow: Step 1 · Pick a CRM you'll keep
+title: Which CRM fits a one-person business?
+alt: Pick a Google Sheet when you have under 100 active leads and your Sales Bot already writes to Sheets, but you rely on the agent for email logging. Pick HubSpot's free CRM when you expect to grow and want a pipeline view and official Claude and ChatGPT connectors, whose write access is in beta. Pick your accounting app's sales tools when you use QuickBooks Plus or higher.
+question: How many active leads, and what do you already use?
+options:
+  - name: Google Sheet
+    tag: Start here if unsure
+    when: Under 100 active leads, Sales Bot writes to Sheets
+    text: No built-in email logging. You rely on the agent. Move later in an afternoon.
+    pick: true
+  - name: HubSpot free CRM
+    tag: Expect to grow
+    when: You want a real pipeline view and official connectors
+    text: Claude connector reads all tiers. Its write access is in beta as of Oct 2026.
+  - name: Your accounting app
+    tag: Already on QuickBooks
+    when: You want leads, estimates and invoices in one place
+    text: Customer AI ranks leads on Plus and up. Tied to that tier.
+source: Lesson 3, Step 1. HubSpot marketplace listing
+asof: October 2026
+:::
+
 ## Step 2: Define six fields and their rules
 
 Agents keep a CRM clean only if "clean" is written down. Use these six fields:
@@ -61,14 +110,24 @@ When you add outbound tools in Module 2, you'll add a seventh field, Source, tha
 
 Paste this table into a "CRM rules" document. It becomes the agent's instructions.
 
-:::infographic
-id: fig-1
-type: comparison
-title: Six fields that matter
-shows: Six field cards: Stage (moves forward on evidence), Last touch (date), Next step (always filled for open deals), Next step date (never in the past), Value (first-year estimate), Notes (one dated line).
-data: none
-image: /learn/figures/ai-sales/lesson-03-fig-1.webp
-alt: Six CRM fields: stage, which moves forward only on evidence; last touch date; next step, always filled for open deals; next step date, never in the past; value, a first-year estimate; and notes, one dated line, newest first.
+:::figure
+id: fields
+kind: table
+track: sales
+eyebrow: Step 2 · Six fields, six rules
+title: Written rules are what keep an agent's CRM clean
+alt: Six CRM fields and their rules. Stage moves forward only on evidence, an email or calendar event. Last touch is the date of the last email or call. Next step is always filled unless the deal is won, lost or do not contact. Next step date is never in the past for open deals. Value is a first-year revenue estimate. Notes is one dated line, newest first.
+columns: Field | Allowed values | Rule
+rows:
+  - Stage | New to Won, Lost, Do not contact | Moves forward only on evidence
+  - Last touch | Date | Last email or call, either way
+  - Next step | Short text | Always filled for open deals
+  - Next step date | Date | Never in the past for open deals
+  - Value | Number | First-year revenue estimate
+  - Notes | Short text | One dated line, newest first
+highlight: Stage
+action: Paste this into a "CRM rules" doc. It becomes the agent's instructions. Module 2 adds a seventh field, Source.
+source: Lesson 3, Step 2
 :::
 
 ## Step 3: Hire the CRM keeper
@@ -80,6 +139,34 @@ You have three good options for the agent. Pick the one you already use.
 - **Claude Duet**. Duet checks connected apps every few hours and messages you when something needs attention (Lesson 4).
 
 Here's the job description. It works in any of them:
+
+:::figure
+id: keeper
+kind: flow
+track: sales
+eyebrow: Step 3 · The CRM Keeper
+title: What happens at 5pm every weekday
+alt: Every weekday at 5pm the CRM Keeper reads the CRM rules doc, checks today's email and calendar only for people already in the Pipeline tab, updates last touch, forward stages and a dated note, flags overdue next steps, deals quiet for 14 days, opt-outs and duplicates without changing them, and writes a short report with three next steps for tomorrow. It never deletes, emails or changes value.
+steps:
+  - title: Read the rules
+    text: The CRM rules doc, exactly
+    icon: book-open
+  - title: Check today's mail and calendar
+    text: Only people already in Pipeline
+    icon: inbox
+  - title: Apply safe updates
+    text: Last touch, forward stage, dated note
+    icon: pencil
+  - title: Flag, do not change
+    text: Overdue, 14 days quiet, opt-outs, duplicates
+    icon: flag
+  - title: Write the report
+    text: Changes, flags, three next steps
+    icon: file-text
+takeaway: Never deletes a row, never emails anyone, never changes Value.
+source: Lesson 3, Step 3
+note: Works in Cowork, Grok Bot or Duet
+:::
 
 ```text
 You are my CRM Keeper. Every weekday at 5pm:
@@ -123,14 +210,30 @@ The opt-out case is the important one. When someone replies "please stop emailin
 Your inbox holds more than sales email: customer details, bank notices, personal messages. Give the CRM agent the narrowest access that works. The rule "only for people already in the Pipeline tab" keeps it from reading unrelated mail into your CRM. If you use a connector, review which scopes it requests before you click Allow.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Apply or propose
-shows: Two columns. The agent applies: last touch, notes, forward stage moves with evidence. It proposes, you approve (highlighted): Lost or Do not contact, merging duplicates, changing value, anything that deletes. Footer: opt-outs flagged the same day.
-data: none
-image: /learn/figures/ai-sales/lesson-03-fig-2.webp
-alt: The agent applies low-risk changes: last touch, notes and forward stage moves backed by an email or calendar event. It only proposes judgment calls for you to approve: moving to Lost or Do not contact, merging duplicates, changing value and anything that deletes. Opt-outs are flagged the same day.
+:::figure
+id: split
+kind: compare
+track: sales
+eyebrow: Step 4 · Apply or propose
+title: Decide in advance which changes are safe
+alt: The agent applies low-risk changes that are easy to check, last touch, notes and forward stage moves backed by an email or calendar event. It only proposes judgment calls for you to approve, moving anyone to Lost or Do not contact, merging duplicates, changing value and anything that deletes data. Opt-outs are flagged the same day, inside CAN-SPAM's 10 business days.
+before:
+  label: The agent applies
+  title: Low risk, easy to check
+  items:
+    - Last touch
+    - Dated notes
+    - Forward stage moves backed by an email or calendar event
+after:
+  label: It proposes, you approve
+  title: Judgment calls
+  items:
+    - Moving anyone to Lost or Do not contact
+    - Merging duplicates
+    - Changing Value
+    - Anything that deletes data
+takeaway: Opt-outs get flagged the same day. CAN-SPAM gives you 10 business days to honor them.
+source: Lesson 3, Step 4
 :::
 
 :::video
@@ -146,6 +249,29 @@ transcript: The trick to trusting an agent with your CRM is deciding in advance 
 ## Step 5: Read the report, not the CRM
 
 Your new weekly habit takes ten minutes:
+
+:::figure
+id: habit
+kind: loop
+track: sales
+eyebrow: Step 5 · Read the report
+title: Your ten-minute weekly habit
+alt: Each week, read the CRM report and approve or reject each proposal, act on every flag so overdue deals get a next step today or move to Lost, and spot-check three changed rows against the real emails. If the spot-check finds an error twice in a month, tighten the rules or reduce what the agent applies alone, then let it keep going.
+center: 10 min a week
+steps:
+  - title: Read the report
+    text: Approve or reject each proposal
+    who: you
+  - title: Clear the flags
+    text: Overdue gets a next step today, or Lost
+    who: you
+  - title: Spot-check 3 rows
+    text: Against the actual emails
+    who: you
+  - title: Tune if needed
+    text: Two errors in a month? Tighten the rules.
+source: Lesson 3, Step 5
+:::
 
 1. Read the CRM report tab. Approve or reject each proposal.
 2. Look at the flags. Anything overdue gets a next step today or moves to Lost.

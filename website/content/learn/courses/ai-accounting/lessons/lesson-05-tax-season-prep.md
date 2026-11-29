@@ -21,6 +21,29 @@ transcript: If the earlier lessons are running, tax season is mostly a packaging
 If the earlier lessons are running, tax season is mostly a packaging job. An agent assembles your year-end packet (reports, receipts, contractor forms, estimated payments) and a list of questions. Your accountant prepares and reviews the return. You sign it. This lesson is general information for US sole proprietors and single-member LLCs, not tax advice.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: accounting
+eyebrow: AI Accounting · Lesson 5 of 5
+title: From a January scramble to a packet your accountant can use
+alt: Most of a small business return's cost is your accountant chasing missing information. The lesson covers the usual federal forms, uses your Schedule C categories to clean the year, collects W-9s before year end, has Cowork assemble a year-end packet with questions, and uses AI to understand rather than decide. You hand over a complete packet and pay for judgment, not cleanup.
+start:
+  title: The January scramble
+  text: Missing forms, forgotten deductions, an accountant billing for cleanup.
+steps:
+  - title: Know the forms
+    text: Schedule C, SE, 1040-ES, W-9, 1099s
+  - title: Clean the year in December
+    text: Your categories already match the form
+  - title: Packet and questions
+    text: An agent assembles, nothing decided
+end:
+  big: 1 packet
+  text: Reports, receipts, contractor totals and a questions list. Your accountant advises. You sign and pay.
+source: AI Accounting, Lesson 5. General information, not tax advice
+:::
+
 ## What you'll be able to do
 
 - Know which federal forms a typical US sole proprietor or single-member LLC deals with
@@ -51,14 +74,42 @@ For a US sole proprietor, or a single-member LLC taxed the default way, the busi
 
 Two changes to know for the 2026 tax year. Under the 2025 tax law often called the One Big Beautiful Bill Act, the 1099-NEC reporting threshold rises from $600 to $2,000 for payments made in 2026, and 1099-K reporting thresholds for payment platforms changed as well. Confirm the current numbers with your accountant or on IRS.gov.
 
-:::infographic
-id: fig-1
-type: comparison
+:::figure
+id: forms
+kind: org
+track: accounting
+eyebrow: Step 1 · Know your forms
 title: The federal forms, in one picture
-shows: Six form cards in two groups. On your return: Schedule C (business profit), Schedule SE (self-employment tax), 1040-ES (quarterly estimates). Contractors and platforms: W-9 (you collect), 1099-NEC (you send, by Jan 31, highlighted), 1099-K (platforms may send). Footer: general information, confirm with your accountant.
-data: none
-image: /learn/figures/ai-accounting/lesson-05-fig-1.webp
-alt: Federal forms for a typical US sole proprietor. On your return: Schedule C for business profit, Schedule SE for self-employment tax, and 1040-ES for quarterly estimates. For contractors and platforms: you collect a W-9, you send a 1099-NEC by January 31, and platforms may send you a 1099-K. General information only; confirm with your accountant.
+alt: For a typical US sole proprietor or default single-member LLC, the business appears on Form 1040. Schedule C reports business profit, Schedule SE self-employment tax and Form 1040-ES quarterly estimates. You collect a W-9 from contractors before paying them, send a 1099-NEC by January 31 to those above the threshold, which rises to 2,000 dollars for 2026 payments, and platforms may send you a 1099-K. Confirm with your accountant.
+top:
+  title: Form 1040
+  text: Your personal return carries the business
+  icon: file-text
+nodes:
+  - role: Schedule C
+    name: Business profit
+    text: Income and expenses, mapped by your categories
+  - role: Schedule SE
+    name: Self-employment tax
+    text: Social Security and Medicare on that profit
+  - role: 1040-ES
+    name: Quarterly estimates
+    text: Around Apr 15, Jun 15, Sep 15, Jan 15
+  - role: W-9
+    name: You collect
+    text: From each contractor, before you pay
+    gate: Private folder
+  - role: 1099-NEC
+    name: You send
+    text: "$2,000 threshold for 2026 payments"
+    gate: By Jan 31
+    tone: signal
+  - role: 1099-K
+    name: Platforms may send
+    text: Your income counts either way
+takeaway: Multi-member LLC, S corp or C corp? Different forms and deadlines. State taxes are separate.
+source: IRS. 2025 tax law changes for the 2026 tax year
+note: General information, not tax advice
 :::
 
 If your LLC has more than one owner, or you elected S corporation or C corporation tax treatment, your forms and deadlines are different. Ask your accountant which apply. State and local taxes (including sales tax, if you sell taxable goods or services) are separate.
@@ -73,6 +124,29 @@ Because you mapped categories to Schedule C in Lesson 1, your Profit and Loss re
 
 If you use QuickBooks, its Business Tax Agent (beta, Essentials and up) includes a Tax Deduction Maximizer that runs during the year, ranks gaps in your books, suggests deductions you may be missing based on your industry, and hands off to QuickBooks Live Tax for filing with human experts. The Maximizer is also on Simple Start. Treat its suggestions as questions for your accountant.
 
+:::figure
+id: pnl
+kind: checklist
+track: accounting
+eyebrow: Step 2 · The December P&L check
+title: Three things to look for in a full-year P&L
+alt: In December, run a full-year Profit and Loss in QuickBooks or Wave. Clear any Uncategorized or Ask my accountant balance. Question categories with surprising totals, such as meals or a big office supplies purchase that was really equipment. Look for months with no expenses in a steady category like software, which usually means missing transactions. Treat suggestions from QuickBooks' Tax Deduction Maximizer as questions for your accountant.
+items:
+  - title: An "Uncategorized" balance
+    text: Clear it before anything else
+    status: fail
+  - title: Surprising totals
+    text: Meals, or a big "Office supplies" buy that was really equipment
+    status: check
+  - title: A steady category with an empty month
+    text: Software with no October usually means missing transactions
+    status: check
+  - title: Tax Deduction Maximizer suggestions
+    text: Questions for your accountant, not answers
+    status: ask
+source: Lesson 5, Step 2
+:::
+
 ## Step 3: Collect contractor forms now, not in January
 
 If you paid contractors (a designer, a virtual assistant, a developer), you need a W-9 from each before year end. Have an agent keep the list:
@@ -86,6 +160,28 @@ Don't contact anyone.
 ```
 
 Then you email the flagged contractors for a W-9. Payments made by card or through some payment platforms are typically reported by the platform instead of by you. Your accountant can confirm which of your payments need a 1099-NEC.
+
+:::figure
+id: w9
+kind: picker
+track: accounting
+eyebrow: Step 3 · Contractor forms now
+title: Which contractors need a W-9 chased before January?
+alt: An agent lists everyone paid in Contract labor or Professional fees, with totals, how they were paid and whether a W-9 file exists. Chase a W-9 now for anyone paid 2,000 dollars or more by bank transfer or check with none on file. Payments by card or some platforms are typically reported by the platform. Below the threshold, keep the record. Your accountant confirms which need a 1099-NEC.
+question: How much did you pay them in 2026, and how?
+options:
+  - name: Chase a W-9 now
+    when: "$2,000 or more by bank transfer or check, no W-9 on file"
+    text: You email them. The agent only checks the file exists.
+  - name: Usually the platform's job
+    when: Paid by card or through some payment platforms
+    text: Typically reported by the platform. Confirm with your accountant.
+  - name: Keep the record
+    when: Under $2,000 for the year
+    text: Still in your books, no 1099-NEC for 2026 payments
+takeaway: W-9s hold tax ID numbers. Keep them in a private folder, out of every AI chat.
+source: Lesson 5, Step 3. Confirm with your accountant
+:::
 
 :::warning
 W-9s contain Social Security or tax ID numbers. Store them in a private folder, never paste their contents into an AI chat, and don't let any agent email them. When an agent checks for W-9s, it only needs to know the file exists.
@@ -121,6 +217,35 @@ Never delete or modify original files.
 
 You fill in the blanks (home office square footage, mileage log, retirement contributions, health insurance premiums) and review the questions. Then share the packet with your accountant through their secure portal, not as a plain email attachment.
 
+:::figure
+id: packet
+kind: cards
+track: accounting
+eyebrow: Step 4 · The year-end packet
+title: What goes in Finance/Tax/2026 packet
+alt: Cowork assembles the year-end packet in January. It copies in the full-year Profit and Loss and Balance Sheet, the Expense log and receipts index, builds a Summary with income by month, expenses by category, estimated payments and contractor totals, and writes a Questions for my accountant document. You fill the blanks for home office, mileage, retirement and health insurance, then share it through the accountant's secure portal.
+items:
+  - title: Reports
+    text: Full-year Profit and Loss and Balance Sheet
+    icon: file-text
+  - title: Expense log and receipts index
+    text: Every receipt, already filed
+    icon: receipt
+  - title: Summary.xlsx
+    text: Income by month, expenses by category, estimates paid, contractor totals
+    icon: sheet
+  - title: Questions for my accountant
+    text: Possible equipment over $2,500, meals and travel, anything Unsure
+    icon: message-circle
+    key: true
+  - title: Blanks you fill
+    text: Home office, mileage, retirement, health insurance
+    icon: pencil
+    tag: You
+action: Share it through your accountant's secure portal, not as a plain email attachment.
+source: Lesson 5, Step 4
+:::
+
 :::video
 id: acct-l5-packet
 kind: inline
@@ -148,14 +273,29 @@ You arrive informed, the meeting is shorter, and the decisions stay with the lic
 
 AI assembles, summarizes and asks. Your accountant advises and prepares. You review and sign. No agent pays taxes, files returns, or submits forms on your behalf. Paying estimated taxes is a money movement, so you do it yourself through IRS Direct Pay or your accountant's process.
 
-:::infographic
-id: fig-2
-type: comparison
-title: Who does what at tax time
-shows: Three columns: AI (assembles, summarizes, asks), your accountant (advises, prepares), and you (highlighted: review, sign, pay). Footer with a ban icon: no agent files, pays or submits anything.
-data: none
-image: /learn/figures/ai-accounting/lesson-05-fig-2.webp
-alt: At tax time, AI assembles the packet, summarizes and asks questions. Your accountant advises and prepares the return. You review, sign and pay. No agent files a return, pays a tax or submits a form.
+:::figure
+id: roles
+kind: compare
+track: accounting
+eyebrow: The rule for every tax step
+title: AI assembles, your accountant advises, you sign and pay
+alt: At tax time, AI assembles the packet, summarizes and asks questions. Your accountant advises and prepares the return. You review, sign and pay, for example estimated taxes through IRS Direct Pay or your accountant's process. No agent files a return, pays a tax or submits a form on your behalf.
+before:
+  label: AI does
+  title: Assemble, summarize, ask
+  items:
+    - Builds the packet and the questions list
+    - Explains Schedule SE in plain English
+    - Never files, pays or submits anything
+after:
+  label: You and your accountant
+  title: Advise, prepare, review, sign, pay
+  items:
+    - Your accountant advises and prepares
+    - You review and sign the return
+    - You pay estimated taxes yourself, through IRS Direct Pay
+source: Lesson 5
+note: General information, not tax advice
 :::
 
 :::try-it

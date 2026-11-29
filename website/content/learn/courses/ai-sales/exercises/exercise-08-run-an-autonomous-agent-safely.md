@@ -35,14 +35,28 @@ Why: The FTC guide requires honest header and "from" information, a postal addre
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to the $10 test
-shows: Seven numbered steps: 1 Test log tab, 2 Four settings (highlighted), 3 Prune audiences, 4 Review 10 drafts, 5 Send one day, 6 Log it, 7 Decide.
-data: none
-image: /learn/figures/ai-sales/exercise-08-fig-1.webp
-alt: Seven steps. 1. Test log tab: your own columns. 2. Four settings: Autopilot off first. 3. Prune audiences: keep one. 4. Review 10 drafts: no results claims. 5. Send one day: at your cap. 6. Log it: cost per positive reply. 7. Decide: keep, fix or stop.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 8 · 35 minutes, plus a check next day
+title: Where you start, and what you'll have
+alt: You start with an Explee account that will happily send on its own. You finish with screenshots of Autopilot off, a 10 to 30 dollar cap, your real sender details and one audience, 10 reviewed drafts, one day of results in your own Test log including stale contacts, cost per positive reply worked out by hand and a written keep, fix or stop decision.
+before:
+  label: Where you start
+  title: An agent that can send alone
+  items:
+    - A new Explee account with free credits
+    - Your ICP doc and footer from Exercise 2
+after:
+  label: What you'll have
+  title: A capped test and a decision
+  items:
+    - Four settings, each with a screenshot
+    - 10 drafts reviewed, edits noted
+    - One day in your Test log, stale contacts counted
+    - Cost per positive reply and a Keep, Fix or Stop line
+source: Exercise 8
 :::
 
 :::warning
@@ -74,6 +88,42 @@ Date | Audience | Emails sent | Spend | Replies | Positive replies | Opt-outs | 
 
 8. **Decide.** Under the log, write one line: Keep testing, Fix and retest, or Stop, plus the reason. Check your card statement for the charge.
 
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 8 · route map
+title: Your 35 minutes, then a check next day
+alt: Three minutes to add the Test log tab, two to paste your domain, seven to change and screenshot the four settings, eight to prune to one audience and check 10 sample prospects, twelve to review 10 drafts and three to switch on one campaign for one day. The next day, log the results, work out cost per positive reply and write your decision.
+steps:
+  - title: Test log tab
+    text: Your own nine columns
+    time: 3 min
+  - title: Paste your domain
+    text: No credit yet if you can explore first
+    time: 2 min
+  - title: Four settings
+    text: Autopilot off first. Screenshot each.
+    time: 7 min
+    who: you
+  - title: Prune to one audience
+    text: Check 10 sample prospects
+    time: 8 min
+    who: you
+  - title: Review 10 drafts
+    text: Cut any results claim
+    time: 12 min
+    who: you
+  - title: Send one day
+    text: At your cap
+    time: 3 min
+  - title: Next day, log and decide
+    text: Cost per positive reply, Keep, Fix or Stop
+    who: you
+source: Exercise 8, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Screenshots show Autopilot off, a $10 to $30 cap, your real sender details and one audience
@@ -97,14 +147,31 @@ poster: /learn/video/ai-sales/sales-ex8-reveal.jpg
 transcript: For Rolling Ledger, ten dollars bought two hundred fifty emails, one positive reply, and a clear reason to fix before scaling. Here's the example. Autopilot is off, the daily budget is ten dollars, and the sender is the founder's real name, with Rolling Ledger's postal address. Explee suggested four audiences: independent food trucks, taco truck owners, restaurant groups and event caterers. She kept independent food trucks, and two of ten sample prospects were wrong. Of ten drafts, four needed edits. Two claimed results, one described the offer as payroll, and one had the wrong city. The one-day test sent two hundred fifty emails, at four cents each. Six replies came back: one positive, two opt-outs, and three that were bounced or stale. Cost per positive reply: ten dollars. Half the replies were stale, so the decision is fix and retest. The test used free credits, and there's no card charge.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger $10 test
-shows: Under "Rolling Ledger Explee test" tagged example: settings pills (Autopilot off, $10 a day, real name, 1 audience). Results: 250 sent, $10 spend, 6 replies split 1 positive, 2 opt-outs, 3 bounced or stale. Highlighted: $10 per positive reply. Verdict: Fix and retest.
-data: example numbers: 250 emails, $10, 6 replies, 1 positive, $10 per positive reply
-image: /learn/figures/ai-sales/exercise-08-fig-2.webp
-alt: Example Explee test for Rolling Ledger: Autopilot off, a $10 daily budget, the founder's real name and one audience. One day sent 250 emails for $10 and got 6 replies: 1 positive, 2 opt-outs and 3 bounced or stale. Cost per positive reply was $10, and the decision is fix and retest.
+:::figure
+id: result
+kind: bars
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: 250 emails, $10, 6 replies, half of them stale
+alt: Rolling Ledger's 10 dollar Explee test sent 250 emails on November 9 and got 6 replies. One was positive, two were opt-outs and three were bounced or stale, two no longer here and one we closed. Cost per positive reply was 10 dollars. Four of ten drafts were edited first. The decision was fix and retest, tightening the audience to trucks with a review in the last 90 days.
+unit: replies
+items:
+  - label: Positive
+    value: 1
+    note: "$10 / 1 = $10 per positive reply"
+    tone: ok
+    key: true
+  - label: Opt-outs
+    value: 2
+    note: Added to Do not contact
+    tone: muted
+  - label: Bounced or stale
+    value: 3
+    note: 2 "no longer here", 1 "we closed"
+    tone: bad
+takeaway: "Fix and retest: tighten to trucks with a review in the last 90 days and rerun at $10."
+source: Exercise 8, example result
+note: Example numbers
 :::
 
 | Date | Audience | Emails sent | Spend | Replies | Positive replies | Opt-outs | Bounced or stale | Notes |

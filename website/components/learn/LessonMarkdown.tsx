@@ -70,7 +70,8 @@ const components: Components = {
       <img src={src} alt={alt ?? ""} loading="lazy" className="my-6 h-auto w-full border border-[var(--color-border)]" />
     ) : null,
   strong: ({ children }) => <strong className="font-bold text-[var(--color-text)]">{children}</strong>,
-  code: ({ children }) => <code>{children}</code>,
+  // Long inline code (UTM links) wraps instead of widening the page on phones.
+  code: ({ children }) => <code className="[overflow-wrap:anywhere]">{children}</code>,
 };
 
 // Prices like "$10 to $30" are money, not math: only $$...$$ is a formula.

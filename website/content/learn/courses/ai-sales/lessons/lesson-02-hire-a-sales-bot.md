@@ -21,6 +21,29 @@ transcript: Twenty thoughtful first emails take a whole afternoon. A Sales Bot d
 A Sales Bot is a persistent agent with one job: research the next prospects on your list, draft a personal first message for each, and put the drafts in front of you. It never sends on its own. You click send, from a domain that is set up to land in inboxes, inside the rules of CAN-SPAM and each platform's terms.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: sales
+eyebrow: AI Sales · Lesson 2 of 9
+title: From a lost afternoon of emails to 15 minutes of review
+alt: Writing 20 thoughtful first emails takes a whole afternoon. The lesson gives a Sales Bot one written job, locks down its login and approvals, checks the email basics that decide whether you land, and applies CAN-SPAM and LinkedIn's rules. You finish reviewing five drafts a morning in about 15 minutes, and nothing sends without your click.
+start:
+  title: A lost afternoon
+  text: 20 first emails take three hours, so they never get written.
+steps:
+  - title: One job, in writing
+    text: Drafted, never sent
+  - title: Lock down access
+    text: Own login, Ask first on every send
+  - title: Land and stay legal
+    text: SPF, DKIM, DMARC, CAN-SPAM
+end:
+  big: 15 min
+  text: To review the morning's drafts. The Bot researches and writes. You click send.
+source: AI Sales, Lesson 2
+:::
+
 ## What you'll be able to do
 
 - Set up a dedicated Sales Bot in Grok Bot with a written job description
@@ -57,19 +80,76 @@ Remember these rules for every future task. Ask me if anything is unclear.
 
 Keep your voice notes in that first message too: "short sentences, no exclamation marks, never claim results we haven't delivered."
 
-:::infographic
-id: fig-1
-type: flow
-title: The Sales Bot's daily loop
-shows: Five steps left to right: take 5 New leads scored 4 or 5; confirm the email on their own site; draft under 120 words with footer; set Drafted and stop (highlighted); you review and send.
-data: none
-image: /learn/figures/ai-sales/lesson-02-fig-1.webp
-alt: Each weekday the Sales Bot takes five new leads scored 4 or 5, confirms each email on the business's own site, drafts a first email under 120 words with your footer, sets the row to Drafted and stops. You review and send.
+:::figure
+id: loop
+kind: flow
+track: sales
+eyebrow: Step 1 · One job
+title: The Sales Bot's weekday loop, and where it stops
+alt: Each weekday morning the Sales Bot takes the next five New rows scored 4 or 5, confirms each contact email is published on the business's own site, drafts a first email under 120 words with your postal address and opt-out line, sets the row to Drafted and stops. You review and send. It never sends and never touches LinkedIn.
+steps:
+  - title: Take 5 leads
+    text: Status New, Score 4 or 5
+    icon: list-checks
+  - title: Confirm the email
+    text: On the business's own site, or "Needs contact"
+    icon: globe
+  - title: Draft under 120 words
+    text: One real detail, one line on you, one small question
+    icon: pencil
+  - title: Footer, Drafted, stop
+    text: Postal address and opt-out line. Never sends.
+    icon: octagon-pause
+  - title: You review and send
+    text: About 60 seconds a draft
+    icon: send
+    who: you
+takeaway: If you cannot say where a Bot stops, it is not ready to hire.
+source: Lesson 2, Step 1
 :::
 
 ## Step 2: Lock down access and approvals
 
 This is where a Sales Bot is safe or not.
+
+:::figure
+id: access
+kind: org
+track: sales
+eyebrow: Step 2 · Lock down access
+title: What the Sales Bot can reach, and what it cannot
+alt: The Sales Bot gets its own Google account with only two shared sheets, the Lead list and the Outreach queue. You type passwords and two-factor codes yourself using Open computer. An Ask first rule covers every external email or message. It is never signed in to your bank or accounting app, because all your Bots share one cloud computer.
+top:
+  title: Sales Bot
+  text: Its own Google account, never your main one
+  icon: bot-off
+nodes:
+  - role: Shared
+    name: Lead list
+    text: Reads New rows, writes Status
+    gate: Read and write
+  - role: Shared
+    name: Outreach queue
+    text: Writes drafts for you
+    gate: Read and write
+  - role: Sign-in
+    name: Passwords and 2FA
+    text: You type them via Open computer
+    gate: You only
+    tone: signal
+  - role: Any send
+    name: Email or message
+    text: Allow once or Deny, never Always allow
+    gate: Ask first
+    tone: signal
+  - role: Never
+    name: Bank or accounting app
+    text: Bots share one computer, so it is not a security boundary
+    gate: Off limits
+    tone: muted
+takeaway: Safest of all, the Bot cannot send. It drafts into a sheet and you send from your own email.
+source: Lesson 2, Step 2
+:::
 
 **Its own login.** Create a separate Google account for the Bot (for example a second user in your Google Workspace) and share only the two sheets it needs. When the Bot reaches a login screen, Grok Bot's docs say to click **Open computer** (or **Take over**) and type the password or two-factor code yourself. Never paste passwords into the chat.
 
@@ -106,14 +186,23 @@ Even perfect drafts fail if your domain looks like a spammer. Check these with w
 
 Google and Yahoo's strictest rules (including one-click unsubscribe headers) apply to senders of 5,000 or more messages a day to personal accounts. A solo founder sending 10 personal emails a day is far below that, but the same habits keep you out of the spam folder.
 
-:::infographic
-id: fig-2
-type: comparison
-title: Six email basics
-shows: Six cards in a grid: SPF (who may send), DKIM (signs each message), DMARC (start at p=none), Volume (5 to 10 a day, grow slowly), Bounces (sourced addresses only), Complaints (stay near zero, under 0.3%).
-data: none
-image: /learn/figures/ai-sales/lesson-02-fig-2.webp
-alt: Six basics decide whether your email lands: SPF lists who may send for your domain, DKIM signs each message, DMARC starts at p=none, volume starts at 5 to 10 new emails a day, bounces stay low by using sourced addresses, and spam complaints stay near zero, well under 0.3%.
+:::figure
+id: basics
+kind: table
+track: sales
+eyebrow: Step 3 · Make sure it lands
+title: Six email basics that decide inbox or spam
+alt: SPF lists which servers may send for your domain, so keep one record that includes your provider. DKIM signs each message, so turn it on in Workspace or Microsoft 365. DMARC tells receivers what to do when checks fail, so start at p=none. Start volume at 5 to 10 new emails a day. Use only sourced addresses to avoid bounces. Keep spam complaints near zero, well under Google's 0.3 percent.
+columns: Basic | What it does | What to do
+rows:
+  - SPF | Lists who may send for your domain | One record that includes your provider
+  - DKIM | Signs each message | Turn it on in Workspace or Microsoft 365
+  - DMARC | Says what to do when checks fail | Start at p=none, tighten later
+  - Volume | Spikes look like spam | 5 to 10 new emails a day, grow slowly
+  - Bounces | Bad addresses hurt reputation | Sourced addresses only (Lesson 1)
+  - Complaints | People marking you as spam | Near zero, well under 0.3%
+highlight: Volume
+source: Lesson 2, Step 3. Google email sender guidelines
 :::
 
 ## Step 4: Follow the law and the platforms
@@ -127,6 +216,34 @@ alt: Six basics decide whether your email lands: SPF lists who may send for your
 - You stay responsible even if a tool or agent sends for you
 
 Each violating email can cost up to $53,088, per the FTC guide. Keep a "Do not contact" tab in your lead sheet, and tell the Bot to check it before drafting. If you email people in Canada, the EU or the UK, rules are stricter (often requiring consent first), so check with a lawyer before you do.
+
+:::figure
+id: canspam
+kind: checklist
+track: sales
+eyebrow: Step 4 · CAN-SPAM covers B2B too
+title: Every commercial email the Bot drafts needs these
+alt: CAN-SPAM covers business-to-business email. Every commercial email needs honest From, Reply-To and subject lines, a plain statement that it is an offer, a valid postal address and a working opt-out honored within 10 business days. You stay responsible even when an agent drafts or sends. Each violating email can cost up to 53,088 dollars. Canada, the EU and the UK often need consent first.
+items:
+  - title: Honest From, Reply-To and subject
+    status: pass
+  - title: Clear that it is an offer
+    text: A plain, honest pitch does this
+    status: pass
+  - title: A valid postal address
+    status: pass
+  - title: A working opt-out
+    text: Honor it within 10 business days, and log it on Do not contact
+    status: pass
+  - title: "\"The agent sent it\""
+    text: You stay responsible either way
+    status: no
+  - title: Canada, the EU or the UK
+    text: Often consent first. Check with a lawyer.
+    status: ask
+takeaway: Up to $53,088 per violating email, per the FTC guide.
+source: FTC, CAN-SPAM Act compliance guide
+:::
 
 **LinkedIn.** LinkedIn's terms prohibit bots and automation that act on the site for you, including scraping and automated messages or connection requests. Accounts get restricted for it. Keep your Sales Bot off LinkedIn. If you later decide the time saved is worth that risk, Lesson 7 shows how to run LinkedIn steps in Origami's Sequencer with one real profile, a low daily cap and approval on.
 
@@ -143,6 +260,28 @@ transcript: Every message your Bot drafts has to follow the law, and the platfor
 ## Step 5: Review drafts like an editor
 
 Each morning, open the Outreach queue and give each draft 60 seconds:
+
+:::figure
+id: review
+kind: picker
+track: sales
+eyebrow: Step 5 · Review like an editor
+title: Sixty seconds a draft, three possible marks
+alt: "Give each draft 60 seconds: is the detail true, would you send it yourself, is the ask small, is the footer there? Then mark it. Approved goes out as written. Edit means you change it and note why. Reject means it does not go, with a few words on why. Then ask the Bot to read your notes and remember them."
+question: Is the detail true, would you send it, is the ask small, is the footer there?
+options:
+  - name: Approved
+    tag: All four yes
+    text: You send it from your own email
+  - name: Edit
+    tag: Close, not quite
+    text: Change it, and note what you changed
+  - name: Reject
+    tag: Wrong detail or wrong fit
+    text: It does not go. Note why in a few words.
+action: 'Then tell the Bot: "Read my notes in the Outreach queue and remember what I changed."'
+source: Lesson 2, Step 5
+:::
 
 1. Is the specific detail true? Click the source.
 2. Would I send this if I'd written it myself?

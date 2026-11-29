@@ -35,14 +35,28 @@ Why: Origami defines a play as "one way of getting customers." Each play is a di
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to your first Origami play
-shows: Seven numbered steps: 1 Write the prompt, 2 Read 10 rows, 3 Pull 30, 4 Prune, then enrich (highlighted), 5 Spot-check 5, 6 Import, 7 Score.
-data: none
-image: /learn/figures/ai-sales/exercise-06-fig-1.webp
-alt: Seven steps. 1. Write the prompt: find, include, signal, exclude. 2. Read 10 rows: over 2 wrong? Rerun. 3. Pull 30: no phones. 4. Prune, then enrich: emails for keepers. 5. Spot-check 5: signal and source. 6. Import: source tool and play. 7. Score: keep the top 20.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 6 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with an ICP doc and a hand-built lead list. You finish with a saved Origami prompt of Find, Include, Signal and Exclude lines, 20 scored rows in your Lead list each with a source, a Source tool and a Play, five recorded spot-checks with at least four passes, and a note of what the run cost.
+before:
+  label: Where you start
+  title: One hand-built source
+  items:
+    - Your ICP doc and Lead list from Exercise 1
+    - An Origami account on a paid plan
+after:
+  label: What you'll have
+  title: A second, faster source
+  items:
+    - A saved Origami prompt, four lines
+    - 20 scored rows tagged Source tool and Play
+    - Five spot-checks, at least four passes
+    - What the run cost, written down
+source: Exercise 6
 :::
 
 1. **Write the prompt.** In your ICP doc, add a section called "Origami prompt" with four parts: Find (who and where), Include (size), Signal (one "why now" event with a time window), Exclude (your disqualifiers). Use the Lesson 6 example as a model. Ask for a source link for each fact.
@@ -60,6 +74,39 @@ alt: Seven steps. 1. Write the prompt: find, include, signal, exclude. 2. Read 1
 7. **Import the keepers.** Export to CSV. Copy the matching columns into your Lead list. Add two columns: **Source tool** ("Origami") and **Play** ("hiring signal"). Check every row against your Do not contact tab.
 
 8. **Score.** Apply the Lesson 1 formula (Fit 1 to 3, plus Signal 0 to 2). Keep the top 20 and set their Status to "New."
+
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 6 · route map
+title: Your 40 minutes, step by step
+alt: Six minutes to write the four-line prompt, two to create the workspace, six to read the first 10 rows and rerun if more than two are wrong, three to pull 30 matches with no phones, six to prune and then enrich emails, eight to spot-check five rows, five to import with Source tool and Play and four to score and keep the top 20.
+steps:
+  - title: Write the prompt
+    text: Find, Include, Signal, Exclude
+    time: 6 min
+    who: you
+  - title: Read 10 rows
+    text: Over 2 wrong? Add to Exclude, rerun.
+    time: 8 min
+    who: you
+  - title: Pull 30
+    text: No phone numbers
+    time: 3 min
+  - title: Prune, then enrich
+    text: Emails for keepers, log credits
+    time: 6 min
+  - title: Spot-check 5
+    text: Signal in window, email on their site
+    time: 8 min
+    who: you
+  - title: Import and score
+    text: Source tool, Play, keep the top 20
+    time: 9 min
+source: Exercise 6, steps 1 to 8
+note: Times are estimates
+:::
 
 ## Done when
 
@@ -83,14 +130,34 @@ poster: /learn/video/ai-sales/sales-ex6-reveal.jpg
 transcript: For Rolling Ledger, thirty matches became twenty scored leads, each with a hiring signal and a source. Here's the example. The workspace is called Rolling Ledger, hiring signal. The first ten rows had three wrong fits: two ghost kitchens and a food hall. The founder added both to the exclude line, and the rerun had one wrong fit in ten. Origami returned thirty businesses. Six were pruned before any contact lookup, leaving twenty-four. Emails came back for twenty-one, and no phones were requested. The spot-check opened five rows. Four passed. One job post was ninety days old, outside the sixty-day window, so that row was cut. That left twenty scored rows in the lead list, each tagged Origami and hiring signal, with status new. The run used twenty-one email lookups, inside the Starter plan's monthly allowance. And no row holds a home address or a personal number.
 :::
 
-:::infographic
-id: fig-2
-type: chart
-title: Rolling Ledger hiring-signal play
-shows: Under "Rolling Ledger: hiring signal" tagged example: a funnel of bars: 30 found, 24 kept after pruning, 21 emails found, 20 scored and kept (highlighted). Beside it: spot-check 4 of 5 passed. Footer: no phones requested.
-data: example numbers: 30, 24, 21, 20; 4 of 5 spot-checks
-image: /learn/figures/ai-sales/exercise-06-fig-2.webp
-alt: Example Origami play for Rolling Ledger: 30 businesses found, 24 kept after pruning, emails found for 21 and 20 scored rows kept. Four of five spot-checks passed. No phone numbers were requested.
+:::figure
+id: result
+kind: funnel
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: Hiring-signal play, 30 found, 20 kept
+alt: Rolling Ledger's first Origami play. The first 10 rows had 3 wrong fits, 2 ghost kitchens and a food hall, so those went into Exclude and the rerun had 1 wrong in 10. It found 30 businesses, 6 chains and caterers were pruned before lookups, emails were found for 21 of 24, and one spot-check failed on a 90-day-old job post, leaving 20 rows imported. No phones were requested.
+sources:
+  - label: Hiring signal
+    icon: zap
+  - label: Austin and Denver
+    icon: map-pin
+stages:
+  - n: 30
+    label: Found
+    note: After one rerun for ghost kitchens and food halls
+  - n: 24
+    label: Kept after pruning
+    note: 6 chains and caterers cut before lookups
+  - n: 21
+    label: Emails found
+    note: No phones requested
+  - n: 20
+    label: Imported, Status New
+    note: 1 cut, its job post was 90 days old
+takeaway: 4 of 5 spot-checks passed. 21 email lookups, inside the Starter plan's monthly allowance.
+source: Exercise 6, example result
+note: Example numbers
 :::
 
 ```text

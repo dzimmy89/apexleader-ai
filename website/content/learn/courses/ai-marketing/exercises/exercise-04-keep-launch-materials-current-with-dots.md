@@ -35,14 +35,28 @@ Why: OpenAI says approving one message does not grant ongoing permission to cont
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to a launch-kit sweep
-shows: Seven numbered steps: 1 Launch Kit folder, 2 Offer Facts, 3 plant a change, 4 create the Dot with Custom Rules, 5 run the sweep, 6 approve line by line (highlighted), 7 check its work and merge yourself.
-data: none
-image: /learn/figures/ai-marketing/exercise-04-fig-1.webp
-alt: Seven steps: make the Launch Kit folder; write Offer Facts; plant one change; create the Dot with Custom Rules; run the sweep; approve line by line; and check its work, then merge and replace the originals yourself.
+:::figure
+id: start
+kind: compare
+track: marketing
+eyebrow: Exercise 4 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with launch assets scattered and drifting apart. You finish with a Launch Kit folder, a dated Offer Facts page, a Launch Dot with Custom Rules, and one tested sweep that caught a change you planted, with drafts and a pull request you approved.
+before:
+  label: Where you start
+  title: Assets drifting apart
+  items:
+    - One-pager, sales emails, FAQ, site, all edited separately
+    - No single place the facts live
+after:
+  label: What you'll have
+  title: A launch kit that stays in sync
+  items:
+    - A Launch Kit folder and a dated Offer Facts page
+    - A Launch Dot that can't send, publish, merge or delete
+    - A tested sweep that caught your planted change
+    - Drafts and a pull request you approved
+source: Exercise 4
 :::
 
 1. **Make the folder.** Create `Launch Kit` in Google Drive or a ChatGPT Space. Add every asset that describes your offer: one-pager, sales email templates, FAQ, partner blurb, and links to your homepage and pricing page. Using Rolling Ledger? Ask Claude to draft a one-pager, two sales emails and an FAQ first, then add them.
@@ -67,6 +81,42 @@ alt: Seven steps: make the Launch Kit folder; write Offer Facts; plant one chang
 
 8. **Check its work.** Confirm it caught your planted change everywhere. Spot-check two "current text" quotes against the real assets. Open Activity View and confirm it touched only the Launch Kit and repo. Then replace the originals yourself and merge the pull request if it's right.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 4 · route map
+title: Your 30 minutes, step by step
+alt: Four minutes to make the folder, five to write Offer Facts, one to plant a change, five to create the Dot and its rules, five to run the sweep, four to approve line by line, and six to check its work and replace the originals yourself.
+steps:
+  - title: Make the folder
+    text: Every asset that describes your offer
+    time: 4 min
+  - title: Write Offer Facts
+    text: Dated, under one page
+    time: 5 min
+  - title: Plant a change
+    text: Such as a new annual plan
+    time: 1 min
+    who: you
+  - title: Create the Dot and its rules
+    text: One folder, never send, publish or delete
+    time: 5 min
+  - title: Run the sweep
+    text: Price and guarantee changes marked HIGH
+    time: 5 min
+  - title: Approve line by line
+    text: Drafts, not edits to originals
+    time: 4 min
+    who: you
+  - title: Check it, then replace
+    text: Planted change caught? Two quotes exact?
+    time: 6 min
+    who: you
+source: Exercise 4, steps 1 to 8
+note: No Dots? Run it by hand in ChatGPT or Claude
+:::
+
 ## Done when
 
 - [ ] Offer Facts is dated and every asset in the Launch Kit agrees with it
@@ -88,14 +138,27 @@ poster: /learn/video/ai-marketing/mkt-ex4-reveal.jpg
 transcript: For Rolling Ledger, one planted price change turned up in five places, and the Dot found all five. Here's the example. Offer Facts now lists an annual plan: fourteen hundred ninety dollars a year, two months free, beside the hundred forty-nine dollar monthly plan. The Monday sweep returned six lines. Five were the annual plan, missing from the pricing page, the homepage, the FAQ, the one-pager and the sales email, and all five were marked high. The sixth was an old mismatch: the one-pager promised a sixty-minute onboarding call, and Offer Facts says forty-five. The founder approved five lines, and rewrote one to say billed yearly. The Dot made two marked-up drafts and one pull request for the site. Both spot-checked quotes were exact. It also flagged that Stripe has no annual price yet. That one is the founder's job, so she created it herself.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger launch-kit sweep
-shows: Under "Rolling Ledger sweep" tagged example: 6 mismatches found, 5 of them HIGH (the annual plan missing on five assets), 1 normal (onboarding call length). Below: 5 approved, 1 rewritten; 2 drafts and 1 pull request. A separate flag: Stripe has no annual price, founder only.
-data: example numbers: 6 lines, 5 HIGH; 2 drafts, 1 pull request; 1 Stripe flag
-image: /learn/figures/ai-marketing/exercise-04-fig-2.webp
-alt: Example sweep for Rolling Ledger: 6 mismatches, 5 marked HIGH because the new annual plan was missing from five assets, and 1 about the onboarding call length. Five lines were approved and one rewritten. The Dot prepared 2 drafts and 1 pull request, and flagged that Stripe has no annual price, which the founder created herself.
+:::figure
+id: result
+kind: stats
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: The first sweep, after one planted change
+alt: Rolling Ledger's first sweep found 6 mismatches, 5 marked HIGH because the new 1,490 dollar annual plan was missing from five assets, and 1 about the onboarding call length. Five lines were approved and one rewritten. The Dot made 2 drafts and 1 pull request, and the founder created the annual price in Stripe herself.
+items:
+  - value: "6"
+    label: Mismatches found
+    note: 5 HIGH, the annual plan missing from five assets
+    key: true
+  - value: 5 + 1
+    label: Approved, rewritten
+    note: '"$149 a month, or $1,490 a year billed yearly"'
+  - value: 2 + 1
+    label: Drafts and a pull request
+    note: One-pager and sales email; site pages in the pull request
+takeaway: The price in Stripe stayed a human job. The founder created the annual price herself.
+source: Exercise 4, example result
+note: Example numbers
 :::
 
 ```text

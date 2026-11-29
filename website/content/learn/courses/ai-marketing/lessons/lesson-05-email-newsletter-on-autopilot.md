@@ -17,8 +17,57 @@ poster: /learn/video/ai-marketing/mkt-l5-overview.jpg
 transcript: Your email list is the one audience no platform can take away. This is AI Marketing, lesson five: an email newsletter on autopilot. Autopilot here means the gathering, drafting and formatting run themselves. The send stays yours. In this lesson: the tool and the legal basics, an issue template, a weekly draft routine, what can run on its own, and the numbers. Pick a tool where your agent can create drafts but can't send. Set the basics: an honest sender, a postal address, and a working unsubscribe link. Fix one issue shape your agent can fill from the week's content. Every Thursday, the agent drafts the issue and sends a test to you only. Every Friday, you spend ten minutes reviewing it, then schedule it yourself. New words never reach a subscriber without your click. First, the tool.
 :::
 
+:::figure
+id: friday
+kind: flow
+track: marketing
+eyebrow: Step 3 · your Friday routine
+title: Ten minutes, then one click
+alt: The agent drafts the issue in a writer seat that can't send. On Friday you open the test email on your phone, click every link, read it once out loud, fix what's off, and schedule it yourself.
+steps:
+  - title: Agent drafts
+    text: A writer seat that can't send, plus an approval rule
+    icon: file-pen-line
+  - title: Test email on your phone
+    text: Where most readers open it
+    time: 2 min
+  - title: Click every link
+    time: 2 min
+  - title: Read it out loud, fix it
+    time: 5 min
+    who: you
+  - title: Schedule it yourself
+    text: The send stays yours
+    time: 1 min
+    who: you
+source: Lesson 5, Step 3
+:::
+
 :::key-concept
 Your email list is the one audience no platform can take away. "Autopilot" here means the gathering, drafting and formatting run themselves every week, and you spend ten minutes reviewing and one click scheduling. The send stays yours.
+:::
+
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: AI Marketing · Lesson 5 of 6
+title: From a newsletter that dies in week three to ten minutes on Fridays
+alt: You start with a newsletter habit likely to die in week three. The lesson picks a tool where agents can draft but not send, fixes the shape of an issue, sets up a weekly draft routine, and decides which automations may send alone. You finish reviewing for ten minutes and scheduling with one click.
+start:
+  title: Dead by week three
+  text: The habit most likely to die, on the channel no platform can take away.
+steps:
+  - title: A tool and the legal basics
+    text: Draft-only roles, automations, an exportable list
+  - title: An issue shape your agent can fill
+    text: Five sections, fixed word counts
+  - title: A weekly draft routine
+    text: The agent assembles, you click send
+end:
+  big: 10 minutes
+  text: Of review each Friday, then one click to schedule.
+source: AI Marketing, Lesson 5
 :::
 
 ## What you'll be able to do
@@ -43,6 +92,31 @@ Any mainstream newsletter platform works: beehiiv, Kit, Mailchimp, Buttondown an
 Check each tool's current pricing page; free tiers usually cover a new list.
 
 Then set the legal basics. In the US, the CAN-SPAM Act applies to commercial email. The FTC's guide lists the essentials: honest "From" and subject lines, a valid physical postal address, a clear way to opt out, and honoring opt-outs within 10 business days. The FTC also says you can't contract compliance away; if a tool or agent sends for you, you're still responsible. Rules differ elsewhere (the EU and Canada, for example, generally require prior consent), so if you have subscribers abroad, this is general information: check with a lawyer for your situation. Using double opt-in and a clear signup promise ("one email a week about X") covers most of the ground.
+
+:::figure
+id: basics
+kind: checklist
+track: marketing
+eyebrow: Step 1 · the legal basics (US)
+title: CAN-SPAM essentials, from the FTC's guide
+alt: Under the US CAN-SPAM Act, use honest From and subject lines, include a valid physical postal address, give a clear way to opt out, and honor opt-outs within 10 business days. You stay responsible even if a tool or agent sends for you. Double opt-in and a clear signup promise cover most of the ground.
+items:
+  - title: Honest From and subject lines
+    status: ok
+  - title: A valid physical postal address
+    text: A P.O. box can work
+    status: ok
+  - title: A clear way to opt out
+    status: ok
+  - title: Opt-outs honored within 10 business days
+    status: ok
+  - title: You're still responsible
+    text: Even when a tool or agent sends for you
+    status: ask
+    tag: Always
+action: Subscribers in the EU or Canada? Rules differ, usually prior consent. This is general information, not legal advice.
+source: Lesson 5, Step 1
+:::
 
 :::video
 id: mkt-l5-basics
@@ -76,14 +150,33 @@ Footer: physical address, unsubscribe link (the tool adds these)
 
 Write the first three issues mostly by hand. They teach the agent your voice. Save them in your `Marketing` project as examples.
 
-:::infographic
-id: fig-1
-type: diagram
+:::figure
+id: issue
+kind: annotated
+track: marketing
+eyebrow: Step 2 · a fixed issue shape
 title: An issue your agent can fill
-shows: An email outline with five sections and word counts: 1 opening, 60 words, in your voice; 2 the main idea, 200 words, with a link (highlighted); 3 three quick wins; 4 one question for readers; 5 a one-line soft offer. Footer: address and unsubscribe, added by the tool.
-data: none
-image: /learn/figures/ai-marketing/lesson-05-fig-1.webp
-alt: A fixed issue shape: an opening of 60 words in your voice, the main idea in 200 words with a link, three quick wins, one question for readers and a one-line soft offer. The tool adds your address and the unsubscribe link.
+alt: A fixed issue shape. An opening of 60 words in your voice, the main idea in 200 words with a link, three quick wins, one question for readers and a one-line soft offer. The tool adds your address and the unsubscribe link.
+file: newsletter issue
+code: |
+  Opening, 60 words, in your voice [1]
+  The main idea, 200 words, with one link [2]
+  Three quick wins [3]
+  One question for readers [4]
+  A one-line soft offer [5]
+  Address and unsubscribe, added by the tool
+notes:
+  - title: Your voice up top
+    text: Write the first three issues by hand so the agent learns it.
+  - title: The reason to open it
+    text: One idea, one link.
+  - title: Easy value
+    text: Readers skim for these.
+  - title: Replies
+    text: The real signal, more than opens.
+  - title: Soft
+    text: One line, never the whole issue.
+source: Lesson 5, Step 2
 :::
 
 ## Step 3: Set up the weekly draft routine
@@ -132,14 +225,20 @@ Some email automations send without you, and that can be fine, as long as you ap
 
 The test is simple: new words that haven't been approved never reach a subscriber without your click.
 
-:::infographic
-id: fig-2
-type: comparison
-title: What runs without a weekly click
-shows: Two columns. Runs on its own: welcome sequence, RSS-to-email (approved once). Needs your click (highlighted): the weekly newsletter, replies to subscribers. Footer: new words never reach a subscriber without your click.
-data: none
-image: /learn/figures/ai-marketing/lesson-05-fig-2.webp
-alt: A welcome sequence and RSS-to-email can run on their own because you approved that copy once. The weekly newsletter and replies to subscribers always need your click. New words never reach a subscriber without it.
+:::figure
+id: alone
+kind: table
+track: marketing
+eyebrow: Step 4 · what runs without a weekly click
+title: New words never reach a subscriber without your click
+alt: A welcome sequence and RSS-to-email can run on their own because you approved that copy once. The weekly newsletter drafted by an agent and replies to subscribers always need your click, because the words are new each time.
+columns: Automation | Runs on its own? | Why
+rows:
+  - Welcome sequence, 3 emails | yes | You approved each email once
+  - RSS-to-email | yes | If you turn it on. It only sends articles you published
+  - Weekly newsletter | no | New copy every week
+  - Replies to subscribers | no | Draft only, you send
+source: Lesson 5, Step 4
 :::
 
 ## Step 5: Read the numbers, change one thing

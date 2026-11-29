@@ -21,6 +21,29 @@ transcript: Founders rewrite every proposal from scratch, then forget to update 
 A proposal is a template plus a few facts: the client's situation, your offer, your price. Keep those facts in one source of truth, let Claude write and pressure-test the words, and let an OpenAI Dot keep a live proposal Page in ChatGPT Space current as the facts change. The moment you send, you freeze a dated copy. Nothing goes to a client without your click.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: sales
+eyebrow: AI Sales · Lesson 5 of 9
+title: From a lost evening per proposal to 20 minutes and current prices
+alt: Founders rewrite every proposal and forget to update old ones when prices change. The lesson splits proposals into a template and one facts sheet, has Claude draft and play a skeptical buyer, lets an OpenAI Dot keep drafts current and freezes a dated PDF before sending. The next proposal takes about 20 minutes, on current pricing.
+start:
+  title: An evening per proposal
+  text: Rewritten from scratch. Old drafts keep stale prices.
+steps:
+  - title: Template plus facts
+    text: One Offer facts sheet, four tabs
+  - title: Draft and pressure-test
+    text: Claude writes, then plays skeptic
+  - title: Drafts stay current, sent ones freeze
+    text: A Dot updates drafts only
+end:
+  big: 20 min
+  text: For the next proposal. Every open draft reflects today's pricing.
+source: AI Sales, Lesson 5
+:::
+
 ## What you'll be able to do
 
 - Split your proposal into a reusable template and a short list of live facts
@@ -59,14 +82,34 @@ Plain language, under 450 words, no hype.
 
 The rule for proof: only use results and quotes you can document and have permission to share. Claude will happily write "clients save 10 hours a month." Don't let it, unless that's true and you can show it.
 
-:::infographic
-id: fig-1
-type: diagram
-title: Template plus facts
-shows: On the left a template card with five sections; on the right a paper card, the Offer facts sheet with four tabs (Packages, Terms, Proof, Clients). Arrow: the facts fill the placeholders. Footer: proof only with permission.
-data: none
-image: /learn/figures/ai-sales/lesson-05-fig-1.webp
-alt: A proposal is a template with five sections plus one Offer facts sheet with four tabs: packages, terms, proof and clients. The facts fill the template's placeholders, and proof is only used with the client's permission.
+:::figure
+id: facts
+kind: org
+track: sales
+eyebrow: Step 1 · Template plus facts
+title: One facts sheet fills every proposal
+alt: A Google Sheet called Offer facts is the single source of truth with four tabs. Packages holds what is included, monthly price and setup fee. Terms holds payment terms, deposit, cancellation and out of scope. Proof holds results and quotes you have permission to use, with the approval date. Clients holds one row per open deal. Their columns fill the bracketed placeholders in a five-section template.
+top:
+  title: Offer facts sheet
+  text: Fills the [brackets] in a five-section template under 450 words
+  icon: sheet
+nodes:
+  - role: Tab
+    name: Packages
+    text: What's included, monthly price, setup fee
+  - role: Tab
+    name: Terms
+    text: Payment terms, deposit, cancellation, out of scope
+  - role: Tab
+    name: Proof
+    text: Results and quotes, with the client's approval date
+    gate: Permission only
+    tone: signal
+  - role: Tab
+    name: Clients
+    text: One row per open deal, needs from the call, status
+takeaway: '"Clients save 10 hours a month" stays out unless it is true and you can show it.'
+source: Lesson 5, Step 1
 :::
 
 ## Step 2: Draft and pressure-test with Claude
@@ -80,6 +123,30 @@ Then, as a skeptical truck owner, list the three biggest reasons Dana might not 
 ```
 
 You get a draft and a short critique. Make the edits you agree with. This is judgment work, and Claude is good at it.
+
+:::figure
+id: skeptic
+kind: flow
+track: sales
+eyebrow: Step 2 · Draft and pressure-test
+title: Claude writes it, then argues against it
+alt: Give Claude your call notes, the template and the client's Offer facts row. It fills the template using the client's own words in What we heard, then plays a skeptical truck owner and lists the three biggest reasons they might not sign, with one sentence to address each. It adds no claim that is not in your facts sheet. You keep the edits you agree with.
+steps:
+  - title: Notes, template, facts row
+    text: From the call in Lesson 4
+    icon: files
+  - title: Fill the template
+    text: Their words in "What we heard"
+    icon: pencil
+  - title: Play the skeptic
+    text: Three reasons they might not sign
+    icon: shield-alert
+  - title: You edit
+    text: Keep what you agree with. No new claims.
+    icon: user-check
+    who: you
+source: Lesson 5, Step 2
+:::
 
 :::video
 id: sales-l5-draft
@@ -113,6 +180,27 @@ Each morning:
 
 Then set Custom Rules: **prohibit** sharing Pages or sending messages outside the business, and **require approval** for anything else that leaves ChatGPT. If you use Claude for this instead, Cowork can do the same job on Word or Google documents in a connected folder as a scheduled task.
 
+:::figure
+id: rules
+kind: table
+track: sales
+eyebrow: Step 3 · Dot permissions
+title: What the proposal Dot may do
+alt: The proposal Dot reads the Offer facts sheet, read only. It updates Pages tagged Proposal Draft each morning to match the facts, adding a dated line for each change. It never touches Pages tagged Proposal Sent. Custom Rules prohibit sharing Pages or sending anything outside the business, and require approval for anything else that leaves ChatGPT.
+columns: Action | Rule
+rows:
+  - Read the Offer facts sheet | Allow, read only
+  - 'Update Pages tagged "Proposal - Draft" | Allow, with a dated change line'
+  - 'Touch Pages tagged "Proposal - Sent" | Never'
+  - Share a Page or change sharing | Prohibit
+  - Send anything to a client | Prohibit
+  - Anything else that leaves ChatGPT | Require approval
+highlight: Touch Pages
+takeaway: Keep your margin and walk-away price in the facts sheet, never on a Page.
+source: Lesson 5, Step 3
+asof: October 2026
+:::
+
 :::warning
 Space Pages have their own sharing. OpenAI notes that anything copied onto a Page is visible to everyone who can open it, while sharing a Page doesn't expose your private chats or memory. Keep one Page per client, never paste another client's details into it, and keep internal notes (your margin, your walk-away price) in the facts sheet, not on the Page.
 :::
@@ -131,14 +219,33 @@ If prices change later, the client keeps the price in the version you sent until
 
 Signing contracts is yours too. Even agents that can operate e-signature tools are built to ask first: Claude Duet, for example, asks for approval before signing a document. Keep it that way.
 
-:::infographic
-id: fig-2
-type: flow
-title: Freeze before you send
-shows: Five steps: read and check every number; export a dated v1 PDF; tag the page Sent so the Dot stops (highlighted); send it from your own email; update the Clients tab.
-data: none
-image: /learn/figures/ai-sales/lesson-05-fig-2.webp
-alt: Before sending, read the draft and check every number, export a dated version 1 PDF, tag the page as Sent so the Dot stops updating it, send it from your own email, and update the Clients tab.
+:::figure
+id: freeze
+kind: flow
+track: sales
+eyebrow: Step 4 · Freeze before you send
+title: The client signs what they read
+alt: When a draft is ready, read the whole Page and check every number against the facts sheet, export a dated version 1 PDF, change the tag to Proposal Sent so the Dot stops updating it, send the PDF or e-signature request from your own email, and set the Clients row to Sent with the date. Price changes later need a v2 and a note on what changed.
+steps:
+  - title: Check every number
+    text: Against the facts sheet
+    icon: list-checks
+    who: you
+  - title: Export a dated PDF
+    text: Proposal_SmokeAndSalt_2026-10-23_v1.pdf
+    icon: file-down
+  - title: Tag it Sent
+    text: The Dot stops updating it
+    icon: lock
+  - title: Send it yourself
+    text: Your email, your click, your signature
+    icon: send
+    who: you
+  - title: Update Clients
+    text: Status Sent, date sent
+    icon: sheet
+takeaway: Prices changed after sending? Make a v2 and say what changed. The client keeps the sent price until you decide.
+source: Lesson 5, Step 4
 :::
 
 :::video

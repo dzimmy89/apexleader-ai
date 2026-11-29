@@ -35,14 +35,28 @@ Why: Changed-payment-detail messages are a common fraud pattern. Confirm by phon
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to getting paid
-shows: Seven numbered steps: 1 Terms, 2 Template with the fraud line (highlighted), 3 Write reminders, 4 Load reminders, 5 AR aging file, 6 Run the review, 7 Act and schedule.
-data: none
-image: /learn/figures/ai-accounting/exercise-03-fig-1.webp
-alt: Seven steps: write payment terms; fix the invoice template with the fraud warning line; write three reminders; load them into your app; export an AR aging file; run the Monday review; and send one follow-up yourself, decide on the oldest invoice and schedule the review.
+:::figure
+id: start
+kind: compare
+track: accounting
+eyebrow: Exercise 3 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with invoices sent by hand and follow-ups when you remember. You finish with written payment terms, an invoice template with a due date, payment method and a fraud-warning line, three reminders loaded in your app, a scheduled Monday review that buckets every invoice and drafts follow-ups without sending, and a written decision on your oldest invoice.
+before:
+  label: Where you start
+  title: Chasing when you remember
+  items:
+    - QuickBooks Online or Wave from Exercise 1
+    - No written terms, no reminder schedule
+after:
+  label: What you'll have
+  title: Invoicing that chases politely
+  items:
+    - Payment terms and a template with the fraud-warning line
+    - Three reminders loaded in your app
+    - A Monday review that drafts and never sends
+    - A written decision on your oldest invoice
+source: Exercise 3
 :::
 
 1. **Write your terms.** In a doc called "Payment terms," write: due date (for example Net 14), deposit rule for project work, accepted payment methods, and who should receive invoices. Leave late fees out unless your accountant or lawyer says they're fine in your state and contract.
@@ -60,6 +74,39 @@ alt: Seven steps: write payment terms; fix the invoice template with the fraud w
 7. **Act like the founder.** Edit and send one personal follow-up yourself (to a real client, or to your own email for practice). Write down your decision for the 75-day invoice: keep chasing, pause work, or ask your accountant about writing it off.
 
 8. **Schedule it.** Schedule the review for Mondays at 8am with `/schedule`.
+
+:::figure
+id: route
+kind: flow
+track: accounting
+eyebrow: Exercise 3 · route map
+title: Your 35 minutes, step by step
+alt: Four minutes to write payment terms, five to fix the invoice template with the fraud-warning line, five to write the three reminders, five to load them into your app, four to export or create an AR aging file, six to run and check the Monday review, four to send one follow-up and decide on the oldest invoice, and two to schedule it for Mondays at 8am.
+steps:
+  - title: Write terms
+    text: Due date, deposit, methods, billing contact
+    time: 4 min
+    who: you
+  - title: Fix the template
+    text: Due date, link, the fraud-warning line
+    time: 5 min
+  - title: Write and load reminders
+    text: Three emails, in your app
+    time: 10 min
+  - title: AR aging file
+    text: Export it, or 8 sample invoices
+    time: 4 min
+  - title: Run the review
+    text: Check every bucket
+    time: 6 min
+    who: you
+  - title: Act and schedule
+    text: Send one, decide the oldest, Mondays 8am
+    time: 6 min
+    who: you
+source: Exercise 3, steps 1 to 8
+note: Times are estimates
+:::
 
 ## Done when
 
@@ -83,14 +130,36 @@ poster: /learn/video/ai-accounting/acct-ex3-reveal.jpg
 transcript: For Rolling Ledger, eight open invoices became one decision. Here's the example. Every client pays one hundred forty-nine dollars a month, so eight invoices add up to one thousand, one hundred ninety-two dollars, and two hundred ninety-eight of it is more than thirty days overdue. Two invoices are current. Two are five to fourteen days late, so the automatic reminders are handling them. Two are fifteen to thirty days late, so the agent drafted two personal emails, and sent none. One is forty-five days late, so it suggested a call and wrote talking points. And one is seventy-five days late, flagged for the founder. She edited and sent one follow-up herself. For the seventy-five day account, she decided to pause work and offer a two-payment plan, in writing. The review now runs every Monday at eight, and the prompt forbids changing amounts or payment details.
 :::
 
-:::infographic
-id: fig-2
-type: chart
-title: Rolling Ledger receivables, one Monday
-shows: Under "Rolling Ledger AR" tagged example: $1,192 owed, $298 more than 30 days overdue. Five bars by bucket with counts: current 2, 5 to 14 days 2 (reminders), 15 to 30 days 2 (2 drafts), 45 days 1 (call), 75 days 1 (you decide, highlighted).
-data: example numbers: 8 invoices at $149, $1,192 owed, $298 over 30 days; buckets 2, 2, 2, 1, 1
-image: /learn/figures/ai-accounting/exercise-03-fig-2.webp
-alt: Example receivables for Rolling Ledger: 8 invoices at $149, $1,192 owed, of which $298 is more than 30 days overdue. Two are current, two are 5 to 14 days late with automatic reminders, two are 15 to 30 days late with personal emails drafted, one is 45 days late with a call suggested, and one is 75 days late for the founder to decide.
+:::figure
+id: result
+kind: bars
+track: accounting
+eyebrow: Example result · Rolling Ledger
+title: One Monday, $1,192 owed, $298 over 30 days
+alt: Rolling Ledger's Monday review covered 8 invoices of 149 dollars, 1,192 dollars owed and 298 dollars over 30 days. Two were current, two were 8 and 12 days late with automatic reminders, two were 18 and 26 days late with personal emails drafted, one was 45 days late with a call suggested and one was 75 days late for the founder to decide.
+unit: invoices
+items:
+  - label: Current
+    value: 2
+    tone: ok
+  - label: 5 to 14 days
+    value: 2
+    note: Automatic reminders, no action
+  - label: 15 to 30 days
+    value: 2
+    note: Personal emails drafted
+  - label: 45 days
+    value: 1
+    note: A call, talking points drafted
+    tone: bad
+  - label: 75 days
+    value: 1
+    note: Pause work, offer two payments of $149 in writing
+    tone: bad
+    key: true
+takeaway: The founder sent the Mango Mobile follow-up herself. The agent sent nothing.
+source: Exercise 3, example result
+note: Example numbers, every client on the $149 plan
 :::
 
 **Terms:** Net 14, card or bank transfer through the payment link, invoices to the truck owner's billing email. The template carries the line "We will never change our payment details by email. If you get a message saying otherwise, please call us."

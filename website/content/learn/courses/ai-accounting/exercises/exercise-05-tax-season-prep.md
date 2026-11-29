@@ -35,14 +35,28 @@ Why: W-9s carry tax ID numbers, so you collect and store them yourself. Your acc
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to a tax packet
-shows: Seven numbered steps: 1 Folders, 2 Reports, 3 Contractor check (highlighted), 4 Tax calendar, 5 Assemble the packet, 6 Your facts and questions, 7 Privacy check.
-data: none
-image: /learn/figures/ai-accounting/exercise-05-fig-1.webp
-alt: Seven steps: create the packet, W-9 and Reports folders; export a profit and loss and balance sheet; run the contractor check and request missing W-9s yourself; put tax dates on your calendar; assemble the packet; add your facts and questions; and check that nothing sensitive is in it.
+:::figure
+id: start
+kind: compare
+track: accounting
+eyebrow: Exercise 5 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with a year of books and a tax season you have not prepared for. You finish with a 2026 packet folder holding the Profit and Loss, Balance Sheet, Summary and a questions document, a contractor list with W-9 status and missing ones requested by you, federal tax dates on your calendar marked confirm with accountant, your personal facts filled in and nothing sensitive pasted into any chat.
+before:
+  label: Where you start
+  title: A year of books, no packet
+  items:
+    - Your Finance folder and Expense log
+    - A year-to-date P&L export, or sample data
+after:
+  label: What you'll have
+  title: Everything but your accountant's judgment
+  items:
+    - A packet with reports, Summary and questions
+    - A contractor list with W-9 status
+    - Tax dates on your calendar, each "confirm with accountant"
+    - Your facts filled in, nothing sensitive in a chat
+source: Exercise 5. General information, not tax advice
 :::
 
 1. **Create the folders:** `Finance/Tax/2026 packet`, `Finance/Tax/W-9` (private), and `Finance/Reports`.
@@ -69,6 +83,42 @@ Add each date to your calendar with a one-week-ahead reminder, labeled "confirm 
 
 8. **Check privacy.** Make sure no SSNs, full account numbers or W-9 contents are in the packet or in any chat. Plan to share it through your accountant's secure portal.
 
+:::figure
+id: route
+kind: flow
+track: accounting
+eyebrow: Exercise 5 · route map
+title: Your 35 minutes, step by step
+alt: Two minutes to create the packet, W-9 and Reports folders, four to export the P&L and Balance Sheet, six to run the contractor check and note W-9s to request, five to build the tax calendar, six to assemble the packet and check totals, eight to fill your facts and add questions, and four for the privacy check before sharing through a secure portal.
+steps:
+  - title: Folders
+    text: Packet, W-9 (private), Reports
+    time: 2 min
+  - title: Export reports
+    text: P&L and Balance Sheet as PDF
+    time: 4 min
+  - title: Contractor check
+    text: You request missing W-9s
+    time: 6 min
+    who: you
+  - title: Tax calendar
+    text: Each date "confirm with accountant"
+    time: 5 min
+  - title: Assemble the packet
+    text: Do totals match your P&L?
+    time: 6 min
+  - title: Your facts and questions
+    text: Home office, mileage, insurance, retirement
+    time: 8 min
+    who: you
+  - title: Privacy check
+    text: No SSNs, tax IDs or W-9 contents
+    time: 4 min
+    who: you
+source: Exercise 5, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] The 2026 packet folder holds P&L, Balance Sheet, Summary.xlsx and the questions doc
@@ -91,14 +141,22 @@ poster: /learn/video/ai-accounting/acct-ex5-reveal.jpg
 transcript: For Rolling Ledger, the packet is ready, and the founder supplied the facts only she knows. Here's the example. The contractor check found three people. A freelance designer was paid two thousand, four hundred dollars by bank transfer, with no W-9, so the founder emailed her for one. A virtual assistant was paid eighteen hundred dollars, under the threshold, with a W-9 on file. A developer was paid thirty-two hundred dollars by card, which the card company usually reports, so that's a question for the accountant. Five federal dates went on the calendar, from January fifteenth to September fifteenth, each marked confirm with accountant. The summary matched the profit and loss on income. Expenses were off by twelve dollars: one bank fee missing from the log, now added. The questions document lists six items, including a twenty-six-hundred-fifty-dollar laptop that might be equipment. And the privacy check found no tax IDs or account numbers.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger 2026 packet
-shows: Under "Rolling Ledger 2026" tagged example: a contractor list of three (designer $2,400 by transfer, W-9 requested, highlighted; assistant $1,800, W-9 on file; developer $3,200 by card, ask the accountant). Beside it three counts: 5 tax dates on the calendar, 6 questions, $12 fixed in the summary. Footer: no tax IDs in the packet.
-data: example numbers: contractors $2,400, $1,800 and $3,200; 5 dates; 6 questions; $12 difference
-image: /learn/figures/ai-accounting/exercise-05-fig-2.webp
-alt: Example 2026 packet for Rolling Ledger. Three contractors: a designer paid $2,400 by bank transfer with a W-9 requested, an assistant paid $1,800 with a W-9 on file, and a developer paid $3,200 by card, a question for the accountant. Five federal tax dates are on the calendar, the questions document lists six items, a $12 difference in the summary was fixed, and no tax IDs are in the packet.
+:::figure
+id: result
+kind: table
+track: accounting
+eyebrow: Example result · Rolling Ledger
+title: Three contractors, three different next steps
+alt: Rolling Ledger's 2026 packet lists three contractors. Lopez Design was paid 2,400 dollars by transfer with no W-9, so the founder requested one herself. A virtual assistant was paid 1,800 dollars, under the 2,000 dollar threshold, with a W-9 on file. A developer was paid 3,200 dollars by card, a question for the accountant.
+columns: Contractor | Paid, how | W-9 | Next step
+rows:
+  - Lopez Design | $2,400, bank transfer | No | Founder emailed for a W-9 herself
+  - Virtual assistant | $1,800, bank transfer | Yes | None, under $2,000
+  - Developer | $3,200, card | Not checked | Ask the accountant
+highlight: Lopez Design
+takeaway: 5 federal dates on the calendar, 6 questions for the accountant, no tax IDs anywhere in the packet.
+source: Exercise 5, example result
+note: Example numbers. General information, not tax advice.
 :::
 
 | Contractor | Paid in 2026 | How | W-9 on file | Flag |

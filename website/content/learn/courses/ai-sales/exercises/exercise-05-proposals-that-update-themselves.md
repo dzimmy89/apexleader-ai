@@ -35,14 +35,28 @@ Why: Anything on a shared Page is visible to everyone who can open it. Internal 
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to proposal version one
-shows: Seven numbered steps: 1 Offer facts, 2 Template, 3 Draft and critique, 4 Check every claim (highlighted), 5 Updater, 6 Test the update, 7 Freeze v1.
-data: none
-image: /learn/figures/ai-sales/exercise-05-fig-1.webp
-alt: Seven steps. 1. Offer facts: 4 tabs, 2 packages. 2. Template: placeholders match columns. 3. Draft and critique: skeptical buyer. 4. Check every claim: not in the sheet? Cut. 5. Updater: no sharing or sending. 6. Test the update: change a price by $1. 7. Freeze v1: dated PDF, you send.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 5 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with call notes and no proposal system. You finish with an Offer facts sheet of four tabs, a template whose placeholders match its columns, a first proposal where every number traces to the sheet, an updater you tested with a one-dollar price change, and a dated v1 PDF tagged Sent.
+before:
+  label: Where you start
+  title: Call notes, no system
+  items:
+    - Your Pipeline and call notes from Exercise 4
+    - Prices and terms in your head
+after:
+  label: What you'll have
+  title: A proposal system and v1
+  items:
+    - An Offer facts sheet with four tabs
+    - A first proposal where every claim traces to it
+    - An updater you tested with a $1 price change
+    - A dated v1 PDF, tagged Sent
+source: Exercise 5
 :::
 
 1. **Create "Offer facts."** A Google Sheet with four tabs: Packages, Terms, Proof, Clients. Fill in at least two packages (sample business: "Monthly Books" and "Monthly Books + Payroll Prep"), your payment terms, one proof point you can document (or "None yet"), and a Clients row for the prospect from Exercise 4.
@@ -62,6 +76,42 @@ alt: Seven steps. 1. Offer facts: 4 tabs, 2 packages. 2. Template: placeholders 
 7. **Freeze version one.** Export the proposal as `Proposal_<Client>_<YYYY-MM-DD>_v1.pdf`. Move or retag the original as Sent so it stops updating.
 
 8. **Send (if it's a real deal).** Send the PDF from your own email with a three-line note. Update the Clients tab and your Pipeline: stage "Proposal sent," next step "Follow up," date in three business days.
+
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 5 · route map
+title: Your 35 minutes, step by step
+alt: Eight minutes to fill the Offer facts sheet, three to generate the template, six to draft and critique the first proposal, five to check every number against the sheet, six to set up a Dot or Cowork updater, four to test it with a one-dollar price change and three to freeze a dated v1 PDF and tag the original Sent.
+steps:
+  - title: Fill Offer facts
+    text: Four tabs, at least two packages
+    time: 8 min
+    who: you
+  - title: Generate the template
+    text: Placeholders match the columns
+    time: 3 min
+  - title: Draft and critique
+    text: The skeptical buyer prompt
+    time: 6 min
+  - title: Check every claim
+    text: Not in the sheet? Cut it.
+    time: 5 min
+    who: you
+  - title: Set up the updater
+    text: Dot or Cowork, no sharing or sending
+    time: 6 min
+  - title: Test with $1
+    text: It updates and logs, then change it back
+    time: 4 min
+  - title: Freeze v1
+    text: Dated PDF, tag Sent, you send
+    time: 3 min
+    who: you
+source: Exercise 5, steps 1 to 8
+note: Times are estimates
+:::
 
 ## Done when
 
@@ -85,14 +135,30 @@ poster: /learn/video/ai-sales/sales-ex5-reveal.jpg
 transcript: For Rolling Ledger, version one went to Dana with every number traced to the facts sheet. Here's the example. Offer facts has two packages. Monthly Books is one hundred forty-nine dollars a month, with no setup fee. Monthly Books plus Payroll Prep is two hundred twenty-nine dollars a month, with a ninety-nine dollar setup fee. Smoke and Salt Tacos chose the first, for two trucks. Claude's draft quoted Dana's own words about Sunday nights. Its critique raised three objections: cost, switching effort, and her business partner Sam. The founder added one sentence for each. Highlighting found nine numbers. Eight traced to the sheet. One, saves ten hours a month, didn't, so it was deleted. The Dot test changed one price by a dollar. The draft updated and logged it, and the price went back. Version one is a dated PDF, the page is tagged sent, and the founder emailed it herself.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger proposal v1
-shows: Under "Rolling Ledger proposal" tagged example: two package cards (Monthly Books $149 a month; + Payroll Prep $229 a month, $99 setup). Beside them: 9 numbers checked, 8 traced, 1 cut (highlighted). Footer: v1 PDF, tagged Sent, emailed by the founder.
-data: example numbers: $149, $229, $99; 9 numbers, 8 traced, 1 cut
-image: /learn/figures/ai-sales/exercise-05-fig-2.webp
-alt: Example proposal system for Rolling Ledger: two packages, Monthly Books at $149 a month and Monthly Books plus Payroll Prep at $229 a month with a $99 setup fee. In version one, 9 numbers were checked, 8 traced to the facts sheet and 1 was cut. The v1 PDF was tagged Sent and emailed by the founder.
+:::figure
+id: result
+kind: stats
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: Proposal v1 for Smoke and Salt Tacos
+alt: Rolling Ledger offers Monthly Books at 149 dollars a month and Monthly Books plus Payroll Prep at 229 dollars with a 99 dollar setup fee. In v1, 8 of 9 numbers traced to the facts sheet and one claim was cut. The updater test moved 149 to 150 and back, logging both. The v1 PDF was tagged Sent and emailed on October 23.
+items:
+  - value: $149/mo
+    label: Monthly Books
+    note: No setup fee
+  - value: $229/mo
+    label: + Payroll Prep
+    note: $99 setup
+  - value: 8 of 9
+    label: Numbers traced
+    note: 'Cut: "clients save 10 hours a month"'
+    key: true
+  - value: v1 PDF
+    label: Frozen Oct 23
+    note: Tagged Sent, emailed by the founder
+takeaway: "Updater test: $149 to $150 and back. The Dot updated the draft and logged both changes."
+source: Exercise 5, example result
+note: Example numbers
 :::
 
 | Offer facts tab | Example rows |

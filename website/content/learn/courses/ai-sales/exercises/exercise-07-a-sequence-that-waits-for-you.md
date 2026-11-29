@@ -35,14 +35,28 @@ Why: Origami stops the sequence for a lead as soon as they reply. You still add 
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to a sequence that waits
-shows: Seven numbered steps: 1 Approval on (highlighted), 2 Sending domain, 3 Cap, 4 Three steps, 5 LinkedIn decision, 6 Enroll and approve, 7 Next morning.
-data: none
-image: /learn/figures/ai-sales/exercise-07-fig-1.webp
-alt: Seven steps. 1. Approval on: screenshot it. 2. Sending domain: SPF, DKIM, DMARC. 3. Cap: 10 per inbox, warmup. 4. Three steps: footer on each. 5. LinkedIn decision: written, with limits. 6. Enroll and approve: first 5, edit 1. 7. Next morning: only approved went out.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 7 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with 20 scored Origami leads and follow-ups you send by hand. You finish with approval on and screenshotted, a separate sending domain that passes SPF, DKIM and DMARC, a cap of 10 a day per inbox, a three-step sequence with the footer on each step, a written LinkedIn decision and five reviewed messages with at least one edited.
+before:
+  label: Where you start
+  title: 20 leads, hand follow-ups
+  items:
+    - Origami rows from Exercise 6
+    - Your footer from Exercise 2
+after:
+  label: What you'll have
+  title: A sequence that waits for you
+  items:
+    - Approval on, screenshot saved
+    - A separate sending domain, 10 a day per inbox
+    - Three steps, footer on each
+    - A written LinkedIn decision and five reviewed messages
+source: Exercise 7
 :::
 
 :::warning
@@ -73,6 +87,40 @@ Only send real messages for a real business you run. If you're working with the 
 
 8. **Check the next morning.** Confirm only approved messages went out, and log any replies, opt-outs or bounces.
 
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 7 · route map
+title: Your 40 minutes, step by step
+alt: Two minutes to turn on approval and screenshot it, eight to connect and check the sending inbox, two to set the cap, twelve to write the three steps, four to write your LinkedIn decision, two to enroll 20 leads and ten to review and log the first five messages. The next morning, confirm only approved messages went out.
+steps:
+  - title: Approval on
+    text: Screenshot it first
+    time: 2 min
+    who: you
+  - title: Sending inbox
+    text: Separate domain, SPF, DKIM, DMARC, test email
+    time: 8 min
+  - title: Cap at 10
+    text: Per inbox, warmup on
+    time: 2 min
+  - title: Write three steps
+    text: 120, 80, 50 words, footer on each
+    time: 12 min
+    who: you
+  - title: LinkedIn decision
+    text: One sentence. If yes, 10 a weekday and a pause rule.
+    time: 4 min
+    who: you
+  - title: Enroll and approve 5
+    text: 20 leads, edit at least one
+    time: 12 min
+    who: you
+source: Exercise 7, steps 1 to 8
+note: Times are estimates. Rolling Ledger sample stays paused.
+:::
+
 ## Done when
 
 - [ ] Approval is on, with a screenshot saved
@@ -96,14 +144,29 @@ poster: /learn/video/ai-sales/sales-ex7-reveal.jpg
 transcript: For Rolling Ledger, the sequence sent five approved emails on day one, and one owner asked for pricing. Here's the example. Approval is on, with a screenshot saved in the sales folder. The sending domain is getrollingledger dot com, with two inboxes Origami set up. SPF, DKIM and DMARC all pass, and replies forward to the founder. Each inbox is capped at ten new emails a day, with warmup on. The three steps go out on day zero, day three and day seven. The LinkedIn decision, in writing: not using automated LinkedIn steps, because her profile is where clients check her out, and she won't risk it. Twenty leads are enrolled. Of the first five drafts, three were approved as written, and two were edited: one named the wrong job opening, and one ran too long. The next morning, five emails had gone out, all approved. One reply, a positive one, zero opt-outs, and zero bounces.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger sequence, day one
-shows: Under "Rolling Ledger: hiring signal" tagged example: setup pills (approval on, 2 inboxes on getrollingledger.com, cap 10 each, LinkedIn: not used). Results card: 20 enrolled, 5 approved (2 edited), 5 sent, 1 positive reply (highlighted), 0 opt-outs, 0 bounces.
-data: example numbers: 20 enrolled, 5 sent, 2 edited, 1 reply
-image: /learn/figures/ai-sales/exercise-07-fig-2.webp
-alt: Example sequence for Rolling Ledger: approval on, two inboxes on getrollingledger.com capped at 10 a day each, and no automated LinkedIn steps. Twenty leads enrolled; the first 5 drafts were approved, 2 after edits. Day one: 5 sent, 1 positive reply, no opt-outs and no bounces.
+:::figure
+id: result
+kind: stats
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: Day one of the hiring-signal sequence
+alt: Rolling Ledger's sequence after one day. Approval was on, with two inboxes on getrollingledger.com capped at 10 a day each and no automated LinkedIn steps. Twenty leads were enrolled. Five drafts were reviewed, three approved as written and two edited for a wrong job opening and length. All five sent the next morning, with one positive reply asking for pricing, no opt-outs and no bounces.
+items:
+  - value: "20"
+    label: Enrolled
+    note: Two inboxes, 10 a day each
+  - value: 5 of 5
+    label: Sent were approved
+    note: 2 edited first
+  - value: "1"
+    label: Positive reply
+    note: '"Send me pricing"'
+    key: true
+  - value: "0 / 0"
+    label: Opt-outs / bounces
+takeaway: 'LinkedIn decision: "not using automated LinkedIn steps, because my profile is where clients check me out."'
+source: Exercise 7, example result
+note: Example numbers
 :::
 
 | Step | Day | Example (Curbside Crepes) | Words |

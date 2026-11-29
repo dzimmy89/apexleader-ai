@@ -207,6 +207,7 @@ export function checkFigure(f: Figure): string[] {
         const marks = [...f.code.matchAll(/\[(\d)\]\s*$/gm)].map((m) => Number(m[1]));
         need(marks.length === arr(f.notes).length, "annotated needs one [n] marker at a line end per note");
       }
+      need((f.notes || []).every((n) => isStr(n?.title)), "every annotated note needs a title");
       break;
     case "checklist":
       need(items.length >= 2 && items.length <= 10, "checklist needs 2 to 10 items");
@@ -221,6 +222,7 @@ export function checkFigure(f: Figure): string[] {
       break;
     case "funnel":
       need(arr(f.stages).length >= 2 && arr(f.stages).length <= 4, "funnel needs 2 to 4 stages");
+      need((f.sources || []).every((s) => isStr(s?.label)), "every funnel source needs a label");
       break;
     case "cards":
       need(items.length >= 2 && items.length <= 8, "cards needs 2 to 8 items");

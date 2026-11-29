@@ -21,6 +21,29 @@ transcript: In lesson one, a chat assistant found thirty businesses, slowly, wit
 A research agent such as Origami turns a plain-English description of your buyer into a table of real businesses, each with contact details and the reason it showed up. It does in minutes what Lesson 1 had you do by hand. Your job doesn't change: write a sharp profile, check the sources, and decide who makes the list.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: sales
+eyebrow: AI Sales · Lesson 6 of 9
+title: From a slow chat list full of "unknown" to sourced leads in minutes
+alt: In Lesson 1 a chat assistant built the list slowly and often wrote unknown for contacts. This lesson picks one Origami play, builds a saved prompt from your customer profile, spends credits only on the rows you keep, spot-checks five sources and moves the keepers into your Lead list. You finish with a sourced, scored batch that feeds the same sheet as every other tool.
+start:
+  title: Slow and "unknown"
+  text: A chat assistant took an afternoon and missed most contacts.
+steps:
+  - title: One signal play
+    text: A why-now event to write about
+  - title: A saved prompt
+    text: Include, Signal, Exclude, sources
+  - title: Search, prune, enrich, check
+    text: Pay only for keepers
+end:
+  big: 1 list
+  text: Origami rows land in your Lead list with a Source tool column, scored like every other lead.
+source: AI Sales, Lesson 6
+:::
+
 ## What you'll be able to do
 
 - Explain what Origami's research agents and "plays" do, and when they beat a chat assistant
@@ -54,14 +77,34 @@ Origami organizes prospecting into **plays**. Its own definition: a play is "one
 
 Start with one signal play. A list built around a "why now" event gives you a reason to write, which is the hardest part of a cold message.
 
-:::infographic
-id: fig-1
-type: comparison
-title: Five kinds of play
-shows: Five play cards with a Rolling Ledger example each: Buying signals (hiring a line cook, highlighted), New market, Website visitors, Conversations, Your network. Footer: start with one signal play.
-data: none
-image: /learn/figures/ai-sales/lesson-06-fig-1.webp
-alt: Five kinds of Origami play: buying signals such as a food truck hiring a line cook, a new market described in plain English, website visitors, public conversations asking for help, and your own network. Start with one signal play.
+:::figure
+id: plays
+kind: cards
+track: sales
+eyebrow: Step 1 · Plays
+title: A play is one way of getting customers
+alt: Origami lists five kinds of play, each with a Rolling Ledger example. Buying signals finds food trucks posting a job for a second line cook. New market finds owners in Austin and Denver with 1 to 10 staff. Website visitors finds truck owners who read your pricing page. Conversations finds owners asking in forums about bookkeeping. Your network finds past clients who own trucks. Start with one signal play.
+items:
+  - title: Buying signals
+    text: Trucks posting a job for a second line cook
+    icon: zap
+    tag: Start here
+    key: true
+  - title: New market
+    text: Owners in Austin and Denver with 1 to 10 staff
+    icon: map
+  - title: Website visitors
+    text: Truck owners who read your pricing page last week
+    icon: eye
+  - title: Conversations
+    text: Owners asking in forums how to handle bookkeeping
+    icon: message-circle
+  - title: Your network
+    text: Past clients and contacts who own food trucks
+    icon: users
+takeaway: A list built around a why-now event gives you a reason to write, the hardest part of a cold message.
+source: Origami, plays. Lesson 6, Step 1
+note: Rolling Ledger examples
 :::
 
 ## Step 2: Write the prompt from your ICP
@@ -83,6 +126,36 @@ name, business email, the signal and its date, and a source link for each.
 ```
 
 Run it and read the first 10 rows before you let it fetch more. If three of the first ten are franchises or restaurant groups, tighten the Exclude line and run it again. This costs less than cleaning a list of 200.
+
+:::figure
+id: prompt
+kind: annotated
+track: sales
+eyebrow: Step 2 · The saved prompt
+title: Your Lesson 1 profile, written for a literal researcher
+alt: The Origami prompt has four parts. Who and where names independent single and multi-truck owners in Austin and Denver. Include adds 1 to 10 staff and owner-operated. Signal asks for a job post in the last 60 days or a new location in 6 months. Exclude removes franchises, restaurant groups, catering companies and chains over 3 locations. Return asks for fixed columns with a source link for each.
+file: origami-prompt.txt
+code: |
+  Find independent truck owners in Austin and Denver.  [1]
+  Include: 1 to 10 staff, owner-operated.  [2]
+  Signal: a line cook or cashier job in the last 60 days,  [3]
+    OR a new location in the last 6 months.
+  Exclude: franchises, restaurant groups, catering, chains over 3.  [4]
+  Return: name, city, site, owner, email, signal and date, a source each.  [5]
+notes:
+  - title: Who and where
+    text: Straight from your profile
+  - title: Include
+    text: Size signals from Lesson 1
+  - title: Signal
+    text: The why-now event, with a time window
+  - title: Exclude
+    text: "3 franchises in the first 10 rows? Tighten this line and rerun."
+  - title: Return
+    text: Fixed columns, and a source link for every fact
+action: Read the first 10 rows before fetching more. Save the prompt. Similar prompts can return different results.
+source: Lesson 6, Step 2
+:::
 
 :::warning
 Origami pulls from sources that include LinkedIn. That's Origami's arrangement with its data sources, and it's covered by your agreement with Origami. It doesn't change the rule from Lesson 1: don't point your own bots or browser extensions at LinkedIn to scrape profiles.
@@ -108,14 +181,32 @@ Prospecting tools charge for contact lookups. Reviewers report that Origami char
 
 Write down what you spent on each run. In Lesson 9 you'll compare cost per reply across every channel, and you can't do that without the numbers.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: credits
+kind: flow
+track: sales
+eyebrow: Step 3 · Spend credits deliberately
 title: Search first, enrich second
-shows: Four steps: search 30 rows; prune poor fits; enrich emails only for the keepers (highlighted); skip phones. Footer: write down what each run cost.
-data: none
-image: /learn/figures/ai-sales/lesson-06-fig-2.webp
-alt: Spend credits in order: search for about 30 rows, prune the poor fits, request emails only for the rows you keep, and skip phone numbers. Write down what each run cost.
+alt: Contact lookups cost credits, and reviewers report phones cost several times more than emails and no-match lookups cost nothing. So cap the first run at 30 rows, prune franchises and poor fits, ask for emails only on the rows you kept, and skip phones unless a lead has replied. Write down what each run cost, because Lesson 9 compares cost per reply across channels.
+steps:
+  - title: Search 30 rows
+    text: You are testing the prompt
+    icon: search
+  - title: Prune poor fits
+    text: Delete them before paying for anything
+    icon: scissors
+    who: you
+  - title: Enrich emails for keepers
+    text: Only the rows you kept
+    icon: mail
+  - title: Skip phones
+    text: Phones cost several times more. Add them after a reply.
+    icon: phone-off
+  - title: Log the cost
+    text: Lesson 9 needs cost per reply
+    icon: receipt
+    who: you
+source: Lesson 6, Step 3. Third-party reviews of Origami pricing
 :::
 
 ## Step 4: Check the sources
@@ -128,6 +219,30 @@ A verified email is more likely to be real. It isn't necessarily one the busines
 - If you sell into the EU or UK, collect only business contact details and check the privacy rules before you email anyone.
 
 If two of the five spot-checks fail, the list isn't ready. Fix the prompt and rerun.
+
+:::figure
+id: checks
+kind: checklist
+track: sales
+eyebrow: Step 4 · Check the sources
+title: Verified is not the same as published
+alt: Spot-check five random rows. Confirm each signal is real and recent by clicking its source. Prefer emails the business published itself and record where each came from. Remove home addresses, personal cell numbers and family names. For EU or UK prospects, keep to business details and check privacy rules. Two failures in five means fix the prompt and rerun.
+items:
+  - title: The signal is real and recent
+    text: Click the job post or new-location source
+    status: check
+  - title: Email published by the business
+    text: Record where each email came from
+    status: pass
+  - title: Home addresses, personal cells, family names
+    text: Remove what you do not need
+    status: no
+  - title: EU or UK prospects
+    text: Business contact details only. Check privacy rules first.
+    status: ask
+takeaway: 2 of 5 spot-checks fail? The list is not ready. Fix the prompt and rerun.
+source: Lesson 6, Step 4
+:::
 
 :::video
 id: sales-l6-credits
@@ -142,6 +257,33 @@ transcript: Prospecting tools charge for contact lookups, and phones cost severa
 ## Step 5: Move the keepers into your Lead list
 
 Origami saves searches as workspaces you can export to CSV or push to a CRM (it names Salesforce, HubSpot and Attio). For this course, export to CSV and import into your existing Lead list sheet, so every tool feeds the same place:
+
+:::figure
+id: merge
+kind: flow
+track: sales
+eyebrow: Step 5 · Into your Lead list
+title: Every tool feeds the same sheet
+alt: Export the kept Origami rows to CSV and copy matching columns into Lead list. Tag each with Source tool Origami and the play name, score it with the Lesson 1 formula and check it against Do not contact. Then every agent reads one list, and you can always say where a lead came from.
+steps:
+  - title: Export kept rows
+    text: CSV
+    icon: file-down
+  - title: Copy into Lead list
+    text: Via a new tab, matching columns
+    icon: sheet
+  - title: Tag the source
+    text: '"Origami" plus the play name'
+    icon: tag
+  - title: Score it
+    text: Fit 1 to 3 + Signal 0 to 2
+    icon: calculator
+  - title: Check Do not contact
+    text: Every new row
+    icon: ban
+    who: you
+source: Lesson 6, Step 5
+:::
 
 1. Export the kept rows.
 2. Paste them into a new tab, then copy the matching columns into "Lead list."

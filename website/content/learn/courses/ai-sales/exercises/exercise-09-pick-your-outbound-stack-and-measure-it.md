@@ -35,14 +35,28 @@ Why: LinkedIn sees one account, not two businesses. The cap protects the account
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to your first scorecard
-shows: Seven numbered steps: 1 Outbound plan, 2 Check overlap, 3 Source field, 4 Tag links, 5 Scorecard, 6 Friday summary, 7 Verdicts (highlighted).
-data: none
-image: /learn/figures/ai-sales/exercise-09-fig-1.webp
-alt: Seven steps. 1. Outbound plan: a row per channel. 2. Check overlap: one cold channel each. 3. Source field: set once. 4. Tag links: UTM codes. 5. Scorecard: this week's numbers. 6. Friday summary: check one claim. 7. Verdicts: keep, fix or stop.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 9 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with logs from several outbound tools and no single view. You finish with a one-page Outbound plan giving every channel a tool, sender, cap, lead source and stop rule, no lead in two cold channels, a Source value on every lead, UTM-tagged links and a Scorecard tab with this week's numbers, a checked agent summary and a verdict per channel.
+before:
+  label: Where you start
+  title: Several tools, no single view
+  items:
+    - Outreach queue and Test log from Exercises 7 and 8
+    - Your CRM from Exercise 3
+after:
+  label: What you'll have
+  title: A plan and your first scorecard
+  items:
+    - An Outbound plan, one row per channel
+    - No lead in two cold channels
+    - A Source on every lead, UTM-tagged links
+    - A Scorecard with a verdict per channel
+source: Exercise 9
 :::
 
 1. **Write the plan.** Create a doc called "Outbound plan" with a table: Channel, Tool, Who sends, Daily cap, Lead source, Stop rule. Fill one row for each channel you'll run in the next 30 days. Leave out any channel you won't run.
@@ -58,6 +72,42 @@ alt: Seven steps. 1. Outbound plan: a row per channel. 2. Check overlap: one col
 6. **Get the Friday summary.** Give Duet or your Claude Project the Friday prompt from Lesson 9. Paste its answer under the scorecard. Check one of its numbers against the sheet.
 
 7. **Give each channel a verdict.** Next to each channel, write Keep, Fix (with the one thing you'll change) or Stop.
+
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 9 · route map
+title: Your 35 minutes, step by step
+alt: Eight minutes to write the Outbound plan, five to remove leads that appear in two cold channels, five to add and fill the Source field, three to tag links with UTM codes, seven to build the Scorecard from this week's logs, four to get the Friday summary and check one number, and three to give each channel a keep, fix or stop verdict.
+steps:
+  - title: Write the plan
+    text: A row per channel you will run
+    time: 8 min
+    who: you
+  - title: Check overlap
+    text: One cold channel per lead
+    time: 5 min
+  - title: Source field
+    text: Fill it for every lead
+    time: 5 min
+  - title: Tag links
+    text: utm_source, medium, campaign
+    time: 3 min
+  - title: Build the Scorecard
+    text: This week's numbers
+    time: 7 min
+  - title: Friday summary
+    text: Check one number against the sheet
+    time: 4 min
+    who: you
+  - title: Verdicts
+    text: Keep, Fix with one change, or Stop
+    time: 3 min
+    who: you
+source: Exercise 9, steps 1 to 7
+note: Times are estimates
+:::
 
 ## Done when
 
@@ -81,14 +131,32 @@ poster: /learn/video/ai-sales/sales-ex9-reveal.jpg
 transcript: For Rolling Ledger, the first scorecard named a clear winner, and one channel to fix. Here's the example. The plan has four channels: Origami cold email, Sales Bot personal email, the Explee test, and X. The overlap check found three trucks in both the Origami and Explee lists, so they were removed from Explee. Forty-five leads now carry a source. This week, Origami email sent fifty, with three positive replies and two calls booked, at about eight dollars a positive reply. The Sales Bot's personal emails sent twenty-five, with four positive replies and three calls, at no extra cost. Explee sent two hundred fifty, with one positive reply and no calls, for ten dollars. X sent ten messages, with one positive reply. The agent's summary said personal email produced the most positive replies per hour, and the founder checked that against the sheet. Verdicts: keep Origami, keep the Sales Bot, keep X, and fix Explee with a tighter audience.
 :::
 
-:::infographic
-id: fig-2
-type: chart
-title: Rolling Ledger Friday scorecard
-shows: Under "Rolling Ledger, week of Nov 9" tagged example: four channel rows with positive replies as bars: Sales Bot 4 (highlighted, most per hour), Origami email 3, Explee 1, X 1. Verdict pills: Keep, Keep, Fix, Keep.
-data: example numbers: positive replies 4, 3, 1, 1
-image: /learn/figures/ai-sales/exercise-09-fig-2.webp
-alt: Example Friday scorecard for Rolling Ledger: Sales Bot personal email 4 positive replies, Origami email 3, Explee 1 and X 1. Personal email produced the most positive replies per hour. Verdicts: keep the Sales Bot, Origami and X, and fix Explee.
+:::figure
+id: result
+kind: bars
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: Week of Nov 9, positive replies by channel
+alt: Rolling Ledger's first Friday scorecard. The Sales Bot's personal email got 4 positive replies from 25 sent and 3 calls booked, the most per hour of the founder's time. Origami email got 3 from 50 sent at 8.33 dollars each. Explee got 1 from 250 sent at 10 dollars. X got 1 from 10 DMs. Verdicts were keep the Sales Bot, Origami and X, and fix Explee's audience.
+unit: positive replies
+items:
+  - label: Sales Bot, personal email
+    value: 4
+    note: 25 sent, 3 calls booked. Keep.
+    key: true
+  - label: Origami email
+    value: 3
+    note: 50 sent, $8.33 each. Keep.
+  - label: Explee
+    value: 1
+    note: 250 sent, $10 each. Fix the audience.
+    tone: muted
+  - label: X
+    value: 1
+    note: 10 DMs. Keep.
+takeaway: 3 trucks were in both the Origami and Explee lists, so they came off Explee before anything sent.
+source: Exercise 9, example result
+note: Example numbers
 :::
 
 | Channel | Tool | Who sends | Daily cap | Lead source | Stop rule |

@@ -35,14 +35,28 @@ Why: Google's average daily budget is a monthly average, not a daily ceiling. Th
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to ads with gates
-shows: Seven numbered steps: 1 pick one platform, 2 set the ceiling first (highlighted), 3 agent read-only, 4 draft the brief, 5 approve the claims, 6 build it paused, 7 daily check, then your click.
-data: none
-image: /learn/figures/ai-marketing/exercise-06-fig-1.webp
-alt: Seven steps: pick one platform; set a hard ceiling first; give the agent read-only access; draft the campaign brief; check every claim against Offer Facts; build the campaign paused; and write the daily check, then launch on your own click.
+:::figure
+id: start
+kind: compare
+track: marketing
+eyebrow: Exercise 6 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with an ad account and no limits. You finish with a hard ceiling set in the platform, an agent with read-only access, a campaign brief with every claim checked against Offer Facts, a campaign built paused, a daily check with pause rules, and a launch on your own click.
+before:
+  label: Where you start
+  title: An ad account built to spend
+  items:
+    - No ceiling set
+    - Copy ideas, no check against your facts
+after:
+  label: What you'll have
+  title: A capped test with three gates
+  items:
+    - A hard ceiling in the platform, in Ads Plan
+    - An agent that can read, never spend
+    - Every claim checked against Offer Facts
+    - A paused campaign, and a daily check
+source: Exercise 6
 :::
 
 1. **Pick one platform.** Choose where your customers spend time. Rolling Ledger would likely test Meta (Instagram, where food trucks post menus and specials) or Google Search ("bookkeeping for food truck owners").
@@ -69,6 +83,42 @@ alt: Seven steps: pick one platform; set a hard ceiling first; give the agent re
 
 8. **Launch on your click.** When ready, turn the campaign on yourself. Note the date in `Ads Plan`.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 6 · route map
+title: Your 35 minutes, step by step
+alt: Two minutes to pick one platform, four to set the ceiling first, four to add the agent read-only, six to draft the brief, six to approve every claim, eight to build it paused, and five to write the daily check. Then you launch on your own click.
+steps:
+  - title: Pick one platform
+    text: Where your customers are
+    time: 2 min
+  - title: Set the ceiling first
+    text: An amount you'd accept losing
+    time: 4 min
+    who: you
+  - title: Agent read-only
+    text: No billing, Ask first rules
+    time: 4 min
+  - title: Draft the brief
+    text: Claims only from Offer Facts
+    time: 6 min
+  - title: Approve the claims
+    text: Cut anything unsupported
+    time: 6 min
+    who: you
+  - title: Build it paused
+    text: Budget and cap match Ads Plan
+    time: 8 min
+  - title: Daily check, then your click
+    text: RECOMMEND PAUSE rules, saved as a skill
+    time: 5 min
+    who: you
+source: Exercise 6, steps 1 to 8
+note: Not spending yet? Stop after building it paused
+:::
+
 ## Done when
 
 - [ ] A hard ceiling is set in the platform and written in `Ads Plan`
@@ -90,14 +140,23 @@ poster: /learn/video/ai-marketing/mkt-ex6-reveal.jpg
 transcript: For Rolling Ledger, the test can't spend more than three hundred dollars, and the agent can't spend anything. Here's the example. The platform is Google Search, for people searching bookkeeping for food truck owners. The plan: twenty dollars a day, an end date fourteen days out, and a three hundred dollar cap written in the Ads Plan. The goal is booked fifteen-minute calls, at a target of forty dollars each. The agent's email has read-only access, and no billing role. The brief offered five headlines and three body texts. The founder cut one headline that promised to save four thousand dollars on taxes, because it isn't in Offer Facts, and one body line that said guaranteed. She picked two headlines and two body texts, and built the campaign paused. The daily check flags a pause above twenty-four dollars a day, or above eighty dollars a call for two days. The founder pressed go herself.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger ads plan
-shows: Under "Rolling Ledger ads plan" tagged example: Google Search, $20 a day, 14 days, $300 cap (highlighted), target $40 a booked call. Below, the brief: 5 headlines and 3 body texts offered, 2 cut, 2 and 2 kept. Footer: agent read-only, the founder pressed go.
-data: example numbers: $20 a day, 14 days, $300 cap, $40 target; 5 and 3 options; 2 cut
-image: /learn/figures/ai-marketing/exercise-06-fig-2.webp
-alt: Example Rolling Ledger ads plan: Google Search at $20 a day for 14 days with a $300 cap and a target of $40 per booked call. The brief offered 5 headlines and 3 body texts; 2 unsupported lines were cut and 2 headlines and 2 body texts were kept. The agent is read-only and the founder launched the campaign.
+:::figure
+id: result
+kind: table
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: Five lines from the brief, two cut
+alt: Rolling Ledger's Google Search test runs at 20 dollars a day for 14 days with a 300 dollar cap and a target of 40 dollars per booked call. Two lines were cut. Save 4,000 dollars on taxes, an unsupported finance claim, and guaranteed savings or your money back, a guarantee that doesn't exist. The agent is read-only and the founder launched it.
+columns: Line from the brief | Decision | Why
+rows:
+  - Bookkeeping for Food Trucks, $149 a Month | ok, kept | Offer Facts, Plans
+  - Your Truck's Books, Done Every Month | ok, kept | Offer Facts, Included
+  - Save $4,000 on Taxes This Year | fail, cut | Not in Offer Facts, a finance claim
+  - "Body: Photo your receipts, we do the rest. | ok, kept | Offer Facts, Features"
+  - "Body: Guaranteed savings or your money back. | fail, cut | No such guarantee"
+takeaway: "$20 a day, 14 days, $300 cap, $40 target per call. RECOMMEND PAUSE over $24 a day or $80 a call for two days."
+source: Exercise 6, example result
+note: Example numbers
 :::
 
 ```text

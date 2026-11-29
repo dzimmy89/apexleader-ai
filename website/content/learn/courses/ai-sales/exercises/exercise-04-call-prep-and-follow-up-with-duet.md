@@ -35,14 +35,28 @@ Why: Consent rules vary by state and country, and some require everyone's consen
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps through one sales call
-shows: Seven numbered steps: 1 Pick a call, 2 Connect only, 3 Teach the routine, 4 Check the brief, 5 Run the call, 6 Notes within an hour (highlighted), 7 Set the watch.
-data: none
-image: /learn/figures/ai-sales/exercise-04-fig-1.webp
-alt: Seven steps. 1. Pick a call: real or practice. 2. Connect only: calendar, email, pipeline. 3. Teach the routine: 6 sections or fewer. 4. Check the brief: click one source. 5. Run the call: one next step, a date. 6. Notes within an hour: approve with edits. 7. Set the watch: save the format.
+:::figure
+id: start
+kind: compare
+track: sales
+eyebrow: Exercise 4 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a call on your calendar, or a practice call, and no prep routine. You finish with a saved Call brief format of six sections or fewer, a brief you checked against one source, a follow-up sent within hours after your edits, an updated Pipeline row and a watch set on the next step.
+before:
+  label: Where you start
+  title: A call, no routine
+  items:
+    - A real or practice call this week
+    - Your Pipeline from Exercise 3
+after:
+  label: What you'll have
+  title: One full call cycle
+  items:
+    - A saved Call brief format, six sections or fewer
+    - A checked brief and a follow-up you sent
+    - A Pipeline row with stage, note, next step and date
+    - A watch on the next step
+source: Exercise 4
 :::
 
 1. **Pick a call.** Use a real call on your calendar this week. No call yet? Book a 20-minute practice call with a friend who plays a prospect from your Lead list, using a real business name from the sheet.
@@ -64,6 +78,42 @@ alt: Seven steps. 1. Pick a call: real or practice. 2. Connect only: calendar, e
 9. **Set the watch.** Ask Duet to remind you if your next step slips and to draft a check-in if there's no reply after three business days.
 
 10. **Save the brief format** as a doc called "Call brief format" so you can reuse it anywhere.
+
+:::figure
+id: route
+kind: flow
+track: sales
+eyebrow: Exercise 4 · route map
+title: Around one call, step by step
+alt: Before the call, pick it, connect only calendar, email and your Pipeline, teach the routine and check the brief by clicking one source. Run the call and agree one next step with a date. Within an hour, send five to eight bullet notes and approve the drafts with edits. Then set a watch on the next step and save the brief format.
+steps:
+  - title: Pick a call, connect
+    text: Calendar, email, Pipeline only
+    time: 4 min
+  - title: Teach the routine
+    text: Six sections or fewer
+    time: 5 min
+  - title: Check the brief
+    text: Click one source, fix the goal line
+    time: 3 min
+    who: you
+  - title: Run the call
+    text: Three questions, one next step with a date
+    who: you
+  - title: Notes within an hour
+    text: Five to eight bullets
+    time: 5 min
+    who: you
+  - title: Approve with edits
+    text: Cut any promise you did not make
+    time: 8 min
+    who: you
+  - title: Watch and save
+    text: Reminder, check-in, "Call brief format" doc
+    time: 5 min
+source: Exercise 4, steps 1 to 10
+note: Times are estimates, call not included
+:::
 
 ## Done when
 
@@ -87,14 +137,34 @@ poster: /learn/video/ai-sales/sales-ex4-reveal.jpg
 transcript: For Rolling Ledger, the follow-up went out forty minutes after the call, with one promise removed. Here's the example. The call was with Dana at Smoke and Salt Tacos, two trucks and six staff. Duet's brief had all six sections. The founder clicked the link to the trucks' catering page, and it was right. She rewrote the goal to one step: agree to review pricing and a sample report by Thursday. On the call, Dana said she does the books on Sunday nights, her accountant complained last April, and she's worried about cost. Duet's draft email used her words, but it also promised setup in one week, which nobody agreed, so the founder cut it. The CRM update moved Dana to call booked, added a dated note, and set the next step: send pricing and a sample report by Thursday. The watch is set: a reminder at Thursday noon, and a check-in draft after three quiet business days.
 :::
 
-:::infographic
-id: fig-2
-type: timeline
-title: Rolling Ledger call cycle
-shows: Under "Rolling Ledger call with Dana" tagged example: a timeline: brief checked (1 link clicked); the call; notes at +20 min; follow-up sent at +40 min, 1 promise cut (highlighted); CRM: Call booked, next step Thursday; watch set.
-data: example numbers: +20 min notes, +40 min sent, 1 promise cut
-image: /learn/figures/ai-sales/exercise-04-fig-2.webp
-alt: Example call cycle for Rolling Ledger: the brief was checked with one link, notes went to Duet 20 minutes after the call and the follow-up was sent at 40 minutes with one promise removed. The CRM shows the next step for Thursday and a watch is set.
+:::figure
+id: result
+kind: timeline
+track: sales
+eyebrow: Example result · Rolling Ledger
+title: Dana's call, follow-up sent 40 minutes later
+alt: Rolling Ledger's call with Dana at Smoke and Salt Tacos. The brief was checked with one link. Notes went to Duet 20 minutes after the call, and the follow-up went out at 40 minutes with one never-agreed promise cut. The CRM moved to Call booked with pricing and a sample report due Thursday, October 22, and a watch set.
+items:
+  - when: Before
+    title: Brief checked
+    text: One source link clicked
+    you: true
+  - when: The call
+    title: Next step agreed
+    text: Pricing and a sample report by Thursday
+  - when: +20 min
+    title: Notes to Duet
+    text: Five bullets
+    you: true
+  - when: +40 min
+    title: Follow-up sent
+    text: '"Fully set up within one week" cut. Never agreed.'
+    you: true
+  - when: Same hour
+    title: CRM updated, watch set
+    text: Call booked, next step Thu Oct 22
+source: Exercise 4, example result
+note: Example call
 :::
 
 ```text

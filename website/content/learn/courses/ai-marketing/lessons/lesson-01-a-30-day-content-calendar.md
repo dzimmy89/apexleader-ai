@@ -21,6 +21,29 @@ transcript: Three posts in a good week, then nothing for a month. Buyers notice 
 A content calendar is the job description for your marketing department. If you give your AI tools a clear audience, a few content pillars and a fixed weekly rhythm, they can fill 30 days of posts in an afternoon, and every later step in this course (the bot, the newsletter, the ads) runs off that one sheet.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: AI Marketing · Lesson 1 of 6
+title: From marketing in bursts to 30 days planned in an afternoon
+alt: You start posting in bursts, three posts in a good week then nothing. The lesson turns your brand kit, offer and customer notes into four pillars, picks a rhythm you can approve, generates the calendar as a sheet and reviews it in one sitting. You finish with 30 days of approved posts that every later lesson runs from.
+start:
+  title: Marketing in bursts
+  text: Three posts in a good week, then a month of silence.
+steps:
+  - title: Three inputs, four pillars
+    text: Brand kit, offer and customer, in one project
+  - title: A rhythm you can approve
+    text: About 25 to 30 pieces a month
+  - title: Generate, then review in one sitting
+    text: A sheet with a Status column the bot obeys
+end:
+  big: 30 days
+  text: Planned in an afternoon. The bot, newsletter and ads all run off this one sheet.
+source: AI Marketing, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Turn your brand kit and offer into three to five content pillars your audience actually cares about
@@ -40,14 +63,33 @@ If you don't have a business yet, use the sample business for this whole course:
 
 Put all three inputs into a Claude Project (or a ChatGPT project, or a Gemini Gem) so every conversation starts with the same context. Then ask for pillars.
 
-:::infographic
-id: fig-1
-type: diagram
-title: Three inputs, four pillars
-shows: Three cards on the left (Brand kit: voice and words; Offer: what people buy; Customer: problems and where they spend time) feed one project in the middle, which produces four pillar cards on the right, using the Rolling Ledger examples: money mistakes, tax season without panic, behind the scenes, client stories.
-data: none
-image: /learn/figures/ai-marketing/lesson-01-fig-1.webp
-alt: Your brand kit, your offer and your customer notes go into one project, which turns them into four content pillars. For Rolling Ledger: money mistakes food truck owners make, tax season without panic, behind the scenes, and client stories.
+:::figure
+id: pillars
+kind: org
+track: marketing
+eyebrow: Three inputs, four pillars
+title: One project turns your context into four pillars
+alt: Your brand kit, your offer and your customer notes go into one Claude Project, ChatGPT project or Gemini Gem. It turns them into four content pillars. For Rolling Ledger they are money mistakes food truck owners make, tax season without panic, behind the scenes, and client stories.
+top:
+  title: One project
+  text: Brand kit (voice and words), offer (what people buy), customer (problems and where they spend time)
+  icon: folder-open
+nodes:
+  - role: Pillar 1
+    name: Money mistakes
+    text: The ones food truck owners make most
+  - role: Pillar 2
+    name: Tax season without panic
+    text: Leads gently toward the offer
+  - role: Pillar 3
+    name: Behind the scenes
+    text: Running a food truck's books
+  - role: Pillar 4
+    name: Client stories
+    text: With permission, and real numbers
+action: Keep pillars that sound like your customers talking. Cut any that sound like a textbook.
+source: Lesson 1, Start from what you already have
+note: Rolling Ledger example
 :::
 
 ```text
@@ -78,6 +120,28 @@ The right cadence is the one you can approve every week. AI can draft 100 posts.
 
 That is roughly 25 to 30 pieces a month, and about 45 minutes of review each week once the system runs. If that feels like a lot, start with one channel and the blog. Consistency beats volume.
 
+:::figure
+id: rhythm
+kind: stats
+track: marketing
+eyebrow: A rhythm you can keep
+title: What one founder can approve every week
+alt: A realistic rhythm for one founder is three posts on a main channel, two repurposed posts on a second, one article and one newsletter a week. That is about 25 to 30 pieces a month and about 45 minutes of review each week once the system runs.
+items:
+  - value: 3 + 2 + 1 + 1
+    label: A week
+    note: Main channel posts, repurposed posts, an article, a newsletter
+  - value: 25-30
+    label: Pieces a month
+    note: AI drafts every one
+  - value: 45 min
+    label: Your review each week
+    note: Anything that leaves the business needs your click
+    key: true
+action: Too much? Start with one channel and the blog. Consistency beats volume.
+source: Lesson 1, Choose a rhythm you can keep
+:::
+
 :::video
 id: mkt-l1-rhythm
 kind: inline
@@ -106,14 +170,30 @@ so nothing gets invented.
 
 Paste the result into a new sheet called `Content Calendar` and freeze the header row. Add a column called `Notes` for your edits. Share the sheet only with the accounts that need it. Later, your Marketing Bot gets its own login with access to this one sheet, not your whole Drive.
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: status
+kind: flow
+track: marketing
+eyebrow: The Status column
 title: Only approved rows move
-shows: A left-to-right flow of a calendar row: Draft (every row starts here), You review (true, sounds like you, safe, earns attention), Approved, Bot schedules, Your final click, Published. A note under Draft: the bot never touches drafts.
-data: none
-image: /learn/figures/ai-marketing/lesson-01-fig-2.webp
-alt: A calendar row moves from draft, through your review, to approved. Only then does the Marketing Bot schedule it, and it still waits for your final click before anything publishes.
+alt: A calendar row starts as a draft, which the bot never touches. You review it, and it becomes approved. Only then does the Marketing Bot schedule it, and it still waits for your final click before anything publishes.
+steps:
+  - title: Draft
+    text: Every row starts here. The bot never touches drafts
+    icon: file-pen-line
+  - title: You review
+    text: True, sounds like you, safe, earns attention
+    who: you
+  - title: Approved
+    text: The only status the bot reads
+    icon: badge-check
+  - title: Bot schedules
+    text: Lesson 3
+    icon: calendar-clock
+  - title: Your final click
+    text: Nothing publishes without it
+    who: you
+source: Lesson 1, Generate the calendar
 :::
 
 :::try-it
@@ -128,6 +208,26 @@ Block 45 minutes. Go row by row and do one of three things: change the status to
 2. **Does it sound like you?** Read the hook out loud. If you wouldn't say it, rewrite it.
 3. **Is it safe?** No customer names without permission, no client numbers, nothing that reads as tax or legal advice.
 4. **Does it earn attention?** Each post should teach, show or prove one thing.
+
+:::figure
+id: review
+kind: checklist
+track: marketing
+eyebrow: Review in one sitting · 45 minutes
+title: Four checks on every row
+alt: In one 45-minute sitting, check every row for four things. It is true, with a source you can name. It sounds like you when read out loud. It is safe, with no customer names, client numbers or tax advice. It earns attention by teaching, showing or proving one thing. Then approve, edit and approve, or delete.
+items:
+  - title: Is it true?
+    text: Every claim has a source you can name
+  - title: Does it sound like you?
+    text: Read the hook out loud
+  - title: Is it safe?
+    text: No customer names, client numbers or tax advice
+  - title: Does it earn attention?
+    text: It teaches, shows or proves one thing
+action: Then approve, edit and approve, or delete the row. Claude refills the gaps.
+source: Lesson 1, Review in one sitting
+:::
 
 Then ask Claude to fill the gaps you created.
 

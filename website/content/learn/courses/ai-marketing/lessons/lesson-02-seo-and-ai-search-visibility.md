@@ -21,6 +21,29 @@ transcript: Your next customer may never see ten blue links. They'll ask an assi
 Your next customer may never see a list of ten blue links. They will ask ChatGPT, Gemini, Claude or Perplexity, and get an answer that cites a few sources. You show up in those answers the same way you show up in search: let the right crawlers in, publish clear pages that directly answer real questions, and be mentioned in places the assistants trust.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: AI Marketing · Lesson 2 of 6
+title: From invisible to cited when buyers ask an assistant
+alt: You start invisible in AI answers for boring reasons, a blocked bot, a page that hides the answer, or no outside mentions. The lesson lets the right crawlers in, writes answer pages, gets you mentioned where assistants look and measures it monthly. You finish with a plan that compounds in search and in AI answers.
+start:
+  title: Missing from the answer
+  text: A blocked bot, a buried answer, no outside mentions.
+steps:
+  - title: Let the right crawlers in
+    text: Search crawlers yes, training on purpose
+  - title: Write answer pages
+    text: One question, answered early, in text
+  - title: Get mentioned, measure monthly
+    text: Directories, reviews, podcasts, and a five-question check
+end:
+  big: Compounds
+  text: The same work earns rankings and citations.
+source: AI Marketing, Lesson 2
+:::
+
 ## What you'll be able to do
 
 - Check that the crawlers behind Google AI Overviews, ChatGPT search, Claude and Perplexity can reach your site
@@ -45,14 +68,22 @@ Each AI company uses separate bots for separate jobs. The useful split is "searc
 
 There are also "user" agents (ChatGPT-User, Perplexity-User, Claude-User) that fetch a page when someone asks about it directly. OpenAI and Perplexity note that robots.txt may not apply to those visits, because a person started them.
 
-:::infographic
-id: fig-1
-type: comparison
-title: Search crawlers and training crawlers
-shows: Two columns. Search, decides if you are cited (highlighted): Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot. Training, a separate choice: Google-Extended, GPTBot, ClaudeBot. Footer: allow search, decide training on purpose.
-data: none
-image: /learn/figures/ai-marketing/lesson-02-fig-1.webp
-alt: Search crawlers decide whether assistants can cite your pages: Googlebot for Google AI Overviews, OAI-SearchBot for ChatGPT search, Claude-SearchBot for Claude and PerplexityBot for Perplexity. Training crawlers are a separate choice: Google-Extended, GPTBot and ClaudeBot. Allow search, and decide on training on purpose.
+:::figure
+id: crawlers
+kind: table
+track: marketing
+eyebrow: Step 1 · robots.txt
+title: Search crawlers decide if you're cited. Training is a separate choice
+alt: Allow the search crawlers so assistants can cite you. Googlebot for Google AI Overviews and AI Mode, OAI-SearchBot for ChatGPT search, PerplexityBot for Perplexity and Claude-SearchBot for Claude. Training crawlers, Google-Extended, GPTBot and ClaudeBot, are a separate business choice.
+columns: Assistant | Allow, to be cited | Your call, for training
+rows:
+  - Google AI Overviews, AI Mode | Googlebot | Google-Extended
+  - ChatGPT search | OAI-SearchBot | GPTBot
+  - Perplexity | PerplexityBot | Not used for training, it says
+  - Claude | Claude-SearchBot | ClaudeBot
+action: Check your host or CDN too. Some firewalls block AI bots by default. Change it through a pull request you approve.
+source: Lesson 2, Step 1
+asof: Nov 2026
 :::
 
 Your job: open `yoursite.com/robots.txt` and make sure the search crawlers are not blocked. Also check your host or CDN. Some firewalls block AI bots by default, and Perplexity's docs specifically say to allow its bots in any web application firewall. OpenAI notes robots.txt changes can take about 24 hours to affect ChatGPT search.
@@ -93,14 +124,33 @@ An answer page has a shape:
 4. **Who wrote it and why they know**: your name, your experience, the date it was last checked.
 5. **One next step**: a link to your offer or a related answer page.
 
-:::infographic
-id: fig-2
-type: diagram
-title: The shape of an answer page
-shows: A page outline with five numbered parts: 1 the question as the title, 2 a direct answer of 2 or 3 sentences (highlighted), 3 the detail: steps, table, example, 4 who wrote it and when it was checked, 5 one next step.
-data: none
-image: /learn/figures/ai-marketing/lesson-02-fig-2.webp
-alt: An answer page has five parts: the customer's question as the title, a direct answer of two or three sentences at the top, the detail with steps, a table or an example, who wrote it and when it was last checked, and one next step.
+:::figure
+id: answer-page
+kind: annotated
+track: marketing
+eyebrow: Step 2 · the shape of an answer page
+title: Five parts assistants can quote
+alt: An answer page puts the customer's question as the title, a direct answer of two or three sentences at the top, the detail with steps, a table or an example, who wrote it and when it was last checked, and one next step.
+file: answer page
+code: |
+  # Do food truck owners need to track mileage? [1]
+  Two or three sentences that answer it directly, up top. [2]
+  ## How to track it: steps, a short table, a real example [3]
+  By the founder, who keeps truck books. Last checked Nov 2026. [4]
+  Next: How Rolling Ledger handles mileage for you [5]
+notes:
+  - title: The question as the title
+    text: In the customer's words.
+  - title: A direct answer first
+    text: Two or three sentences.
+  - title: The detail
+    text: Steps, a table, numbers you can stand behind.
+  - title: Who and when
+    text: Your name, your experience, the date checked.
+  - title: One next step
+    text: Your offer, or a related answer page.
+action: Add one answer page a week to your content calendar, and repurpose it into posts.
+source: Lesson 2, Step 2
 :::
 
 Find the questions from real sources: your inbox, sales calls, review sites, Reddit threads and the "People also ask" boxes in Google. Then draft:
@@ -134,6 +184,27 @@ Assistants lean on sources they already trust: review sites, industry directorie
 - Offer to answer questions on a niche podcast or newsletter. Bring one specific, quotable idea.
 - Keep your name, description and offer consistent everywhere, so assistants connect the mentions to you.
 
+:::figure
+id: mentions
+kind: checklist
+track: marketing
+eyebrow: Step 3 · mentions
+title: Get mentioned where assistants already look
+alt: Five moves for a one-person company. Claim Google Business Profile and Bing Places if you serve customers locally. Get listed in the two or three directories customers use. Ask happy customers for reviews. Answer questions on a niche podcast or newsletter. Keep your name, description and offer consistent everywhere.
+items:
+  - title: Business Profile and Bing Places
+    text: If you serve customers locally or by region
+  - title: Two or three directories
+    text: For Rolling Ledger, food truck associations
+  - title: Reviews
+    text: On the platform your buyers check
+  - title: A niche podcast or newsletter
+    text: Bring one specific, quotable idea
+  - title: The same details everywhere
+    text: So assistants connect the mentions to you
+source: Lesson 2, Step 3
+:::
+
 ## Step 4: Measure monthly
 
 Two free tools show part of the picture. Google says AI Overviews and AI Mode clicks are included in the Search Console Performance report under the "Web" search type, and its Generative AI performance report, added in June 2026, shows impressions in AI Overviews, AI Mode and Discover. Bing Webmaster Tools added an AI Performance report that shows how often your pages are cited in Copilot answers. Verify your site in both.
@@ -146,6 +217,33 @@ Question: [buyer question]. Answer as you normally would and list the sources yo
 ```
 
 Record, for each assistant and question: were you mentioned, were you linked, who was cited instead. Over a few months you'll see which answer pages and mentions move the needle. You can hand this check to a research agent later, as long as it only reads and reports.
+
+:::figure
+id: measure
+kind: loop
+track: marketing
+eyebrow: Step 4 · measure monthly
+title: The monthly AI visibility check
+alt: Once a month, ask each assistant the same five buyer questions, log whether you were mentioned, linked or who was cited instead, read Search Console and Bing's AI reports, and change one page or chase one mention. Over a few months you see what moves the needle.
+steps:
+  - title: Ask five questions
+    text: Same wording, each assistant
+    icon: message-circle
+  - title: Log it
+    text: Mentioned, linked, who was cited instead
+    icon: table
+  - title: Read the free reports
+    text: Search Console and Bing AI Performance
+    icon: chart-line
+  - title: Change one thing
+    text: An answer page, or a mention to chase
+    icon: wrench
+    who: you
+center:
+  title: Monthly
+  text: A research agent can run it later, read-only.
+source: Lesson 2, Step 4
+:::
 
 :::try-it
 Ask ChatGPT, Gemini, Claude and Perplexity: "Who offers [your service] for [your customer]?" Note which competitors and sources come up. Those sources are your outreach list.
