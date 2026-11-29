@@ -13,6 +13,28 @@ You'll write a one-page founder brief, use it to produce a real piece of custome
 
 **Time:** 25 minutes · **You'll need:** A Claude account (Free is fine), one business file such as a price list or notes · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 25 minutes
+title: Where you start, and what you'll have in 25 minutes
+alt: You start with a Claude account that knows nothing about your business. You finish with a saved founder brief under 200 words, a cold email draft with no invented facts, memory topics you checked and pruned yourself, and a clear sense of how an incognito chat differs from a normal one.
+before:
+  label: Where you start
+  title: Claude knows nothing about you
+  items:
+    - A Claude account, Free is fine
+    - One business file, such as a price list
+after:
+  label: What you'll have
+  title: A brief, an email, a clean memory
+  items:
+    - A saved founder brief under 200 words
+    - A cold email with no invented facts
+    - Memory topics you checked yourself
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -57,6 +79,38 @@ Business, Customer, Offer and Voice lines from the brief].
 8. Open Settings > Memory, look under Topics, and confirm the facts are there. Edit anything that is wrong and delete anything stale or personal you don't want used.
 9. Start an incognito chat (ghost icon) and ask "What do you know about my business?" Note that it knows nothing. Then start a normal new chat and ask the same question.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 25 minutes, step by step
+alt: Eight minutes for Claude to interview you and write the founder brief, two to tighten and save it, five to write a cold email from the brief and a real file, three to fix the facts Claude assumed, four to tell Claude what to remember and check Settings, Memory, and three to compare an incognito chat with a normal one.
+steps:
+  - title: Get interviewed
+    text: Up to 8 questions, then the brief
+    time: 8 min
+    who: you
+  - title: Tighten and save
+    text: A specific owner, a specific pain
+    time: 2 min
+  - title: Email from brief and file
+    text: Plus a list of assumed facts
+    time: 5 min
+  - title: Fix the assumptions
+    text: Reply with the correct facts
+    time: 3 min
+    who: you
+  - title: Remember, then check
+    text: Settings, Memory, Topics
+    time: 4 min
+    who: you
+  - title: Incognito vs normal
+    text: Ask both what they know
+    time: 3 min
+source: Exercise 1, steps 1 to 9
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] You have a saved founder brief under 200 words
@@ -78,3 +132,28 @@ Business, Customer, Offer and Voice lines from the brief].
 - Review your memory entries and prune anything that will steer Claude wrong
 - Help you pick which brief to run with this quarter
 :::
+
+:::figure
+id: result
+kind: compare
+eyebrow: What step 9 shows
+title: The same question, two kinds of chat
+alt: After the exercise, ask both chats what Claude knows about your business. The incognito chat knows nothing, because it reads and writes no memory. A normal new chat lists the Business, Customer, Offer and Voice lines you asked it to remember, for Rolling Ledger monthly bookkeeping for food trucks with a flat fee and a plain voice.
+before:
+  label: Incognito chat
+  title: '"I don''t have any information about your business."'
+  items:
+    - Reads no memory, saves nothing
+    - Right for personal or one-off questions
+after:
+  label: Normal new chat
+  title: Your four remembered lines
+  items:
+    - Monthly bookkeeping for independent food trucks
+    - Owner-operators who hate paperwork
+    - Flat monthly fee, a one-page profit report
+    - Plain, warm, short sentences
+source: Exercise 1, step 9
+note: Rolling Ledger example
+:::
+
