@@ -13,6 +13,29 @@ You'll use Gemini inside Gmail, Docs and Sheets to build three working assets: a
 
 **Time:** 30 minutes · **You'll need:** Gmail, Docs and Sheets with Gemini (Workspace business plan or Google AI Plus/Pro), your Customer FAQ from Exercise 3 · **Builds on:** Lesson 4
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with inquiries sitting in Gmail and a Customer FAQ. You finish with a Lead Tracker sheet of ten or more rows labeled by the AI function with five spot-checked, a summary of the top two inquiry themes, two edited reply drafts in Gmail, and a one-page client welcome guide in Docs.
+before:
+  label: Where you start
+  title: Inquiries buried in Gmail
+  items:
+    - Your Customer FAQ
+    - No tracker
+after:
+  label: What you'll have
+  title: Inbox to tracker
+  items:
+    - A Lead Tracker, labeled and checked
+    - Your top two inquiry themes
+    - Two edited reply drafts
+    - A one-page welcome guide
+source: Exercise 4
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -55,6 +78,32 @@ Using @Business Profile and @Customer FAQ, draft a one-page welcome guide for a 
 
 Edit it until you'd be happy sending it.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 4 · route map
+title: Your 30 minutes, step by step
+alt: Ask Gemini in Sheets to create a Lead Tracker. Paste 10 to 20 inquiries. Label them with the AI function filled down the category column, then spot-check five rows. Ask for counts by category and the top two themes. Draft two replies in Gmail from your FAQ and edit them, saved as drafts. Write a one-page welcome guide in Docs.
+steps:
+  - title: Create the tracker
+    time: 3 min
+  - title: Paste inquiries
+    time: 4 min
+    who: you
+  - title: =AI() labels, spot-check
+    time: 7 min
+  - title: Top two themes
+    time: 3 min
+  - title: Two Gmail drafts
+    text: Edited, not sent
+    time: 7 min
+    who: you
+  - title: Welcome guide in Docs
+    time: 6 min
+source: Exercise 4, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A "Lead Tracker" sheet with 10+ rows labeled by the AI function, five spot-checked
@@ -76,3 +125,19 @@ Edit it until you'd be happy sending it.
 - Review the reply drafts for tone and missing next steps
 - Help you decide which parts become a background task in Exercise 5
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What steps 3 and 4 look like
+title: Lead Tracker rows, after the spot-check
+alt: Sample Rolling Ledger tracker rows after the spot-check. A message asking what the monthly package costs is labeled pricing question, correct. A request to start before tax season is labeled booking request, correct. A message about a wrong category last month was labeled other but is really a complaint, fixed by hand with the error type noted. Your rows will differ.
+columns: Message | AI label | Check
+rows:
+  - What does the monthly package cost? | Pricing question | pass
+  - Can we start before tax season? | Booking request | pass
+  - Last month's fuel went in the wrong category | Other, really a complaint | fail
+takeaway: Fix wrong labels by hand, and note the error type.
+source: Exercise 4, sample result
+:::
+

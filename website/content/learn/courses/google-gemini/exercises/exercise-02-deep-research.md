@@ -13,6 +13,29 @@ You'll run a Deep Research project on your market, edit its plan, check its sour
 
 **Time:** 35 minutes · **You'll need:** The Gemini app, your Business Profile Doc from Exercise 1, Google Drive · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with a Business Profile and a guess about competitors. You finish with a Competitor Brief Doc in Drive with a competitor table, every price checked at the source with a date, weak or old claims marked, a three-sentence summary naming one gap to target, and five open questions to ask real customers.
+before:
+  label: Where you start
+  title: A guess about competitors
+  items:
+    - Your Business Profile
+    - No checked prices
+after:
+  label: What you'll have
+  title: A cited Competitor Brief
+  items:
+    - A competitor table, prices dated
+    - Weak claims marked
+    - One gap to target
+    - 5 questions for real customers
+source: Exercise 2
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -51,6 +74,33 @@ List every number in this report with its source and source date. Mark anything 
 7. **Export to Google Docs** (in the Canvas panel, **Share & export**, then **Export to Docs**), rename it "Competitor Brief," and move it next to your Business Profile.
 8. **Add a summary at the top** in your own words: the one gap you'd target and why, in three sentences.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 35 minutes, step by step
+alt: Paste the research brief into Deep Research. Edit the plan, cutting one step and adding one. Let it run for 5 to 10 minutes. Open the source for every competitor price and add a checked-on date. Ask for a source audit listing every number with its source and date. Export to Docs as Competitor Brief and add your three-sentence summary on top.
+steps:
+  - title: Paste the brief
+    time: 5 min
+    who: you
+  - title: Edit the plan
+    text: Cut one step, add one
+    time: 3 min
+    who: you
+  - title: Let it run
+    time: 10 min
+  - title: Check every price
+    text: Add a checked-on date
+    time: 10 min
+    who: you
+  - title: Source audit, export, summary
+    time: 7 min
+    who: you
+source: Exercise 2, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A "Competitor Brief" Doc exists in Drive with a competitor table
@@ -73,3 +123,19 @@ List every number in this report with its source and source date. Mark anything 
 - Spot competitors or substitutes the research missed
 - Help you turn your open questions into an interview plan
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 5 looks like
+title: A competitor table with checked prices
+alt: A sample of Rolling Ledger's verified competitor table. A national bookkeeping service lists a monthly plan, checked at its own pricing page with a date. A do-it-yourself software option is cheaper but needs the owner's time, also checked. A local accountant's price came only from a review site, so it is marked as a lead, not a fact. Your rows will differ.
+columns: Competitor | Price source | Status
+rows:
+  - National bookkeeping service | Its own pricing page, dated | pass
+  - DIY bookkeeping software | Its own pricing page, dated | pass
+  - Local accountant | A review site only | maybe
+takeaway: A price from a review site is a lead. Open the competitor's own page.
+source: Exercise 2, sample result
+:::
+

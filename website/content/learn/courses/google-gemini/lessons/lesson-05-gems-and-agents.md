@@ -11,6 +11,28 @@ template: v2
 Gems were Gemini's saved custom assistants. Google is replacing them with skills: reusable instruction sets you can stack and call with a slash. Agents go one step further and do work in the background, on a schedule, across your apps. Give each agent a narrow job, the least access it needs, and a rule that you approve anything that leaves the business.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Google Gemini · Lesson 5 of 5
+title: From retyping instructions to work done while you're with a customer
+alt: The first AI win is a good answer, the second is never retyping instructions, the third is work done while you're with a customer. The lesson moves your best Gems to skills before Google retires Gems, writes a skill that does a repeat job your way, sets up a background Task with clear approval rules, and covers Gemini Enterprise and the Gemini agent for work.
+start:
+  title: Retyped every time
+  text: And nothing happens while you're out.
+steps:
+  - title: Gems to skills
+    text: Before Gems retire
+  - title: Write a skill
+    text: Always, never, output
+  - title: Tasks with rules
+    text: Don't send, don't delete, don't buy
+end:
+  big: While you're out
+  text: Work done in the background. Anything that leaves waits for you.
+source: Google Gemini, Lesson 5
+:::
+
 ## What you'll be able to do
 
 - Explain what's happening to Gems and move your best ones to skills
@@ -42,6 +64,30 @@ Key dates for Gems (from Google's Workspace Updates post):
 
 Don't wait for the automatic migration. Rebuild your two or three most-used Gems as skills now, and test them. Skills in the Gemini app don't sync to Workspace apps, so create them in each place you need them.
 
+:::figure
+id: gems
+kind: timeline
+eyebrow: From Gems to skills
+title: When Gems stop working
+alt: On September 30, 2026 Google announced skills, reusable instructions you can stack in one chat and call with a slash. Skills reached the Gemini app on October 13. On November 17 Gems move to the Settings panel and support ends for personal accounts. No sooner than March 1, 2027, Gems stop working for Workspace business accounts and migrate to draft skills. Rebuild your top Gems now.
+items:
+  - when: Sep 30
+    title: Skills announced
+    text: Stackable, called with a slash
+  - when: Oct 13
+    title: Skills in the Gemini app
+    text: Workspace apps delayed
+  - when: Nov 17
+    title: Gems move to Settings
+    text: Support ends for personal accounts
+    tone: bad
+  - when: Mar 1, 2027+
+    title: Gems stop for Workspace
+    text: Migrated to draft skills
+takeaway: Rebuild your two or three most-used Gems as skills now, and test them.
+source: Lesson 5, Google Workspace Updates
+:::
+
 ## Write a good skill
 
 A skill is a short instruction document. Write it like onboarding notes for a new assistant:
@@ -62,11 +108,59 @@ Output: a subject line and a reply under 150 words.
 
 Then test it with three real emails. Each time it gets something wrong, add one line to the skill. You can also ask Gemini to turn a good chat into a skill.
 
+:::figure
+id: skill
+kind: annotated
+eyebrow: Write a good skill
+title: A client-reply skill, part by part
+alt: The client-reply skill has a purpose, drafting replies to bookkeeping client emails. Its Always list sets plain warm language and answering first with one dated next step. Its Never list bans prices not in the attached price list, turnarounds under 3 business days, and tax advice. Its output is a subject and reply under 150 words. Test with three real emails and add a line each time it slips.
+lang: text
+code: |
+  Purpose: Draft replies to client emails for my bookkeeping business. [1]
+  Always: answer the question first, then one next step with a date. [2]
+  Never: quote prices that aren't in the attached price list. [3]
+  Output: a subject line and a reply under 150 words. [4]
+notes:
+  - title: Purpose
+    text: The trigger. Gemini applies it when a prompt matches.
+  - title: Always
+    text: How every reply is shaped.
+  - title: Never
+    text: Prices, fast turnarounds, tax advice.
+  - title: Output
+    text: Short enough to review in seconds.
+source: Lesson 5, Write a good skill
+:::
+
 ## Tasks: Gemini works while you don't
 
 Google's personal agent launched in May 2026 as **Gemini Spark**. In October 2026 Google folded it into the main app as **Task**: you'll see Chat and Task options by the prompt box, and a Scheduled page for recurring jobs. Tasks are high-level goals Gemini works on in the background, such as decluttering an inbox, watching prices, or compiling a researched spreadsheet.
 
 Requirements from Google's help page (October 2026): Google AI Pro or Ultra, a personal Google account (work accounts not yet supported), age 18+, and not available in the EEA, UK, Switzerland or Nigeria. You can run up to 15 tasks at once.
+
+:::figure
+id: task
+kind: annotated
+eyebrow: Tasks
+title: A first background task, with the fences in it
+alt: A first Gemini Task runs every Monday at 7am. Its scope is Gmail from the last 7 days, looking for unanswered messages from potential customers. Its output is a Google Sheet with sender, date, the ask and a suggested reply. Its fences say don't send anything and don't change or archive any emails. Tasks need AI Pro or Ultra on a personal account.
+lang: text
+code: |
+  Every Monday at 7am: [1]
+  my Gmail from the last 7 days, unanswered potential customers. [2]
+  Make a Google Sheet: sender, date, ask, suggested reply. [3]
+  Don't send anything. Don't change or archive any emails. [4]
+notes:
+  - title: When
+    text: A Scheduled task, up to 15 at once.
+  - title: Scope
+    text: One label of mail, one week.
+  - title: Output
+    text: Something you review, not something sent.
+  - title: The fences
+    text: Start every task this way.
+source: Lesson 5, Tasks
+:::
 
 A good first task for a founder:
 
@@ -88,9 +182,57 @@ If you run your business on Google Workspace, two business offerings matter:
 
 For a one-person business, the agent coworker pattern is the one to watch: an agent with its own account is easier to scope and to switch off than an agent using yours.
 
+:::figure
+id: business
+kind: compare
+eyebrow: Google's agents for business
+title: Gemini Enterprise and the Gemini agent for work
+alt: Gemini Enterprise Business, for up to 300 seats, includes the Gemini app and notebooks for business, connectors to Workspace, Microsoft 365 and HubSpot, a no-code Workflow Builder and prebuilt agents. The Gemini agent for work, announced October 8, 2026 in private preview, takes a goal for hours or days, is @mentioned in Workspace apps, and can be an agent coworker with its own account, easier to scope and switch off.
+before:
+  label: Available now
+  title: Gemini Enterprise, Business
+  items:
+    - Up to 300 seats
+    - Connectors, Workflow Builder
+    - Prebuilt Google agents
+after:
+  label: Private preview
+  title: Gemini agent for work
+  items:
+    - A goal, worked on for hours or days
+    - '@mention in Gmail, Docs, Sheets'
+    - A coworker with its own account
+takeaway: An agent with its own account is easier to scope and switch off than one using yours.
+source: Lesson 5, Gemini at Work, October 8, 2026
+:::
+
 ## Your agent safety rules
 
 Whatever agent you use, Google's or anyone else's:
+
+:::figure
+id: rules
+kind: checklist
+eyebrow: Your agent safety rules
+title: Five rules for any agent, Google's or anyone's
+alt: Give every agent its own login, never your main password. Share only the folders, labels and apps the job needs. Make anything that sends, posts, publishes, signs or changes money wait for your click. Never let an agent pay bills, move funds or enter card details. Review its log weekly and turn off tasks you no longer need.
+items:
+  - status: pass
+    title: Own login
+    text: Never your main password
+  - status: pass
+    title: Least access
+    text: Only the folders, labels and apps needed
+  - status: ask
+    title: Approval rule
+    text: Sends, posts, signs or money waits for you
+  - status: no
+    title: Money movement
+    text: No bills, transfers or card details
+  - status: check
+    title: Review the log weekly
+source: Lesson 5, Your agent safety rules
+:::
 
 1. **Own login.** Give an agent its own account or connection, never your main password.
 2. **Least access.** Share only the folders, labels and apps the job needs.
