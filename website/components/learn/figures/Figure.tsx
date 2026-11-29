@@ -476,7 +476,7 @@ function Picker({ f }: { f: FigureData }) {
 }
 
 function Cell({ v }: { v: string }) {
-  const m = v.match(/^(yes|no|ok|fail|pass|maybe)\b[:,]?\s*(.*)$/i);
+  const m = v.match(/^(yes|no|ok|fail|pass|maybe)(?:[:,]\s*(.*))?$/i);
   if (m) {
     const k = m[1]!.toLowerCase();
     const good = ["yes", "ok", "pass"].includes(k);

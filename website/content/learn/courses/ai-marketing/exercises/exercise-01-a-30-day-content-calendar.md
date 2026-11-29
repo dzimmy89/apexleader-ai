@@ -35,14 +35,28 @@ Why: AI tools can invent plausible numbers. Anything you publish is your claim, 
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: From project to approved calendar
-shows: Six numbered steps down the frame: 1 Project (brand kit, offer, customer), 2 Pillars (keep 3 or 4), 3 Rhythm (one line), 4 Calendar (10 columns, all draft), 5 Review (approve, edit or delete), 6 Approved rows (at least 12, each sourced). Step 5 highlighted.
-data: none
-image: /learn/figures/ai-marketing/exercise-01-fig-1.webp
-alt: Six steps: set up the project with your brand kit, offer and customer; get 3 or 4 pillars; write your rhythm in one line; generate a 10-column calendar with every row as draft; review each row; and finish with at least 12 approved rows, each with a source.
+:::figure
+id: start
+kind: compare
+track: marketing
+eyebrow: Exercise 1 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with a brand kit and no plan, posting when you remember. You finish with a Content Calendar sheet of 30 days, three or four pillars, a rhythm in one line, at least 12 approved rows each with a source, and week one's article repurposed into drafts.
+before:
+  label: Where you start
+  title: Posting when you remember
+  items:
+    - A brand kit from Brand in a Day, and an offer
+    - No pillars, no rhythm, no sheet
+after:
+  label: What you'll have
+  title: An approved 30-day calendar
+  items:
+    - Three or four pillars in your customers' words
+    - Your rhythm in one line
+    - At least 12 approved rows, each with a source
+    - Week one's article repurposed into drafts
+source: Exercise 1
 :::
 
 1. **Set up your project.** Create a Claude Project (or a ChatGPT project or Gemini Gem) called `Marketing`. Upload your brand kit, a one-paragraph description of your offer and a short customer profile. No business yet? Use **Rolling Ledger**: monthly bookkeeping for independent food truck owners, $149 a month, run by one founder, customers who hate paperwork and fear tax season.
@@ -79,6 +93,41 @@ alt: Six steps: set up the project with your brand kit, offer and customer; get 
 
 8. **Repurpose week one.** Take your first article idea and ask for three social posts and one newsletter paragraph from it. Add them to the sheet as `draft`.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 1 · route map
+title: Your 40 minutes, step by step
+alt: Four minutes to set up the project, five to get pillars, two to pick a rhythm, four to generate the calendar and move it into a sheet, fifteen to review every row, five to refill the gaps and five to repurpose week one.
+steps:
+  - title: Set up the project
+    text: Brand kit, offer, customer. Or Rolling Ledger
+    time: 4 min
+  - title: Get your pillars
+    text: Keep three or four
+    time: 5 min
+  - title: Pick your rhythm
+    text: One line, such as LinkedIn Mon, Wed, Fri
+    time: 2 min
+    who: you
+  - title: Generate it, into a sheet
+    text: 10 columns, every row draft
+    time: 4 min
+  - title: Review in one pass
+    text: Approve, edit then approve, or delete
+    time: 15 min
+    who: you
+  - title: Fill the gaps
+    text: Claude refills deleted rows
+    time: 5 min
+  - title: Repurpose week one
+    text: Three posts and a newsletter paragraph
+    time: 5 min
+source: Exercise 1, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your sheet has 30 days of rows with all ten columns plus Notes
@@ -100,14 +149,31 @@ poster: /learn/video/ai-marketing/mkt-ex1-reveal.jpg
 transcript: For Rolling Ledger, thirty days became twenty-one rows, and fifteen of them earned approval. Here's the example. The rhythm is LinkedIn on Monday, Wednesday and Friday, plus a blog article every Thursday. Over thirty days, that's thirteen posts and four articles: seventeen rows. The four pillars are money mistakes food truck owners make, tax season without panic, behind the scenes, and client stories. The review took forty minutes. Ten rows were approved as written, and three more after edits. Four were deleted: one quoted a four-thousand-dollar figure with no source, and one named a real client. Claude refilled those four rows, and two of the new ones were approved. Then week one's article became three LinkedIn posts and a newsletter paragraph, all still draft. That's fifteen approved rows, and six drafts waiting for next week's review.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger calendar after review
-shows: Under "Rolling Ledger calendar" tagged example: a large 21 rows, split into a bar of 15 approved (10 as written, 3 after edits, 2 refills) and 6 draft (2 refills, 4 repurposed). A note: 4 rows deleted and refilled, review took 40 minutes.
-data: example numbers: 17 planned rows, 21 total, 15 approved, 6 draft, 4 deleted, 40 minutes
-image: /learn/figures/ai-marketing/exercise-01-fig-2.webp
-alt: Example Rolling Ledger calendar after one review: 21 rows, 15 approved (10 as written, 3 after edits and 2 refills) and 6 still draft (2 refills and 4 repurposed pieces). Four rows were deleted and refilled, and the review took 40 minutes.
+:::figure
+id: result
+kind: bars
+track: marketing
+eyebrow: Example result · Rolling Ledger
+title: 21 rows after one 40-minute review
+alt: Rolling Ledger's calendar after one review has 21 rows. 10 approved as written, 3 approved after edits, 2 refills approved, and 6 still draft, 2 refills and 4 repurposed pieces. Four rows were deleted, one with an unsourced claim and one naming a real truck without permission.
+unit: rows
+items:
+  - label: Approved as written
+    value: 10
+    tone: ok
+  - label: Edited, then approved
+    value: 3
+    tone: ok
+  - label: Refills approved
+    value: 2
+    tone: ok
+  - label: Still draft
+    value: 6
+    note: 2 refills and 4 repurposed pieces
+    tone: muted
+takeaway: "4 rows deleted, including \"$4,000 a year in missed deductions\" (no source) and a post naming a real truck (no permission)."
+source: Exercise 1, example result
+note: Example numbers
 :::
 
 **Rhythm:** LinkedIn Monday, Wednesday and Friday, blog article Thursday. Over 30 days that is 13 posts and 4 articles, so 17 rows.

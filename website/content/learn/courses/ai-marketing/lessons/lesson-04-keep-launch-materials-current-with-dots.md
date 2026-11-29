@@ -21,6 +21,29 @@ transcript: Launch materials go stale the week after launch. The price changes, 
 Launch materials go stale the week after launch: the price changes, a feature ships, the FAQ is wrong. An OpenAI Dot can watch one source of truth, spot what changed, and propose updates to every launch asset for your approval, so your site, one-pager and sales emails always say the same thing.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: AI Marketing · Lesson 4 of 6
+title: From mismatched prices to every asset saying the same thing
+alt: You start with $129 on your pricing page and $149 in your one-pager. The lesson builds a launch kit around one Offer Facts page, sets up a Dot with tight rules, runs a weekly sweep you approve line by line, and checks the Dot's work. You finish with every launch asset in sync.
+start:
+  title: Three prices for one product
+  text: Each mismatch costs trust, and assistants repeat it.
+steps:
+  - title: One source of truth
+    text: A dated Offer Facts page, changed first
+  - title: A Dot with tight rules
+    text: One folder, one repo, never sends email
+  - title: A weekly sweep
+    text: A change list you approve in five minutes
+end:
+  big: In sync
+  text: Site, one-pager, sales emails, FAQ and blurb all match Offer Facts.
+source: AI Marketing, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Build a launch kit in one place, with a single "source of truth" page the Dot checks
@@ -46,6 +69,24 @@ The controls you'll use:
 - **Activity View** in the desktop app shows the Dot's tasks, status and steps, and lets you redirect or stop it.
 - **Proactive research** (the Dot looking around when you're not active) uses read-only tools: it can't message people or change content through connectors.
 
+:::figure
+id: controls
+kind: table
+track: marketing
+eyebrow: Dot controls · as of November 2026
+title: The five controls you'll use
+alt: Connectors decide which apps a Dot can reach. Custom Rules say what it may do alone, what needs approval and what it must never do. Auto-review checks consequential actions against your rules. Activity View shows its tasks and lets you stop it. Proactive research uses read-only tools only.
+columns: Control | What it decides
+rows:
+  - Connectors | Which apps the Dot can reach, shared with your ChatGPT connectors
+  - Custom Rules | Alone, needs your approval, or never. Such as never send email
+  - Auto-review | Checks a consequential action against your rules first
+  - Activity View | Its tasks, status and steps. Redirect or stop it
+  - Proactive research | Read-only. It can't message people or change content
+source: Lesson 4, What Dots and ChatGPT Space are
+asof: Nov 2026
+:::
+
 ## Step 1: Build the launch kit and its source of truth
 
 Make a folder (Google Drive or a ChatGPT Space) called `Launch Kit`. Put in every asset that describes your offer:
@@ -61,14 +102,40 @@ Make a folder (Google Drive or a ChatGPT Space) called `Launch Kit`. Put in ever
 
 The **Offer Facts** page is a short, dated list: product name, who it's for, price and plans, what's included, what's not, guarantees, the three main features, launch date, and links. When something changes, you change it here first. Everything else follows.
 
-:::infographic
-id: fig-1
-type: diagram
-title: One source of truth
-shows: The Offer Facts page as a paper card on the left, dated. Arrows run to five assets on the right: pricing and home pages, one-pager, sales emails, FAQ, partner blurb. Caption: change it here first.
-data: none
-image: /learn/figures/ai-marketing/lesson-04-fig-1.webp
-alt: One dated Offer Facts page is the source of truth. Your pricing and home pages, one-pager, sales emails, FAQ and partner blurb all follow it. When something changes, you change Offer Facts first.
+:::figure
+id: truth
+kind: org
+track: marketing
+eyebrow: Step 1 · the launch kit
+title: One source of truth, five assets that follow it
+alt: One dated Offer Facts page is the source of truth. The pricing and home pages change by pull request, and the one-pager, sales emails, FAQ and partner blurb live in the Launch Kit folder. You publish every one. When something changes, you change Offer Facts first.
+top:
+  title: Offer Facts
+  text: Dated. Name, audience, price and plans, included, not included, guarantees, three features, links
+  icon: file-check
+nodes:
+  - role: Website
+    name: Home and pricing pages
+    text: In your site repo
+    gate: You, by pull request
+  - role: Sales
+    name: One-pager PDF
+    text: Launch Kit folder
+    gate: You publish
+  - role: Sales
+    name: Sales email templates
+    text: Launch Kit folder
+    gate: You publish
+  - role: Support
+    name: FAQ
+    text: Site and Launch Kit
+    gate: You publish
+  - role: Partners
+    name: 50 and 150-word blurb
+    text: Launch Kit folder
+    gate: You publish
+action: When something changes, change Offer Facts first. Everything else follows.
+source: Lesson 4, Step 1
 :::
 
 ## Step 2: Set up the Dot with tight rules
@@ -116,14 +183,30 @@ The sweep produces a change list. You review it in five minutes, approve or reje
 4. The Dot creates marked-up draft copies and opens one pull request for the website.
 5. You read the pull request preview, merge it yourself, and replace the originals.
 
-:::infographic
-id: fig-2
-type: flow
-title: The weekly sweep
-shows: Five numbered steps: 1 you update Offer Facts, 2 the Dot compares every asset, 3 you approve line by line (highlighted), 4 the Dot drafts copies and a pull request, 5 you merge and replace the originals.
-data: none
-image: /learn/figures/ai-marketing/lesson-04-fig-2.webp
-alt: The weekly sweep: you update Offer Facts, the Dot compares every asset and lists mismatches, you approve line by line, the Dot prepares marked-up drafts and a pull request, and you merge and replace the originals yourself.
+:::figure
+id: sweep
+kind: flow
+track: marketing
+eyebrow: Step 3 · the weekly sweep
+title: Five minutes of yours, once a week
+alt: You update Offer Facts. On Monday the Dot compares every asset and lists mismatches. You approve, reject or reword each line. The Dot prepares marked-up drafts and one pull request. You merge it and replace the originals yourself.
+steps:
+  - title: Update Offer Facts
+    text: For example, a new annual plan
+    who: you
+  - title: Dot compares every asset
+    text: Monday, a table of mismatches
+    icon: git-compare
+  - title: Approve line by line
+    text: '"Approve 1, 2, 4. Reject 3."'
+    who: you
+  - title: Dot drafts
+    text: Marked-up copies and one pull request
+    icon: file-pen-line
+  - title: Merge and replace
+    text: You publish every change
+    who: you
+source: Lesson 4, Step 3
 :::
 
 Ask for the review in a fixed shape so it stays fast:
@@ -147,6 +230,26 @@ transcript: The sweep turns a week of drift into a five-minute review. Here's th
 ## Step 4: Check its work
 
 Open Activity View weekly for the first month. Confirm the Dot only touched the Launch Kit and the repo. Spot-check two of its "current text" quotes against the live asset; if it misquoted, tell it, and add a line to its job. OpenAI says plainly that Dots can still make mistakes and that you should review consequential work. Approving one draft doesn't give it ongoing permission to do more.
+
+:::figure
+id: check
+kind: checklist
+track: marketing
+eyebrow: Step 4 · check its work
+title: Weekly checks for the first month
+alt: For the first month, open Activity View weekly and confirm the Dot only touched the Launch Kit and the repo, spot-check two of its current text quotes against the live asset, and if it misquoted, add a line to its job. Approving one draft never grants ongoing permission.
+items:
+  - title: Open Activity View
+    text: Weekly, for the first month
+  - title: Only the Launch Kit and the repo
+    text: Nothing else touched
+  - title: Spot-check two quotes
+    text: Its "current text" against the live asset
+  - title: Misquoted? Add a line to its job
+    text: Tell it, then make it a rule
+takeaway: Approving one draft doesn't give it permission to do more. Dots can still make mistakes.
+source: Lesson 4, Step 4
+:::
 
 :::try-it
 Write your Offer Facts page now: ten lines, dated today. Then open your homepage and one other asset and look for any line that disagrees. Most founders find at least one.

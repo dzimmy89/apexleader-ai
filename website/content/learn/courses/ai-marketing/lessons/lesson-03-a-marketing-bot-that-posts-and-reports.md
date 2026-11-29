@@ -21,6 +21,29 @@ transcript: Writing posts is the easy part. The shuttling between tools is what 
 A Grok Bot is a persistent agent with its own cloud computer that can log into your tools, work on a schedule and report back. Set one up as your Marketing Bot: it drafts from your approved calendar, queues posts for your click, and sends you a weekly results brief. It never publishes on its own.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+track: marketing
+eyebrow: AI Marketing · Lesson 3 of 6
+title: From shuttling posts by hand to a bot that queues and reports
+alt: You start doing the shuttling yourself, copying rows, resizing images and pasting into the scheduler. The lesson gives a Grok Bot its own small logins, a written job, Ask first rules and a weekly brief, then supervises it. You finish with posts queued for your click and a Monday report.
+start:
+  title: The shuttling eats your week
+  text: Copy the row, resize the image, paste, check the link, repeat.
+steps:
+  - title: Small logins and a written job
+    text: Scheduler drafts, one sheet, read-only analytics
+  - title: Two locks on anything public
+    text: The scheduler role, then Ask first rules
+  - title: A weekly brief, then supervise
+    text: Saved as a skill and a routine
+end:
+  big: Never publishes
+  text: The bot queues, you click. Every Monday, a brief with linked numbers.
+source: AI Marketing, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Create a Marketing Bot in Grok Bot with a clear job description and standing limits
@@ -56,14 +79,37 @@ Before you create the Bot, set up the accounts it will use:
 
 Do not give it your main email, your password manager or admin rights on your social accounts. Enter any password through Takeover or the secure request form, never in the chat.
 
-:::infographic
-id: fig-1
-type: diagram
-title: The Marketing Bot's smaller logins
-shows: The Marketing Bot in the centre with three allowed connections: scheduler (drafts only), calendar sheet (one file), analytics (read only). Below, a crossed-out row: main email, password manager, social admin, bank.
-data: none
-image: /learn/figures/ai-marketing/lesson-03-fig-1.webp
-alt: The Marketing Bot gets three small logins: a scheduler seat that can only create drafts, access to one calendar sheet, and read-only analytics. It never gets your main email, your password manager, admin rights on your social accounts or any money tool.
+:::figure
+id: logins
+kind: org
+track: marketing
+eyebrow: Step 1 · its own, smaller logins
+title: Three small logins, and what it never gets
+alt: The Marketing Bot gets three small logins. A scheduler seat that can only create drafts, edit access to one calendar sheet, and read-only analytics. It never gets your main email, your password manager, admin rights on your social accounts or any money tool.
+top:
+  title: Marketing Bot
+  text: A Grok Bot with a narrow job and firm limits
+  icon: megaphone
+nodes:
+  - role: Scheduler
+    name: A team seat
+    text: Buffer, Hootsuite or similar, approval workflow on
+    gate: Drafts only
+  - role: Calendar
+    name: One sheet
+    text: Shared with a separate marketing email
+    gate: One file
+  - role: Analytics
+    name: Viewer role
+    text: Social, Google Analytics or your site
+    gate: Read only
+  - role: Never
+    name: Main email, passwords, social admin, bank
+    text: All Bots share one computer, so keep money tools off the account
+    gate: Never
+    tone: muted
+action: Enter any password through Takeover or the secure form, never in chat.
+source: Lesson 3, Step 1
 :::
 
 ## Step 2: Write the job description
@@ -107,6 +153,28 @@ Auto-review evaluates actions before they run. Add narrow **Ask first** rules fo
 
 One detail matters for routines: approval requests raised during unattended work expire after about ten minutes, and the action does not run. That is fine for this design. The Bot doesn't ask to publish; it queues drafts and you approve them in the scheduler when you're ready.
 
+:::figure
+id: locks
+kind: cards
+track: marketing
+eyebrow: Step 3 · Auto-review
+title: Two locks, and the hard one comes first
+alt: The first lock is the scheduler role. If the bot's seat can't publish, it can't publish. The second lock is Auto-review with Ask first rules for publishing, sending, replying, deleting, purchasing and settings. It is model-based, so it backs up the role rather than replacing it. Unattended approval requests expire after about ten minutes.
+items:
+  - title: "Lock 1: the scheduler role"
+    text: A seat that can't publish can't publish. The hard lock
+    icon: lock
+    key: true
+  - title: "Lock 2: Ask first rules"
+    text: Publish, send, reply, delete, buy, change settings. Ask first wins when rules clash
+    icon: shield-check
+  - title: Approvals expire
+    text: About ten minutes during unattended work, and the action doesn't run
+    icon: timer
+source: Lesson 3, Step 3
+asof: Nov 2026
+:::
+
 :::video
 id: mkt-l3-approvals
 kind: inline
@@ -132,14 +200,31 @@ Weekly marketing brief, week of [date]
 Sources: link every number to where you read it.
 ```
 
-:::infographic
-id: fig-2
-type: flow
+:::figure
+id: posted
+kind: flow
+track: marketing
+eyebrow: Step 4 · the routine
 title: From approved row to posted
-shows: A five-step flow: approved row in the sheet, the Bot queues a draft, Ask first rules stop anything public, your click in the scheduler (highlighted), posted. Below: Monday brief with linked numbers.
-data: none
-image: /learn/figures/ai-marketing/lesson-03-fig-2.webp
-alt: An approved row becomes a draft the Bot queues in the scheduler. Ask first rules stop anything public. The post goes out only after your click in the scheduler, and every Monday the Bot sends a brief with a source link for each number.
+alt: An approved row in the sheet becomes a draft the bot queues in the scheduler. Ask first rules stop anything public. The post goes out only after your click in the scheduler. Every Monday the bot sends a brief with a source link for each number.
+steps:
+  - title: Approved row
+    text: The only status it reads
+    icon: badge-check
+  - title: Bot queues a draft
+    text: In the scheduler, with the image and link
+    icon: list-plus
+  - title: Ask first stops anything public
+    text: The second lock
+    icon: shield-check
+  - title: Your click
+    text: In the scheduler
+    who: you
+  - title: Monday brief
+    text: Each number links to its source
+    icon: file-text
+action: Run it once by hand, save it as a skill, then make a routine. Test runs do real work, so set the locks first.
+source: Lesson 3, Step 4
 :::
 
 Run the job once by hand in conversation. When the output is right, ask the Bot to save it as a skill, including the sources, output format and approval rules. Then ask it to create a routine on the schedule above. Open **View conversation details**, then **Routines**, and use **Test run** with safe inputs. Test runs do real work, which is why the scheduler role and Ask first rules must already be in place.
@@ -151,6 +236,31 @@ Write your Marketing Bot's "You may not" list now, even before you have Grok Bot
 ## Step 5: Supervise it
 
 For the first two weeks, read every queued draft before approving, and compare the weekly brief's numbers against the source dashboards. Review connectors and routines monthly. If you go quiet for a long stretch, Grok Bot may pause routines and ask whether to keep them running; check them when you return. When a project ends, pause routines, sign out of sites and remove access.
+
+:::figure
+id: supervise
+kind: timeline
+track: marketing
+eyebrow: Step 5 · supervise it
+title: How much to watch, and when
+alt: In the first two weeks, read every queued draft and compare the brief's numbers with the source dashboards. Each month, review connectors and routines. After a long quiet stretch, check routines Grok Bot may have paused. When a project ends, pause routines, sign out of sites and remove access.
+items:
+  - when: Weeks 1-2
+    title: Read every draft
+    text: And check the brief's numbers against the dashboards
+    you: true
+  - when: Monthly
+    title: Review connectors and routines
+    text: Remove anything it no longer needs
+  - when: After a quiet stretch
+    title: Check paused routines
+    text: Grok Bot may ask whether to keep them running
+  - when: Project ends
+    title: Pause, sign out, remove access
+    text: Nothing left logged in
+takeaway: Using a Dot or Claude Duet instead? Same pattern. Scoped logins, a written job, approval on anything public, a fixed report.
+source: Lesson 3, Step 5
+:::
 
 If you use OpenAI Dots or Claude Duet instead, the pattern is identical: scoped logins, a written job, approval on anything public, a fixed report. Lesson 4 uses a Dot for a different marketing job.
 

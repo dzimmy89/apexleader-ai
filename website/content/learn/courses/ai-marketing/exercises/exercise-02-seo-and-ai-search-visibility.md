@@ -35,14 +35,28 @@ Why: OAI-SearchBot controls inclusion in ChatGPT search answers and GPTBot contr
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Seven steps to an AI visibility check
-shows: Seven numbered steps: 1 five buyer questions, 2 ask four assistants, 3 log 20 rows (highlighted), 4 check crawlers, 5 draft an answer page, 6 make it true, 7 plan mentions and schedule.
-data: none
-image: /learn/figures/ai-marketing/exercise-02-fig-1.webp
-alt: Seven steps: write five buyer questions; ask ChatGPT, Gemini, Claude and Perplexity; log all 20 answers; check your crawlers; draft one answer page; source every fact in it; and plan three mentions and add the page to your calendar.
+:::figure
+id: start
+kind: compare
+track: marketing
+eyebrow: Exercise 2 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start not knowing whether assistants mention you or whether your site lets their crawlers in. You finish with 20 logged answers from four assistants, a crawler check and a training decision, one sourced answer page drafted, and three mentions planned.
+before:
+  label: Where you start
+  title: No idea what assistants say
+  items:
+    - Never asked them your buyers' questions
+    - Unsure if robots.txt or your host blocks their crawlers
+after:
+  label: What you'll have
+  title: A baseline and a first move
+  items:
+    - 20 logged answers, mentioned or linked or not
+    - A crawler check and a training decision
+    - One answer page, every fact sourced
+    - Three mentions to chase
+source: Exercise 2
 :::
 
 1. **Write your five buyer questions.** Pull them from your inbox, sales calls or customer interviews. No business yet? Use Rolling Ledger questions such as "What bookkeeping software do food truck owners use?" and "Can a food truck owner deduct their truck?"
@@ -82,6 +96,41 @@ alt: Seven steps: write five buyer questions; ask ChatGPT, Gemini, Claude and Pe
 
 8. **Schedule it.** Add the answer page and three repurposed posts to your content calendar as `draft`.
 
+:::figure
+id: route
+kind: flow
+track: marketing
+eyebrow: Exercise 2 · route map
+title: Your 35 minutes, step by step
+alt: Three minutes to write five buyer questions, ten to ask four assistants and log 20 rows, four to check crawlers, eight to draft an answer page, five to make it true, three to plan mentions and two to schedule it.
+steps:
+  - title: Five buyer questions
+    text: From your inbox and calls
+    time: 3 min
+  - title: Ask four assistants, log 20 rows
+    text: ChatGPT, Gemini, Claude, Perplexity
+    time: 10 min
+  - title: Check your crawlers
+    text: And decide on training, on purpose
+    time: 4 min
+    who: you
+  - title: Draft one answer page
+    text: Where others were cited and you weren't
+    time: 8 min
+  - title: Make it true
+    text: Fill every fact, cut the rest
+    time: 5 min
+    who: you
+  - title: Plan three mentions
+    text: From sources assistants cited
+    time: 3 min
+  - title: Schedule it
+    text: Page and three posts, as draft
+    time: 2 min
+source: Exercise 2, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your `AI Visibility` tab has 20 rows with today's date
@@ -103,14 +152,27 @@ poster: /learn/video/ai-marketing/mkt-ex2-reveal.jpg
 transcript: For Rolling Ledger, twenty answers produced two mentions, and a clear list of who to talk to next. Here's the example. Five buyer questions, four assistants, twenty rows. Rolling Ledger was mentioned twice, both times for bookkeeping for food trucks in Austin, and linked once. The sources cited instead were QuickBooks, a state food truck association's resource page, a restaurant bookkeeping roundup, and a Reddit thread. The crawler check found one real problem. The host's bot protection was blocking PerplexityBot, which explains zero Perplexity mentions. The founder allowed every search crawler, and chose to block the two training crawlers. The first answer page is what bookkeeping software do food truck owners use, with a fifty-word answer, five sections, and two facts flagged for checking. Three outreach targets made the list: the association's vendor list, the roundup, and that Reddit thread.
 :::
 
-:::infographic
-id: fig-2
-type: chart
-title: Rolling Ledger in AI answers
-shows: Under "Rolling Ledger visibility" tagged example: 20 answers checked, 2 mentioned, 1 linked. Beside it, four sources cited instead: QuickBooks, a state food truck association page, a restaurant bookkeeping roundup, a Reddit thread. Footer: PerplexityBot was blocked by the host, now allowed.
-data: example numbers: 5 questions x 4 assistants = 20 rows; 2 mentions; 1 link
-image: /learn/figures/ai-marketing/exercise-02-fig-2.webp
-alt: Example visibility check for Rolling Ledger: 20 answers from four assistants, with 2 mentions and 1 link. Sources cited instead were QuickBooks, a state food truck association page, a restaurant bookkeeping roundup and a Reddit thread. The host was blocking PerplexityBot, which is now allowed.
+:::figure
+id: result
+kind: stats
+track: marketing
+eyebrow: Example result · Rolling Ledger · Nov 2, 2026
+title: Rolling Ledger in AI answers, first check
+alt: Rolling Ledger's first check found 2 mentions and 1 link in 20 answers from four assistants. QuickBooks, a state food truck association page, a restaurant bookkeeping roundup and a Reddit thread were cited instead. Perplexity never mentioned it because the host was blocking PerplexityBot, which is now allowed.
+items:
+  - value: "20"
+    label: Answers checked
+    note: 5 questions × 4 assistants
+  - value: "2"
+    label: Mentioned
+    note: Gemini and Claude, for the Austin question
+  - value: "1"
+    label: Linked
+    note: Claude only
+    key: true
+takeaway: "Cited instead: QuickBooks, a state food truck association page, a bookkeeping roundup and a Reddit thread. The host was blocking PerplexityBot, now allowed."
+source: Exercise 2, example result
+note: Example numbers
 :::
 
 | Buyer question | ChatGPT | Gemini | Claude | Perplexity |
