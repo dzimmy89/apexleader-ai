@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isValidEmail } from "@/lib/html";
 import { clientIpFromHeaders, isLeadRateLimited } from "@/lib/lead-rate-limit";
 import { captureLead } from "@/lib/crm/leads";
+import { sendDueFlowStepsNow } from "@/lib/crm/run-flow-sends";
 import { sendLeadAlert } from "@/lib/crm/lead-alert";
 import { getDb, leadDocId } from "@/lib/firebase-admin";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/attribution-cookie";
@@ -64,8 +65,9 @@ export async function POST(request: NextRequest) {
   const lessonPath = `/university/${course.id}/lessons/${found.lesson.slug}`;
   const before = await existingLead(email);
 
+  let captured: Awaited<ReturnType<typeof captureLead>>;
   try {
-    await captureLead({
+    captured = await captureLead({
       email,
       source: SOURCE,
       leadMagnet: `lesson:${course.id}/${found.lesson.slug}`,
@@ -92,6 +94,10 @@ export async function POST(request: NextRequest) {
     console.error("[lead/lesson-gate] capture failed", e);
     return NextResponse.json({ error: "We could not save that. Try again." }, { status: 500 });
   }
+
+  // An already-confirmed lead coming in through a new topic starts that
+  // topic's series here; its first email goes now.
+  await sendDueFlowStepsNow(captured.flowDocId);
 
   const ctx = { courseId: course.id, lessonSlug: found.lesson.slug, attribution };
   const alert = {

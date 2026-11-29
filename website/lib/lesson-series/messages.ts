@@ -148,6 +148,14 @@ function signoff(): string {
   return `<p>${escapeHtml(BRAND.coachFirstName)}</p>`;
 }
 
+/**
+ * The quiet booking line under the sign-off of the first three emails, so a
+ * lead who is ready doesn't have to wait for day 7 to find the call.
+ */
+function bookingPs(discoveryUrl: string, track: LessonTrack): string {
+  return `<p style="font-size:14px;color:#555;">P.S. If you'd rather have ${escapeHtml(track.offerShort)} set up with me, <a href="${escapeHtml(discoveryUrl)}" style="color:#fe7222;">book a free 30-minute call</a>.</p>`;
+}
+
 export interface SeriesEmailContext {
   firstName?: string;
   /** The lead's reader link token (lib/learn/reader-links). */
@@ -189,7 +197,8 @@ export function renderLessonEmail(stepId: string, ctx: SeriesEmailContext): Seri
 <p>Here's the ${lesson.exercise ? "exercise" : "lesson"} from “${escapeHtml(lesson.title)}”, saved so you can come back to it.${minutes}</p>
 ${button(link(exercisePath(course.id, lesson), trackId, key, ctx.readerToken), lesson.exercise ? "Open the exercise" : "Open the lesson")}
 ${paras([track.exerciseHint, `Over the next two weeks I'll send you a few short notes about ${track.label}: one idea per email, all things one person can run with Claude and a couple of other tools.`])}
-${signoff()}`;
+${signoff()}
+${bookingPs(discovery, track)}`;
       break;
     }
     case "e2": {
@@ -202,7 +211,8 @@ ${button(link(lessonPath(course.id, nextLesson), trackId, key, ctx.readerToken),
       body = `${hi}
 ${paras(track.play.paragraphs)}
 ${nextBlock}
-${signoff()}`;
+${signoff()}
+${bookingPs(discovery, track)}`;
       break;
     }
     case "e3": {
@@ -216,7 +226,8 @@ ${button(link(`/university/${rel.id}`, trackId, key, ctx.readerToken), `Open ${r
       body = `${hi}
 ${paras(track.mistake.paragraphs)}
 ${relBlock}
-${signoff()}`;
+${signoff()}
+${bookingPs(discovery, track)}`;
       break;
     }
     case "e4": {
