@@ -11,6 +11,28 @@ template: v2
 GitHub is the filing cabinet for everything your agents build. A repository is the project folder with its full history, a commit is a saved snapshot with a note, and a branch is a safe copy where work happens before you approve it. Learn these three words and you can supervise any coding agent.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: GitHub for Founders · Lesson 1 of 4
+title: From files only on your laptop to a cabinet that keeps everything
+alt: If an agent's work lives only on your laptop, one bad run can lose last week's working version. The lesson explains repository, commit and branch in plain English, sets up your account with two-factor and app-based access, creates a private repo and commits in the browser, and shows how to read history like a manager. You finish ready to supervise any coding agent.
+start:
+  title: Files only on your laptop
+  text: One bad agent run and last week is gone.
+steps:
+  - title: Three words
+    text: Repo, commit, branch
+  - title: A safe account
+    text: Two-factor, apps not passwords
+  - title: Commit and branch
+    text: In the browser, nothing to install
+end:
+  big: Nothing lost
+  text: Every change saved with a label, and always a way back.
+source: GitHub for Founders, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Explain repository, commit and branch to yourself in one sentence each
@@ -32,6 +54,29 @@ When Cursor, Codex or Claude Code builds your website or a small internal tool, 
 
 The main branch is usually called `main`. Treat `main` as "the version that's live." Every other branch is a draft.
 
+:::figure
+id: words
+kind: cards
+eyebrow: The three words
+title: Repo, commit, branch, in business terms
+alt: A repository is one project folder on GitHub with every past version kept, like a client file that remembers every page ever added. A commit is a saved snapshot with a short note, like a dated logbook entry, added pricing page. A branch is a parallel copy where changes happen without touching the live version, like a draft contract you mark up before anyone signs. main is the live version.
+items:
+  - title: Repository
+    tag: The client file
+    text: One project folder, with every past version kept.
+    icon: folder-git-2
+  - title: Commit
+    tag: A logbook entry
+    text: A snapshot with a note, "Added pricing page".
+    icon: git-commit-horizontal
+  - title: Branch
+    tag: A draft contract
+    text: A copy you mark up before it goes live.
+    icon: git-branch
+takeaway: main is the version that's live. Every other branch is a draft.
+source: Lesson 1, The three words
+:::
+
 Two more words you'll hear:
 
 - **Push**: sending commits from a computer up to GitHub. Agents do this for you.
@@ -40,6 +85,29 @@ Two more words you'll hear:
 ## Set up your account properly, once
 
 Your GitHub account will control your website and, later, your product. Treat it like your business bank login.
+
+:::figure
+id: account
+kind: checklist
+eyebrow: Set up your account properly, once
+title: Treat it like your business bank login
+alt: Sign up with your business email on the Free plan. Turn on two-factor authentication with an authenticator app or passkey rather than SMS. Save recovery codes offline in your password manager. Pick plain repo names like rolling-ledger-site. And never give an agent your password. Approve a GitHub App or OAuth screen with Only select repositories instead.
+items:
+  - status: pass
+    title: Business email, Free plan
+  - status: pass
+    title: Two-factor on
+    text: Authenticator app or passkey, not SMS
+  - status: pass
+    title: Recovery codes saved offline
+  - status: pass
+    title: Plain repo names
+    text: rolling-ledger-site
+  - status: no
+    title: Your password to an agent
+    text: Approve an app with "Only select repositories"
+source: Lesson 1, Set up your account
+:::
 
 1. Sign up at github.com with your business email. The Free plan is enough for this course. Check GitHub's pricing page for what paid plans add.
 2. Turn on two-factor authentication (Settings, then Password and authentication). Use an authenticator app or a passkey, not SMS if you can avoid it.
@@ -61,6 +129,35 @@ You don't need any software for this.
 5. Click **Create repository**.
 
 You now have a repo with one commit in it. Click the clock icon or the "commits" link near the top of the file list to see it. That page is the logbook. Every future change, whether you make it or an agent does, appears there with an author, a time and a message.
+
+:::figure
+id: create
+kind: flow
+eyebrow: Your first repo, in the browser
+title: Five clicks, no software
+alt: Click the plus at the top right of github.com and choose New repository. Name it, for example rolling-ledger-playbook. Choose Private, since anything you aren't sure should be public starts private. Tick Add a README file, the repo's front page. Click Create repository. You now have one commit, visible on the commits page, the repo's logbook.
+steps:
+  - title: + then New repository
+    icon: plus
+    who: you
+  - title: Name it
+    text: rolling-ledger-playbook
+    icon: pen-line
+    who: you
+  - title: Private
+    text: Unsure? Private.
+    icon: lock
+    who: you
+  - title: Add a README
+    text: The front page
+    icon: file-text
+    who: you
+  - title: Create repository
+    text: Your first commit
+    icon: check
+    tone: ok
+source: Lesson 1, Create your first repo
+:::
 
 ## Make a commit yourself
 
@@ -86,6 +183,29 @@ Good commit messages are short and specific. Compare:
 
 You'll ask agents to write messages like the right-hand column. It makes the history readable months later.
 
+:::figure
+id: messages
+kind: compare
+eyebrow: Commit messages
+title: Messages a stranger could understand
+alt: Weak commit messages like update, fixes and stuff from agent tell you nothing months later. Strong messages are short and specific, such as Add FAQ section to homepage, Fix broken link to booking form, and Replace hero image with compressed version. Ask agents to write the strong kind so history stays readable.
+before:
+  label: Weak
+  title: Says nothing later
+  items:
+    - '"update"'
+    - '"fixes"'
+    - '"stuff from agent"'
+after:
+  label: Strong
+  title: Short and specific
+  items:
+    - Add FAQ section to homepage
+    - Fix broken link to booking form
+    - Replace hero image with compressed version
+source: Lesson 1, Make a commit yourself
+:::
+
 ## Branches: where agents should always work
 
 Now make a second change, but this time choose **Create a new branch for this commit** and name it `add-contact-info`. GitHub saves the change on that branch only. Switch the branch dropdown back to `main` and the change isn't there. That is the whole point: drafts stay separate until you approve them.
@@ -99,6 +219,28 @@ request when you're done. Do not merge. The founder reviews and merges.
 ```
 
 Put that in the README now, and later in the rules files your agents read (Cursor's rules and `AGENTS.md` come up in the Cursor and Codex courses). Lesson 2 shows how the pull request becomes your approval gate.
+
+:::figure
+id: branchrule
+kind: flow
+eyebrow: Branches
+title: The rule you'll give every agent
+alt: Every agent follows the same rule. Never commit directly to main. Create a new branch for each task with a short descriptive name. Commit there with clear messages. Open a pull request when done. Do not merge, because the founder reviews and merges. Drafts stay separate until you approve them.
+steps:
+  - title: A new branch per task
+    text: add-contact-info
+    icon: git-branch
+  - title: Commit with clear messages
+    icon: git-commit-horizontal
+  - title: Open a pull request
+    icon: git-pull-request
+  - title: The founder merges
+    text: Never the agent
+    icon: git-merge
+    who: you
+takeaway: Put this in the README now, and in every agent's rules file later.
+source: Lesson 1, Branches
+:::
 
 ## Reading history like a manager
 

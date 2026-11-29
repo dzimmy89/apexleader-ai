@@ -13,6 +13,28 @@ You'll turn your site's to-do list into well-written issues, give agents standin
 
 **Time:** 30 minutes · **You'll need:** Your site repo from Exercises 2 and 3; a paid Copilot plan (Pro or higher) for the agent steps · **Builds on:** Lesson 4
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a live, self-checking site and a to-do list in your head. You finish with standing instructions for agents merged on main, three labeled issues written as work orders, one issue turned into a pull request by an agent that you steered with a comment, and the change live after passing the link check and your ruleset.
+before:
+  label: Where you start
+  title: A to-do list in your head
+  items:
+    - The live site from Exercise 3
+    - A paid Copilot plan, or another agent
+after:
+  label: What you'll have
+  title: A backlog and a delegation loop
+  items:
+    - copilot-instructions.md on main
+    - Three labeled work orders
+    - An agent PR you steered and merged
+source: Exercise 4
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -79,6 +101,36 @@ Wait for the follow-up push, review again, and merge when the check is green.
 
 8. **No paid Copilot plan?** Paste the same issue text into Cursor, Codex or Claude Code with this line added: "Work on a new branch, push, and open a pull request that references issue #1. Don't merge." Review and merge the same way.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 4 · route map
+title: Your 30 minutes, step by step
+alt: Merge copilot-instructions.md with house rules through a pull request. Write three issues with What, Done when, Files and Out of scope, and label them. Assign the Who it's for issue to Copilot and watch its session log. When its pull request arrives, approve the workflows, review it and leave one @copilot comment. Merge when green and check the live site. No paid Copilot plan? Use another agent.
+steps:
+  - title: Standing instructions
+    text: Through a PR
+    time: 4 min
+  - title: Three issues, labeled
+    text: What, Done when, Files, Out of scope
+    time: 9 min
+    who: you
+  - title: Assign to Copilot
+    time: 2 min
+    who: you
+  - title: Watch the session
+    time: 4 min
+  - title: Approve runs, review, steer
+    text: One @copilot comment
+    time: 7 min
+    who: you
+  - title: Merge, check live
+    time: 4 min
+    who: you
+source: Exercise 4, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] `.github/copilot-instructions.md` with house rules is merged on `main`
@@ -100,3 +152,29 @@ Wait for the follow-up push, review again, and merge when the check is green.
 - Check your sorting, especially anything touching money, logins or customer data
 - Help you decide whether the automation is worth turning on, and with what limits
 :::
+
+:::figure
+id: result
+kind: funnel
+eyebrow: Finished example
+title: Rolling Ledger's first work order, issue to live site
+alt: Rolling Ledger's Who it's for issue went to Copilot, which opened a pull request adding three bullets for single-truck, multi-truck and first-year owners. The founder approved the workflow runs, reviewed it, and asked @copilot to mention setting up first-year owners' books from day one. After the follow-up push and a green link check, the founder merged, and the section appeared on the live site.
+sources:
+  - label: Issue
+    icon: circle-dot
+stages:
+  - n: "1"
+    label: Copilot opens a PR
+    note: Three bullets, index.html only
+  - n: "2"
+    label: You approve runs and review
+    note: Link check green
+  - n: "3"
+    label: '@copilot comment'
+    note: '"Books set up from day one"'
+  - n: "4"
+    label: You merge, it's live
+    note: Through protect-main
+source: Exercise 4, Rolling Ledger example
+:::
+
