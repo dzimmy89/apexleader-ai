@@ -11,6 +11,28 @@ template: v2
 A feature is done when it works, not when the code is written. The reliable loop is: plan, build in small steps, have Claude verify its own work against a check it can run, review the result yourself, then save. Give Claude a way to prove the feature works and you can step away while it builds.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Claude Code · Lesson 3 of 5
+title: From "looks done" to proven done
+alt: The risk is a feature that looks done and isn't, like a calculator with wrong numbers or a page that breaks on a phone. The lesson builds a Pricing page and savings calculator in small steps, gives Claude known answers to test against, checks it at phone width, reviews the diff and recovers with Esc and rewind. You finish with evidence it works.
+start:
+  title: Looks done, isn't
+  text: Wrong numbers, or broken on a phone.
+steps:
+  - title: Build in small steps
+    text: From the approved plan
+  - title: Give Claude a check
+    text: Known answers, a test, a width
+  - title: Review and recover
+    text: Diff view, Esc, rewind
+end:
+  big: Proven
+  text: A Pricing page and calculator with test output you've read.
+source: Claude Code, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Turn an approved plan into working code in small, reviewable steps
@@ -28,6 +50,20 @@ You'll build what you planned in Lesson 2: a Pricing page with three plans and a
 
 This is a good first feature because it has words (copy), layout (design) and logic (math). Each needs a different kind of check.
 
+:::figure
+id: checks
+kind: table
+eyebrow: The feature
+title: Three parts, three kinds of check
+alt: The pricing page feature has three parts and each needs its own check. Copy is checked by you reading it against your voice and approved prices. Layout is checked at 375px phone width and on desktop, by you and by Claude. The calculator logic is checked by a test file with known answers, such as 10 hours at 50 dollars equals 500 dollars a month.
+columns: Part | Example | How you check it
+rows:
+  - Words (copy) | Plan names, FAQ answers | You read it against your voice and prices
+  - Layout (design) | Plan cards, nav link | 375px and desktop, you and Claude
+  - Logic (math) | Savings calculator | A test file with known answers
+source: Lesson 3, The feature
+:::
+
 ## Step 1: Start from the plan
 
 Open your project and point Claude at the plan you saved:
@@ -41,6 +77,27 @@ Stop when step 1 is done and show me what changed.
 Small steps beat one giant request. You can review each piece, and if one goes wrong, you only redo that piece.
 
 Pick your permission mode for building. **Auto** lets Claude work with background safety checks. **Accept edits** (shown as "Edit automatically" in the terminal) applies file edits without asking but still asks before other commands. **Manual** asks before every edit. For your first features, Accept edits or Manual keeps you close.
+
+:::figure
+id: modes
+kind: compare
+eyebrow: Permission mode for building
+title: How close do you want to stay?
+alt: For your first features, stay close. Manual asks before every edit and command. Accept edits, shown as Edit automatically in the terminal, applies file edits without asking but still asks before other commands. Auto lets Claude work with background safety checks. Move toward Auto as your tests and rules mature.
+before:
+  label: Your first features
+  title: Manual or Accept edits
+  items:
+    - Manual asks before every edit
+    - Accept edits applies edits, asks before commands
+after:
+  label: Once tests and rules are in place
+  title: Auto
+  items:
+    - Works with background safety checks
+    - You review the diff and evidence at the end
+source: Lesson 3, Step 1
+:::
 
 ## Step 2: Give Claude a way to check its work
 
@@ -66,6 +123,22 @@ that fails. Show me the test output.
 
 Notice the last line. Ask for evidence (the test output, the command and what it returned), not just "it works." Reviewing evidence is faster than testing everything yourself. You'll go deeper on tests in Lesson 4.
 
+:::figure
+id: verify
+kind: table
+eyebrow: Step 2 · a check Claude can run
+title: The known answers for the savings calculator
+alt: The calculator test cases. Ten hours at 50 dollars shows 500 dollars a month. Zero hours shows 0 dollars with no error. Empty or negative inputs show a friendly message, not NaN. Large numbers show a dollar sign and commas, like 1,250 dollars. Claude writes a test file for these, runs it, fixes failures and shows you the output.
+columns: Input | Must show | Check
+rows:
+  - 10 hours at $50 | $500 per month | pass
+  - 0 hours | $0, and no error | pass
+  - Empty or negative | A friendly message, not NaN | pass
+  - 25 hours at $50 | $1,250, with $ and commas | pass
+takeaway: Ask for the evidence, the command and its output, not "it works".
+source: Lesson 3, Step 2
+:::
+
 ## Step 3: Check it like a customer
 
 Code checks catch math errors. They don't catch an ugly page. For layout and copy, look at it yourself and give specific feedback.
@@ -81,6 +154,28 @@ or has text smaller than 16px, then fix those issues.
 - If something looks wrong, paste or drag a screenshot into the prompt and describe the problem: "The three plan cards stack in the wrong order on mobile; Standard should be first."
 
 Be specific about the symptom and what "fixed" looks like. "Make it better" gets you a guess. "The FAQ answers are too long; cut each to under 40 words and keep the tone warm" gets you what you want.
+
+:::figure
+id: feedback
+kind: compare
+eyebrow: Step 3 · check it like a customer
+title: Feedback that gets you a guess, and feedback that gets the fix
+alt: Vague feedback such as make it better or the mobile looks off gets you a guess. Specific feedback names the symptom and what fixed looks like, for example the three plan cards stack in the wrong order on mobile, Standard should be first, or cut each FAQ answer to under 40 words and keep the tone warm, ideally with a screenshot pasted in.
+before:
+  label: Gets you a guess
+  title: '"Make it better"'
+  items:
+    - '"The mobile looks off"'
+    - '"Tidy up the FAQ"'
+after:
+  label: Gets you the fix
+  title: Symptom plus what fixed looks like
+  items:
+    - Cards stack wrong on mobile. Standard first.
+    - Each FAQ answer under 40 words, warm tone
+    - A screenshot dragged into the prompt
+source: Lesson 3, Step 3
+:::
 
 ## Step 4: Review the changes
 
@@ -101,6 +196,22 @@ It will sometimes go wrong. That's normal. Your tools:
 - **`/clear`** resets the conversation. If you've corrected Claude more than twice on the same thing, the context is cluttered with failed attempts. Clear it and start again with a better prompt that includes what you learned.
 
 Checkpoints are a safety net, not a backup. They only track edits Claude made with its file tools, not changes made by commands. Real version history is git, which is Lesson 4.
+
+:::figure
+id: recover
+kind: table
+eyebrow: Step 5 · when it goes wrong
+title: Four ways back, from smallest to biggest
+alt: When a build goes wrong, Esc stops Claude immediately and keeps context so you can redirect. Saying undo that asks Claude to revert its last change. Esc twice or /rewind restores the conversation, the code or both to an earlier checkpoint. /clear resets the conversation, best after correcting the same thing more than twice. Checkpoints only track Claude's file edits; git is real history.
+columns: Tool | What it does | Use it when
+rows:
+  - Esc | Stops now, keeps context | It's heading the wrong way
+  - '"Undo that" | Reverts the last change | One step was wrong'
+  - Esc twice or /rewind | Restores chat, code, or both | Several steps went wrong
+  - /clear | Fresh conversation | You've corrected it twice already
+takeaway: Checkpoints track Claude's file edits only. Git, in Lesson 4, is your real history.
+source: Lesson 3, Step 5
+:::
 
 :::warning
 A calculator, quote form or pricing page is something customers rely on. Never let Claude publish prices, payment links or checkout code without you checking every number. Keep payment processing on your payment provider's hosted checkout; Claude does not handle card data and never moves money.
