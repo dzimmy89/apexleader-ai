@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSiteOrigin } from "@/lib/env";
 import { findLesson, getCourse } from "@/lib/learn/catalog";
 import { applyReaderCookie, createReaderSession } from "@/lib/learn/reader";
+import { MOBILE_REQUIRED } from "@/lib/learn/gate-policy";
 import { applyGateEmailCookie, leadForReaderLink, safeReaderPath } from "@/lib/learn/reader-links";
 
 /** For an exercise path, the lesson it belongs to (where the form is). */
@@ -37,7 +38,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
   const blocked = lead?.status === "unsubscribed" || lead?.status === "bounced" || lead?.status === "complained";
 
-  if (lead && !blocked && !lead.hasPhone) {
+  const canOpen = Boolean(lead?.hasPhone) || !MOBILE_REQUIRED;
+  if (lead && !blocked && !canOpen) {
     const lessonPath = lessonForExercise(target);
     if (lessonPath) {
       const res = NextResponse.redirect(new URL(`${lessonPath}${search}#exercise-ask`, origin), 303);
@@ -47,7 +49,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   const res = NextResponse.redirect(new URL(`${target}${search}`, origin), 303);
-  if (lead && !blocked && lead.hasPhone) {
+  if (lead && !blocked && canOpen) {
     try {
       applyReaderCookie(res, await createReaderSession(lead.email));
     } catch (e) {

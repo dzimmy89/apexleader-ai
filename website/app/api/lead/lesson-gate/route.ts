@@ -11,6 +11,7 @@ import { countFunnelStep } from "@/lib/funnel/events";
 import { findLesson, getCourse } from "@/lib/learn/catalog";
 import { applyReaderCookie, createReaderSession } from "@/lib/learn/reader";
 import { normalizePhone } from "@/lib/phone";
+import { MOBILE_REQUIRED } from "@/lib/learn/gate-policy";
 
 const SOURCE = "lesson_gate";
 
@@ -50,8 +51,10 @@ export async function POST(request: NextRequest) {
   if (body.emailConsent !== true) {
     return NextResponse.json({ error: "Tick the email box so we can send you the exercise" }, { status: 400 });
   }
+  const phoneGiven = String(body.phone || "").trim() !== "";
   const phone = step === "mobile" ? normalizePhone(body.phone) : null;
-  if (step === "mobile" && !phone) {
+  // Mobile is optional (MOBILE_REQUIRED), but one typed in must be valid.
+  if (step === "mobile" && !phone && (MOBILE_REQUIRED || phoneGiven)) {
     return NextResponse.json({ error: "Enter a mobile number with its area code" }, { status: 400 });
   }
   const smsConsent = step === "mobile" && body.smsConsent === true;
@@ -115,8 +118,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, step: "email" });
   }
 
-  await countFunnelStep("mobile_given", ctx);
-  if (!before.phone) await sendLeadAlert({ ...alert, step: "mobile" });
+  if (phone) {
+    await countFunnelStep("mobile_given", ctx);
+    if (!before.phone) await sendLeadAlert({ ...alert, step: "mobile" });
+  }
   const response = NextResponse.json({ ok: true, step: "mobile" });
   try {
     applyReaderCookie(response, await createReaderSession(email));

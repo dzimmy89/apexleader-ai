@@ -7,6 +7,7 @@ import { getSiteOrigin } from "@/lib/env";
 import { getDb, leadDocId } from "@/lib/firebase-admin";
 import { applyReaderCookie, createReaderSession } from "@/lib/learn/reader";
 import { applyGateEmailCookie } from "@/lib/learn/reader-links";
+import { MOBILE_REQUIRED } from "@/lib/learn/gate-policy";
 
 /**
  * The "Confirm my email" link in the double opt-in email. Confirms the lead
@@ -34,7 +35,7 @@ export async function GET(request: NextRequest) {
     await sendDueFlowStepsNow(result.flowDocId);
     const snap = await getDb().collection("leads").doc(leadDocId(verified.email)).get();
     lastLesson = snap.data()?.lastLesson as typeof lastLesson;
-    hasPhone = Boolean(snap.data()?.phone);
+    hasPhone = Boolean(snap.data()?.phone) || !MOBILE_REQUIRED;
   } catch (e) {
     console.error("[lead/confirm] failed", e);
     return NextResponse.redirect(new URL(confirmLandingPath(null, "unknown"), origin), 303);
