@@ -4,6 +4,7 @@ import { clientIpFromHeaders, isLeadRateLimited } from "@/lib/lead-rate-limit";
 import { sendLoginLink, safeNextPath } from "@/lib/account/login";
 import { getAccess } from "@/lib/account/access";
 import { captureLead } from "@/lib/crm/leads";
+import { signinLeadMagnet } from "@/lib/learn/lesson-from-path";
 import { CONSENT_TEXT_VERSION } from "@/lib/consent";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/attribution-cookie";
 
@@ -36,6 +37,8 @@ export async function POST(request: NextRequest) {
       await captureLead({
         email,
         source: "university_signin",
+        // The lesson they were on picks their follow-up series, as at the exercise gate.
+        ...signinLeadMagnet([safeNextPath(body.next), attribution.landingPath], new Date().toISOString()),
         utm: attribution.utm,
         referrer: attribution.referrer,
         landingPath: attribution.landingPath || safeNextPath(body.next),

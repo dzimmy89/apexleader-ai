@@ -329,3 +329,33 @@ describe("email footer address", () => {
     assert.ok(e.text.includes(POSTAL_ADDRESS));
   });
 });
+
+describe("sign-in leads get a series too", async () => {
+  const { lessonFromPath, signinLeadMagnet } = await import("../lib/learn/lesson-from-path");
+  const { mergeCaptureFields } = await import("../lib/crm/lead-lifecycle");
+  const c = courses.find((x) => x.id === "ai-marketing")!;
+  const l = c.modules[0]!.lessons[0]!;
+
+  it("reads the lesson from a lesson, exercise, reader-link or course path", () => {
+    assert.equal(lessonFromPath(`/university/${c.id}/lessons/${l.slug}?utm_source=x`)?.lessonSlug, l.slug);
+    assert.equal(lessonFromPath(`/university/${c.id}/exercises/${l.exercise}`)?.lessonSlug, l.slug);
+    assert.equal(lessonFromPath(`/r/abcdefghjkmn/university/${c.id}/lessons/${l.slug}`)?.lessonSlug, l.slug);
+    assert.equal(lessonFromPath(`/university/${c.id}`)?.lessonSlug, l.slug);
+    assert.equal(lessonFromPath("/coaching"), null);
+    assert.equal(lessonFromPath("/university/not-a-course"), null);
+  });
+
+  it("uses the lesson as the magnet, else the general sign-in magnet", () => {
+    const at = "2026-11-29T00:00:00.000Z";
+    assert.equal(signinLeadMagnet([`/university/${c.id}/lessons/${l.slug}`], at).leadMagnet, `lesson:${c.id}/${l.slug}`);
+    assert.equal(trackForCourse(parseLessonMagnet(signinLeadMagnet([null, `/university/${c.id}`], at).leadMagnet)?.courseId), "marketing");
+    assert.deepEqual(signinLeadMagnet(["/login", undefined], at), { leadMagnet: "university_signin" });
+  });
+
+  it("never lets a plain sign-in replace a lesson magnet", () => {
+    const base = { email: "a@b.com", source: "university_signin", unsubscribeToken: "t", consent: { given: true, textVersion: "v", formSource: "x", requestedAt: "now" } };
+    const existing = { email: "a@b.com", leadMagnet: `lesson:${c.id}/${l.slug}` } as unknown as LeadRecord;
+    assert.equal(mergeCaptureFields({ ...base, existing, leadMagnet: "university_signin" }).leadMagnet, `lesson:${c.id}/${l.slug}`);
+    assert.equal(mergeCaptureFields({ ...base, existing: undefined, leadMagnet: "university_signin" }).leadMagnet, "university_signin");
+  });
+});

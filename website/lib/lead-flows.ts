@@ -5,6 +5,9 @@ import { isLessonFlowType, lessonFlowType, type SeriesLesson } from "@/lib/lesso
 import { parseLessonMagnet, trackForCourse } from "@/lib/lesson-series/tracks";
 import { LEAD_MARKETING_FLOWS } from "@/lib/flow-definitions";
 import { flowTypeForLeadMagnet } from "@/lib/lead-magnet-flows";
+import { SIGNIN_LEAD_MAGNET } from "@/lib/lead-magnet-constants";
+import { LESSON_TRACKS } from "@/lib/lesson-series/tracks";
+import { getCourse } from "@/lib/learn/catalog";
 
 export { flowTypeForLeadMagnet } from "@/lib/lead-magnet-flows";
 
@@ -77,6 +80,14 @@ export async function enrollForLeadMagnet(
   const fromMagnet = parseLessonMagnet(leadMagnet);
   if (fromMagnet || lesson) {
     const { flowType, flowDocId } = await enrollLessonSeries(email, lesson ?? fromMagnet!);
+    return { flowType, flowDocId };
+  }
+  if (leadMagnet === SIGNIN_LEAD_MAGNET) {
+    // Signed in from the library with no lesson behind it: the general series.
+    const courseId = LESSON_TRACKS.default.courses[0]!;
+    const first = getCourse(courseId)?.modules[0]?.lessons[0];
+    if (!first) return {};
+    const { flowType, flowDocId } = await enrollLessonSeries(email, { courseId, lessonSlug: first.slug, title: first.title });
     return { flowType, flowDocId };
   }
   const flowType = flowTypeForLeadMagnet(leadMagnet);
