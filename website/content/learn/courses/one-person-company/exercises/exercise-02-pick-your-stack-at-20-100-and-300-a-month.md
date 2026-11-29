@@ -35,14 +35,28 @@ Why: Regions and waitlists decide access more than price does. Read the eligibil
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Six steps to a Stack Decision
-shows: Six numbered cards, top to bottom: 1 Pick your tier ($20, $100 or $300); 2 List 3 jobs from your Delegation Map; 3 Draft the stack with the Lesson 2 shapes; 4 Verify on vendor pages, highlighted (price, region, waitlist, limits); 5 Total it, and drop a specialist if over the line; 6 Write the decision with a 90-day review.
-data: none
-image: /learn/figures/one-person-company/exercise-02-fig-1.webp
-alt: Six steps: pick your tier of $20, $100 or $300, list your top three jobs, draft the stack, verify price, region, waitlist and limits on vendor pages, total it and drop a specialist if you are over, then write the decision with a 90-day review.
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 30 minutes
+title: Where you start, and what you'll have in 30 minutes
+alt: You start with a budget guess and plans picked from ads, with no idea whether you qualify for always-on agents. You finish with a Stack Decision where each top job maps to one tool, every price and region was checked on the vendor page, the total is under your line, and a 90-day review date is set.
+before:
+  label: Where you start
+  title: A budget guess and a few ads
+  items:
+    - Plans picked because a launch video looked good
+    - No idea if your region or plan gets an always-on agent
+    - Two tools quietly doing the same job
+after:
+  label: What you'll have
+  title: A Stack Decision you can sign up for today
+  items:
+    - Your top three jobs each mapped to one tool
+    - Price, region, waitlist and limits checked on the vendor's page
+    - A verified total at or under your line
+    - A 90-day review date
+source: Exercise 2
 :::
 
 1. **Pick your tier.** Write down your honest monthly AI budget: $20, $100 or $300. If unsure, start at $20. You can move up after a month of real use.
@@ -82,6 +96,37 @@ Review date (90 days): ______
 
 7. **Sign up for your main office only.** Leave specialists until you have used the main one for a week.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 30 minutes, step by step
+alt: Two minutes to pick your tier, three to list your top three jobs, seven to draft the stack with AI, ten to verify every plan on the vendor's own pages, three to total it and five to write the Stack Decision and sign up for the main office only.
+steps:
+  - title: Pick your tier
+    text: $20, $100 or $300. Unsure means $20
+    time: 2 min
+    who: you
+  - title: List your top three jobs
+    text: From your Delegation Map's two agent piles
+    time: 3 min
+  - title: Draft the stack with AI
+    text: Job, tool, kind and gap, plus any overlaps
+    time: 7 min
+  - title: Verify on vendor pages
+    text: Price, region, waitlist and limits. AI doesn't state prices here
+    time: 10 min
+    who: you
+  - title: Total it
+    text: Over the line? Drop the specialist with the fewest minutes
+    time: 3 min
+  - title: Write the decision
+    text: Then sign up for the main office only
+    time: 5 min
+source: Exercise 2, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your top three jobs each map to one tool, with gaps noted
@@ -104,14 +149,28 @@ poster: /learn/video/one-person-company/opc-ex2-reveal.jpg
 transcript: For Rolling Ledger, one twenty-dollar plan covers all three top jobs. Here's the example. The tier is twenty dollars a month. The top jobs from the delegation map are overdue-invoice reminders at seventy-five minutes a week, Instagram posts at forty-five, and sorting receipts at forty. All three are writing and sorting jobs, so one main office handles them: Claude Pro. It drafts the reminders and the posts, and sorts receipts in a project. The gap is posting itself, which stays manual, because nothing publishes without the founder. No two plans overlap, because there's only one. The always-on agent is the Claude Duet waitlist, after checking the account is in the US. Specialists wait until the main office has had a week of real use. And the decision has a review date, ninety days out. That's a stack decision you can act on today.
 :::
 
-:::infographic
-id: fig-2
-type: comparison
-title: Rolling Ledger at $20
-shows: Under "Rolling Ledger at $20" tagged example: three job cards (Invoice reminders 75 min, Instagram posts 45 min, Sort receipts 40 min) beside a paper card: Main office: Claude Pro. Covers all 3 jobs. Duet waitlist joined. Posting stays manual.
-data: example numbers: 75, 45 and 40 minutes a week; $20 tier
-image: /learn/figures/one-person-company/exercise-02-fig-2.webp
-alt: Example Rolling Ledger stack at $20 a month: invoice reminders at 75 minutes, Instagram posts at 45 and sorting receipts at 40 all go to one main office, Claude Pro, with the Duet waitlist joined and posting kept manual.
+:::figure
+id: result
+kind: bars
+eyebrow: Example result · Rolling Ledger
+title: One $20 plan covers all three top jobs
+alt: Rolling Ledger's top three jobs, invoice reminders at 75 minutes a week, Instagram posts at 45 and sorting receipts at 40, all go to one main office, Claude Pro, on the 20 dollar tier. That is 160 minutes a week with no overlaps. Posting stays manual and the Duet waitlist is joined.
+unit: min a week
+items:
+  - label: Overdue-invoice reminders
+    value: 75
+    key: true
+    note: Claude Pro drafts, the founder sends
+  - label: Instagram posts
+    value: 45
+    note: Claude Pro drafts, posting stays manual
+  - label: Sort receipts
+    value: 40
+    note: Claude Pro, in a project
+    tone: ok
+takeaway: 160 minutes a week, one plan, zero overlaps. The always-on agent is the Duet waitlist, after checking the account is in the US.
+source: Exercise 2, example result
+note: Example numbers. Check prices on vendor pages
 :::
 
 | Job | Min a week | Tool in the stack | Kind | Gap |

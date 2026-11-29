@@ -21,6 +21,29 @@ transcript: Four chatbots, four bills, and not one of them knows your business. 
 You do not need every AI subscription. You need one main "office" where most of your work and memory lives, plus one or two specialists for jobs your main tool does badly. Pick by the jobs you sorted in Lesson 1, then by budget, and add an always-on agent only when you have a recurring job for it.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Start Here · Lesson 2 of 4 · free
+title: From four overlapping chatbots to one main office and a specialist or two
+alt: You start paying for several AI tools that do the same job. The lesson walks through the tool families, picks a stack for a $20, $100 or $300 budget, and sets rules for spending. You finish with a stack that covers your top jobs once.
+start:
+  title: Subscriptions that creep
+  text: Four chat plans, none of which knows the business.
+steps:
+  - title: Know what each family is good at
+    text: Claude, ChatGPT and Codex, Cursor, Grok, Gemini, GitHub
+  - title: Pick a stack for your budget
+    text: Around $20, $100 or $300 a month
+  - title: Add an always-on agent only for a named job
+    text: Duet, a dot or Grok Bot, after checking region and limits
+end:
+  big: One office
+  text: A main tool that holds your files and instructions, plus a specialist only where a job needs one.
+source: The One-Person Company, Lesson 2
+note: Free course
+:::
+
 ## What you'll be able to do
 
 - Describe what each major 2026 tool family is best at for a solo founder
@@ -49,6 +72,22 @@ Two facts worth knowing:
 
 - **Grok Bot comes cheap.** As of October 2026, Grok Bot is included with SuperGrok, SuperGrok Plus and SuperGrok Heavy subscriptions, and with Cursor plans from Premium up (Premium, Super, Ultra, Teams and Enterprise, per Cursor's pricing page after its October 12, 2026 plan change). Bot usage resets weekly. It launched as a beta on August 11, 2026, and early reports quoted plan access inconsistently, so check the current docs.
 - **Claude Duet costs nothing extra but is gated.** It is included with Claude Pro and Max during the research preview, but only for US accounts admitted from the waitlist, and its background checks use your normal Claude limits.
+
+:::figure
+id: always-on
+kind: table
+eyebrow: Always-on agents · as of October 2026
+title: Which plan gets you which always-on agent
+alt: Grok Bot is included with SuperGrok plans and Cursor Premium and up, with weekly usage, in beta. Claude Duet is included with Claude Pro and Max but only for US accounts from the waitlist, and uses your Claude limits. The first OpenAI dot comes with ChatGPT Pro and Business Premium, not in the EEA, Switzerland or UK at launch.
+columns: Agent | Included with | The catch
+rows:
+  - Grok Bot | SuperGrok, SuperGrok Plus and Heavy, and Cursor Premium and up | Beta, weekly usage that resets
+  - Claude Duet | Claude Pro and Max | Research preview, US waitlist, uses your Claude limits
+  - OpenAI dots | ChatGPT Pro and Business Premium | Not in the EEA, Switzerland or UK at launch
+action: Check the vendor's own pricing and eligibility page before you pay. Plans changed several times in 2026.
+source: Lesson 2, The tool families
+asof: Oct 2026
+:::
 
 :::video
 id: opc-l2-main-office
@@ -92,14 +131,26 @@ Pick one of these shapes:
 
 Good for: a founder with steady revenue who wants three or four recurring jobs (inbox triage, bookkeeping prep, weekly reporting, site updates) running without them.
 
-:::infographic
-id: fig-1
-type: comparison
-title: Three stacks by budget
-shows: Three columns: $20 (one entry plan, free tools like GitHub, Duet waitlist or Grok Bot); $100 highlighted (a stronger main office, one specialist, Cursor Premium brings Grok Bot); $300 (two offices, a department of agents, only when they replace real hours). Footer: a month, check prices on vendor pages.
-data: none
-image: /learn/figures/one-person-company/lesson-02-fig-1.webp
-alt: Three budget tiers a month: $20 buys one entry plan plus free tools and either the Duet waitlist or Grok Bot; $100 buys a stronger main office plus one specialist, such as Cursor Premium with Grok Bot; $300 buys two offices and a department of agents, only when they replace real hours.
+:::figure
+id: stacks
+kind: picker
+eyebrow: Three stacks by budget
+title: Which stack fits this month
+alt: Three stacks. Around $20 a month buys one entry plan plus free tools, for validating an idea. Around $100 buys a stronger main office plus one specialist such as Cursor Premium with Grok Bot, for a founder with first customers. Around $300 buys two offices and a department of agents, only when agents replace real hours. Rolling Ledger starts at $20.
+question: Start from your top recurring jobs, then your budget
+options:
+  - name: Around $20
+    when: you're validating an idea, writing offers and building a simple site
+    text: One entry plan (Claude Pro, ChatGPT Plus or Google's entry plan), free GitHub, and either the Duet waitlist or an entry SuperGrok plan for Grok Bot
+    pick: true
+  - name: Around $100
+    when: you have first customers and need a working site and one agent on a routine
+    text: The entry Max tier of Claude, or an entry plan plus one specialist such as Cursor Premium, which includes Grok Bot
+  - name: Around $300
+    when: agents already replace real hours on three or four recurring jobs
+    text: Two offices and a department of agents, led by Claude, OpenAI or Grok
+source: Lesson 2, Stacks 1 to 3
+note: Check prices on vendor pages
 :::
 
 :::video
@@ -125,14 +176,31 @@ Write down your three most time-consuming recurring jobs from Lesson 1. Next to 
 5. **Run your coding agents from one desk.** If you pay for two coding agents (say Claude Code and Codex), T3 Code is a free app that runs both from one window on the plans you already have, so you can send each job to the plan that covers it. The Tool Mastery course T3 Code: One Desk for All Your Agents shows how.
 6. **Regions and accounts matter.** Duet is US-only in the preview. Dots on ChatGPT Pro is not available in the EEA, Switzerland or the UK at launch. Check before you pay.
 
-:::infographic
-id: fig-2
-type: diagram
-title: One main office, a few specialists
-shows: A paper card on the left: One main office, where your files, instructions and connectors live. On the right, three specialist cards with Lucide icons: Cursor for your website or app, Codex for code and Mac computer use, Grok for real-time research.
-data: none
-image: /learn/figures/one-person-company/lesson-02-fig-2.webp
-alt: One main office holds your files, instructions and connectors. Beside it sit specialists with one job each: Cursor for your website or app, Codex for code and Mac computer use, and Grok for real-time research.
+:::figure
+id: office
+kind: org
+eyebrow: Rule 1 and 2
+title: One main office, a specialist only for a named job
+alt: One main office holds your files, instructions and connectors. Beside it sit specialists, each with one named job. Cursor for your website or app, Codex for code and computer use on a Mac, and Grok for real-time research.
+top:
+  title: "Main office: one plan you use daily"
+  text: Your files, instructions and connectors live here, because memory doesn't move between vendors
+  icon: building-2
+nodes:
+  - role: Specialist
+    name: Cursor
+    text: Building and fixing your website or app
+    gate: "Job: the website"
+  - role: Specialist
+    name: Codex
+    text: Code, images and computer use on a Mac
+    gate: "Job: Mac routines"
+  - role: Specialist
+    name: Grok
+    text: Fast research on X and real-time topics
+    gate: "Job: research"
+action: If you can't name the job a specialist covers, don't buy it yet. Review every 90 days.
+source: Lesson 2, Rules for spending wisely
 :::
 
 Here is a prompt to pressure-test your choice:

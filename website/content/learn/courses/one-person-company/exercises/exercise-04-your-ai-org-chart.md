@@ -35,14 +35,28 @@ Why: One owner per job avoids duplicate drafts and wasted usage, and approval ru
 
 ## Steps
 
-:::infographic
-id: fig-1
-type: flow
-title: Three documents, one chart
-shows: Three cards with Lucide icons on the left: Delegation Map, Stack Decision, Access Policy. An orange arrow points to a paper card: AI Org Chart v1, 5 boxes, a role card each, a Friday review.
-data: none
-image: /learn/figures/one-person-company/exercise-04-fig-1.webp
-alt: Your Delegation Map, Stack Decision and Access Policy combine into AI Org Chart v1: five boxes, a role card for each, and a Friday review.
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 35 minutes
+title: Three documents in, one org chart out
+alt: You start with three documents from Exercises 1 to 3, the Delegation Map, Stack Decision and Access and Approval Policy. You finish with AI Org Chart v1, five function boxes under you, a six-line role card for each filled box, audit fixes applied and a Friday review on the calendar.
+before:
+  label: Where you start
+  title: Three separate documents
+  items:
+    - Delegation Map from Exercise 1
+    - Stack Decision from Exercise 2
+    - Access and Approval Policy from Exercise 3
+after:
+  label: What you'll have
+  title: AI Org Chart v1
+  items:
+    - You at the top and five function boxes
+    - A six-line role card for every filled box
+    - At least two fixes from the audit applied
+    - A 15-minute Friday review on your calendar
+source: Exercise 4
 :::
 
 1. **Draw the frame.** Put "Founder (you): approves anything external or about money" at the top. Under it, five boxes: Chief of Staff, Sales and Customers, Marketing and Content, Finance Assistant, Product and Website.
@@ -88,6 +102,40 @@ FRIDAY REVIEW (15 minutes)
 
 7. **Put a date on it** and save as "AI Org Chart v1". Set a recurring 15-minute Friday calendar block.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 4 · route map
+title: Your 35 minutes, step by step
+alt: Three minutes to draw the frame, five to fill boxes from your stack, ten to write role cards, five to run the audit prompt, five to apply fixes, four to add the Friday review and three to date, save and book the Friday block.
+steps:
+  - title: Draw the frame
+    text: You on top, five boxes under you
+    time: 3 min
+  - title: Fill boxes from your stack
+    text: The rest say Me for now or Open
+    time: 5 min
+  - title: Write role cards
+    text: Six lines for each filled box
+    time: 10 min
+  - title: Run the audit prompt
+    text: Double owners, extra access, missing rules
+    time: 5 min
+  - title: Apply the fixes
+    text: Ignore anything that gives an agent money
+    time: 5 min
+    who: you
+  - title: Add the Friday review
+    text: The five-line checklist
+    time: 4 min
+  - title: Date it and book Fridays
+    text: A recurring 15-minute block
+    time: 3 min
+    who: you
+source: Exercise 4, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] The chart shows you at the top and all five function boxes
@@ -110,14 +158,42 @@ poster: /learn/video/one-person-company/opc-ex4-reveal.jpg
 transcript: For Rolling Ledger, two boxes are filled, three wait, and every job has one owner. Here's the example chart. The founder sits at the top and approves anything external or about money. The finance assistant is Claude Pro with a Rolling Ledger project. It sorts receipts and drafts overdue-invoice reminders each Monday. It reads the invoicing app as a viewer, and drafts in Gmail, never sending without a yes. Product and website is free GitHub plus Claude Pro. The chief of staff will be Claude Duet once the waitlist lets the account in. Until then, that box says open. Sales and customers, and marketing and content, say me for now. The audit found two fixes: remove calendar access the finance assistant didn't need, and add delete to the chief of staff's rule. The next hire is marketing and content, for the Instagram posts, forty-five minutes a week. And the Friday review is on the calendar.
 :::
 
-:::infographic
-id: fig-2
-type: diagram
-title: Rolling Ledger org chart
-shows: Under "Rolling Ledger org chart" tagged example: a 3 by 2 grid. Chief of Staff, open, Duet waitlist; Sales, me for now; Marketing, me for now, next hire; Finance, highlighted, Claude Pro project; Product, GitHub plus Claude Pro; Friday review, 15 min, on the calendar.
-data: none
-image: /learn/figures/one-person-company/exercise-04-fig-2.webp
-alt: Example Rolling Ledger org chart: the chief of staff is open until the Duet waitlist admits the account, sales and marketing are the founder for now with marketing as the next hire, finance is a Claude Pro project, product is GitHub plus Claude Pro, and a 15-minute Friday review is on the calendar.
+:::figure
+id: result
+kind: org
+eyebrow: Example result · Rolling Ledger
+title: Two boxes filled, three waiting, one owner per job
+alt: Example Rolling Ledger org chart. The founder approves anything external or about money. The chief of staff is open until the Duet waitlist admits the account. Sales and marketing are the founder for now, with marketing the next hire for Instagram posts. The finance assistant is a Claude Pro project that drafts only. Product and website is free GitHub plus Claude Pro.
+top:
+  title: Founder
+  text: Approves anything external or about money. Friday review, 15 minutes
+  icon: user-round
+nodes:
+  - role: Chief of staff
+    name: Open
+    text: Claude Duet, once the waitlist admits the account
+    gate: Waiting
+    tone: muted
+  - role: Sales and customers
+    name: Me for now
+    text: The founder handles leads and follow-ups
+    tone: sales
+  - role: Marketing and content
+    name: Me for now
+    text: "Next hire: Instagram posts, 45 minutes a week"
+    gate: Next hire
+    tone: marketing
+  - role: Finance assistant
+    name: Claude Pro project
+    text: Sorts receipts, drafts Monday reminders
+    gate: Drafts only, no money
+    tone: accounting
+  - role: Product and website
+    name: GitHub plus Claude Pro
+    text: Site and fixes
+    gate: You merge
+action: "Audit fixes applied: removed calendar access finance didn't need, and added delete to the chief of staff's rule."
+source: Exercise 4, example result
 :::
 
 | Box | Tool | Status |
