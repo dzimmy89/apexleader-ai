@@ -11,6 +11,28 @@ template: v2
 A brand kit is one folder: your voice guide, logo files, colors, fonts and a few templates. The trick is not making it, it's wiring it in so every agent reads it before it writes or designs: as Project knowledge in Claude, as a skill, and through a CLAUDE.md or AGENTS.md file in your code.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Brand in a Day · Lesson 3 of 3
+title: From pasting "our blue" into every chat to on-brand by default
+alt: Founders who paste use a friendly tone and our blue into every chat get inconsistent work. The lesson builds one text-first brand folder with BRAND.md as the entry point, defines colors and fonts as exact values with contrast checked, wires the kit into a Claude Project, a Claude skill and CLAUDE.md or AGENTS.md, and adds social templates agents fill with words.
+start:
+  title: '"Use our blue"'
+  text: Pasted into every chat.
+steps:
+  - title: One brand folder
+    text: BRAND.md first
+  - title: Exact values
+    text: Hex, fonts, contrast
+  - title: Wire it in
+    text: Project, skill, CLAUDE.md
+end:
+  big: By default
+  text: On-brand drafts, so review time goes to substance.
+source: Brand in a Day, Lesson 3
+:::
+
 ## What you'll be able to do
 
 - Assemble a brand kit folder with a clear, agent-readable structure
@@ -47,6 +69,31 @@ brand/
 
 `BRAND.md` is the entry point. Keep it under a page:
 
+:::figure
+id: folder
+kind: org
+eyebrow: The kit
+title: One folder, with BRAND.md read first
+alt: The brand folder is text-first. BRAND.md is the one-page summary every agent reads first. It points to the voice guide from Lesson 1, colors and type as exact values, the logo folder with SVG and PNG files, templates for social posts, and examples of real posts and emails you approved.
+top:
+  title: BRAND.md
+  text: The one page every agent reads first
+  icon: file-text
+nodes:
+  - name: voice-guide.md
+    role: From Lesson 1
+  - name: colors.md, type.md
+    role: Exact values
+  - name: logo/
+    role: SVG and PNG files
+  - name: templates/
+    role: Social layouts
+  - name: examples/
+    role: Posts you approved
+takeaway: Agents read text far more reliably than PDF brand books.
+source: Lesson 3, The kit
+:::
+
 ```text
 # Rolling Ledger brand, read this first
 Who we are: monthly bookkeeping for independent food truck owners.
@@ -75,6 +122,22 @@ Rules: Coral never used for long text. Text on Cream is always Ink.
 
 Check contrast. The web accessibility standard (WCAG) asks for a contrast ratio of at least 4.5:1 for normal-size text. Ask an agent to check every text and background pair you plan to use:
 
+:::figure
+id: colors
+kind: table
+eyebrow: Colors as exact values
+title: Rolling Ledger's palette, and where each color goes
+alt: Rolling Ledger's colors as exact values. Ink, hex 1F2A37, is for body text and headings. Coral, E8664A, is for buttons, links and one highlight per design, never long text. Cream, FFF8F0, is the page and post background. Sage, 6B8F71, is for secondary accents and icons. Text on Cream is always Ink. Check every text and background pair against WCAG's 4.5 to 1.
+columns: Name | Hex | Use
+rows:
+  - 'Ink | #1F2A37 | Body text, headings'
+  - 'Coral | #E8664A | Buttons, links, one highlight'
+  - 'Cream | #FFF8F0 | Backgrounds'
+  - 'Sage | #6B8F71 | Secondary accents, icons'
+takeaway: Normal text needs 4.5:1 contrast. Have an agent check every pair.
+source: Lesson 3, colors.md
+:::
+
 ```text
 Read brand/colors.md. Calculate the contrast ratio for every text color on every
 background color. Mark each pair pass or fail for normal text (4.5:1) and large text (3:1).
@@ -84,6 +147,29 @@ Suggest the smallest change to any failing color that makes it pass, keeping its
 For fonts, pick from a free library like Google Fonts so every tool and agent can use them without license questions. Two fonts is plenty: one for headings, one for everything else.
 
 ## Wire it in, three ways
+
+:::figure
+id: wire
+kind: cards
+eyebrow: Wire it in, three ways
+title: Where the kit lives, and what each place reaches
+alt: Wire the kit in three ways. A Claude Project holds the folder as project knowledge with standing instructions, for everyday writing inside that project. A Claude skill loads automatically in any chat whenever the task matches its description. And CLAUDE.md or AGENTS.md in your website repo imports the kit into every coding session, with changes made through pull requests.
+items:
+  - title: Claude Project
+    tag: Inside one project
+    text: Knowledge plus standing instructions.
+    icon: folder
+  - title: Claude skill
+    tag: Any chat
+    text: Loads when the task matches.
+    icon: sparkles
+    key: true
+  - title: CLAUDE.md or AGENTS.md
+    tag: Every coding session
+    text: Changed through pull requests.
+    icon: code
+source: Lesson 3, Wire it in
+:::
 
 ### 1. A Claude Project for everyday writing
 
@@ -118,6 +204,30 @@ description: Use whenever writing, editing or designing anything for Rolling Led
 
 Put `BRAND.md`, `voice-guide.md` and `colors.md` in the same folder as `SKILL.md` before zipping. Claude Code reads skills too, from `.claude/skills/` in a project.
 
+:::figure
+id: skill
+kind: annotated
+eyebrow: A Claude skill that travels
+title: The skill's SKILL.md, line by line
+alt: The rolling-ledger-brand skill's description says to use it whenever writing, editing or designing anything for Rolling Ledger, which is how Claude knows when to load it. It reads BRAND.md, then the voice guide and colors. It writes in the voice with exact hex colors and named fonts. It never invents quotes, numbers or prices, marking unknowns, and ends with a brand check.
+lang: text
+code: |
+  description: Use whenever writing or designing for Rolling Ledger. [1]
+  1. Read BRAND.md, then voice-guide.md and colors.md. [2]
+  3. Never invent quotes, numbers or prices. Mark unknowns [CHECK]. [3]
+  4. Finish with a "Brand check" listing rules you weren't sure about. [4]
+notes:
+  - title: The description
+    text: Decides when Claude loads it.
+  - title: Read order
+    text: The entry point first.
+  - title: The never rule
+    text: Unknowns flagged, not invented.
+  - title: Brand check
+    text: Tells you where to look.
+source: Lesson 3, A Claude skill
+:::
+
 ### 3. CLAUDE.md or AGENTS.md in your code
 
 Your website repo from Build the Product and the Site already has a rules file. Copy the `brand/` folder into the repo and point to it. Claude Code supports importing files with `@path`, so one line pulls the kit into every session:
@@ -134,6 +244,28 @@ Cursor and other agents read `AGENTS.md`; write the same lines there with plain 
 ## Social templates
 
 You don't need a designer for everyday posts. You need two or three fixed layouts that agents fill with words.
+
+:::figure
+id: templates
+kind: cards
+eyebrow: Social templates
+title: Three fixed layouts, agents supply the words
+alt: Three social templates fix the look. A quote or tip card, cream background, one sentence in Ink, small logo bottom right. An announcement with a coral band, headline, one line of detail and logo. A photo post with your own photo, a consistent crop and a small logo. Sizes are 1080 square, 1080 by 1350 portrait and 1200 by 630 for link previews.
+items:
+  - title: Tip card
+    tag: 1080 x 1080
+    text: Cream, one sentence in Ink, small logo.
+    icon: quote
+  - title: Announcement
+    text: Coral band, headline, one line.
+    icon: megaphone
+  - title: Photo post
+    tag: 1080 x 1350
+    text: Your photo, same crop, small logo.
+    icon: image
+takeaway: The template fixes the look. You approve every post.
+source: Lesson 3, Social templates
+:::
 
 - **Quote or tip card:** cream background, one sentence in Ink, small logo bottom right.
 - **Announcement:** coral band at the top, headline, one line of detail, logo.

@@ -13,6 +13,29 @@ You'll collect your own writing and your customers' words, have Claude find the 
 
 **Time:** 35 minutes · **You'll need:** a Claude account (free works; a Project is ideal), 3 to 5 samples of your own writing, customer quotes or competitor reviews, your landing page copy if you have it · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with a few emails you like, some customer quotes and competitor copy you dislike. You finish with brand/voice-guide.md on one page, three or four this-not-that traits with examples, a use-word list with at least five real customer phrases, rules for AI writers, and a test rewrite that sounds like you on a good day.
+before:
+  label: Where you start
+  title: Scattered writing
+  items:
+    - Emails you're proud of
+    - Customer quotes, competitor copy
+after:
+  label: What you'll have
+  title: brand/voice-guide.md
+  items:
+    - 3 or 4 this-not-that traits
+    - 5+ customer phrases to use
+    - Rules for AI writers
+    - A rewrite that sounds like you
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -72,6 +95,34 @@ Why: A trait with a contrast and a concrete rule tells an agent exactly what to 
 
     Read each one aloud. Tighten every rule Claude was unsure about. Run the test once more.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 35 minutes, step by step
+alt: Set up a brand desk Project and a brand folder. Spend 10 minutes gathering your writing, customer quotes and anti-examples, with names removed. Have Claude analyze them and propose traits. Cut generic traits and settle on three or four. Draft the one-page guide and save it. Then test it by rewriting real copy, read aloud, tighten, and test again.
+steps:
+  - title: Project and folder
+    time: 3 min
+    who: you
+  - title: Gather raw material
+    text: Names removed
+    time: 10 min
+    who: you
+  - title: Claude analyzes
+    time: 5 min
+  - title: Choose 3 or 4 traits
+    time: 4 min
+    who: you
+  - title: Draft the guide
+    time: 5 min
+  - title: Test, tighten, retest
+    time: 8 min
+    who: you
+source: Exercise 1, steps 1 to 6
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] brand/voice-guide.md exists and fits on one page
@@ -94,3 +145,26 @@ Why: A trait with a contrast and a concrete rule tells an agent exactly what to 
 - Role-play a difficult customer message so you can hear the voice under pressure
 - Agree which rules become hard "never" rules for every agent
 :::
+
+:::figure
+id: result
+kind: compare
+eyebrow: What step 6 shows
+title: The same hero line, before and after the guide
+alt: Rolling Ledger's landing page hero before the guide read, our innovative platform seamlessly streamlines your financial workflows, generic and full of words the guide bans. After the guide, it reads, send us your receipts and we'll send you your numbers by the 5th, plain and practical with one clear next step. Read it aloud to check it sounds like you.
+before:
+  label: Before
+  title: '"Our innovative platform seamlessly streamlines your financial workflows."'
+  items:
+    - Innovative, seamlessly, workflows
+    - No next step
+after:
+  label: After
+  title: '"Send us your receipts. We''ll send you your numbers by the 5th."'
+  items:
+    - Customers' words
+    - One clear next step
+    - A date
+source: Exercise 1, Rolling Ledger example
+:::
+

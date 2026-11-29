@@ -49,7 +49,7 @@ Direction C: bold, one strong accent color, big type, no image.
 Use the exact headline and button text from hero.md. Save them to /mockups.
 ```
 
-Then pick one and refine it with specific feedback ("make the button larger, drop the paw icon, the headline must fit in three lines"). Mockups are cheap. Changing your mind after the code is built is not.
+Then pick one and refine it with specific feedback ("make the button larger, drop the truck icon, the headline must fit in three lines"). Mockups are cheap. Changing your mind after the code is built is not.
 
 When you have a winner, give it to the coding agent as the visual target:
 
