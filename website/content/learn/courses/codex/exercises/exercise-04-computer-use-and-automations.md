@@ -13,6 +13,29 @@ You'll write an approval rule into your agent brief, run one tightly scoped comp
 
 **Time:** 35 minutes · **You'll need:** Codex on Mac or Windows 11 (computer use isn't available everywhere; check your region), your tools project, a sample bank export CSV (instructions below) · **Builds on:** Lesson 4
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start by checking the bank export by hand every Monday. You finish with an approval rule in AGENTS.md, a sample CSV of made-up data marked SAMPLE, one computer use task run with allow-once approval, and a weekly Monday automation that writes a flagged report and draft questions, sends nothing, and waits for your review.
+before:
+  label: Where you start
+  title: A Monday check by hand
+  items:
+    - The tools project
+    - Codex on Mac or Windows 11
+after:
+  label: What you'll have
+  title: A Monday report that writes itself
+  items:
+    - The approval rule in AGENTS.md
+    - A SAMPLE CSV, no real data
+    - One allow-once computer use run
+    - A weekly automation that sends nothing
+source: Exercise 4
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -73,6 +96,36 @@ Check the report against the CSV for two flagged rows.
 
 7. **Run it once now** (or wait for Monday) and review the report and drafts. Nothing should have been sent anywhere.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 4 · route map
+title: Your 35 minutes, step by step
+alt: Append the approval rule to AGENTS.md. Have Codex create a sample CSV of made-up transactions. Optionally install computer use with sensitive apps closed and run one scoped flagging task in your spreadsheet app with allow once. Then prove the same job in chat and check two flagged rows. Turn it into a Monday 8:00 automation and run it once.
+steps:
+  - title: Approval rule
+    time: 3 min
+    who: you
+  - title: Sample CSV
+    text: Made-up, marked SAMPLE
+    time: 3 min
+  - title: Computer use, allow once
+    text: Optional. Close sensitive apps.
+    time: 10 min
+  - title: Prove it in chat
+    text: Check two rows by hand
+    time: 8 min
+    who: you
+  - title: Monday 8:00 automation
+    time: 4 min
+  - title: Run once, review
+    text: Nothing sent
+    time: 7 min
+    who: you
+source: Exercise 4, steps 1 to 7
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] `AGENTS.md` includes the approval rule
@@ -95,3 +148,23 @@ Check the report against the CSV for two flagged rows.
 - Review the access map for anything that could send, post or pay
 - Decide with you whether this belongs in Codex or in an always-on agent
 :::
+
+:::figure
+id: result
+kind: stats
+eyebrow: Finished example
+title: What the sample Monday report should flag
+alt: Run against the sample export of 40 made-up transactions, the weekly report should flag 4 transactions over 500 dollars, 3 with blank descriptions, each with a drafted question to yourself in /drafts, and 2 duplicates. Nothing is sent, and the report ends with Ready for review.
+items:
+  - value: "4"
+    label: Over $500
+  - value: "3"
+    label: Blank descriptions, with draft questions
+  - value: "2"
+    label: Duplicates
+  - value: "0"
+    label: Messages sent
+takeaway: Check two flagged rows against the CSV before you trust the routine.
+source: Exercise 4, sample export of 40 transactions
+:::
+
