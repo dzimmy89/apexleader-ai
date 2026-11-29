@@ -11,6 +11,28 @@ template: v2
 Cursor is a code editor built around agents: you describe the work, agents read your project, make changes and show you a diff to approve. Since Cursor 3 (April 2026), the main screen is an Agents Window where you supervise several agents at once, with the classic editor one click away. Your job is to brief, review and approve, not to type code.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Cursor · Lesson 1 of 4
+title: From hiring a developer for each small tool to managing agents
+alt: A solo founder needs small pieces of software, and hiring a developer for each is slow and expensive. The lesson covers what changed at Cursor in 2026, installing it and opening a project folder, the Agents Window and Editor, starting an agent in Plan Mode and reviewing its diff, and picking a safe run mode. You finish as the manager who briefs, reviews and approves.
+start:
+  title: A developer for every small tool
+  text: Slow, expensive, and you wait.
+steps:
+  - title: Install and open a folder
+    text: A folder is a project
+  - title: Learn the two views
+    text: Agents Window and Editor
+  - title: Plan, then build
+    text: Shift+Tab, read the diff
+end:
+  big: Manager
+  text: You brief, review and approve. Agents type the code.
+source: Cursor, Lesson 1
+:::
+
 ## What you'll be able to do
 
 - Install Cursor, sign in and open a project folder
@@ -33,6 +55,30 @@ A few facts shape how you'll use Cursor today:
 
 None of this changes the core skill. You brief an agent, it works, you review. The durable pattern outlasts any plan name.
 
+:::figure
+id: year
+kind: timeline
+eyebrow: Cursor in 2026
+title: The changes that shape how you use Cursor today
+alt: In April 2026 Cursor 3 rebuilt the app around parallel agents. In June SpaceX announced it would buy Anysphere, Cursor's maker, for 60 billion dollars, closing in August. On October 12 Cursor, Grok and X Premium were folded into one X Subscription with Free, Plus, Premium, Super and Ultra tiers. November 12 is the proposed date OpenAI stops supplying models to Cursor.
+items:
+  - when: Apr 2
+    title: Cursor 3
+    text: Rebuilt around agents in parallel, local and cloud
+  - when: Jun 16
+    title: SpaceX to buy Anysphere
+    text: $60 billion, closed in August
+  - when: Oct 12
+    title: One X Subscription
+    text: Free, Plus, Premium, Super, Ultra. Plus is Grok only.
+  - when: Nov 12
+    title: OpenAI models proposed to end
+    text: Switch models, bring your own key, or use Codex
+    tone: bad
+takeaway: Plan names change. Brief, work, review does not.
+source: Lesson 1, Cursor in October 2026. cursor.com/pricing
+:::
+
 ## Install and open your first project
 
 1. Download Cursor from cursor.com/downloads. It runs on macOS 12 or later, Windows 10 or later, and Linux.
@@ -51,6 +97,29 @@ If you followed the GitHub for Non-Developers course, clone your site repo inste
 - A built-in browser where the agent can open your site and click around, plus Design Mode for pointing at parts of a page
 
 **The Editor** is the classic layout: file tree on the left, open files in the middle, and an agent panel on the side. Press Cmd+I (Ctrl+I on Windows) to open Agent there. You can switch between the two views at any time.
+
+:::figure
+id: views
+kind: compare
+eyebrow: The two main views
+title: Agents Window for managing, Editor for looking closely
+alt: The Agents Window, opened from the Command Palette, is where a founder spends most time. It has a sidebar of local and cloud agents, the conversation with plan and progress, a diff view with commit and pull request controls, and a built-in browser with Design Mode. The Editor is the classic file tree and open files with an agent panel opened by Cmd+I, useful for looking at one file.
+before:
+  label: The Editor, Cmd+I
+  title: Look at one file
+  items:
+    - File tree, open files
+    - Agent panel on the side
+after:
+  label: The Agents Window
+  title: Where you'll spend most time
+  items:
+    - Every agent, local and cloud, in a sidebar
+    - Plan, progress and the diff
+    - Commit and pull request controls
+    - A browser with Design Mode
+source: Lesson 1, The two main views
+:::
 
 For a founder, the Agents Window is where you'll spend most time. The Editor is useful when you want to look at a specific file.
 
@@ -76,9 +145,52 @@ When the agent does make changes:
 
 You can keep typing while the agent works. Pressing Enter queues your message for after the current task; **Send now** steers it at its next step.
 
+:::figure
+id: loop
+kind: loop
+eyebrow: Start an agent the right way
+title: Plan, approve, build, check
+alt: For anything bigger than a small edit, press Shift+Tab for Plan Mode. The agent researches and asks clarifying questions, drafts a plan and waits for your approval. Then it builds. You read the diff, green added and red removed, restore a checkpoint if needed, and ask it to open the page at phone width and screenshot it. Commit what you want to keep, because checkpoints are local.
+center: Commit what you keep
+steps:
+  - title: Plan Mode
+    text: Shift+Tab. It researches and asks.
+  - title: You approve the plan
+    who: you
+  - title: Agent builds
+    text: Checkpoints before big changes
+  - title: Read the diff, check it
+    text: '"Screenshot it at phone width"'
+    who: you
+source: Lesson 1, Start an agent the right way
+:::
+
 ## Set your safety rails before you start
 
 Agents in Cursor can run terminal commands on your computer. Under Settings, then Agents, then Approvals & Execution, pick a run mode:
+
+:::figure
+id: modes
+kind: picker
+eyebrow: Your safety rails
+title: Which run mode should agents use?
+alt: Under Settings, Agents, Approvals and Execution. Auto-review is the default, where allowlisted commands run, others run in a sandbox, and the rest go to a classifier, which Cursor says is not a security boundary. Allowlist runs only listed commands without approval, and an empty list means you approve every command. Run Everything runs every tool call with no checks, so avoid it.
+question: How closely do you want to approve commands?
+options:
+  - name: Auto-review
+    tag: Default
+    when: Most everyday work
+    text: Allowlist, sandbox, then a classifier. "Not a security boundary."
+  - name: Allowlist, empty
+    tag: Approve all
+    when: A computer with client files or banking logins
+    text: Every command waits for your OK
+  - name: Run Everything
+    tag: Avoid
+    when: Never, for a founder
+    text: No checks. You accept all the risk.
+source: Lesson 1, Settings, Agents, Approvals and Execution
+:::
 
 | Run mode | What it does | Founder advice |
 |---|---|---|

@@ -13,6 +13,29 @@ You'll build the first version of your site from `SPEC.md` with one agent, then 
 
 **Time:** 35 minutes · **You'll need:** Cursor, your project folder with `SPEC.md` from Exercise 1 · **Builds on:** Lesson 2
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 35 minutes
+title: Where you start, and what you'll have in 35 minutes
+alt: You start with a project folder holding only SPEC.md. You finish with a committed index.html and styles.css built from the spec, an FAQ and an accessibility fix from two agents working in separate worktrees, a hero section chosen from at least two /best-of-n versions, and no leftover worktrees.
+before:
+  label: Where you start
+  title: A spec, no page
+  items:
+    - SPEC.md from Exercise 1
+    - One agent at a time
+after:
+  label: What you'll have
+  title: A page built by a small team
+  items:
+    - index.html and styles.css, committed
+    - FAQ and accessibility fixes, in parallel
+    - The best of several hero designs
+    - No stray worktrees
+source: Exercise 2
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -72,6 +95,35 @@ Use models your plan includes. Open each result in the browser at phone width, p
 
 8. **Clean up.** Ask: "Run git worktree list and tell me if any worktrees are left over." Delete leftovers you don't need.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 2 · route map
+title: Your 35 minutes, step by step
+alt: Make the folder a Git repository. Build version one with one agent using the four-part brief, and queue one steering message. Review the diff and screenshots. Run Agent A on the FAQ and Agent B on accessibility in separate worktrees, then bring in B, then A. Race the hero with /best-of-n and apply one. Finish by listing and deleting leftover worktrees.
+steps:
+  - title: git init, commit SPEC.md
+    time: 2 min
+  - title: Version one, one agent
+    text: Queue one steering message
+    time: 10 min
+  - title: Review and commit
+    text: Diff and screenshots
+    time: 4 min
+    who: you
+  - title: Agents A and B
+    text: FAQ and accessibility, own worktrees
+    time: 8 min
+  - title: /best-of-n hero
+    text: Compare at phone width
+    time: 8 min
+    who: you
+  - title: Clean up worktrees
+    time: 3 min
+source: Exercise 2, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] A working `index.html` and `styles.css` built from `SPEC.md` are committed
@@ -93,3 +145,19 @@ Use models your plan includes. Open each result in the browser at phone width, p
 - Help you set a sustainable number of parallel agents for your review capacity
 - Review the chosen design against your audience
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: Finished example
+title: Who did what on Rolling Ledger's page
+alt: On Rolling Ledger's page, a single agent built index.html and styles.css from SPEC.md in the main folder. Agent A wrote content/faq.md with six questions in its own worktree. Agent B fixed heading order, alt text and button contrast in its own worktree without changing wording. The /best-of-n race produced three hero versions and you kept one.
+columns: Agent | Where it worked | What it delivered
+rows:
+  - Version one | Main folder | index.html, styles.css, /content
+  - Agent A | Its own worktree | content/faq.md, six questions
+  - Agent B | Its own worktree | Headings, alt text, contrast
+  - /best-of-n | One worktree per model | Three heroes. You kept one.
+source: Exercise 2, Rolling Ledger example
+:::
+
