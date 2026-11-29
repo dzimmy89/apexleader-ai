@@ -13,6 +13,29 @@ You'll run a Deep Research pass that tries to kill your idea, verify the key num
 
 **Time:** 40 minutes · **You'll need:** A deep research tool (Gemini Deep Research works on any Google plan), Google Docs, your business idea or the Rolling Ledger sample · **Builds on:** Lesson 1
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with an idea in one line, or the Rolling Ledger sample. You finish with a Validated Offer Doc whose Part 1 holds a competitor table with prices checked and dated, a bottom-up revenue estimate in low, middle and high cases, ranked risky assumptions with the top three highlighted, and a three-line verdict in your own words.
+before:
+  label: Where you start
+  title: An idea in one line
+  items:
+    - '"[Offer] for [customer] in [place]"'
+    - No numbers you can defend
+after:
+  label: What you'll have
+  title: Part 1, Market
+  items:
+    - Competitor prices, checked and dated
+    - Low, middle, high revenue cases
+    - Top three risks highlighted
+    - A three-line verdict
+source: Exercise 1
+:::
+
 ## Warm-up
 
 :::checkpoint
@@ -49,6 +72,31 @@ Sort by highest risk first.
 Paste the list into Part 1. Highlight your top three. These drive Exercise 2.
 8. **Write a three-line verdict** in your own words at the top of Part 1: worth testing, why, and the biggest risk.
 
+:::figure
+id: route
+kind: flow
+eyebrow: Exercise 1 · route map
+title: Your 40 minutes, step by step
+alt: Create the Validated Offer Doc with four part headings and your idea in one line. Run Deep Research with the for-and-against brief and edit the plan. While it runs, wait. Verify every competitor price and market number at the source. Build the bottom-up estimate, list and rank risky assumptions, then write a three-line verdict.
+steps:
+  - title: Create the Doc
+    text: Four parts, one-line idea
+    time: 4 min
+    who: you
+  - title: Brief and edit the plan
+    time: 6 min
+    who: you
+  - title: Research runs
+    time: 10 min
+  - title: Verify the sources
+    time: 10 min
+    who: you
+  - title: Estimate, risks, verdict
+    time: 10 min
+source: Exercise 1, steps 1 to 8
+note: Times are estimates
+:::
+
 ## Done when
 
 - [ ] Your Validated Offer Doc exists with four part headings
@@ -71,3 +119,20 @@ Paste the list into Part 1. Highlight your top three. These drive Exercise 2.
 - Point out competitors or substitutes you haven't considered
 - Agree with you on who to interview first in Exercise 2
 :::
+
+:::figure
+id: result
+kind: table
+eyebrow: What step 6 looks like
+title: Four assumptions, each with a source and a sanity check
+alt: The bottom-up estimate has four assumptions, each on its own line with a source. The count of potential customers comes from a cited business count with its year. The share that fit comes from your customer definition, such as 1 to 5 staff. The share reached in year one should stay at 1 to 3 percent for a solo founder. The annual price comes from competitors' own pricing pages.
+columns: Assumption | Source | Too rosy if
+rows:
+  - Potential customers | A cited count, with its year | It's national when you sell locally
+  - Share that fit | Your customer definition | It includes chains
+  - Reached in year one | Your honest reach | Above 3% for a solo founder
+  - Annual price | Competitors' own pricing pages | Above what anyone pays now
+takeaway: Low, middle and high cases multiply these four lines.
+source: Exercise 1, step 6
+:::
+

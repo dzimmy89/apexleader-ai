@@ -11,6 +11,28 @@ template: v2
 A good business name is easy to say, easy to spell, hints at what you do, and isn't already taken by someone in your space. AI is great at generating long lists of names. Your job is to filter hard and run four checks: domain, social handles, business-name registries and trademarks, before you print anything.
 :::
 
+:::figure
+id: map
+kind: lessonmap
+eyebrow: Validate the Idea · Lesson 4 of 4
+title: From a long list of names to one that passes four checks
+alt: Renaming after launch costs a new domain, logo and signage, lost search ranking and confused customers, and a trademark letter is worse. The lesson writes a naming brief for a useful AI long list, filters it with a five-test scorecard and real customers, and runs four checks, domain, social handles, business-name registry and trademarks, before anything is printed.
+start:
+  title: Thirty names
+  text: And a favorite that might be taken.
+steps:
+  - title: A naming brief
+    text: Offer, quotes, constraints
+  - title: Score and test
+    text: Real customers pick
+  - title: Four checks
+    text: Domain, handles, registry, trademark
+end:
+  big: Cleared
+  text: A name you can buy, print and grow into.
+source: Validate the Idea, Lesson 4
+:::
+
 ## What you'll be able to do
 
 - Write a naming brief and get a useful long list from AI
@@ -52,6 +74,57 @@ Cut the list to about eight with a quick gut pass, then score each from 1 to 5:
 
 Then test the top three with real people. Send them to two or three of your interviewees: "Which of these would you trust with your books, and why?" Their answer beats any AI score.
 
+:::figure
+id: score
+kind: checklist
+eyebrow: Filter with a scorecard
+title: Five tests for every name on the shortlist
+alt: Score each shortlisted name from 1 to 5 on five tests. Say it, can someone spell it after hearing it once on the phone. Clear, does it hint at what you do. Distinct from competitors in your research table. Room to grow if you add a service. And feels right, would your interviewees recommend it. Then let real customers pick from your top three.
+items:
+  - status: check
+    title: Say it
+    text: Spelled right after one hearing
+  - status: check
+    title: Clear
+    text: Hints at what you do
+  - status: check
+    title: Distinct
+    text: Unlike your competitors
+  - status: check
+    title: Room to grow
+  - status: ask
+    title: Feels right
+    text: Ask two or three interviewees
+source: Lesson 4, Filter with a scorecard
+:::
+
+:::figure
+id: checks
+kind: flow
+eyebrow: Four checks
+title: Every name passes all four before you print anything
+alt: Run four checks in order. The domain, the exact .com or a natural variant with no hyphens. Social handles on the platforms your customers use. Your state's business-name registry, which doesn't grant trademark rights. Then a trademark search on USPTO for the exact name, sound-alikes and the distinctive word. Buy the domain as soon as all four pass.
+steps:
+  - title: Domain
+    text: .com or a natural variant
+    icon: globe
+    who: you
+  - title: Social handles
+    text: Where customers are
+    icon: at-sign
+    who: you
+  - title: Business registry
+    text: Your state's entity search
+    icon: landmark
+    who: you
+  - title: Trademarks
+    text: USPTO, sound-alikes too
+    icon: scale
+    who: you
+takeaway: Buy the domain the moment all four pass.
+source: Lesson 4, Checks 1 to 4
+:::
+
 ## Check 1: Domain
 
 Search the exact name as a .com at any domain registrar. If it's taken:
@@ -72,6 +145,21 @@ In the US, your state's Secretary of State (or similar office) has a free busine
 
 Note: registering a company name with your state does **not** give you trademark rights, and a free state name doesn't mean the name is free to use as a brand.
 
+:::figure
+id: rights
+kind: table
+eyebrow: What each check does and doesn't give you
+title: A free domain is not a free name
+alt: Each check proves something different. Owning the domain gives you the web address but no brand rights. Matching social handles give consistency but no rights. A state business-name registration lets you register the company name in that state but gives no trademark rights. Only a trademark search, and an attorney if anything is close, tells you whether the brand is likely safe to use.
+columns: Check | Gives you | Brand rights?
+rows:
+  - Domain | The web address | no
+  - Social handles | Consistency | no
+  - State registry | A company name in that state | no
+  - Trademark search | Confusion risk, seen early | maybe
+source: Lesson 4, USPTO guidance
+:::
+
 ## Check 4: Trademarks
 
 In the US, search the USPTO's free Trademark Search system at [tmsearch.uspto.gov](https://tmsearch.uspto.gov/). Search for:
@@ -83,6 +171,31 @@ In the US, search the USPTO's free Trademark Search system at [tmsearch.uspto.go
 Focus on live marks. The USPTO's question is "likelihood of confusion": does a mark look or sound similar, mean something similar, and cover related goods or services? Related doesn't mean identical. Services sold to the same buyers or advertised together can conflict. The USPTO also warns that narrowing your search by class is risky because you can miss related marks filed in another class. If you sell outside the US, the WIPO Global Brand Database searches many countries' trademark records.
 
 Then search the web and app stores for the name plus your category. The USPTO notes that someone with common law rights, from simply using a name in commerce, can act against you even if they never registered it.
+
+:::figure
+id: confusion
+kind: cards
+eyebrow: Check 4 · Trademarks
+title: The USPTO's question is likelihood of confusion
+alt: The USPTO asks about likelihood of confusion. Does a mark look or sound similar, mean something similar, and cover related goods or services, which can mean sold to the same buyers rather than identical. Search exact names, sound-alikes and the distinctive word, and don't narrow by class. Someone using a name in commerce has common law rights even if unregistered.
+items:
+  - title: Looks or sounds similar
+    text: Roling Ledger, Rolling Ledgr.
+    icon: ear
+  - title: Means something similar
+    text: Food Truck Bookkeeping.
+    icon: languages
+  - title: Related services
+    text: Same buyers counts, not just identical.
+    icon: link
+  - title: Common law rights
+    tag: No registration needed
+    text: Using a name in commerce counts.
+    icon: scale
+    key: true
+takeaway: AI widens the search. Registries, and a lawyer when needed, make the call.
+source: Lesson 4, USPTO Trademark Search
+:::
 
 Use AI to widen the search, not to make the call:
 
