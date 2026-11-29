@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import { CheatSheetLink } from "@/components/learn/CheatSheetLink";
 import { ExerciseGate, FunnelBeacon, GateBar } from "@/components/learn/ExerciseGate";
 import { LessonBody } from "@/components/learn/LessonBody";
 import { LessonStrip } from "@/components/learn/LessonStrip";
@@ -9,6 +10,7 @@ import { PieceLayout } from "@/components/learn/PieceLayout";
 import { RelatedLessons, relatedLessons } from "@/components/learn/RelatedLessons";
 import { findLesson, getCourse, lessonByLegacySlug, lessonKey } from "@/lib/learn/catalog";
 import { lessonBody, lessonSections } from "@/lib/learn/blocks";
+import { cheatSheetFigureCount, cheatSheetHref } from "@/lib/learn/cheatsheet";
 import { readPiece } from "@/lib/learn/content";
 import { exerciseOffer, lessonDescription, lessonPromise, splitAfterFirstSection } from "@/lib/learn/landing";
 import { BRAND } from "@/lib/brand";
@@ -54,6 +56,7 @@ export default async function LessonPage({ params }: PageProps) {
   const raw = readPiece(course.id, "lessons", lesson.slug);
   if (!raw) notFound();
   const { body } = lessonBody(raw);
+  const figureCount = cheatSheetFigureCount(body);
 
   // Every lesson is open to read. The course lock decides quizzes, progress
   // and coached notes; the exercise lock decides the exercise and the clips.
@@ -128,6 +131,14 @@ export default async function LessonPage({ params }: PageProps) {
           <ExerciseGate variant="early" {...gateProps} />
           <LessonBody body={rest} />
         </>
+      ) : null}
+      {figureCount ? (
+        <CheatSheetLink
+          href={cheatSheetHref(course.id, lesson.slug)}
+          lessonNumber={lesson.number}
+          figures={figureCount}
+          open={exLock === "open"}
+        />
       ) : null}
       {lock === "open" && viewer.email ? (
         <div className="mt-12">

@@ -13,7 +13,8 @@ import { applyReaderCookie, createReaderSession } from "@/lib/learn/reader";
 import { normalizePhone } from "@/lib/phone";
 import { MOBILE_REQUIRED } from "@/lib/learn/gate-policy";
 
-const SOURCE = "lesson_gate";
+/** The exercise form, or the same form asking for a lesson's cheat sheet. */
+const SOURCES = new Set(["lesson_gate", "lesson_cheatsheet"]);
 
 async function existingLead(email: string): Promise<{ exists: boolean; phone: string | null }> {
   try {
@@ -46,6 +47,7 @@ export async function POST(request: NextRequest) {
   if (String(body.website || "").trim()) return NextResponse.json({ ok: true });
 
   const step = body.step === "email" ? "email" : "mobile";
+  const SOURCE = SOURCES.has(String(body.source)) ? String(body.source) : "lesson_gate";
   const email = String(body.email || "").trim().toLowerCase();
   if (!isValidEmail(email)) return NextResponse.json({ error: "Enter a valid email" }, { status: 400 });
   if (body.emailConsent !== true) {
@@ -73,6 +75,7 @@ export async function POST(request: NextRequest) {
     captured = await captureLead({
       email,
       source: SOURCE,
+      // Same magnet for the cheat sheet, so the lead gets the lesson's series; `source` tells them apart.
       leadMagnet: `lesson:${course.id}/${found.lesson.slug}`,
       ...(phone
         ? {

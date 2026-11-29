@@ -275,3 +275,12 @@
   .fg { break-inside: avoid; }
   .fg-numbers { display: none; }
 }
+
+/* Lesson cheat sheet (/university/.../cheat-sheet): print it, or save it as a PDF. */
+@media print {
+  body:has(.cheat-sheet) :is(header, footer, nav) { display: none !important; }
+  .cheat-sheet { max-width: none; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cheat-sheet .cs-actions { display: none !important; }
+  .cheat-sheet figure.fg, .cheat-sheet aside { break-inside: avoid; }
+  .cheat-sheet .fg details { display: none; }
+}

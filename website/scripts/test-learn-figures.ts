@@ -12,6 +12,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { figureWords, parseFigure, niceTicks, type Figure } from "../lib/learn/figures";
 import { lessonBody, splitBlocks } from "../lib/learn/blocks";
+import { cheatSheetBody, cheatSheetFigureCount } from "../lib/learn/cheatsheet";
 import { Figure as FigureView, lucide } from "../components/learn/figures/Figure";
 
 (globalThis as { React?: typeof React }).React = React;
@@ -89,6 +90,19 @@ describe("lesson figures", () => {
       const count = (s: ReturnType<typeof splitBlocks>): number =>
         s.reduce((a, x) => a + (x.type === "figure" ? 1 : x.type === "example" ? count(x.segments) : 0), 0);
       assert.equal(count(segs), n, `${file}: every :::figure should reach the page`);
+    }
+  });
+
+  it("puts every lesson figure, the key concept and the takeaways on its cheat sheet", () => {
+    for (const { file, raw } of all) {
+      if (!file.includes("/lessons/")) continue;
+      const body = lessonBody(raw).body;
+      const n = cheatSheetFigureCount(body);
+      if (!n) continue;
+      const segs = splitBlocks(cheatSheetBody(body));
+      assert.equal(segs.filter((x) => x.type === "figure").length, n, `${file}: cheat sheet figures`);
+      assert.ok(segs.some((x) => x.type === "callout" && x.kind === "takeaways"), `${file}: cheat sheet takeaways`);
+      assert.ok(segs.every((x) => x.type !== "markdown" || !x.text.trim()), `${file}: cheat sheet carries only blocks`);
     }
   });
 

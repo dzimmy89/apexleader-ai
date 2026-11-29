@@ -83,6 +83,8 @@ export interface ExerciseGateProps {
   /** Full variant only: what else comes with the email. */
   perks?: string[];
   signInHref: string;
+  /** "cheatsheet" asks for the printable lesson cheat sheet instead of the exercise. */
+  kind?: "exercise" | "cheatsheet";
 }
 
 export function ExerciseGate({
@@ -96,7 +98,9 @@ export function ExerciseGate({
   offerResult,
   perks = [],
   signInHref,
+  kind = "exercise",
 }: ExerciseGateProps) {
+  const sheet = kind === "cheatsheet";
   const router = useRouter();
   const ids = { email: useId(), phone: useId(), sms: useId(), website: useId() };
   const box = useRef<HTMLDivElement>(null);
@@ -141,7 +145,14 @@ export function ExerciseGate({
     const res = await fetch("/api/lead/lesson-gate", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ courseId, lessonSlug, website, emailConsent: true, ...payload }),
+      body: JSON.stringify({
+        courseId,
+        lessonSlug,
+        website,
+        emailConsent: true,
+        source: sheet ? "lesson_cheatsheet" : "lesson_gate",
+        ...payload,
+      }),
     }).catch(() => null);
     if (res?.ok) return { ok: true as const };
     const body = ((await res?.json().catch(() => ({}))) ?? {}) as { error?: string };
@@ -181,7 +192,9 @@ export function ExerciseGate({
 
   const busy = state === "sending" || state === "done";
   const full = variant === "full";
-  const caption = `Exercise ${lessonNumber}${exerciseMinutes ? ` · ${exerciseMinutes} min` : ""} · free`;
+  const caption = sheet
+    ? `Lesson ${lessonNumber} cheat sheet · PDF · free`
+    : `Exercise ${lessonNumber}${exerciseMinutes ? ` · ${exerciseMinutes} min` : ""} · free`;
 
   const form =
     step === "email" ? (
@@ -210,7 +223,7 @@ export function ExerciseGate({
           </Notice>
         ) : null}
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-          {state === "sending" ? "Saving…" : "Send me the exercise"}
+          {state === "sending" ? "Saving…" : sheet ? "Send me the cheat sheet" : "Send me the exercise"}
         </button>
         <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] leading-snug text-muted-on-parchment">
           {LESSON_EMAIL_CONSENT_NOTE}
@@ -268,7 +281,15 @@ export function ExerciseGate({
           </Notice>
         ) : null}
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-          {state === "sending" ? "Opening…" : state === "done" ? "Opening the exercise" : "Open the exercise"}
+          {state === "sending"
+            ? "Opening…"
+            : state === "done"
+              ? sheet
+                ? "Opening the cheat sheet"
+                : "Opening the exercise"
+              : sheet
+                ? "Open the cheat sheet"
+                : "Open the exercise"}
         </button>
         <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] text-muted-on-parchment">
           We only text if you tick the box.{" "}
