@@ -70,7 +70,8 @@ export function reportFunnelStep(step: string, courseId: string, lessonSlug: str
 }
 
 export interface ExerciseGateProps {
-  variant: "early" | "full";
+  /** "read": the one-free-lesson meter's ask; an email opens the rest of the lesson. */
+  variant: "early" | "full" | "read";
   courseId: string;
   lessonSlug: string;
   exerciseHref: string;
@@ -139,7 +140,8 @@ export function ExerciseGate({
     return () => observer.disconnect();
   }, [courseId, lessonSlug]);
 
-  const step: "email" | "mobile" = savedEmail ? "mobile" : "email";
+  const reading = variant === "read";
+  const step: "email" | "mobile" = savedEmail && !reading ? "mobile" : "email";
 
   async function post(payload: Record<string, unknown>) {
     const res = await fetch("/api/lead/lesson-gate", {
@@ -150,7 +152,7 @@ export function ExerciseGate({
         lessonSlug,
         website,
         emailConsent: true,
-        source: sheet ? "lesson_cheatsheet" : "lesson_gate",
+        source: reading ? "lesson_read_gate" : sheet ? "lesson_cheatsheet" : "lesson_gate",
         ...payload,
       }),
     }).catch(() => null);
@@ -170,8 +172,14 @@ export function ExerciseGate({
       setState("error");
       return;
     }
-    setState("idle");
     storeEmail(value);
+    if (reading) {
+      // The email opened the library: show the rest of this lesson.
+      setState("done");
+      router.refresh();
+      return;
+    }
+    setState("idle");
     window.setTimeout(() => phoneInput.current?.focus(), 50);
   }
 
@@ -191,8 +199,17 @@ export function ExerciseGate({
   }
 
   const busy = state === "sending" || state === "done";
-  const full = variant === "full";
-  const caption = sheet
+  const title = reading ? "Read the rest of this lesson" : offerTitle;
+  const result = reading
+    ? "You've read your free lesson. Enter your email to keep reading this one and every other lesson in the library, free."
+    : offerResult;
+  const bullets = reading
+    ? ["Every lesson in the library, free", "The exercises and cheat sheets too", "A few short notes on this topic by email, unsubscribe anytime"]
+    : perks;
+  const full = variant === "full" || reading;
+  const caption = reading
+    ? "Free with your email"
+    : sheet
     ? `Lesson ${lessonNumber} cheat sheet · PDF · free`
     : `Exercise ${lessonNumber}${exerciseMinutes ? ` · ${exerciseMinutes} min` : ""} · free`;
 
@@ -223,10 +240,18 @@ export function ExerciseGate({
           </Notice>
         ) : null}
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-          {state === "sending" ? "Saving…" : sheet ? "Send me the cheat sheet" : "Send me the exercise"}
+          {state === "sending"
+            ? "Saving…"
+            : state === "done"
+              ? "Opening the lesson"
+              : reading
+                ? "Keep reading"
+                : sheet
+                  ? "Send me the cheat sheet"
+                  : "Send me the exercise"}
         </button>
         <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] leading-snug text-muted-on-parchment">
-          {LESSON_EMAIL_CONSENT_NOTE}
+          {reading ? LESSON_EMAIL_CONSENT_NOTE.replace(/^Step 1 of 2\. /, "") : LESSON_EMAIL_CONSENT_NOTE}
         </p>
       </form>
     ) : (
@@ -322,17 +347,17 @@ export function ExerciseGate({
   }
 
   return (
-    <div ref={box} id="exercise-gate" data-exercise-gate="" className="parchment-card my-10 scroll-mt-28 p-6 md:p-8">
+    <div ref={box} id={reading ? "read-gate" : "exercise-gate"} data-exercise-gate="" className="parchment-card my-10 scroll-mt-28 p-6 md:p-8">
       <div className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-start">
         <div>
           <p className="section-eyebrow">{caption}</p>
           <p className="mt-3 font-[family-name:var(--font-display)] text-[length:var(--text-h3)] leading-[1.15] text-on-parchment md:text-[1.75rem]">
-            {offerTitle}
+            {title}
           </p>
-          {offerResult ? <p className="mt-3 text-muted-on-parchment">{offerResult}</p> : null}
-          {perks.length ? (
+          {result ? <p className="mt-3 text-muted-on-parchment">{result}</p> : null}
+          {bullets.length ? (
             <ul className="mt-4 space-y-1.5 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-on-parchment">
-              {perks.map((perk) => (
+              {bullets.map((perk) => (
                 <li key={perk} className="flex gap-2">
                   <span aria-hidden="true" className="text-[var(--color-coaching-ink)]">
                     ·

@@ -317,3 +317,23 @@ describe("booking form answers", () => {
     );
   });
 });
+
+describe("one free lesson, then an email", async () => {
+  const { lessonReadLock, parseFreeLesson } = await import("../lib/learn/lesson-meter");
+  const anon = { email: null, reader: null };
+  it("opens the first lesson and the same lesson again", () => {
+    assert.equal(lessonReadLock(anon, "ai-marketing/a", null), "open");
+    assert.equal(lessonReadLock(anon, "ai-marketing/a", "ai-marketing/a"), "open");
+  });
+  it("asks for an email on any other lesson", () => {
+    assert.equal(lessonReadLock(anon, "ai-sales/b", "ai-marketing/a"), "email");
+  });
+  it("never asks someone signed in or who left an email", () => {
+    assert.equal(lessonReadLock({ email: "a@b.com", reader: null }, "ai-sales/b", "ai-marketing/a"), "open");
+    assert.equal(lessonReadLock({ email: null, reader: { email: "a@b.com" } as never }, "ai-sales/b", "ai-marketing/a"), "open");
+  });
+  it("reads the free lesson cookie", () => {
+    assert.deepEqual(parseFreeLesson(encodeURIComponent("ai-marketing/lesson-01-x")), { courseId: "ai-marketing", lessonSlug: "lesson-01-x" });
+    assert.equal(parseFreeLesson("../etc"), null);
+  });
+});
