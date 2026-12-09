@@ -2,9 +2,10 @@
 module: 1
 lesson_number: 3
 course: ai-accounting
-template: v2
+template: v3
 checked: 2026-12
-pairs: agent-build-line/2
+needs: ai-accounting/1
+pairs: ai-sales/5, agent-build-line/2
 ---
 
 # Lesson 3: Invoices and Collections
@@ -20,7 +21,7 @@ transcript: Most late payments aren't hostile. The client forgot, or nobody remi
 :::
 
 :::key-concept
-Getting paid is a system, not a mood. Set clear terms, let your accounting app draft invoices and send scheduled reminders, and have an agent build a weekly "who owes what" list with suggested follow-ups. You approve every invoice and every personal chase. No agent ever touches refunds, payment details or bank accounts.
+Getting paid is a system, not a mood. Set clear terms. Let your accounting app draft invoices and send timed reminders. Have AI build a weekly "who owes what" list with a next step for each. You approve every invoice and every personal follow-up. AI never touches refunds, payment details or bank accounts.
 :::
 
 :::figure
@@ -50,16 +51,28 @@ source: AI Accounting, Lesson 3
 
 - Write payment terms that make late payment less likely
 - Turn on invoice drafting and automatic reminders in QuickBooks Online or Wave
-- Run a weekly receivables review with an agent that drafts polite follow-ups
-- Spot the invoice-fraud risk that comes with automation and block it
+- Run a weekly review of unpaid invoices, with polite follow-ups drafted for you
+- Spot the invoice fraud risk and block it
+
+## Before you start
+
+You need:
+
+- Your accounting app from Lesson 1
+- At least one customer you invoice, or the sample business
+- About 40 minutes
 
 ## Why this matters
 
-For a solo service business, the gap between "work done" and "money in the bank" is where cash problems start. Most late payments aren't hostile. The client forgot, the invoice went to the wrong person, or nobody reminded them. A consistent, polite, automatic reminder schedule fixes most of that. The rest needs a human touch, and the agent's job is to tell you exactly who needs it this week.
+For a service business, cash problems start in the gap between "work done" and "money in the bank".
 
-## Step 1: Set terms before you send the first invoice
+Most late payments are not hostile. The client forgot, the invoice went to the wrong person or nobody reminded them. Steady, polite, automatic reminders fix most of that.
 
-Put these in your proposal or contract (Lesson 5 of AI Sales covers proposals) and repeat them on every invoice:
+The rest needs a person. AI's job is to tell you who needs you this week.
+
+## Step 1: Set terms before the first invoice
+
+Put these in your proposal or contract. AI Sales Lesson 5 covers proposals. Repeat them on every invoice.
 
 :::figure
 id: terms
@@ -88,21 +101,19 @@ items:
 source: Lesson 3, Step 1
 :::
 
-- **Due date.** "Due on receipt" or Net 14 works for most small service businesses. Net 30 is common in larger companies, but you don't have to offer it.
-- **Deposit.** For project work, ask for a deposit up front (many founders use 30 to 50 percent).
-- **How to pay.** Card or bank transfer through your invoicing tool's payment link. Fewer steps means faster payment.
-- **Late fee.** Only if it's in the signed agreement and allowed in your state. Ask your accountant or lawyer before adding one.
-- **Who receives invoices.** Get the name and email of the person who pays bills, not just your main contact.
+- **Due date.** "Due on receipt" or 14 days suits most small service businesses. Large companies often expect 30 days, but you do not have to offer it.
+- **Deposit.** For project work, ask for part of the price up front. Many founders ask for 30 to 50 percent.
+- **How to pay.** Card or bank transfer through your invoice's payment link. Fewer steps means faster payment.
+- **Late fee.** Only if it is in the signed agreement and allowed in your state. Ask your accountant or lawyer first.
+- **Who gets the invoice.** Get the name and email of the person who pays bills, not just your main contact.
 
 ## Step 2: Let the app draft and remind
 
-Both common accounting apps now handle the routine part.
+Both common apps handle the routine part.
 
-**QuickBooks Online (as of October 2026).** Intuit lists Payments AI on Essentials and up. It drafts recurring invoices and suggests ways to bring in money based on how your customers pay. Invoicing on Autopilot (beta, on Essentials, Plus and Advanced) drafts invoices from your saved documents for you to review and send, then schedules reminders. Custom automations can send overdue reminders on all plans, with limited capacity. Agent work shows in the Business Feed, where you review and approve it.
+**QuickBooks Online.** Payments AI, on Essentials and up, drafts repeat invoices. Invoicing on Autopilot is a test feature on Essentials, Plus and Advanced. It drafts invoices from your saved documents for you to review and send, then sets reminders. You review and approve this work in the Business Feed.
 
-**Wave.** The Pro plan sends automatic payment reminders 3, 7 and 14 days after an invoice is due, and lets invoices go out automatically with your logo and attachments. Starter covers unlimited invoices you send yourself.
-
-Whichever you use, set a reminder schedule and write the reminder text once:
+**Wave.** The Pro plan sends automatic reminders 3, 7 and 14 days after an invoice is due. Starter covers unlimited invoices that you send yourself.
 
 :::figure
 id: apps
@@ -120,6 +131,10 @@ source: Lesson 3, Step 2. Intuit and Wave pricing pages
 asof: October 2026
 :::
 
+Now write the reminder wording once.
+
+1. Paste this into Claude:
+
 ```text
 Help me write three short, friendly invoice reminder emails for a one-person bookkeeping service.
 1. Sent 3 days before the due date: a heads-up with the amount and payment link placeholder.
@@ -127,6 +142,12 @@ Help me write three short, friendly invoice reminder emails for a one-person boo
 3. Sent 14 days after the due date: still polite, asks if anything is blocking payment and offers a quick call.
 Each under 80 words. No guilt, no threats, no legal language. Use [Client name], [Invoice number], [Amount], [Due date], [Payment link].
 ```
+
+2. Read the three emails. Change anything that does not sound like you.
+3. Paste them into your app's reminder templates.
+4. Turn reminders on.
+
+You should see three saved reminders in your app.
 
 :::figure
 id: reminders
@@ -155,7 +176,7 @@ takeaway: Each reminder under 80 words. No guilt, no threats, no legal language.
 source: Lesson 3, Step 2
 :::
 
-Paste the results into your app's reminder templates. You approve the wording once. The app handles the timing.
+You approve the words once. The app handles the timing.
 
 :::video
 id: acct-l3-reminders
@@ -167,11 +188,13 @@ poster: /learn/video/ai-accounting/acct-l3-reminders.jpg
 transcript: You write the reminders once. The app handles the timing. Here's a schedule that stays friendly. Three days before the due date, a heads-up, with the amount and the payment link. Three days after, a polite nudge that assumes they forgot. Fourteen days after, still polite: is anything blocking payment, and would a quick call help? Keep each one under eighty words, with no guilt, no threats and no legal language. Ask Claude to draft all three with placeholders for the client name, invoice number, amount, due date and payment link. Edit them to sound like you, and paste them into your app's reminder templates. QuickBooks can draft invoices and schedule reminders for you to review. Wave Pro sends reminders three, seven and fourteen days after the due date. After day fourteen, reminders stop being enough, and your Monday review takes over. Next: that review.
 :::
 
-## Step 3: Hire an agent for the weekly receivables review
+## Step 3: A weekly review of unpaid invoices
 
-Automatic reminders cover the first two weeks. After that, you need judgment: a call, a payment plan, or pausing work. An agent can prepare that decision for you every Monday.
+Automatic reminders cover the first two weeks. After that you need judgment: a call, a payment plan or a pause in the work. AI can prepare that decision for you.
 
-Use Claude Cowork on an exported report, or a Grok Bot "Expense Manager" style Bot with view-only access to your accounting app:
+1. In your accounting app, export the report of unpaid invoices by age. Save it as "AR aging.csv" in your Finance folder.
+2. Open the Claude desktop app and connect the Finance folder.
+3. Paste this:
 
 ```text
 Every Monday at 8am, open the file "AR aging.csv" in my Finance folder (exported from my accounting app).
@@ -206,7 +229,9 @@ takeaway: The agent never changes amounts, due dates or payment details, and nev
 source: Lesson 3, Step 3
 :::
 
-The output is a list you read in five minutes and a few drafts you send yourself.
+You should get a one-page list you can read in five minutes, and a few drafts to send yourself.
+
+Export a fresh report each Monday before the job runs.
 
 :::figure
 id: fraud
@@ -230,7 +255,7 @@ source: Lesson 3, Step 3
 :::
 
 :::warning
-Invoice fraud often works by changing payment details: a "new bank account" on an invoice, or an email asking a client to pay somewhere else. Your rule: no agent may edit payment instructions, bank details or payment links, and no agent may issue refunds or credits. If a client ever receives a message about changed payment details, they should call you to confirm. Tell them that in your first invoice email.
+Invoice fraud often works by changing payment details. A fake invoice shows a "new bank account", or an email asks a client to pay somewhere else. Your rule: AI may never edit payment instructions, bank details or payment links, and may never issue refunds or credits. Tell clients in your first invoice email that if they ever get a message about changed payment details, they should call you to check.
 :::
 
 :::video
@@ -245,7 +270,7 @@ transcript: Automation makes invoicing faster. It also gives fraud a new door. H
 
 ## Step 4: Handle the hard cases yourself
 
-A few situations should always reach you, not an automation:
+A few cases should always reach you.
 
 :::figure
 id: hard
@@ -272,20 +297,34 @@ takeaway: Keep collection messages honest and calm. Never threaten action you wo
 source: Lesson 3, Step 4
 :::
 
-- A client disputes the amount or the work. Pause reminders on that invoice and talk to them.
-- A client asks for a payment plan. Agree in writing, then update the invoice yourself.
-- An invoice is over 60 days. Decide: keep chasing, pause work, or write it off with your accountant's advice.
-- Anything involving a collections agency or legal steps. Talk to a lawyer first.
+- **A client disputes the amount or the work.** Pause reminders on that invoice and talk to them.
+- **A client asks for a payment plan.** Agree in writing. Then update the invoice yourself.
+- **An invoice is over 60 days late.** Decide: keep chasing, pause work or write it off with your accountant's advice.
+- **Anything with a collections agency or legal steps.** Talk to a lawyer first.
 
-Keep collection messages honest and calm. Never threaten action you won't take.
+Keep every message honest and calm. Never threaten something you will not do.
 
-## Step 5: Close the loop in the books
+## Step 5: Check the payments landed
 
-When a payment arrives, your bank feed imports it and the app matches it to the open invoice. Check once a week that matched payments look right. QuickBooks' Accounting AI also reconciles against PDF statements on Essentials and up. Your job is to review its work, not redo it. An invoice marked paid that never hit the bank is the error to catch.
+When a payment arrives, your bank feed brings it in and the app matches it to the open invoice.
+
+1. Once a week, open the list of paid invoices.
+2. Check each one against the bank feed.
+
+You should see a bank deposit for every invoice marked paid.
+
+An invoice marked paid that never reached the bank is the error to catch.
 
 :::try-it
-Look at your last five invoices (or five you'd send for the sample business). Does each one show a due date, a payment link, and the name of the person who pays bills? Fix the template once and every future invoice improves.
+Look at your last five invoices, or five you would send for the sample business. Does each show a due date, a payment link and the name of the person who pays bills? Fix the template once and every future invoice gets better.
 :::
+
+## If it goes wrong
+
+- **A reminder went to a client who already paid.** Say sorry. Check the payment was matched to the right invoice.
+- **Reminders are not sending.** Check your plan includes them and that they are turned on for that customer.
+- **The weekly list is out of date.** Claude read last week's file. Export a fresh one.
+- **A client says they got new bank details "from you".** You did not send them. Call the client at once and tell them not to pay.
 
 :::checkpoint
 Q: Your receivables agent proposes updating a client's invoice with a new payment link because "the old one looks expired." What should happen?
@@ -296,15 +335,15 @@ Why: Payment details are off-limits to agents. Changed payment instructions are 
 :::
 
 :::takeaways
-- Clear terms (due date, deposit, payment link, billing contact) prevent most late payments
-- Let QuickBooks or Wave draft invoices and send scheduled reminders, with your approval on each invoice
-- A weekly agent-built receivables summary tells you who needs a personal follow-up
-- Agents never edit payment details, issue refunds or move money
+- Clear terms prevent most late payments: due date, deposit, payment link and the right contact.
+- Let QuickBooks or Wave draft invoices and send timed reminders. You approve each invoice.
+- A weekly list built by AI tells you who needs a personal follow-up.
+- AI never edits payment details, issues refunds or moves money.
 :::
 
 ## Go deeper
 
 - [New and ongoing feature updates in QuickBooks in 2026](https://quickbooks.intuit.com/r/product-update/latest-quickbooks-feature-updates-since-summer-2025/) - Payments AI, Invoicing on Autopilot and reminders
-- [Wave pricing](https://www.waveapps.com/pricing) - automatic reminders and invoicing on Starter vs Pro
-- [Intuit debuts AI agents for QuickBooks (Accounting Today)](https://www.accountingtoday.com/news/intuit-debuts-ai-agents-for-quickbooks) - background on the Payments Agent
-- [Get started with Claude Cowork](https://support.claude.com/articles/13345190) - scheduled tasks on files in your folders
+- [Wave pricing](https://www.waveapps.com/pricing) - automatic reminders and invoicing on Starter and Pro
+- [Intuit debuts AI agents for QuickBooks (Accounting Today)](https://www.accountingtoday.com/news/intuit-debuts-ai-agents-for-quickbooks) - background on Payments AI
+- [Get started with Claude Cowork](https://support.claude.com/articles/13345190) - scheduled jobs on files in your folders

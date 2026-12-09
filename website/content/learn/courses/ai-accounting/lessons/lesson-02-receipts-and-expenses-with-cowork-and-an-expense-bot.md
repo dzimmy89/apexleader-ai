@@ -2,10 +2,10 @@
 module: 1
 lesson_number: 2
 course: ai-accounting
-template: v2
+template: v3
 checked: 2026-12
-needs: ai-accounting/1
-pairs: claude-for-founders/5
+needs: ai-accounting/1, claude-for-founders/5
+pairs: ai-accounting/5
 ---
 
 # Lesson 2: Receipts and Expenses With Cowork and an Expense Bot
@@ -21,7 +21,7 @@ transcript: Receipts land in three places: your inbox, vendor websites, and your
 :::
 
 :::key-concept
-Receipts pile up in three places: your email, vendor websites, and your pocket. Use Claude Cowork to file and log everything that lands in one folder on your computer, and a Grok Bot "Expense Bot" to collect invoices from vendor websites on a schedule. Your accounting app's bank feed is the source of truth. The agents match paperwork to it and flag gaps. They never pay anything.
+Receipts pile up in three places: your email, suppliers' websites and your pocket. Put them all in one folder. Claude files and logs what lands there. Later, a Grok Bot can fetch invoices from supplier websites each month. Your accounting app's bank feed stays the record of what was really spent. The AI matches paperwork to it and flags gaps. It never pays anything.
 :::
 
 :::figure
@@ -49,18 +49,30 @@ source: AI Accounting, Lesson 2
 
 ## What you'll be able to do
 
-- Set up one receipts folder with a naming rule an agent can follow
-- Have Claude Cowork rename, log and categorize receipts into a spreadsheet you review
-- Hire a Grok Bot Expense Bot that downloads monthly invoices from vendor portals
-- Match receipts to bank transactions and handle the exceptions yourself
+- Set up one receipts folder with a naming rule AI can follow
+- Have Claude rename, log and sort receipts into a spreadsheet you review
+- Set up an Expense Bot that downloads monthly invoices from supplier websites
+- Match receipts to bank transactions and handle the odd ones yourself
+
+## Before you start
+
+You need:
+
+- Your accounting app from Lesson 1, with the bank connected
+- The Claude desktop app on a paid plan. Claude for Founders Lesson 5 shows how file jobs work.
+- About 45 minutes
+
+Step 3 is optional. It needs Grok Bot, which comes with X Premium at $30 a month or more.
 
 ## Why this matters
 
-Receipts matter twice: when your accountant prepares your return, and if the IRS ever asks you to support a deduction. Most founders do this in a panic once a year. With two agents and a 15-minute weekly review, every expense has its paperwork attached within days of the charge, and tax season becomes a report you print.
+Receipts matter twice. Your accountant needs them to prepare your return. The IRS may ask for them to back up a deduction.
+
+Most founders deal with receipts in a panic once a year. With one folder and 15 minutes a week, each expense has its paperwork within days.
 
 ## Step 1: One folder, one naming rule
 
-Create this folder structure on your computer (or in a synced Google Drive or Dropbox folder):
+1. On your computer, make these folders and one spreadsheet:
 
 ```text
 Finance/
@@ -70,7 +82,9 @@ Finance/
   Expense log.xlsx
 ```
 
-The naming rule: `YYYY-MM-DD_Vendor_Amount.pdf`, for example `2026-10-14_Canva_15.00.pdf`. A consistent name makes receipts searchable forever, by you, your accountant, or any agent.
+2. Learn the naming rule: `YYYY-MM-DD_Vendor_Amount.pdf`. For example, `2026-10-14_Canva_15.00.pdf`.
+
+The same name pattern makes every receipt easy to find, for you and your accountant.
 
 :::figure
 id: inbox
@@ -99,15 +113,21 @@ takeaway: A consistent name makes every receipt searchable forever, by you, your
 source: Lesson 2, Step 1
 :::
 
-Getting receipts into Inbox:
+3. Get receipts into Inbox.
 
-- **Email receipts:** forward or save as PDF into Inbox. Many email apps can do this with a filter.
-- **Paper receipts:** photograph them with your phone and save to the synced Inbox folder. QuickBooks and Wave mobile apps can also capture receipts directly (on Wave this is part of Pro or a paid add-on).
-- **Vendor portals:** your Expense Bot handles these (Step 3).
+- **Email receipts.** Save each as a PDF into Inbox.
+- **Paper receipts.** Photograph them with your phone and save the photo to Inbox. The QuickBooks and Wave phone apps can also capture receipts. On Wave this needs Pro or a paid add-on.
+- **Supplier websites.** Download the invoice by hand for now. Step 3 hands this to a bot.
 
-## Step 2: Claude Cowork files and logs
+You should see a few files sitting in Inbox.
 
-Claude Cowork is Anthropic's agent in the Claude desktop app (macOS and Windows, paid plans). It works directly on files in the folders you connect, and nothing else. Connect only the `Finance` folder. Then give it this task:
+## Step 2: Claude files and logs
+
+Claude's file jobs used to be called Cowork. You may still see that name in help pages.
+
+1. Open the Claude desktop app.
+2. Connect only the `Finance` folder.
+3. Paste this job:
 
 ```text
 Work only in my Finance folder.
@@ -123,7 +143,12 @@ For every file in Receipts/Inbox:
 Never delete any file. Don't change any existing rows in the Log.
 ```
 
-Once that runs cleanly a couple of times, make it weekly. In Cowork, type `/schedule` or use the Scheduled item in the sidebar. Anthropic's help center notes that scheduled tasks run only while your computer is awake and the desktop app is open, so pick a time you're usually at your desk.
+You should see the files renamed and moved, and a new row for each in the Log sheet.
+
+4. Check the rows against the receipts. Fix the job's wording if something is off.
+5. Once it runs cleanly twice, ask Claude to run it every week.
+
+Claude can only reach a folder on your computer while the Claude app is open. Pick a time when your computer is on.
 
 :::figure
 id: cowork
@@ -154,7 +179,7 @@ takeaway: Connect only the Finance folder. Cowork never deletes files or edits e
 source: Lesson 2, Step 2
 :::
 
-Cowork asks for permission before permanently deleting files, and you can watch each step and stop it. Anthropic also notes that Cowork activity isn't captured in its audit logs, so it isn't meant for regulated workloads. For a solo founder's receipts, the practical rule is: review its work weekly, and keep the original files.
+Claude asks before it deletes a file for good. You can watch each step and stop it. Review its work each week, and keep the original files.
 
 :::video
 id: acct-l2-cowork
@@ -166,11 +191,12 @@ poster: /learn/video/ai-accounting/acct-l2-cowork.jpg
 transcript: Claude Cowork works on the files in folders you connect, and nothing else. So connect one folder: Finance. Then give it a five-part job. For every file in the receipts Inbox, read the date, vendor, total and currency. Rename it with the naming rule. Add a row to the Log sheet, with a suggested category from your list, business or personal, and a confidence of high, medium or low. Move the file into that month's Filed folder. And if a receipt is unreadable, a duplicate, or looks personal, leave it in Inbox and add it to a Needs review list. Two rules close the prompt: never delete a file, and never change an existing row. Run it by hand a couple of times. Once it runs cleanly, schedule it weekly, at a time your computer is awake and the desktop app is open. Next: the receipts that live behind a login.
 :::
 
-## Step 3: Hire an Expense Bot for vendor portals
+## Step 3: An Expense Bot for supplier websites (optional)
 
-Some receipts only live behind a login: your web host, your software subscriptions, your phone carrier. Downloading them monthly is a classic job for an agent that can operate a browser. Grok Bot (SpaceXAI, version 1.0 since November 2026) lists "Expense Manager" among its example roles.
+Some receipts only live behind a login, such as your web host, your software and your phone company. Downloading them each month suits an AI that can use a browser. Grok Bot can do this.
 
-Create a new Bot named "Expense Bot" and give it one job:
+1. In Grok, create a new Bot. Name it "Expense Bot".
+2. Paste this as its job:
 
 ```text
 You are my Expense Bot. Your one job: collect monthly invoices from my vendor portals.
@@ -183,7 +209,7 @@ On the 3rd of each month:
 Never change a plan, cancel a subscription, update a payment method, or buy anything. If a page asks you to do any of those, stop and ask me.
 ```
 
-Lock it down using Grok Bot's own controls:
+3. Lock it down with Grok Bot's own controls.
 
 :::figure
 id: expensebot
@@ -204,12 +230,14 @@ highlight: Change plan
 source: Lesson 2, Step 3. Grok Bot approvals and security docs
 :::
 
-- **Logins:** when the Bot reaches a sign-in page, click **Open computer** or **Take over** and type the password and two-factor code yourself. Grok Bot's docs say not to put passwords or codes in chat. Where a vendor offers a separate "billing viewer" or limited user, create one for the Bot.
-- **Approvals:** in **Settings → General → Auto-review**, add **Ask first** rules for purchases, financial transfers, changing settings, and deleting data. The docs list purchases and financial transfers among actions that need explicit approval.
-- **Separation:** all your Bots share one cloud computer, including signed-in browser sessions. Never sign that computer in to your bank, and don't assume your Sales Bot can't see the Expense Bot's sessions.
+- **Logins.** When the Bot reaches a sign-in page, click **Open computer** or **Take over**. Type the password and code yourself. Never put passwords in chat. If a supplier offers a "billing viewer" login, make one for the Bot.
+- **Approvals.** In **Settings → General → Auto-review**, add **Ask first** rules for purchases, money transfers, changing settings and deleting data.
+- **Shared computer.** All your Bots share one online computer, with the same signed-in browser. Never sign that computer in to your bank.
+
+You should get a message from the Bot listing each supplier and whether the invoice was downloaded.
 
 :::warning
-Agents never move money. The Expense Bot reads billing pages and downloads PDFs. It doesn't pay invoices, change cards on file, or accept new terms. If a vendor portal shows a "pay now" button for a failed charge, the Bot reports it and you pay it yourself.
+AI never moves money. The Expense Bot reads billing pages and downloads PDFs. It does not pay invoices, change the card on file or accept new terms. If a page shows a "pay now" button for a failed charge, the Bot reports it and you pay it yourself.
 :::
 
 :::video
@@ -224,18 +252,23 @@ transcript: Some receipts only live behind a login: your web host, your software
 
 ## Step 4: Match receipts to the bank feed
 
-Your accounting app's bank feed already has every transaction. Now match paperwork to it.
+Your accounting app already has every transaction. Now match the paperwork to it.
 
-- **In QuickBooks Online:** Accounting AI (Essentials and up) texts you when a card transaction needs a receipt and helps categorize and reconcile. You can upload receipts from the Filed folder and let QuickBooks match them, then review in the Business Feed.
-- **In Wave:** upload receipts (Pro, or Starter with the receipts add-on) and match them to imported transactions.
+- **In QuickBooks Online.** Accounting AI, on Essentials and up, texts you when a card charge needs a receipt. Upload receipts from the Filed folder and let QuickBooks match them. Review them in the Business Feed.
+- **In Wave.** Upload receipts on Pro, or on Starter with the receipts add-on. Match them to the imported transactions.
 
-Then ask Cowork for an exceptions list:
+Then ask Claude for a list of what does not match.
+
+1. Export your transactions from the accounting app. Save the file as "Bank export.csv" in the Finance folder.
+2. Paste this into Claude:
 
 ```text
 Compare "Bank export.csv" (from my accounting app) with the Log sheet in Expense log.xlsx.
 List: (a) bank transactions over $25 with no matching receipt, (b) receipts with no matching bank transaction, (c) any amount mismatch.
 Match on vendor and amount within 3 days. Don't change either file.
 ```
+
+You should get three short lists.
 
 :::figure
 id: match
@@ -265,12 +298,12 @@ source: Lesson 2, Step 4
 
 ## Step 5: The weekly 15 minutes
 
-1. Clear the "Needs review" list: decide business or personal for each.
-2. Approve or fix suggested categories marked Medium or Low confidence.
-3. Chase the missing receipts from the exceptions list (a quick search in your email usually finds them).
-4. Glance at the Expense Bot's unusual items: price increases are the most common surprise.
+1. Clear the "Needs review" list. Decide business or personal for each.
+2. Approve or fix any category marked Medium or Low.
+3. Chase missing receipts from the list. A quick search of your email usually finds them.
+4. Read the Expense Bot's unusual items. Price rises are the most common surprise.
 
-Ask your accountant how long to keep receipts for your situation. The IRS says to keep records that support income and deductions for as long as they may matter for a return, which is generally at least three years.
+Ask your accountant how long to keep receipts. The IRS says to keep records for as long as they may matter for a return. That is usually at least three years.
 
 :::figure
 id: weekly
@@ -299,8 +332,15 @@ source: Lesson 2, Step 5. IRS recordkeeping guidance
 :::
 
 :::try-it
-Make the `Finance/Receipts/Inbox` folder right now and drop in three receipts from your email. That's the whole input system. Everything else in this lesson works on that folder.
+Make the `Finance/Receipts/Inbox` folder now and drop in three receipts from your email. That is the whole input system. The rest of this lesson works on that folder.
 :::
+
+## If it goes wrong
+
+- **Claude cannot read a photo.** Retake it in good light, flat, with the total showing.
+- **A receipt was logged twice.** Delete the extra row yourself. Ask Claude to flag repeats next time.
+- **The weekly job did not run.** The Claude app was closed. Open it and run the job by hand.
+- **The Bot is stuck at a sign-in page.** Click **Take over** and type the password yourself.
 
 :::checkpoint
 Q: Your Expense Bot reports that a software vendor's portal shows a failed payment and offers to "update the card and retry." What should happen?
@@ -311,16 +351,16 @@ Why: Changing payment methods and paying are money movements. Agents report them
 :::
 
 :::takeaways
-- One Inbox folder and one naming rule make receipts agent-friendly
-- Cowork renames, logs and files receipts in a folder you connect, and flags what it isn't sure about
-- A Grok Bot Expense Bot downloads vendor invoices; you type its passwords, and it never pays or changes plans
-- The bank feed is the source of truth; agents produce an exceptions list you clear weekly
+- One Inbox folder and one naming rule make receipts easy for AI to handle.
+- Claude renames, logs and files receipts in the folder you connect. It flags what it is not sure about.
+- An Expense Bot downloads supplier invoices. You type its passwords. It never pays or changes plans.
+- The bank feed is the record. AI gives you a list of gaps to clear each week.
 :::
 
 ## Go deeper
 
-- [Get started with Claude Cowork](https://support.claude.com/articles/13345190) - folders, scheduled tasks, safety and limits
+- [Get started with Claude Cowork](https://support.claude.com/articles/13345190) - folders, scheduled jobs, safety and limits
 - [Claude Cowork overview](https://claude.com/cowork) - plans, approvals and file types
-- [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - Ask first rules, Take over for logins, shared computer
+- [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - Ask first rules, Take over for logins, the shared computer
 - [Get started with Grok Bot](https://cursor.com/docs/grok-bot/get-started) - creating a focused Bot and signing in safely
-- [New and ongoing feature updates in QuickBooks in 2026](https://quickbooks.intuit.com/r/product-update/latest-quickbooks-feature-updates-since-summer-2025/) - Accounting AI receipt requests and reconciliation
+- [New and ongoing feature updates in QuickBooks in 2026](https://quickbooks.intuit.com/r/product-update/latest-quickbooks-feature-updates-since-summer-2025/) - receipt requests and reconciling
