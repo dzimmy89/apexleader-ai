@@ -2,9 +2,10 @@
 module: 1
 lesson_number: 3
 course: ai-marketing
-template: v2
+template: v3
 checked: 2026-12
-needs: always-on-agents/4
+needs: always-on-agents/4, ai-marketing/1
+pairs: always-on-agents/0
 ---
 
 # Lesson 3: A Marketing Bot That Posts and Reports
@@ -20,7 +21,7 @@ transcript: Writing posts is the easy part. The shuttling between tools is what 
 :::
 
 :::key-concept
-A Grok Bot is a persistent agent with its own cloud computer that can log into your tools, work on a schedule and report back. Set one up as your Marketing Bot: it drafts from your approved calendar, queues posts for your click, and sends you a weekly results brief. It never publishes on its own.
+A Grok Bot is an AI helper that keeps working when you are away. It has its own computer online. It can sign in to your tools, work on a timer and report back. Set one up as your Marketing Bot. It takes approved rows from your calendar, lines up posts for your click and sends you a weekly results brief. It never publishes by itself.
 :::
 
 :::figure
@@ -48,38 +49,51 @@ source: AI Marketing, Lesson 3
 
 ## What you'll be able to do
 
-- Create a Marketing Bot in Grok Bot with a clear job description and standing limits
-- Connect it to a scheduling tool and your calendar sheet with scoped, least-access logins
-- Set Auto-review rules so posting and sending always stop for your approval
-- Turn the weekly workflow into a skill and a routine, then test it safely
+- Make a Marketing Bot with a clear job and firm limits
+- Give it small, separate logins to a scheduling tool and your calendar sheet
+- Set rules so posting and sending always stop for your approval
+- Save the weekly job, put it on a timer and test it safely
+
+## Before you start
+
+You need:
+
+- Your approved content calendar from Lesson 1
+- Grok Bot. It comes with The X Subscription on the Premium plan ($30 a month) and up. Check [grok.com/pricing](https://grok.com/pricing).
+- A post scheduling tool, such as Buffer, with an approval step
+- About an hour
+
+Not sure you need this yet? The starter lesson in the Always-On Agents course has a five-question check.
 
 ## Why this matters
 
-Writing posts is the easy part. The work that eats a founder's week is the shuttling: copy the approved row, resize the image, paste into the scheduler, check the link, then come back a week later to see what happened. That is exactly what an always-on agent is good at. Grok Bot, from SpaceXAI, entered beta on 11 August 2026. Its Bots sign into apps and websites the way a person would, keep context between tasks, and keep working in the cloud after you close your laptop. Your job is to give it a narrow job and firm limits.
+Writing posts is the easy part. What eats your week is the shuttling. Copy the approved row. Resize the picture. Paste into the scheduler. Check the link. Come back a week later to see what happened.
 
-## What Grok Bot is, in plain terms
+An always-on helper is good at just that. Your job is to give it a narrow job and firm limits.
 
-- **Bots** are named agents with a job and a short description. You can run several, each with a role, and they can message each other and hand off work.
-- **The cloud computer** is where Bots work. All Bots on your account share one computer, including files, browser sessions and logins. SpaceXAI's docs are blunt: separate Bots are not a security boundary.
-- **Skills** are reusable instructions for a task. **Routines** assign a workflow to one Bot and run it on a schedule or, where supported, after an event.
-- **Approvals and Auto-review** decide which actions stop for you. You choose Allow once, Always allow or Deny on each request.
-- **Takeover** hands you the screen for passwords, two-factor codes, CAPTCHAs and payment confirmations. The Bot never sees your password typed there.
+## Grok Bot in plain terms
 
-Grok Bot left beta as version 1.0 on November 11, 2026. Since October 12, 2026 it is sold as part of The X Subscription (with Grok, Cursor and X Premium), on the Premium plan ($30 a month) and up; older SuperGrok and Cursor plans that included it keep it until you switch. Check [grok.com/pricing](https://grok.com/pricing) and the [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) for what applies to you today. Usage is weekly, with optional on-demand billing.
+- **Bots** are named helpers, each with one job.
+- **The online computer** is where Bots work. All Bots on your account share one computer and its logins.
+- **Routines** run a job on a timer.
+- **Approvals** stop an action until you say yes. You choose Allow once, Always allow or Deny.
+- **Takeover** hands you the screen to type a password or a sign-in code. The Bot never sees it.
 
 :::warning
-Because every Bot on your account shares one computer and its logins, anything your Marketing Bot can open, your other Bots can open too. Keep money tools (bank, payment processor, payroll) off this account entirely. Agents never move money.
+Every Bot on your account shares one computer and its logins. Anything your Marketing Bot can open, your other Bots can open too. Keep money tools off this account: no bank, no payment service, no payroll. AI never moves money.
 :::
 
-## Step 1: Give it its own, smaller logins
+## Step 1: Give it small logins of its own
 
-Before you create the Bot, set up the accounts it will use:
+Set these up before you make the Bot.
 
-1. **A scheduling tool** (Buffer, Hootsuite, ContentStudio or similar) with a team member seat for the Bot set to a role that can create drafts or queue posts for approval, not publish directly. Many schedulers have an approval workflow; turn it on. If yours connects through a connector or API key, prefer that over the Bot clicking through the website. SpaceXAI's docs note connectors are more reliable than driving a site.
-2. **The content calendar sheet** shared with a separate marketing email address with comment or edit access to that one file.
-3. **Read-only analytics**: a viewer role on your social accounts' analytics, Google Analytics or your site's dashboard.
+1. **In your scheduling tool,** add a team member seat for the Bot. Give it a role that can make drafts and cannot publish. Turn on the tool's approval step.
+2. **Share your calendar sheet** with a separate marketing email address. Share that one file only.
+3. **Give it view-only access** to the results pages of your social accounts.
 
-Do not give it your main email, your password manager or admin rights on your social accounts. Enter any password through Takeover or the secure request form, never in the chat.
+You should have three logins. None of them can publish, and none is your own.
+
+Do not give it your main email or admin rights on your social accounts. Type any password through Takeover, never in the chat.
 
 :::figure
 id: logins
@@ -116,7 +130,8 @@ source: Lesson 3, Step 1
 
 ## Step 2: Write the job description
 
-Create a Bot named `Marketing Bot`. The description is where its standing rules live, so be specific.
+1. In Grok Bot, make a new Bot. Name it `Marketing Bot`.
+2. Paste this as its description. Fill in the brackets.
 
 ```text
 Role: Marketing Bot for [business]. You report to me, the founder.
@@ -139,6 +154,8 @@ You may not:
 If a row is missing a link or image, leave it, set Status = needs info, and tell me.
 ```
 
+You should see your new Bot in the list, with this description.
+
 :::video
 id: mkt-l3-job
 kind: inline
@@ -149,11 +166,15 @@ poster: /learn/video/ai-marketing/mkt-l3-job.jpg
 transcript: A Bot's description is where its standing rules live. Write it like a job description, in three parts. First, the role: Marketing Bot for your business, reporting to you. Second, the job. Every weekday at eight, read the content calendar, and find rows dated in the next three days with status approved. Prepare each one in your scheduler as a draft for approval, using the exact approved copy, fixing only formatting. Then set the row to queued. Every Monday at nine, write the weekly brief. Third, the may-not list. No publishing, sending, replying or deleting on any channel. No changes to approved copy beyond formatting. No ads, budgets, billing or settings. And no tools beyond the ones listed. If a row is missing a link or an image, the Bot marks it needs info and tells you. If you can't write the may-not list in two minutes, the job is too broad. Next: approvals.
 :::
 
-## Step 3: Set Auto-review rules
+## Step 3: Set the approval rules
 
-Auto-review evaluates actions before they run. Add narrow **Ask first** rules for anything that leaves the business: publishing, sending messages, posting replies, deleting, purchasing and changing account settings. SpaceXAI's docs say Ask first wins when both kinds of rule match, and that Auto-review is model-based, so treat it as a second lock, not the only one. Your first lock is the scheduler role: if the Bot's seat can't publish, it can't publish.
+Grok Bot has a feature called Auto-review. It checks each action before it runs.
 
-One detail matters for routines: approval requests raised during unattended work expire after about ten minutes, and the action does not run. That is fine for this design. The Bot doesn't ask to publish; it queues drafts and you approve them in the scheduler when you're ready.
+Add an **Ask first** rule for anything that leaves the business: publishing, sending, replying, deleting, buying and changing account settings.
+
+Treat this as your second lock. Your first lock is the scheduler role. If the Bot's seat cannot publish, the Bot cannot publish.
+
+One detail matters. If the Bot asks for approval while you are away, the request runs out after about ten minutes and the action does not happen. That is fine here. The Bot does not ask to publish. It lines up drafts, and you approve them in the scheduler when you are ready.
 
 :::figure
 id: locks
@@ -189,7 +210,7 @@ transcript: Auto-review decides which actions stop and wait for you. Add narrow 
 
 ## Step 4: Teach it the weekly brief
 
-The weekly brief is your marketing department's report. Ask for the same shape every week:
+1. In the Bot's chat, ask for a brief in this shape:
 
 ```text
 Weekly marketing brief, week of [date]
@@ -201,6 +222,15 @@ Weekly marketing brief, week of [date]
 5. Three recommendations for next week, each marked "needs your decision"
 Sources: link every number to where you read it.
 ```
+
+You should see a brief with five parts.
+
+2. When it looks right, tell the Bot: "Save this as a routine on the schedule in your description."
+3. Open **View conversation details**, then **Routines**. Click **Test run**.
+
+You should see a draft waiting in your scheduler and the sheet row marked `queued`.
+
+A test run does real work. That is why the scheduler role and the Ask first rules must be in place first.
 
 :::figure
 id: posted
@@ -229,15 +259,11 @@ action: Run it once by hand, save it as a skill, then make a routine. Test runs 
 source: Lesson 3, Step 4
 :::
 
-Run the job once by hand in conversation. When the output is right, ask the Bot to save it as a skill, including the sources, output format and approval rules. Then ask it to create a routine on the schedule above. Open **View conversation details**, then **Routines**, and use **Test run** with safe inputs. Test runs do real work, which is why the scheduler role and Ask first rules must already be in place.
+## Step 5: Watch it
 
-:::try-it
-Write your Marketing Bot's "You may not" list now, even before you have Grok Bot access. If you can't list it in two minutes, the job is too broad. Cut it down to one channel and one sheet.
-:::
+For the first two weeks, read every draft before you approve it. Check the brief's numbers against the real results pages.
 
-## Step 5: Supervise it
-
-For the first two weeks, read every queued draft before approving, and compare the weekly brief's numbers against the source dashboards. Review connectors and routines monthly. If you go quiet for a long stretch, Grok Bot may pause routines and ask whether to keep them running; check them when you return. When a project ends, pause routines, sign out of sites and remove access.
+After that, look over its logins and routines once a month. When a project ends, pause the routines and remove its access.
 
 :::figure
 id: supervise
@@ -264,7 +290,19 @@ takeaway: Using a Dot or Claude Duet instead? Same pattern. Scoped logins, a wri
 source: Lesson 3, Step 5
 :::
 
-If you use OpenAI Dots or Claude Duet instead, the pattern is identical: scoped logins, a written job, approval on anything public, a fixed report. Lesson 4 uses a Dot for a different marketing job.
+Do you use OpenAI Dots or Claude Duet instead? The pattern is the same: small logins, a written job, approval on anything public and a fixed report.
+
+:::try-it
+Write your Marketing Bot's "You may not" list now, before you have Grok Bot. If you cannot list it in two minutes, the job is too broad. Cut it down to one channel and one sheet.
+:::
+
+## If it goes wrong
+
+- **The Bot cannot sign in to the scheduler.** Use Takeover and sign in yourself. Check the seat's email matches.
+- **A draft changed your approved words.** Reject it. Add "Never change wording" to the job in capital letters.
+- **Nothing was lined up this morning.** Check that rows for the next three days are marked `approved`, spelled just that way.
+- **The Bot published something.** Pause every routine now. Lower its scheduler role so it cannot publish. Then find out what happened.
+- **The routines stopped.** Grok Bot may pause them if you have been quiet for a long time. Turn them back on.
 
 :::checkpoint
 Q: Your Marketing Bot's weekly routine runs at 8:00 AM while you're asleep and asks to publish a post. You don't respond. What happens?
@@ -275,16 +313,16 @@ Why: Grok Bot approvals raised by unattended routines expire after about ten min
 :::
 
 :::takeaways
-- One Bot, one job, written limits: draft and queue, never publish
-- Your strongest gate is the login itself: a scheduler seat that can't publish
-- Auto-review Ask first rules are the second lock; approvals from routines expire unanswered
-- Save a working job as a skill, schedule it as a routine, and test with safe inputs
+- One Bot, one job, written limits. It drafts and lines up. It never publishes.
+- Your strongest lock is the login: a scheduler seat that cannot publish.
+- Ask first rules are the second lock.
+- Save a working job as a routine and test it with safe inputs.
 :::
 
 ## Go deeper
 
-- [Grok Bot: Manage and protect](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - approvals, Auto-review, Takeover and the shared-computer boundary
-- [Grok Bot: Skills, routines and automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) - saving skills, scheduling routines and Test run
-- [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) - current plans, platforms and usage
-- [DataCamp: Grok Bot explained](https://www.datacamp.com/blog/grok-bot) - launch details and an independent look at limits
+- [Grok Bot: Manage and protect](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - approvals, Auto-review, Takeover and the shared computer
+- [Grok Bot: Skills, routines and automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) - saving jobs, timers and Test run
+- [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) - current plans and limits
+- [DataCamp: Grok Bot explained](https://www.datacamp.com/blog/grok-bot) - an outside look at what it can and cannot do
 - [ContentStudio: We gave Grok Bot five social media jobs](https://contentstudio.io/blog/can-grok-run-social-media) - a real marketing test with approval before scheduling

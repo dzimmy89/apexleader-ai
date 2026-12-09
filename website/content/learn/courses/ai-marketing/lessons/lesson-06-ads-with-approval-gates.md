@@ -2,7 +2,9 @@
 module: 1
 lesson_number: 6
 course: ai-marketing
-template: v2
+template: v3
+checked: 2026-12
+needs: ai-marketing/4
 pairs: ai-sales/9
 ---
 
@@ -19,7 +21,7 @@ transcript: Ads are the one marketing job where a mistake costs money by the hou
 :::
 
 :::key-concept
-Ads are the one marketing job where a mistake costs money by the hour. Let agents do the research, the copy variations and the daily reporting. Keep three gates in human hands: the hard spending cap set in the ad platform, the click that turns a campaign on, and any budget change.
+Ads are the one marketing job where a mistake costs money by the hour. Let AI do the research, the wording options and the daily report. Keep three gates in your own hands: the hard spending cap you set in the ad platform, the click that turns a campaign on and any change to the budget.
 :::
 
 :::figure
@@ -47,18 +49,29 @@ source: AI Marketing, Lesson 6
 
 ## What you'll be able to do
 
-- Set hard spending caps on Meta, Google and X before any campaign runs
-- Give an agent the right level of ad-account access (usually read-only)
-- Have an agent draft a campaign plan and ad variations you approve, then launch it yourself
+- Set a hard spending cap before any campaign runs
+- Give an AI helper the right level of access, which is usually look-only
+- Have AI draft a campaign plan and ad wording that you approve, then launch it yourself
 - Run a daily ads check with clear "pause" and "ask me" rules
+
+## Before you start
+
+You need:
+
+- An ad account on one platform: Meta, Google or X. Pick the one your customers use most.
+- Your Offer Facts page from Lesson 4
+- An amount you would be fine losing while you learn. For many owners that is a few hundred dollars.
+- About 45 minutes
 
 ## Why this matters
 
-Ad platforms are built to spend. Their own AI tools (Meta's Advantage+ features, Google's AI Max for Search, automated bidding) are good at finding buyers, and also good at finding ways to use your whole budget. A solo founder can't watch a dashboard all day, which is why agents are tempting. But the rule from Start Here holds: agents never move money. Spending ad budget is moving money. So the agent advises and reports; you set caps and press go.
+Ad platforms are built to spend. Their own AI features are good at finding buyers. They are also good at using up your whole budget.
 
-## Gate 1: Hard caps in the platform, before anything else
+You cannot watch a dashboard all day, so handing it to AI is tempting. But one rule holds through this whole program: AI never moves money. Spending ad budget is moving money. So the AI advises and reports. You set the caps and press go.
 
-A budget you set in a campaign is a target. A spending limit is a ceiling. Set the ceiling first, in the platform itself, so no agent, no setting and no typo can go past it.
+## Gate 1: A hard cap in the platform, first
+
+A budget you set in a campaign is a target. A spending limit is a ceiling. Set the ceiling first, in the platform, so no AI, no setting and no typo can go past it.
 
 | Platform | Caps to know | Where to look |
 |---|---|---|
@@ -66,9 +79,13 @@ A budget you set in a campaign is a target. A spending limit is a ceiling. Set t
 | Google Ads | **Average daily budget**: Google may spend up to twice it on a busy day, but over a month you're not charged more than about 30.4 times the daily amount | Campaign settings; check Google's help page on budgets |
 | X (Twitter) Ads | **Daily budget** and **total budget** per campaign, so the campaign stops when the total is spent | Campaign setup in X Ads Manager |
 
-Meta may also apply its own daily spending limit to new accounts and raise it over time; that's separate from yours. Menu names move, so check each platform's current help pages linked below before you set them.
+Menu names move. Check the platform's help page, linked at the end, if you cannot find the setting.
 
-A starting rule for a first test: pick the amount you'd be fine losing entirely while you learn (for many founders, a few hundred dollars), set the account or campaign ceiling to that, and run for two weeks.
+1. Open your ad platform.
+2. Find the limit from the table.
+3. Set it to the amount you would be fine losing. Save.
+
+You should see your limit shown in the billing or campaign settings.
 
 :::figure
 id: ceiling
@@ -107,17 +124,19 @@ transcript: A budget you set in a campaign is a target. A spending limit is a ce
 :::
 
 :::warning
-Never give an agent your ad account's payment method, billing admin role or your own login. Payment confirmations should always land on your screen: Grok Bot hands payment steps to you through Takeover, and Dots require approval for purchases. Keep it that way.
+Never give an AI helper your ad account's payment method, a billing admin role or your own login. Every payment confirmation should land on your own screen. Keep it that way.
 :::
 
-## Gate 2: The right access level for the agent
+## Gate 2: The right access for the helper
 
-Each platform lets you add people (or a separate agent email) with limited roles. Use the smallest one that does the job:
+You can do this whole lesson with no helper in your ad account. Export yesterday's results and paste them into Claude.
 
-- **For reporting only** (the usual choice): Google Ads read-only access; on Meta, a partial-access role limited to viewing performance; on X, an analyst-style role if offered. The agent reads numbers and writes the brief.
-- **For drafting campaigns** (later, if you trust the routine): a role that can create and edit campaigns but not manage billing. The agent builds campaigns in a paused state, and you turn them on.
+If you use an always-on helper such as your Marketing Bot, give it the smallest role that does the job.
 
-Give the agent its own email login for this, entered through a secure form or Takeover, and add Ask first or Custom Rules for "turn on a campaign," "change a budget or bid," and "change billing." The platform role is the hard lock; the agent's rules are the second lock.
+- **For reports only.** This is the usual choice. Give it look-only access. It reads numbers and writes the brief.
+- **For drafting campaigns.** Do this later, if you trust it. Give it a role that can build campaigns and cannot manage billing. It builds a campaign in a paused state. You turn it on.
+
+Give the helper its own email login. Add an Ask first rule for "turn on a campaign", "change a budget" and "change billing". The platform role is the hard lock. The helper's rules are the second lock.
 
 :::figure
 id: access
@@ -168,7 +187,7 @@ source: Lesson 6, Gates 1 to 3
 
 ## Gate 3: The launch click is yours
 
-Have your agent prepare a one-page campaign brief. You read it, change it and approve it, then you (or the agent, in a paused draft) build it, and you press go.
+1. In Claude, paste this. Fill in the brackets.
 
 ```text
 Draft a two-week test campaign brief for [platform].
@@ -181,11 +200,16 @@ stop. Only use claims that appear in our Offer Facts page. Flag any wording that
 may break the platform's ad policies (health, finance, before-and-after claims).
 ```
 
-Check every claim against your Offer Facts page from Lesson 4. Platforms review ads against their policies, but you're responsible for what your ads say. For regulated topics (finance, health, legal), check with a professional before running.
+You should see a one-page plan with five headlines and three body texts.
+
+2. Check every claim against your Offer Facts page. The platform reviews ads against its rules, but you answer for what your ads say.
+3. Build the campaign in the platform from the plan. Then press go yourself.
+
+For topics with special rules, such as money, health or law, check with a professional before you run the ad.
 
 ## The daily ads check
 
-Once a campaign runs, the agent's daily job is to look and report, with simple, pre-agreed rules:
+Once a campaign runs, the AI's daily job is to look and report. Each morning, give it yesterday's numbers with this request, or set it as your helper's daily job:
 
 ```text
 Every day at 9:00 AM, read yesterday's results for our active campaigns
@@ -196,6 +220,10 @@ unusual. Rules:
 - Never change budgets, bids, audiences or campaign status yourself.
 - Put all recommendations under "Needs your decision."
 ```
+
+You should see a short report. If something is off, it says RECOMMEND PAUSE at the top.
+
+You read it in two minutes. If it says pause, you pause.
 
 :::figure
 id: daily
@@ -223,8 +251,6 @@ action: You read it in two minutes. If it says pause, you pause.
 source: Lesson 6, The daily ads check
 :::
 
-You read it in two minutes. If it says pause, you pause. Over the two weeks, the weekly marketing brief from Lesson 3 adds an ads section: total spend, results, cost per result, and one recommendation.
-
 :::video
 id: mkt-l6-daily-check
 kind: inline
@@ -236,12 +262,14 @@ transcript: Once a campaign runs, the agent looks and reports, with rules you ag
 :::
 
 :::try-it
-Open the ad platform you're most likely to use and find where the account spending limit or campaign total budget lives. Don't launch anything. Just find the ceiling, so you know where it is before you need it.
+Open the ad platform you are most likely to use. Find where the account spending limit or the campaign total budget lives. Do not launch anything. Just find the ceiling, so you know where it is before you need it.
 :::
 
-## When to scale
+## When to spend more
 
-Only after two clean weeks: results at or under your target cost, the agent's reports matching the platform's numbers, and no surprises. Then raise the cap in steps you choose (for example 25 percent at a time), and keep the same gates. Don't hand budget control to the agent at any stage. Scaling means you approve a bigger number, not that you stop approving.
+Only after two clean weeks. That means results at or under your target cost, reports that match the platform's numbers and no surprises.
+
+Then raise the cap in steps you choose, such as 25 percent at a time. Keep the same gates. Spending more means you approve a bigger number. It does not mean you stop approving.
 
 :::figure
 id: scale
@@ -264,6 +292,14 @@ items:
 source: Lesson 6, When to scale
 :::
 
+## If it goes wrong
+
+- **Money is going faster than planned.** Pause the campaign first. Look for the cause second.
+- **The platform rejected your ad.** Read the reason it gives. Paste it into Claude and ask for wording that fits the rule.
+- **No results after a week.** Do not raise the budget. Change one thing: the headline, the picture or the audience.
+- **The report's numbers do not match the platform.** Trust the platform. Tell the AI which number was wrong and where to read it.
+- **You cannot find the spending limit.** Use the platform's help search for "spending limit". Do not launch until you have set it.
+
 :::checkpoint
 Q: Your agent's daily report shows one ad converting at half your target cost. It recommends doubling the budget today. What do you do?
 - [ ] Let the agent raise the budget, since the numbers support it
@@ -273,15 +309,15 @@ Why: Budget changes move money, so they stay a human decision. The agent's job i
 :::
 
 :::takeaways
-- Set a hard ceiling in the platform before any campaign runs
-- Give agents read-only access by default; billing and payment never go to an agent
-- Agents draft briefs and ad variations; you approve claims and press go
-- The daily check reports and recommends; you pause, raise or stop
+- Set a hard ceiling in the platform before any campaign runs.
+- Give AI look-only access unless you have a reason. Billing and payment never go to AI.
+- AI drafts the plan and the wording. You approve the claims and press go.
+- The daily check reports and recommends. You pause, raise or stop.
 :::
 
 ## Go deeper
 
 - [Jon Loomer: Campaign, account and daily spending limits on Meta](https://www.jonloomer.com/campaign-spending-limits-account-spending-limits-daily-spending-limits/) - what each Meta limit does and where to set it
-- [Google Ads Help: About average daily budgets](https://support.google.com/google-ads/answer/6385083) - how daily budgets and monthly charging limits work
-- [X Ads campaigns 101](https://business.x.com/en/help/campaign-setup/campaigns-101) - campaign setup basics, including budgets
+- [Google Ads Help: About average daily budgets](https://support.google.com/google-ads/answer/6385083) - how daily budgets and monthly charges work
+- [X Ads campaigns 101](https://business.x.com/en/help/campaign-setup/campaigns-101) - campaign setup basics, with budgets
 - [Grok Bot: Manage and protect](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - Takeover for payment steps and Ask first rules

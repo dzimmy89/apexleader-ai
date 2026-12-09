@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 2
 course: ai-marketing
-template: v2
+template: v3
+checked: 2026-12
+needs: ai-marketing/1
+pairs: get-found/0, get-found/9
 ---
 
 # Lesson 2: SEO and AI-Search Visibility
@@ -18,7 +21,7 @@ transcript: Your next customer may never see ten blue links. They'll ask an assi
 :::
 
 :::key-concept
-Your next customer may never see a list of ten blue links. They will ask ChatGPT, Gemini, Claude or Perplexity, and get an answer that cites a few sources. You show up in those answers the same way you show up in search: let the right crawlers in, publish clear pages that directly answer real questions, and be mentioned in places the assistants trust.
+Your next customer may never see a list of ten blue links. They will ask ChatGPT, Gemini, Claude or Perplexity and get an answer that names a few sources. You show up there the same way you show up in search. Let the right visitors in. Publish clear pages that answer real questions. Get mentioned in places the assistants trust.
 :::
 
 :::figure
@@ -46,18 +49,31 @@ source: AI Marketing, Lesson 2
 
 ## What you'll be able to do
 
-- Check that the crawlers behind Google AI Overviews, ChatGPT search, Claude and Perplexity can reach your site
+- Check that Google and the AI assistants can reach your site
 - Write "answer pages" that an assistant can quote and link
-- Run a monthly visibility check: ask the assistants your customers' questions and log who gets cited
-- Use Search Console and Bing Webmaster Tools to see what is working
+- Run a monthly check: ask the assistants your customers' questions and note who gets named
+- Know where the free reports are
+
+## Before you start
+
+You need:
+
+- A live website
+- Free accounts on ChatGPT and Perplexity
+- Your content calendar from Lesson 1
+- About 40 minutes
+
+This lesson is the short version. The Get Found course covers each step in depth.
 
 ## Why this matters
 
-A solo founder can't outspend anyone on ads for long. Organic visibility compounds. In 2026 that means two overlapping games: classic search rankings and being cited inside AI answers. The good news is that the work is mostly the same. Google says plainly that there are no extra requirements to appear in AI Overviews or AI Mode beyond being indexed and eligible to show a snippet. The assistants that run their own search (ChatGPT, Perplexity, Claude) need their crawlers allowed in. Most small sites lose visibility for boring reasons: a blocked bot, a page that hides the answer, or no third-party mentions at all.
+A one-person business cannot outspend anyone on ads for long. Being found for free keeps paying.
 
-## Step 1: Let the right crawlers in
+Today that means two games that overlap: normal search results and being named inside AI answers. The work is mostly the same. Most small sites lose out for boring reasons. Something blocks the assistant. The page hides the answer. Nobody else mentions the business.
 
-Each AI company uses separate bots for separate jobs. The useful split is "search" (shows your pages in answers) versus "training" (uses your pages to train models). You can allow one and block the other.
+## Step 1: Let the right visitors in
+
+Search engines and AI assistants send programs called crawlers to read your pages. Each AI company has two kinds. One kind lets you be named in answers. The other collects pages to train the AI. You can allow the first and block the second.
 
 | Assistant | Crawler that affects whether you're cited | Training crawler (separate choice) |
 |---|---|---|
@@ -65,8 +81,6 @@ Each AI company uses separate bots for separate jobs. The useful split is "searc
 | ChatGPT search | OAI-SearchBot | GPTBot |
 | Perplexity | PerplexityBot | Perplexity says PerplexityBot is not used for model training |
 | Claude | Claude-SearchBot | ClaudeBot |
-
-There are also "user" agents (ChatGPT-User, Perplexity-User, Claude-User) that fetch a page when someone asks about it directly. OpenAI and Perplexity note that robots.txt may not apply to those visits, because a person started them.
 
 :::figure
 id: crawlers
@@ -86,20 +100,17 @@ source: Lesson 2, Step 1
 asof: Nov 2026
 :::
 
-Your job: open `yoursite.com/robots.txt` and make sure the search crawlers are not blocked. Also check your host or CDN. Some firewalls block AI bots by default, and Perplexity's docs specifically say to allow its bots in any web application firewall. OpenAI notes robots.txt changes can take about 24 hours to affect ChatGPT search.
+Your site has a small file called robots.txt that tells crawlers where they may go. Check it.
 
-Ask your builder agent to check it for you:
+1. In your browser, go to your site's address with `/robots.txt` on the end.
+2. Copy what you see. Paste it into Claude with this question: "Does this block Googlebot, OAI-SearchBot, PerplexityBot or Claude-SearchBot? Answer for each one."
 
-```text
-Read our robots.txt and any bot-blocking settings in our hosting config. Tell me,
-for each of these user agents, whether it is allowed or blocked: Googlebot,
-Google-Extended, OAI-SearchBot, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot,
-Bingbot. Do not change anything. Propose the edit you recommend and explain it in
-plain English. I'll approve before you commit.
-```
+You should see four answers. All four should say "allowed". If you see "page not found", you have no such file, and nothing is blocked.
+
+If one is blocked, ask whoever built your site to fix it. If you built it with an AI builder, ask for the fix as a change you review.
 
 :::warning
-Robots.txt and firewall changes affect your whole site. Make them through a pull request you approve (GitHub for Non-Developers, Lesson 2), never by giving an agent your hosting password. Deciding whether to allow training crawlers is a business choice; there's no wrong answer, but make it on purpose.
+A change to robots.txt affects your whole site. Never give an AI tool the password to your site to make it. Whether to allow training crawlers is a business choice. There is no wrong answer, but choose on purpose.
 :::
 
 :::video
@@ -114,15 +125,13 @@ transcript: Each AI company runs separate bots for separate jobs. The useful spl
 
 ## Step 2: Write answer pages
 
-Assistants cite pages that answer one question clearly, early and in text. Google's own guidance for AI features is ordinary good SEO: crawlable pages, internal links, important content in text (not only in images or video), structured data that matches what's visible, and an up-to-date Business Profile. Google says you do not need special AI files or markup.
-
-An answer page has a shape:
+Assistants quote pages that answer one question clearly, early and in plain text. An answer page has five parts.
 
 1. **The question as the title**, in the customer's words: "Do food truck owners need to track mileage?"
-2. **A two or three sentence direct answer** at the top.
-3. **The detail**: steps, a short table, an example with real numbers you can stand behind.
-4. **Who wrote it and why they know**: your name, your experience, the date it was last checked.
-5. **One next step**: a link to your offer or a related answer page.
+2. **A direct answer** in two or three sentences, at the top.
+3. **The detail.** Steps, a short table or an example with real numbers you can stand behind.
+4. **Who wrote it** and why they know. Your name, your experience and the date you last checked it.
+5. **One next step.** A link to your offer or to a related page.
 
 :::figure
 id: answer-page
@@ -153,7 +162,7 @@ action: Add one answer page a week to your content calendar, and repurpose it in
 source: Lesson 2, Step 2
 :::
 
-Find the questions from real sources: your inbox, sales calls, review sites, Reddit threads and the "People also ask" boxes in Google. Then draft:
+Find the questions in real places: your inbox, your sales calls and review sites. Then paste them into Claude:
 
 ```text
 Here are 20 questions our customers have asked us (pasted below). Group them into
@@ -162,7 +171,9 @@ answer, an outline of 4 to 6 sections, and which facts I need to supply or check
 Do not invent statistics. Mark anything that needs an accountant's review.
 ```
 
-Add one answer page a week to your content calendar from Lesson 1. Repurpose each one into social posts.
+You should see eight page plans, each with a list of facts for you to supply.
+
+Add one answer page a week to your calendar from Lesson 1.
 
 :::video
 id: mkt-l2-answer-pages
@@ -176,13 +187,13 @@ transcript: Assistants cite pages that answer one question clearly, early, and i
 
 ## Step 3: Get mentioned where assistants look
 
-Assistants lean on sources they already trust: review sites, industry directories, partner pages, podcasts, community threads and news coverage. A mention there often matters as much as your own page. Practical moves for a one-person company:
+Assistants lean on sources they already trust: review sites, trade directories, podcasts and news. A mention there can matter as much as your own page.
 
-- Claim and complete your Google Business Profile and Bing Places listing, if you serve customers locally or by region.
-- Get listed in the two or three directories your customers actually use (for Rolling Ledger, food truck associations and their vendor lists).
-- Ask happy customers for reviews on the platform your buyers check.
-- Offer to answer questions on a niche podcast or newsletter. Bring one specific, quotable idea.
-- Keep your name, description and offer consistent everywhere, so assistants connect the mentions to you.
+- Claim your free Google Business Profile if you serve customers in person or in an area.
+- Get listed in the two or three directories your customers really use.
+- Ask happy customers for a review where your buyers look.
+- Offer to answer questions on a small podcast or newsletter in your trade.
+- Keep your name and description the same everywhere.
 
 :::figure
 id: mentions
@@ -205,18 +216,20 @@ items:
 source: Lesson 2, Step 3
 :::
 
-## Step 4: Measure monthly
+## Step 4: Check once a month
 
-Two free tools show part of the picture. Google says AI Overviews and AI Mode clicks are included in the Search Console Performance report under the "Web" search type, and its Generative AI performance report, added in June 2026, shows impressions in AI Overviews, AI Mode and Discover. Bing Webmaster Tools added an AI Performance report that shows how often your pages are cited in Copilot answers. Verify your site in both.
-
-Then run your own "AI visibility check" once a month. Ask each assistant the same five questions your buyers ask, and log the results.
+Ask each assistant the same five questions your buyers ask:
 
 ```text
 Act as a buyer looking for [your category] for [your customer type] in [region].
 Question: [buyer question]. Answer as you normally would and list the sources you used.
 ```
 
-Record, for each assistant and question: were you mentioned, were you linked, who was cited instead. Over a few months you'll see which answer pages and mentions move the needle. You can hand this check to a research agent later, as long as it only reads and reports.
+You should see an answer and a list of sources.
+
+Write down, for each assistant and question: were you named, were you linked and who was named in your place. After a few months you will see what moves the numbers.
+
+Two free tools add to the picture. Google Search Console shows how your pages do in Google, AI answers included. Bing Webmaster Tools shows how often Copilot quotes you. Get Found Lesson 1 sets up both.
 
 :::figure
 id: measure
@@ -249,6 +262,13 @@ source: Lesson 2, Step 4
 Ask ChatGPT, Gemini, Claude and Perplexity: "Who offers [your service] for [your customer]?" Note which competitors and sources come up. Those sources are your outreach list.
 :::
 
+## If it goes wrong
+
+- **The robots.txt page shows code you cannot read.** That is fine. Paste it into Claude and ask.
+- **An assistant never names you.** That is a normal start. Write two answer pages and earn one mention, then check again next month.
+- **Claude's page plans include numbers you never gave.** Delete them. Use only facts you can back.
+- **You cannot tell if your site blocks an assistant some other way.** Get Found Lesson 9 shows how to check your site's visit records.
+
 :::checkpoint
 Q: Your site never appears in ChatGPT search answers, but it ranks fine on Google. What is the first thing to check?
 - [ ] Whether you have an llms.txt file
@@ -258,16 +278,16 @@ Why: OpenAI says sites that opt out of OAI-SearchBot won't appear in ChatGPT sea
 :::
 
 :::takeaways
-- Search crawlers and training crawlers are separate; allow the search ones on purpose
-- Answer pages win: a real question, a direct answer up top, details in text, a named author and date
-- Third-party mentions (reviews, directories, podcasts) are often what assistants cite
-- Measure with Search Console, Bing Webmaster Tools and a monthly ask-the-assistants log
+- Two kinds of crawler: one lets you be named, one collects training pages. Allow the first on purpose.
+- Answer pages win: a real question, a direct answer up top, detail in text, a named author and a date.
+- Mentions on other sites are often what assistants quote.
+- Check monthly by asking the assistants and writing down who gets named.
 :::
 
 ## Go deeper
 
-- [Get Found: SEO, GEO and AI SEO](/university/get-found) - the full course on everything in this lesson: the free search stack, technical SEO by agent, AI-assisted writing, citable pages, real mentions and an AI-visibility dashboard
-- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) - Google's own requirements, controls and measurement for AI Overviews and AI Mode
-- [OpenAI: Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots) - OAI-SearchBot, GPTBot and ChatGPT-User, and how each affects ChatGPT search
-- [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md) - PerplexityBot, Perplexity-User and firewall guidance
+- [Get Found: SEO, GEO and AI SEO](/university/get-found) - the full course on everything in this lesson
+- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) - Google's own advice for its AI answers
+- [OpenAI: Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots) - how each one affects ChatGPT search
+- [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md) - its crawlers and its advice on filters
 - [Anthropic: Does Anthropic crawl data from the web?](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web) - Claude's crawlers and how robots.txt applies

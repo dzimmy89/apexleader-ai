@@ -2,7 +2,9 @@
 module: 1
 lesson_number: 5
 course: ai-marketing
-template: v2
+template: v3
+checked: 2026-12
+needs: ai-marketing/1
 pairs: ai-sales/7
 ---
 
@@ -45,7 +47,7 @@ source: Lesson 5, Step 3
 :::
 
 :::key-concept
-Your email list is the one audience no platform can take away. "Autopilot" here means the gathering, drafting and formatting run themselves every week, and you spend ten minutes reviewing and one click scheduling. The send stays yours.
+Your email list is the one audience no platform can take away. "Autopilot" here means the gathering, drafting and layout run by themselves each week. You spend ten minutes reviewing and one click scheduling. The send stays yours.
 :::
 
 :::figure
@@ -74,25 +76,45 @@ source: AI Marketing, Lesson 5
 ## What you'll be able to do
 
 - Choose a newsletter tool and set it up with the legal basics in place
-- Build a fixed issue template your agent fills from the week's content
-- Set up a weekly draft routine that ends in a test email to you, not a send to your list
-- Decide which automations (welcome emails, RSS-to-email) are safe to run without a weekly click
+- Build a fixed issue layout that AI fills from the week's posts
+- Set up a weekly draft that ends in a test email to you, not a send to your list
+- Decide which automatic emails are safe to run without a weekly click
+
+## Before you start
+
+You need:
+
+- Your content calendar from Lesson 1, with a week or two of posts published
+- Claude, with your marketing Project
+- A postal address you are happy to show in emails. A P.O. box works.
+- About 45 minutes
 
 ## Why this matters
 
-Social reach rises and falls with each platform's algorithm. Email reaches the people who asked to hear from you. For a solo founder, a short weekly newsletter is often the highest-return marketing habit you can keep, and it's the habit most likely to die in week three. Automating the assembly is what keeps it alive. Keeping the send click is what keeps one bad draft from landing in a thousand inboxes.
+Reach on social media rises and falls with each platform's mood. Email reaches the people who asked to hear from you.
+
+A short weekly newsletter is often the best marketing habit a one-person business can keep. It is also the habit most likely to die in week three. Automating the assembly keeps it alive. Keeping the send click stops one bad draft from landing in a thousand inboxes.
 
 ## Step 1: Pick a tool and set the basics
 
-Any mainstream newsletter platform works: beehiiv, Kit, Mailchimp, Buttondown and others. Choose based on three questions:
+Any mainstream newsletter tool works: beehiiv, Kit, Mailchimp, Buttondown and others. Free plans usually cover a new list. Ask three questions.
 
-1. **Can my agent create drafts without being able to send?** Look for team roles (a writer or contributor role) or an API that can create draft posts.
-2. **Does it have automations** for a welcome sequence and, optionally, RSS-to-email?
-3. **Can I export my list** any time? You should always own it.
+1. **Can a helper make drafts without being able to send?** Look for a writer or contributor role.
+2. **Can it send a welcome email by itself** when someone signs up?
+3. **Can I export my list** at any time? You should always own it.
 
-Check each tool's current pricing page; free tiers usually cover a new list.
+Then set the legal basics. In the US, a law called CAN-SPAM covers business email. The FTC's guide lists what it asks for:
 
-Then set the legal basics. In the US, the CAN-SPAM Act applies to commercial email. The FTC's guide lists the essentials: honest "From" and subject lines, a valid physical postal address, a clear way to opt out, and honoring opt-outs within 10 business days. The FTC also says you can't contract compliance away; if a tool or agent sends for you, you're still responsible. Rules differ elsewhere (the EU and Canada, for example, generally require prior consent), so if you have subscribers abroad, this is general information: check with a lawyer for your situation. Using double opt-in and a clear signup promise ("one email a week about X") covers most of the ground.
+- An honest "From" name and subject line
+- A real postal address in every email
+- A clear way to opt out
+- Opt-outs honored within 10 business days
+
+You stay responsible, even when a tool or an AI sends for you. Rules differ in other countries. The EU and Canada mostly require consent first. This is general information. If you have readers abroad, check with a lawyer.
+
+Sign up for your tool now. Add your address and turn on double opt-in.
+
+You should see your address at the foot of a test email, next to an unsubscribe link.
 
 :::figure
 id: basics
@@ -130,12 +152,12 @@ transcript: Before the first issue goes out, set three things up. One: the right
 :::
 
 :::warning
-Your subscriber list is customer data. Don't export it into a chat, and don't give an agent a role that can view or download the full list. The agent needs to write drafts, not see who's on the list.
+Your subscriber list is customer data. Do not export it into a chat. Do not give an AI helper a role that can view or download the full list. The helper needs to write drafts. It does not need to see who is on the list.
 :::
 
-## Step 2: Design an issue your agent can fill
+## Step 2: Design an issue AI can fill
 
-Readers like predictability, and so do agents. Fix the shape once:
+Readers like a steady shape. So does AI. Fix the shape once:
 
 ```text
 Subject: [one specific promise, under 50 characters]
@@ -149,7 +171,7 @@ Preview text: [one line that adds to the subject]
 Footer: physical address, unsubscribe link (the tool adds these)
 ```
 
-Write the first three issues mostly by hand. They teach the agent your voice. Save them in your `Marketing` project as examples.
+Write your first three issues mostly by hand. They teach the AI your voice. Save them in your marketing Project as examples.
 
 :::figure
 id: issue
@@ -180,24 +202,25 @@ notes:
 source: Lesson 5, Step 2
 :::
 
-## Step 3: Set up the weekly draft routine
+## Step 3: Draft this week's issue
 
-The draft job can belong to your Marketing Bot from Lesson 3, a Dot, or a scheduled Claude task. The pattern is the same:
+Start by hand. Open your marketing Project in Claude and paste:
 
 ```text
-Every Thursday at 2:00 PM, draft this week's newsletter.
-Inputs: Content Calendar rows published this week (Status = published), the
-latest answer page, and my notes in the "Newsletter notes" doc.
+Draft this week's newsletter.
+Inputs: this week's published posts and my notes, pasted below.
 Follow the issue template and the three example issues in this project.
-Create it as a DRAFT in [newsletter tool]. Send a test email to me only.
-Then post in our conversation: subject line, 2 alternative subject lines,
+Then give me: the subject line, 2 alternative subject lines,
 and a list of every fact or link I should check.
-Never schedule or send to the list. Never edit the subscriber list or settings.
 ```
 
-Give the agent a contributor or writer seat that can create drafts but not send, or an API key scoped the same way if the tool offers it. Add an approval rule for any send action in the agent's settings (Grok Bot Ask first rules, Dot Custom Rules) as a second lock.
+You should see a full issue, three subject lines and a short list of things to check.
 
-Your Friday routine is ten minutes: open the test email on your phone, click every link, read it once out loud, fix what's off, then schedule it yourself.
+Paste the draft into your newsletter tool. Send a test email to yourself only.
+
+Once this works for a few weeks, hand the job to your Marketing Bot from Lesson 3. Give it a writer seat that can make drafts and cannot send. Its job ends with a test email to you. Add the line: "Never schedule or send to the list."
+
+Your Friday then takes ten minutes. Open the test email on your phone. Tap every link. Read it once out loud. Fix what is off. Then schedule it yourself.
 
 :::video
 id: mkt-l5-routine
@@ -210,12 +233,12 @@ transcript: The draft job can belong to your Marketing Bot, a Dot, or a schedule
 :::
 
 :::try-it
-Open your three most recent sent emails to customers or friends. Ask Claude: "Describe my writing voice in five rules, with an example of each, based on these emails." Paste the rules into your newsletter template. That is your voice guide for the agent.
+Open the last three emails you sent to customers or friends. Ask Claude: "Describe my writing voice in five rules, with an example of each, based on these emails." Paste the rules into your newsletter layout. That is your voice guide.
 :::
 
 ## Step 4: Decide what runs without a weekly click
 
-Some email automations send without you, and that can be fine, as long as you approved the content once and it doesn't change:
+Some emails can send without you. That is fine when you approved the words once and they do not change.
 
 | Automation | Runs on its own? | Why it's acceptable |
 |---|---|---|
@@ -224,7 +247,7 @@ Some email automations send without you, and that can be fine, as long as you ap
 | Weekly newsletter drafted by an agent | No | New copy every week needs your eyes |
 | Replies to subscribers | No | Draft only; you send |
 
-The test is simple: new words that haven't been approved never reach a subscriber without your click.
+The test is simple. New words that you have not approved never reach a subscriber without your click.
 
 :::figure
 id: alone
@@ -242,9 +265,20 @@ rows:
 source: Lesson 5, Step 4
 :::
 
-## Step 5: Read the numbers, change one thing
+## Step 5: Read the numbers and change one thing
 
-Ask your Marketing Bot to add a newsletter section to its weekly brief: list growth, open rate, click rate, top link, replies and unsubscribes. Treat open rates as a rough signal (privacy features in mail apps inflate them) and clicks and replies as the real ones. Each month, change one thing: subject line style, send day, or the main section's length. Keep a note of what you changed and what happened.
+Each week, look at five numbers in your newsletter tool: new subscribers, opens, clicks, replies and unsubscribes.
+
+Treat opens as a rough sign. Mail apps inflate them. Clicks and replies are the real ones.
+
+Each month, change one thing: the subject line style, the send day or the length. Note what you changed and what happened.
+
+## If it goes wrong
+
+- **Your test email lands in spam.** Your tool has a setup step for your sending address. Finish it. The tool's help pages walk you through it.
+- **The draft does not sound like you.** Add more of your own emails as examples, and your five voice rules.
+- **A link in the draft is wrong.** Fix it in the tool. Then tell the AI which link was wrong, so it checks next time.
+- **You missed a week.** Send the next one as normal. Do not apologize in the email.
 
 :::checkpoint
 Q: Your agent drafted Thursday's newsletter and you haven't reviewed it by Friday's usual send time. What should happen?
@@ -255,14 +289,14 @@ Why: New copy that leaves the business needs a human click. A late issue costs l
 :::
 
 :::takeaways
-- Autopilot means the assembly runs itself; the send is your click
-- Pick a tool where your agent can create drafts without send rights or list access
-- CAN-SPAM basics: honest headers and subjects, a postal address, working opt-out honored within 10 business days
-- Pre-approved, unchanging automations (welcome sequence, RSS of published posts) can run alone; new copy can't
+- Autopilot means the assembly runs by itself. The send is your click.
+- Pick a tool where a helper can make drafts with no send rights and no list access.
+- The basics: honest names and subjects, a postal address and an opt-out you honor within 10 business days.
+- Emails you approved once can run alone. New words cannot.
 :::
 
 ## Go deeper
 
-- [FTC: CAN-SPAM Act compliance guide for business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) - the US rules for commercial email, in plain language
-- [beehiiv: RSS-to-Send](https://www.beehiiv.com/features/rss-to-send) - an example of an automation that sends your published posts by email
-- [Grok Bot: Skills, routines and automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) - scheduling a weekly draft routine with an approval boundary
+- [FTC: CAN-SPAM Act compliance guide for business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) - the US rules for business email, in plain language
+- [beehiiv: RSS-to-Send](https://www.beehiiv.com/features/rss-to-send) - an example of a tool that emails your published posts
+- [Grok Bot: Skills, routines and automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) - putting a weekly draft on a timer, with an approval step
