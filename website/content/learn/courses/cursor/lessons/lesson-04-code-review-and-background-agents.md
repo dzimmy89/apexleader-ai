@@ -69,7 +69,7 @@ id: start
 kind: cards
 eyebrow: Cloud agents
 title: Four ways to send a task to the cloud
-alt: Start a cloud agent from the desktop app by choosing Cloud under the agent input, from cursor.com/agents or the iOS app on your phone, by mentioning @cursor in Slack or Linear, or by commenting @cursor on a GitHub issue or pull request. Each clones your repository into its own cloud machine, works on a branch and opens a pull request while your laptop is closed.
+alt: Start a cloud agent from the desktop app by choosing Cloud under the agent input, from cursor.com/agents or the iOS app on your phone, by mentioning @Build in Slack or Linear, or by commenting @cursor on a GitHub issue or pull request. Each clones your repository into its own cloud machine, works on a branch and opens a pull request while your laptop is closed.
 items:
   - title: Desktop
     text: Pick Cloud under the agent input.
