@@ -425,7 +425,7 @@
       "description": "Work in an editor where agents write and fix code beside you: agent mode, parallel agents, rules and AI code review.",
       "icon": "🖱️",
       "estimatedHours": 3.0,
-      "lessonCount": 4,
+      "lessonCount": 5,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "advanced",
@@ -435,6 +435,15 @@
           "title": "Building with Cursor",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Do You Need a Second Builder?",
+              "slug": "lesson-00-do-you-need-a-second-builder",
+              "minutes": 8,
+              "exercise": "exercise-00-do-you-need-a-second-builder",
+              "exerciseMinutes": 10,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "A Tour of Cursor",
@@ -695,7 +704,7 @@
       "description": "Use Google's AI for cited research, a notebook that knows your documents, and help inside Gmail, Docs and Sheets.",
       "icon": "🔎",
       "estimatedHours": 3.8,
-      "lessonCount": 5,
+      "lessonCount": 6,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "core",
@@ -705,6 +714,15 @@
           "title": "Working with Google AI",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Gemini on Your Phone: Five Everyday Uses",
+              "slug": "lesson-00-gemini-on-your-phone",
+              "minutes": 9,
+              "exercise": "exercise-00-gemini-on-your-phone",
+              "exerciseMinutes": 15,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "The Gemini App and Models",
@@ -755,7 +773,7 @@
       "description": "Hire agents that keep working when you are away: Claude Duet as chief of staff, OpenAI Dots, and Grok Bots that operate your apps, each with a job, scoped access and an approval rule.",
       "icon": "🤖",
       "estimatedHours": 3.8,
-      "lessonCount": 5,
+      "lessonCount": 6,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "core",
@@ -765,6 +783,15 @@
           "title": "Agents that work while you don't",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Do You Need an Always-On Agent Yet? A 5-Question Check",
+              "slug": "lesson-00-do-you-need-an-always-on-agent-yet",
+              "minutes": 8,
+              "exercise": "exercise-00-do-you-need-an-always-on-agent-yet",
+              "exerciseMinutes": 15,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "How Always-On Agents Work",
@@ -967,7 +994,7 @@
       "description": "Give agents a database and billing on safe copies, ship every change as a pull request with a preview link, run three agents at once in worktrees, cut your token use and let agents work overnight while you keep the merge button.",
       "icon": "🏭",
       "estimatedHours": 7.8,
-      "lessonCount": 6,
+      "lessonCount": 7,
       "stageId": "build-the-business",
       "stageNumber": 4,
       "level": "advanced",
@@ -977,6 +1004,15 @@
           "title": "Build with a crew of agents",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Databases, Payments and Preview Links, Explained",
+              "slug": "lesson-00-databases-payments-and-preview-links-explained",
+              "minutes": 10,
+              "exercise": "exercise-00-databases-payments-and-preview-links-explained",
+              "exerciseMinutes": 15,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Give Your Agent a Database",
