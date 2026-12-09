@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 5
 course: google-gemini
-template: v2
+template: v3
+checked: 2026-12
+needs: google-gemini/1, google-gemini/4
+pairs: always-on-agents/1, claude-for-founders/4
 ---
 
 # Lesson 5: Gems and Agents
 
 :::key-concept
-Gems were Gemini's saved custom assistants. Google is replacing them with skills: reusable instruction sets you can stack and call with a slash. Agents go one step further and do work in the background, on a schedule, across your apps. Give each agent a narrow job, the least access it needs, and a rule that you approve anything that leaves the business.
+Gems were Gemini's saved custom assistants. Google is replacing them with skills. A skill is a saved set of instructions you call with a slash. Agents go a step further. An agent does work in the background, on a timer, across your apps. Give each one a narrow job and the least access it needs. You approve anything that leaves the business.
 :::
 
 :::figure
@@ -35,26 +38,42 @@ source: Google Gemini, Lesson 5
 
 ## What you'll be able to do
 
-- Explain what's happening to Gems and move your best ones to skills
+- Explain what is happening to Gems, and move your best ones to skills
 - Write a skill that makes Gemini do a repeat job your way every time
 - Set up a background task in the Gemini app with clear approval rules
-- Understand Google's business agent offerings: Gemini Enterprise and the new Gemini agent for work
+- Understand what Google offers businesses: Gemini Enterprise and the Gemini agent for work
+
+## Before you start
+
+You need:
+
+- The Gemini app, set up as in Lesson 1
+- One request you type again and again
+- About 40 minutes
+
+The background task in Step 2 needs Google AI Pro or Ultra on a personal account.
 
 ## Why this matters
 
-Your first win with AI is a good answer. Your second win is never retyping the instructions. Your third is having work done while you're with a customer. Skills give you the second, Tasks and agents give you the third. But an agent that can read your inbox and act in your browser is also a new kind of risk. This lesson shows you how to get the help without handing over the keys.
+Your first win with AI is a good answer. Your second is never retyping the instructions. Your third is work done while you are with a customer.
+
+Skills give you the second. Tasks give you the third.
+
+But an AI that can read your inbox and act in your browser is also a new kind of risk. This lesson shows how to get the help without handing over the keys.
 
 ## From Gems to skills
 
-On September 30, 2026, Google announced **skills**: reusable custom instructions that work in the Gemini app and, as they roll out, in most Workspace apps. Unlike Gems, skills run inline in your normal chat, and you can stack several in one prompt, such as a "brand voice" skill plus a "client email" skill. They follow the open SKILL.md format, so a skill you wrote for another AI tool can often be brought over.
+On September 30, 2026, Google announced **skills**. They are saved instructions that work in the Gemini app and, over time, in most Workspace apps.
+
+Unlike Gems, skills work inside your normal chat. You can use several in one request, such as a "brand voice" skill plus a "client email" skill. They use the open SKILL.md format, so a skill you wrote for another AI tool can often be brought over.
 
 How you use them:
 
-- Type **/** in the prompt bar, then the skill name.
-- Or let Gemini apply a skill automatically when your prompt matches it.
-- Add reference files to a skill, such as a price list PDF or a style guide.
+- Type **/** in the typing box, then the skill's name.
+- Or let Gemini apply a skill by itself when your request matches it.
+- Add reference files to a skill, such as a price list or a style guide.
 
-Key dates for Gems (from Google's Workspace Updates post):
+These are the dates Google gave for Gems.
 
 | When | What happens |
 |---|---|
@@ -62,7 +81,7 @@ Key dates for Gems (from Google's Workspace Updates post):
 | November 17, 2026 | Gems move to the Settings panel. Google says Gems support ends for personal accounts in November. |
 | No sooner than March 1, 2027 | Gems stop working for Workspace business and enterprise accounts and are migrated to draft skills. |
 
-Don't wait for the automatic migration. Rebuild your two or three most-used Gems as skills now, and test them. Skills in the Gemini app don't sync to Workspace apps, so create them in each place you need them.
+Do not wait for Google to move your Gems for you. Rebuild your two or three best ones as skills now, and test them. Skills in the Gemini app do not carry over to Workspace apps, so create them in each place you need them.
 
 :::figure
 id: gems
@@ -88,9 +107,12 @@ takeaway: Rebuild your two or three most-used Gems as skills now, and test them.
 source: Lesson 5, Google Workspace Updates
 :::
 
-## Write a good skill
+## Step 1: Write a good skill
 
-A skill is a short instruction document. Write it like onboarding notes for a new assistant:
+A skill is a short instruction document. Write it like notes for a new assistant.
+
+1. In the Gemini app, open **Customize** and start a new skill.
+2. Paste this and change it to fit your repeat job:
 
 ```text
 Name: client-reply
@@ -106,7 +128,12 @@ Never:
 Output: a subject line and a reply under 150 words.
 ```
 
-Then test it with three real emails. Each time it gets something wrong, add one line to the skill. You can also ask Gemini to turn a good chat into a skill.
+3. Save it.
+4. In a chat, type **/** and pick your skill. Paste in a real email.
+
+You should get a reply that follows your Always and Never rules.
+
+5. Test it on three real emails. Each time it gets something wrong, add one line to the skill.
 
 :::figure
 id: skill
@@ -132,11 +159,13 @@ notes:
 source: Lesson 5, Write a good skill
 :::
 
-## Tasks: Gemini works while you don't
+## Step 2: Set up a background task
 
-Google's personal agent launched in May 2026 as **Gemini Spark**. In October 2026 Google folded it into the main app as **Task**: you'll see Chat and Task options by the prompt box, and a Scheduled page for recurring jobs. Tasks are high-level goals Gemini works on in the background, such as decluttering an inbox, watching prices, or compiling a researched spreadsheet.
+In the Gemini app you will see **Chat** and **Task** by the typing box, and a **Scheduled** page for repeat jobs. This feature launched in May 2026 as Gemini Spark.
 
-Requirements from Google's help page (October 2026): Google AI Pro or Ultra, a personal Google account (work accounts not yet supported), age 18+, and not available in the EEA, UK, Switzerland or Nigeria. You can run up to 15 tasks at once.
+A task is a goal Gemini works on in the background. Examples are tidying an inbox, watching prices or building a researched spreadsheet.
+
+Google's rules: Google AI Pro or Ultra, a personal Google account, age 18 or older. It is not offered in the EEA, UK, Switzerland or Nigeria. You can run up to 15 tasks at once.
 
 :::figure
 id: task
@@ -162,7 +191,8 @@ notes:
 source: Lesson 5, Tasks
 :::
 
-A good first task for a founder:
+1. By the typing box, choose **Task**.
+2. Paste this first task:
 
 ```text
 Every Monday at 7am: look through my Gmail from the last 7 days for messages from potential customers that I haven't replied to.
@@ -170,17 +200,23 @@ Make a Google Sheet with sender, date, what they asked, and a suggested reply.
 Don't send anything. Don't change or archive any emails.
 ```
 
-Google says Gemini asks for your review before actions like sending messages, changing your data, buying something, submitting web forms or signing in. Keep it that way. Also note Google's own warnings: tasks are experimental, web pages can contain hidden instructions that mislead the agent (prompt injection), and you should supervise important tasks.
+3. Open the **Scheduled** page.
+
+You should see your task listed with its day and time.
+
+Google says Gemini asks for your review before it sends a message, changes your data, buys something, submits a web form or signs in. Keep it that way.
+
+Google also warns that tasks are experimental. A web page can hold hidden instructions that mislead the AI. Supervise any task that matters.
 
 ## Google's agents for business
 
-If you run your business on Google Workspace, two business offerings matter:
+If you run your business on Google Workspace, two offers matter.
 
-**Gemini Enterprise.** Google's business AI platform. The Business edition is aimed at small teams (up to 300 seats) and includes the Gemini app and notebooks for business, connectors to tools such as Google Workspace, Microsoft 365 and HubSpot, a no-code Workflow Builder, prebuilt Google agents and one place to see your agents. Standard and Plus editions add higher limits, bring-your-own agents and stricter security options. See the [plans page](https://gemini.google/subscriptions/) for current prices and trials.
+**Gemini Enterprise.** Google's AI platform for business. The Business edition is for small teams of up to 300 people. It includes the Gemini app and notebooks for business, links to tools such as Google Workspace and Microsoft 365, a builder for automated steps that needs no code and ready-made Google agents. See the [plans page](https://gemini.google/subscriptions/) for prices and trials.
 
-**Gemini agent for work.** Announced October 8, 2026 at Gemini at Work. Google calls it a universal agent for work: you give it a goal, and it researches, writes documents, writes code and coordinates sub-agents over hours or days. You'll be able to @mention it in Gmail, Docs, Sheets, Slides and Chat. Managers can create persistent agent "coworkers" with their own Workspace account, email, calendar and Drive. It started in private preview, with wider availability promised "soon" for select Workspace Business and Enterprise plans, at no extra charge where Gemini Enterprise is available. Google says agents only see files explicitly shared with them, every action is logged, and admins can set spending limits.
+**Gemini agent for work.** Announced October 8, 2026. You give it a goal. It researches, writes documents and manages helper agents over hours or days. You will be able to @mention it in Gmail, Docs, Sheets, Slides and Chat. Managers can create lasting agent "coworkers" with their own Workspace account, email, calendar and Drive. It started as a private preview. Google says agents only see files shared with them, every action is logged and admins can set spending limits.
 
-For a one-person business, the agent coworker pattern is the one to watch: an agent with its own account is easier to scope and to switch off than an agent using yours.
+For a one-person business, the coworker pattern is the one to watch. An agent with its own account is easier to limit and to switch off than one that uses yours.
 
 :::figure
 id: business
@@ -208,7 +244,7 @@ source: Lesson 5, Gemini at Work, October 8, 2026
 
 ## Your agent safety rules
 
-Whatever agent you use, Google's or anyone else's:
+These apply to any agent, Google's or anyone else's.
 
 :::figure
 id: rules
@@ -234,19 +270,26 @@ items:
 source: Lesson 5, Your agent safety rules
 :::
 
-1. **Own login.** Give an agent its own account or connection, never your main password.
+1. **Own login.** Give an agent its own account or connection. Never your main password.
 2. **Least access.** Share only the folders, labels and apps the job needs.
 3. **Approval rule.** Anything that sends, posts, publishes, signs or changes money waits for your click.
-4. **No money movement.** Agents never pay bills, move funds or enter card details.
-5. **Review the log.** Check what it did weekly, and turn off tasks you no longer need.
+4. **No moving money.** Agents never pay bills, move funds or enter card details.
+5. **Review the log.** Check what it did each week. Turn off tasks you no longer need.
 
 :::try-it
-Pick the prompt you've typed most this month. Turn it into a skill with an "Always / Never / Output" structure, then call it with / on a real example.
+Pick the request you have typed most this month. Turn it into a skill with "Always", "Never" and "Output" parts. Then call it with / on a real example.
 :::
 
 :::warning
-A background agent can act when you're not watching. Never give it banking access, never put passwords or card numbers in a task thread (take over the browser and type them yourself), and start every new task with "don't send, don't delete, don't buy" until you've seen it work.
+A background agent can act when you are not watching. Never give it banking access. Never put passwords or card numbers in a task chat. Take over the browser and type them yourself. Start every new task with "don't send, don't delete, don't buy" until you have seen it work.
 :::
+
+## If it goes wrong
+
+- **You cannot find skills.** They are still rolling out. Check the release notes, and keep your Gem for now.
+- **There is no Task option.** It needs AI Pro or Ultra on a personal account, in a country where it is offered.
+- **The task did something you did not expect.** Pause it on the Scheduled page. Add a "Don't" line and run it again.
+- **The skill ignores a rule.** Move that rule to the top of the Never list and make it shorter.
 
 :::checkpoint
 Q: You want Gemini to prepare weekly follow-up emails for leads. Which setup fits the safety rules?
@@ -257,16 +300,16 @@ Why: Anything that leaves the business needs a human click. Drafting is the agen
 :::
 
 :::takeaways
-- Skills replace Gems: stackable, called with /, and in the Gemini app since October 2026. Rebuild your best Gems now.
-- Tasks (formerly Gemini Spark) run background and scheduled work for AI Pro and Ultra personal accounts.
-- Gemini Enterprise and the new Gemini agent bring agents with their own identities to Workspace businesses.
-- Own login, least access, approval for anything outbound, and agents never move money.
+- Skills replace Gems. You call them with /. Rebuild your best Gems now.
+- Tasks, once called Gemini Spark, run background and timed work on AI Pro and Ultra personal accounts.
+- Gemini Enterprise and the Gemini agent for work bring agents with their own accounts to Workspace businesses.
+- Own login, least access, your approval for anything that leaves, and agents never move money.
 :::
 
 ## Go deeper
 
-- [Introducing skills in the Gemini app and Workspace, plus what's next for Gems](https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html) - dates and editions for skills and the Gems transition
+- [Introducing skills in the Gemini app and Workspace, plus what's next for Gems](https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html) - dates and plans for skills and the end of Gems
 - [Let skills in Gemini tackle your most repetitive tasks](https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/) - how skills work and how to call them
-- [Manage your tasks and workflows in Gemini Apps](https://support.google.com/gemini/answer/17094507) - requirements, approvals and safety notes for Tasks
+- [Manage your tasks and workflows in Gemini Apps](https://support.google.com/gemini/answer/17094507) - rules, approvals and safety notes for Tasks
 - [Google Cloud unveils persistent Gemini agents](https://venturebeat.com/orchestration/google-cloud-unveils-persistent-gemini-agents-for-long-running-tasks-and-they-get-their-own-gmail-calendar-and-drive-storage) - VentureBeat on the Gemini agent for work
-- [Google AI plans](https://gemini.google/subscriptions/) - Gemini Enterprise Business, Standard and Plus editions
+- [Google AI plans](https://gemini.google/subscriptions/) - Gemini Enterprise editions
