@@ -2,7 +2,10 @@
 module: 2
 lesson_number: 8
 course: build-product-and-site
-template: v2
+template: v3
+checked: 2026-12
+needs: build-product-and-site/6
+pairs: claude-code/4
 ---
 
 # Lesson 8: Design Review Before Code
@@ -18,7 +21,7 @@ transcript: A design problem caught on the canvas costs one sentence to fix. The
 :::
 
 :::key-concept
-A **design review** is a check of a screen against a short list of rules, done before it's built. Run it on the canvas, where every fix is cheap. Use **two reviewers**: a checklist you run yourself (phone width, contrast, one clear action, brand values) and a **fresh agent** with your design skills that hasn't seen the design being made, so it has no reason to defend it. Then write a **handoff note**: the frame, the decisions, and how you'll know the build matches.
+A **design review** checks a screen against a short list of rules before it is built. Run it on the canvas, where every fix is cheap. Use **two reviewers**. One is a checklist you run yourself. The other is a **fresh AI session** that did not see the design being made, so it has no reason to defend it. Then write a **handoff note**: the design, the decisions and how you will know the build matches.
 :::
 
 :::figure
@@ -45,19 +48,29 @@ source: Build the Product and the Site, Lesson 8
 
 ## What you'll be able to do
 
-- Run a ten-point design check on a screen before it's built
+- Run a ten-point check on a screen before it is built
 - Check contrast, tap sizes and phone width without design training
-- Get an honest critique from a fresh agent with your design skills
-- Decide which critique points to act on
-- Write a handoff note that becomes the build spec
+- Get an honest critique from a fresh AI session
+- Decide which points to act on
+- Write a handoff note that becomes the build order
+
+## Before you start
+
+You need:
+
+- A design you like on the Paper canvas, from Lesson 6, at full width and at 390 wide
+- Claude Code
+- About 30 minutes
 
 ## Why this matters
 
-Agents are eager. Ask one to build a design and it will, including the parts that don't work. Lesson 6 gave you four versions to choose from and Lesson 7 gave you references. This lesson is the gate between "I like it" and "build it." It's the design version of the pull request review you do on every code change.
+AI builders are eager. Ask one to build a design and it will, bad parts and all.
 
-## The ten-point check
+Lesson 6 gave you four versions to choose from. Lesson 7 gave you references. This lesson is the gate between "I like it" and "build it". It is the design version of the review you do on every pull request.
 
-Run these on the Paper frame, at desktop width and at 390 wide. Ask the agent to screenshot both, or look on the canvas yourself.
+## Step 1: Run the ten-point check
+
+Look at your design at desktop width and at 390 wide. Go down the list.
 
 | # | Check | Pass when |
 |---|---|---|
@@ -72,7 +85,16 @@ Run these on the Paper frame, at desktop width and at 390 wide. Ask the agent to
 | 9 | States | Empty, error and loading versions exist where needed |
 | 10 | Nothing extra | Remove one thing; if nobody would miss it, leave it out |
 
-You don't need to measure contrast by eye. Ask the agent: "Check every text and background pair in frame E against a 4.5 to 1 contrast ratio and list any that fail." Rolling Ledger's coral on cream, for example, is fine for a big button but too light for small body text, so small text stays ink.
+Contrast means how well text stands out from what is behind it. You do not have to judge it by eye. Ask the builder:
+
+```text
+Check every text and background pair in frame E against a 4.5 to 1
+contrast ratio and list any that fail.
+```
+
+You should see a list of pairs, each marked pass or fail.
+
+Rolling Ledger's coral on cream is fine for a big button. It is too light for small text. So small text stays in ink.
 
 :::figure
 id: contrast
@@ -120,9 +142,13 @@ items:
 source: Lesson 8, The ten-point check
 :::
 
-## A second reviewer that wasn't in the room
+## Step 2: Bring in a reviewer that was not in the room
 
-The agent that drew the design has spent an hour agreeing with you. Start a **new session** for the critique, with your `frontend-design` and design system skills, and give it only the screenshots and the goal:
+The session that drew the design has spent an hour agreeing with you.
+
+1. Start a **new session** in Claude Code.
+2. Drag in the two screenshots of your design.
+3. Paste this, with your own goal:
 
 ```text
 You're reviewing a design before it's built. Goal: a truck owner on a
@@ -132,7 +158,11 @@ rolling-ledger-design-system skills. List the five biggest problems, most
 important first, each with one concrete fix. Don't redesign it.
 ```
 
-"Don't redesign it" matters: you want a list of problems, not version F. Then decide. Take the points that serve the goal, skip the ones that are just taste, and write down why you skipped any.
+You should see five problems, each with one fix.
+
+"Don't redesign it" matters. You want a list of problems, not a version F.
+
+4. Decide. Take the points that serve the goal. Skip the ones that are only taste. Write down why you skipped any.
 
 :::figure
 id: fresh
@@ -166,9 +196,9 @@ poster: /learn/video/build-product-and-site/bp-l8-fresh-review.jpg
 transcript: Here a fresh Claude Code session reviews the Rolling Ledger pricing page from two screenshots. Its first point: on the phone, the comparison table pushes the Start button below the fold. Second: the coral body text under the price is too light to read. The founder accepts both, skips a suggestion to add a testimonial carousel, and the drawing agent fixes the frame in two minutes.
 :::
 
-## The handoff note
+## Step 3: Write the handoff note
 
-When the frame passes, write the note that becomes the build spec. Keep it to the `specs` format and under a page:
+When the design passes, write the note that becomes the build order. Keep it under a page:
 
 ```markdown
 # Build: pricing page (frame E)
@@ -181,7 +211,9 @@ Done when:
 - Start button opens the Stripe sandbox checkout
 ```
 
-The agent builds from the frame and the note, opens a pull request, and you run the same ten checks on the preview. If the build and the frame disagree, the frame wins unless the note says otherwise.
+Give the builder the design and the note. It builds and opens a pull request.
+
+You should see a link to the pull request. Run the same ten checks on the built page. If the build and the design disagree, the design wins, unless the note says otherwise.
 
 :::figure
 id: gate
@@ -211,19 +243,26 @@ source: Lesson 8, The handoff note
 :::
 
 :::warning
-A critique agent will always find something; that's its job. Don't let the list grow into a redesign. Act on what serves the goal you wrote, and stop. And a design review doesn't replace the preview review: check the built page too, because builds drift from frames.
+A reviewer will always find something. That is its job. Do not let the list grow into a redesign. Act on what serves the goal you wrote, and stop. A design review does not replace checking the built page. Builds drift from designs.
 :::
 
 :::try-it
-Open your live site on your phone. Run checks 1 to 4 from the table on your home page. Note how many pass. That's your baseline before you design anything new.
+Open your live site on your phone. Run checks 1 to 4 from the table on your home page. Note how many pass. That is your baseline before you design anything new.
 :::
+
+## If it goes wrong
+
+- **The reviewer redesigned the page anyway.** Say: "List problems only. One fix each. No new layout."
+- **The list has twenty points.** Ask: "Which three matter most for the goal?"
+- **The contrast check fails on your brand color.** Keep the color for big buttons. Use your darkest brand color for small text.
+- **The built page does not match.** Say: "Compare the page with the design at 390 wide. List every difference and fix them."
 
 :::checkpoint
 Q: Why use a fresh agent session for the critique?
 - [ ] Fresh sessions are cheaper
 - [x] The agent that drew the design has spent the session agreeing with you; a new one only sees the result
 - [ ] The first agent can't take screenshots
-Why: A reviewer that wasn't part of making the design has no reason to defend it, so it spots problems the first agent talked itself past.
+Why: A reviewer that took no part in making the design has no reason to defend it. It spots problems the first one talked itself past.
 :::
 
 :::checkpoint
@@ -231,18 +270,18 @@ Q: Coral on cream passes contrast for a big button but fails for small body text
 - [ ] Use coral everywhere for brand consistency
 - [x] Keep coral for the button and set small text in ink
 - [ ] Change the brand colours
-Why: Contrast rules are stricter for small text. Using the darker brand colour for body text keeps the brand and keeps the page readable.
+Why: The contrast rule is stricter for small text. The darker brand color keeps the brand and keeps the page easy to read.
 :::
 
 :::takeaways
-- Review designs on the canvas, before code, where every fix is one sentence.
-- Run the ten-point check at desktop and phone width; ask the agent to measure contrast.
-- Get a critique from a fresh agent with your design skills, then act only on what serves the goal.
-- A short handoff note turns the frame into the build spec, and the preview gets the same check.
+- Review a design on the canvas, before code, where every fix is one sentence.
+- Run the ten-point check at desktop and phone width. Ask the builder to measure contrast.
+- Get a critique from a fresh session. Act only on what serves the goal.
+- A short handoff note turns the design into the build order. The built page gets the same check.
 :::
 
 ## Go deeper
 
-- [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/) - check any two colours
-- [WCAG 2.2 at a glance](https://www.w3.org/WAI/standards-guidelines/wcag/glance/) - the accessibility rules behind checks 3 and 4
-- [Paper MCP](https://paper.design/docs/mcp) - screenshots and reading frames as code
+- [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/) - check any two colors
+- [WCAG 2.2 at a glance](https://www.w3.org/WAI/standards-guidelines/wcag/glance/) - the rules behind checks 3 and 4
+- [Paper MCP](https://paper.design/docs/mcp) - screenshots and reading a design as code
