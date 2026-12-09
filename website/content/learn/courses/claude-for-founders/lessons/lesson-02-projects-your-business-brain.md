@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 2
 course: claude-for-founders
-template: v2
+template: v3
+checked: 2026-12
+needs: claude-for-founders/1
+pairs: brand-in-a-day/3, ai-marketing/1
 ---
 
 # Lesson 2: Projects: Your Business Brain
 
 :::key-concept
-A Project is a workspace with its own instructions, its own files and its own chat history. Every chat inside it starts already knowing your business. Build one Project per area of the company and Claude becomes a briefed specialist instead of a stranger.
+A Project is a folder inside Claude that holds your instructions and your files. Every chat you start in it already knows your business. Set it up once and you never paste your brief again.
 :::
 
 :::figure
@@ -35,18 +38,28 @@ source: Claude for Founders, Lesson 2
 
 ## What you'll be able to do
 
-- Create a Project and write instructions that shape every chat inside it
-- Load the right knowledge files and keep them current
-- Decide how many Projects you need and what goes in each
-- Control how memory flows between Projects and the rest of your account
+- Make a Project and write instructions for every chat inside it
+- Add the right files and keep them up to date
+- Decide how many Projects you need
+- Keep one Project's memory separate from the rest
+
+## Before you start
+
+You need:
+
+- Your founder brief from Lesson 1
+- Your price list, as a file or pasted text
+- About 13 minutes
+
+The free plan lets you make up to five Projects. That is enough for this lesson.
 
 ## Why this matters
 
-In Lesson 1 you pasted a founder brief into chats by hand. That works until you forget, or until you have ten documents Claude should know about. A Project fixes this. You set it up once, and every chat in it has your brief, your price list, your brand voice and your past decisions. It is the closest thing to an employee handbook for your AI team.
+In Lesson 1 you pasted your founder brief into chats by hand. That works until you forget, or until there are ten documents Claude should know.
+
+A Project fixes this. It is the closest thing to a staff handbook for your AI team.
 
 ## What a Project holds
-
-Each Project has three parts:
 
 :::figure
 id: parts
@@ -75,49 +88,49 @@ source: Claude help center, What are projects
 asof: October 2026
 :::
 
-| Part | What it is | Founder example |
+| Part | What it is | Example |
 | --- | --- | --- |
-| Instructions | Standing orders Claude follows in every chat in the Project | "You are the strategist for Rolling Ledger. Always write in our voice. Never give tax advice." |
-| Knowledge | Files and text Claude uses as background | Founder brief, price list, customer interview notes, brand voice guide |
-| Chats | The conversations you have inside the Project | "Plan the referral program," "Draft the welcome email" |
+| Instructions | Standing orders Claude follows in every chat in the Project | "Always write in our voice. Never give tax advice." |
+| Knowledge | Files and text Claude uses as background | Founder brief, price list, notes from customer calls |
+| Chats | The conversations you have inside it | "Plan the referral scheme", "Draft the welcome email" |
 
-As of October 2026, Projects are available on every plan. Free accounts can create up to five. Paid plans (Pro, Max, Team, Enterprise) get more knowledge capacity: when your files approach the context limit, Claude switches to retrieval (RAG) mode, which Anthropic says expands capacity by up to ten times. Sharing a Project with other people is only on Team and Enterprise plans.
+## Make your first Project
 
-## Create your first Project
+1. Click **Projects** in the bar on the left.
+2. Click **New Project** at the top right.
+3. Give it a name, such as "Company HQ". The name is for you. Claude does not read it.
+4. Click **Set project instructions**. Paste the instructions from the next section, with your own details. Click **Save instructions**.
+5. In the knowledge panel on the right, click **plus**. Add your founder brief and your price list.
 
-1. Open **Projects** in the left sidebar, or go to claude.ai/projects.
-2. Click **+ New Project** in the upper right.
-3. Give it a name and description. These are for you; Claude does not read them.
-4. Click **Set project instructions**, write your standing orders, and click **Save instructions**.
-5. In the knowledge panel on the right, click **+** and upload your files or paste text.
+You should see your two files listed on the right, and a typing box in the middle.
 
-To move an existing chat in, open the dropdown next to the chat name, choose **Add to project**, and pick the Project.
+Now test it. Type: "Based only on what is in this Project, who are my customers and what do I charge?"
 
-If you have the Google Drive connector turned on (Lesson 3), you can add Drive files to a private Project from its Files section with **+** and **Drive**.
+You should see an answer that uses your real facts, with no explaining from you.
 
-## Write instructions that actually steer
+## Write instructions that steer
 
-Project instructions are the most valuable 300 words you will write this month. Make them specific and testable. Here is a strong starting set for a "Company HQ" Project:
+Project instructions are the most useful 300 words you will write this month. Make them specific.
 
 ```text
-You are the chief of staff and strategist for Rolling Ledger, a monthly
-bookkeeping service for independent food trucks in the US.
+You are the chief of staff for Rolling Ledger, a monthly bookkeeping
+service for food trucks.
 
 Always:
-- Read the founder brief and price list in project knowledge before answering.
+- Read the founder brief and price list in this Project before answering.
 - Write in our voice: plain, warm, practical, short sentences, no jargon.
-- When you give a recommendation, give one clear pick and the main tradeoff.
-- Flag any claim you are not sure about and say what would confirm it.
+- When you recommend something, give one clear pick and the main downside.
+- Flag anything you are not sure about and say what would confirm it.
 
 Never:
-- Give tax or legal advice. Say "check with a CPA" or "check with a lawyer."
-- Invent customer quotes, numbers or results.
-- Draft anything that commits money without labeling it DRAFT FOR FOUNDER APPROVAL.
+- Give tax or legal advice. Say "check with a CPA" or "check with a lawyer".
+- Make up customer quotes, numbers or results.
+- Write anything that commits money without the label DRAFT FOR MY APPROVAL.
 
-Default output: short answer first, then details. Use tables for comparisons.
+Default output: short answer first, then details. Use tables to compare.
 ```
 
-The "Never" list matters. It is where you put your approval rules: anything that leaves the business or touches money is a draft until you click send.
+The "Never" list is where your approval rules go. Anything that leaves the business or touches money is a draft until you send it yourself.
 
 :::figure
 id: instructions
@@ -145,24 +158,26 @@ notes:
 source: Lesson 2, Write instructions that actually steer
 :::
 
-## Choose the right knowledge files
+A contractor's version would name the services and service area, and add: "Never promise a price or a start date. Say the owner will confirm."
 
-Knowledge is only useful if it is current and focused. Start with five or fewer files:
+## Choose the right files
 
-1. **Founder brief** from Exercise 1
-2. **Offer and pricing** sheet
-3. **Brand voice** notes with two or three examples of writing you like
-4. **Customer notes**: interview summaries or common questions (strip personal data)
-5. **Decision log**: a running list of decisions and why you made them
+Knowledge only helps if it is current and focused. Start with five files or fewer.
 
-The decision log is the secret weapon. When you finish an important chat, ask:
+1. **Founder brief**
+2. **Offer and price list**
+3. **Voice notes**, with two or three bits of writing you like
+4. **Customer notes**: common questions, with names taken out
+5. **Decision log**: a running list of what you decided and why
+
+The decision log is the secret weapon. At the end of an important chat, ask:
 
 ```text
-Summarize the decisions we made in this chat as dated bullet points for my
-decision log. Include the reason for each decision in one line.
+Sum up the decisions we made in this chat as dated bullet points for my
+decision log. Give the reason for each in one line.
 ```
 
-Paste the result into the decision log file and re-upload it. Now every future chat knows what you already decided, and you stop relitigating old choices.
+Paste the result into your decision log file and add it again. Now every later chat knows what you already decided.
 
 :::figure
 id: files
@@ -192,20 +207,18 @@ source: Lesson 2, Choose the right knowledge files
 :::
 
 :::warning
-Treat knowledge files like anything you would hand a contractor. Remove bank details, passwords, ID numbers and customer personal data that Claude does not need. On Team and Enterprise plans, check who the Project is shared with before adding sensitive files.
+Treat these files like anything you would hand to a contractor. Take out bank details, passwords, ID numbers and customers' personal details that Claude does not need.
 :::
 
-## How many Projects should a solo founder run?
+## How many Projects?
 
 Start with three. More than that and you will forget which one to open.
 
-| Project | Use it for | Key knowledge |
+| Project | Use it for | Key files |
 | --- | --- | --- |
-| Company HQ | Strategy, planning, weekly reviews, hard decisions | Founder brief, decision log, goals |
-| Marketing and Sales | Emails, posts, landing page copy, proposals | Brand voice, offer, customer notes |
-| Operations | Processes, checklists, vendor questions, SOPs | Process docs, tool list |
-
-Free plans can hold five Projects, so this fits even before you upgrade.
+| Company HQ | Planning, weekly reviews, hard decisions | Founder brief, decision log, goals |
+| Marketing and Sales | Emails, posts, web page copy, quotes | Voice notes, offer, customer notes |
+| Operations | Checklists, supplier questions, how-we-do-it notes | Process notes, list of tools |
 
 :::figure
 id: three
@@ -225,13 +238,13 @@ source: Lesson 2, How many Projects and Projects and memory
 
 ## Projects and memory
 
-Each Project has its own memory. A chat inside a Project uses that Project's memory plus your account memory from non-Project chats, but not the memory of other Projects. That keeps your marketing experiments from leaking into your finance planning.
+Each Project has its own memory. A chat inside a Project uses that Project's memory, plus what Claude remembers from your chats outside Projects. It does not see other Projects' memory. So your marketing tests don't leak into your money planning.
 
-If you want a Project fully sealed off, for example to explore a second business idea, turn off **Use account memory** on that Project's page.
+To seal a Project off fully, for example to explore a second business idea, open the Project's page and turn off **Use account memory**.
 
 ## Keep it alive
 
-A Project gets better only if you maintain it. Once a week:
+A Project only gets better if you look after it. Five minutes a week:
 
 :::figure
 id: weekly
@@ -253,33 +266,38 @@ source: Lesson 2, Keep it alive
 :::
 
 - Update the decision log
-- Replace any knowledge file that changed (prices, offer, goals)
-- Read your instructions and cut anything Claude now does by default
-- Archive Projects you no longer use (three dots in the upper right, then confirm). Archived Projects keep their files and settings.
-
-A heads-up: Anthropic is testing a new version of Projects in which a Project becomes one ongoing conversation with a shared Library of files, rolling out first to some Pro and Max users in Claude Code. If your screen looks different from these steps, check the [current Projects help page](https://support.claude.com/en/articles/9517075-what-are-projects).
+- Replace any file that changed: prices, offer, goals
+- Read your instructions and cut anything Claude now does anyway
+- Archive Projects you no longer use. Click the three dots at the top right. Archived Projects keep their files.
 
 :::try-it
-Create a Project called "Company HQ," paste your founder brief as a text knowledge item, and ask: "Based only on project knowledge, what are the three biggest risks to hitting this quarter's goal?" Notice that you did not have to explain your business.
+In your new Project, ask: "Based only on what is in this Project, what are the three biggest risks to this quarter's goal?" Notice that you did not have to explain your business.
 :::
 
+## If it goes wrong
+
+- **Claude ignores your instructions.** They are too long or too vague. Cut them to the ten lines that matter and use "Always" and "Never".
+- **It gives old prices.** An old file is still in the Project. Remove it and add the new one.
+- **You hit the five Project limit.** Archive one you don't use, or move to Pro.
+- **You can't find a chat.** It may be inside a Project. Open the Project and look at its list of chats.
+- **Your screen looks different.** Anthropic is testing a new look for Projects. The parts are the same: instructions, files and chats. Check the [Projects help page](https://support.claude.com/en/articles/9517075-what-are-projects).
+
 :::checkpoint
-Q: You want Claude to stop giving tax opinions in every marketing and planning chat. Where is the best place to put that rule?
-- [ ] Repeat it at the top of every message
-- [ ] Save it as a memory in a single chat
-- [x] In the Project instructions of each Project you use for business work
-Why: Project instructions apply to every chat in the Project automatically, so the rule is enforced without you remembering to repeat it.
+Q: You want Claude to stop giving tax opinions in every planning chat. Where is the best place for that rule?
+- [ ] At the top of every message
+- [ ] Said once in a single chat
+- [x] In the instructions of each Project you use for business
+Why: Project instructions apply to every chat in the Project, so the rule holds without you having to repeat it.
 :::
 
 :::takeaways
-- A Project bundles instructions, knowledge files and chats so every conversation starts briefed.
-- Write instructions with clear Always and Never lists, including your approval rules.
-- Start with three Projects and five focused knowledge files each, including a decision log.
-- Project memory is separate per Project; turn off "Use account memory" to seal one off completely.
+- A Project holds instructions, files and chats, so every chat starts briefed
+- Write instructions with clear Always and Never lists, including your approval rules
+- Start with three Projects and five files each, one of them a decision log
+- Each Project has its own memory
 :::
 
 ## Go deeper
 
-- [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) - plans, RAG capacity, sharing and the new beta version
-- [How to create and manage projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) - step-by-step setup, archive and delete
-- [Chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) - how project memory is separated
+- [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) - plans, limits and sharing
+- [How to create and manage projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) - setup, archive and delete

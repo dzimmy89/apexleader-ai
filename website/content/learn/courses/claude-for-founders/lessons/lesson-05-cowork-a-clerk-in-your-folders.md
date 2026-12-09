@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 5
 course: claude-for-founders
-template: v2
+template: v3
 checked: 2026-12
+needs: claude-for-founders/3
+pairs: ai-accounting/2, claude-code/0
 ---
 
 # Lesson 5: Cowork: A Clerk in Your Folders
 
 :::key-concept
-Cowork is Claude doing whole tasks, not just answering. It used to be a separate mode; since the fall of 2026 it is simply part of every Claude conversation, but the name is still everywhere in Anthropic's help pages. Claude it plans the steps, reads and writes files, runs code, uses your connected apps and hands back finished documents. Give it one folder, one clear outcome and the right permission mode, and it works like a careful clerk you supervise.
+Claude can do a whole job on your files, not just answer a question. It plans the steps, reads and renames files, builds a spreadsheet and hands back the result. This used to be a separate mode called Cowork. Now it is part of Claude. Give it one folder and one clear finish line, and it works like a careful clerk you supervise.
 :::
 
 :::figure
@@ -36,26 +38,29 @@ source: Claude for Founders, Lesson 5
 
 ## What you'll be able to do
 
-- Start a Cowork task and review Claude's plan before it runs
-- Connect a single working folder and write folder instructions
-- Choose between Manual, Auto and Skip permission modes
-- Schedule a recurring task and know what it can and cannot reach
+- Give Claude one folder on your computer to work in
+- Ask for a whole job with a clear finish line
+- Choose how often it must ask before acting
+- Set a job to run every week
+
+## Before you start
+
+You need:
+
+- A paid Claude plan. Pro, at $20 a month, is enough. File jobs are not on the free plan.
+- The Claude app on a Mac or Windows computer
+- A new folder with five harmless files in it. Old drafts, screenshots, notes.
+- About 14 minutes
+
+Do not use a folder with tax records, ID documents or customer details for this lesson.
 
 ## Why this matters
 
-Founders lose hours to file chores: renaming downloads, merging notes into a report, turning a pile of documents into a spreadsheet. These are perfect clerk jobs. Cowork does them end to end while you work on something else. Because it acts on real files, it also needs the clearest boundaries of any tool in this course.
+Owners lose hours to file chores: renaming downloads, merging notes into a report, turning a pile of documents into a spreadsheet. These are perfect jobs for a clerk.
 
-## What Cowork is in December 2026
+Because Claude works on your real files here, it also needs the clearest limits of any lesson in this course.
 
-Cowork has changed fast, so here is the current picture:
-
-- **Paid plans only.** File and task work needs Pro, Max, Ultra, Team or Enterprise.
-- **Cowork and chat are now one Claude.** Anthropic merged them starting September 16, 2026. The merge has reached Pro, Max and Ultra, Enterprise (October 23) and Team (November 12). You don't pick a mode any more: describe the task and Claude decides whether it needs a quick answer or a full task, with your projects, skills and connectors carried over. If an older app still shows **Chat** and **Cowork** options, update it.
-- **Tasks run in the cloud.** Since October 6, 2026, new Cowork tasks on Pro and Max run on Anthropic's servers. They keep going if you close your laptop, and scheduled tasks run with no device online.
-- **Your folders stay on your computer.** Claude reaches only the folders you connect, through the Claude Desktop app, and only while the app is open. When a task needs a file, Claude fetches a copy of just that file. Look for **Trusted folders** and **Storage folder** in Settings.
-- **Work everywhere.** Start, steer and review tasks on desktop, web or mobile.
-
-If you need everything to stay on your machine, Anthropic points you to Claude Code in the desktop app instead (covered in the Claude Code course).
+## How it works
 
 :::figure
 id: where
@@ -87,9 +92,15 @@ source: Claude help center, Cowork on web, desktop and mobile
 asof: December 2026
 :::
 
-## Your first task: one folder, one outcome
+- **The work runs on Anthropic's computers.** So a job keeps going if you close your laptop.
+- **Your folders stay on your computer.** Claude reaches only the folders you connect, through the Claude app, and only while the app is open. It fetches a copy of a file when it needs one.
+- **You can check in from anywhere.** Start a job at your desk and look at it on your phone.
 
-The best Cowork tasks have a clear finish line. Compare:
+You may still see the name "Cowork" in Anthropic's help pages. If your app still shows separate **Chat** and **Cowork** buttons, update it.
+
+## Your first job: one folder, one finish line
+
+The best jobs say exactly what should exist at the end. Compare these two.
 
 :::figure
 id: finishline
@@ -119,36 +130,43 @@ Clean up my files.
 ```
 
 ```text
-In the folder "Cowork Inbox," look at every file. Rename each one as
-YYYY-MM-DD_source_topic (use the date in the document if there is one, otherwise
-the file date). Move them into subfolders: Clients, Marketing, Admin, Unsure.
-Then create a spreadsheet called index.xlsx listing old name, new name, folder,
-and a one-line summary of each file. Do not delete anything.
+In the folder "Cowork Inbox", look at every file. Rename each one as
+YYYY-MM-DD_source_topic. Use the date in the document if there is one.
+Move them into folders: Clients, Marketing, Admin, Unsure.
+Then make a spreadsheet called index.xlsx that lists the old name, the
+new name, the folder and a one-line summary of each file.
+Do not delete anything.
 ```
 
-Steps:
+Now do it:
 
-1. Open the Claude Desktop app (needed for local folders).
-2. Connect one folder. Start with a dedicated working folder, not your whole Documents folder.
-3. Describe the task like the example above.
-4. Review the plan Claude shows you. Push back on anything that is not what you meant.
-5. Let it run, watch the first few actions, then check the results.
+1. On your Desktop, make a folder called **Cowork Inbox** and put your five harmless files in it.
+2. Open the Claude app on your computer and start a new chat.
+3. Connect the **Cowork Inbox** folder. Look for the folder button near the typing box. Connect only this one folder.
+4. Under the typing box, set the mode to **Manual**. The next section explains why.
+5. Paste the second request above and press Enter.
+6. Claude shows you a plan. Read it. If something is not what you meant, say so.
+7. Click **Allow** for each step. Watch the first few.
 
-### Folder instructions
+You should see your five files renamed and sorted into folders, and a new file called index.xlsx.
 
-Each connected folder can have **folder instructions**: standing context for tasks in that folder, like Project instructions for files. Claude can update them as it learns. Example:
+## Standing rules for a folder
+
+Each connected folder can have **folder instructions**. They are standing rules for any job in that folder.
 
 ```text
 This folder holds working files for Rolling Ledger.
-- File names: YYYY-MM-DD_source_topic, lowercase, hyphens not spaces.
+- File names: YYYY-MM-DD_source_topic, lower case, hyphens not spaces.
 - Never delete files. Move anything you're unsure about to /Unsure.
 - Client files go in /Clients/<truck-name>/.
-- Summaries and reports go in /Reports/ as .docx.
+- Reports go in /Reports/ as Word files.
 ```
 
-## Permission modes: how much rope to give
+A contractor's folder might say: one folder per job address, photos in Before, During and After, quotes as PDFs.
 
-Choose the mode in the message box before you start. It applies to the whole conversation, and you can change it or stop Claude at any time.
+## How often it must ask
+
+You choose a mode before you start. You can change it or stop Claude at any time.
 
 :::figure
 id: modes
@@ -176,38 +194,45 @@ source: Claude help center, Get started with Cowork
 
 | Mode | What happens | Use it when |
 | --- | --- | --- |
-| Manual | Claude asks before each action; you click Allow or Deny | First runs, sensitive folders, anything touching email or the web |
-| Auto (default on Pro, Max, Team) | Claude acts on its own; automated safety checks review each action and block risky ones | Routine file work in a folder you have checked |
-| Skip | No prompts and no automatic checks | Almost never; only for tasks you fully trust in a folder with nothing to lose |
+| Manual | Claude asks before each action. You click Allow or Deny | First runs. Anything that touches email or the web |
+| Auto | Claude acts on its own. Safety checks block risky actions | Routine file work in a folder you have checked |
+| Skip | No questions and no checks | Almost never |
 
-Whatever the mode, Claude asks before permanently deleting files on your computer. Connector permissions (always allow, needs approval, blocked) from Lesson 3 also still apply.
+Whatever the mode, Claude asks before it deletes a file for good. Your connector settings from Lesson 3 still apply.
 
 :::warning
-Don't connect folders that hold sensitive financial records, ID documents, passwords or client personal data until you've tested Cowork on safe files. Anthropic's own safety guide says to avoid granting access to local files with sensitive information. Work on copies, keep a backup, and use Manual mode for anything that sends messages, changes important files or touches money.
+Do not connect folders with money records, ID documents, passwords or customers' personal details until you have tested this on safe files. Work on copies. Keep a backup. Use Manual for anything that sends a message or touches money.
 :::
 
-## Good clerk jobs for a founder
+## Good clerk jobs
 
 ```text
-Read every .docx and .pdf in /Customer Calls. Write a 2-page report:
-top 5 pains, top 5 objections, exact phrases customers used, and 3 offer changes
-to consider. Save it as /Reports/call-themes.docx. Quote only what is in the files.
+Read every Word file and PDF in /Customer Calls. Write a two-page report:
+the top 5 problems customers mention, the top 5 objections, the exact
+phrases they used, and 3 changes to our offer to think about.
+Save it as /Reports/call-themes.docx. Quote only what is in the files.
 ```
 
 ```text
-Combine the CSV files in /Leads into one spreadsheet, remove exact duplicates,
-add a column for "source file," and flag rows missing an email. Save as
-/Leads/leads-clean.xlsx. Do not contact anyone.
+Combine the sheets in /Leads into one spreadsheet. Remove exact duplicates.
+Add a column for which file each row came from. Flag rows with no email.
+Save it as /Leads/leads-clean.xlsx. Do not contact anyone.
 ```
+
+## Set a job to repeat
+
+1. In the bar on the left, click **Scheduled**. Or type /schedule in a chat.
+2. Describe the job and when it should run.
+
+A good first one:
 
 ```text
-Turn /Notes/offer-ideas.md into a 5-slide deck I can review, using our brand
-voice from project knowledge. Save it to /Reports/ as a PowerPoint file.
+Every Monday at 8am: search my Gmail for customer emails from the last
+7 days that I haven't answered. Write a one-page brief: who, what they
+need, and a suggested reply for each. Draft only. Do not send anything.
 ```
 
-## Schedule it
-
-Recurring clerk work can run on its own. Type `/schedule` in a task, or choose **Scheduled** in the left sidebar. Scheduled tasks run in the cloud, so your computer can be off, but remember that local folders are only reachable while the desktop app is open. Pair schedules with connectors or cloud files, or keep the app running.
+You should see the job in the Scheduled list with its next run time.
 
 :::figure
 id: schedule
@@ -225,21 +250,9 @@ action: 'A good first schedule: Monday 8am, a draft-only brief of unanswered cus
 source: Lesson 5, Schedule it
 :::
 
-A good first schedule:
+One catch. A scheduled job runs even when your computer is off, but then it can't reach folders on that computer. So use schedules for jobs that work through connectors, such as Gmail. Or leave the app open.
 
-```text
-Every Monday at 8am: search my Gmail for customer emails from the last 7 days
-that I haven't answered, and write a one-page brief with who, what they need,
-and a suggested reply for each. Draft only. Do not send anything.
-```
-
-## Safety habits that scale
-
-- **Start narrow.** One folder, Manual mode, then widen.
-- **Name the finish line.** Say exactly what files should exist at the end.
-- **Forbid what you fear.** "Do not delete," "Do not send," "Do not contact anyone."
-- **Watch for injection.** Files and web pages can contain hidden instructions. If Claude proposes something you didn't ask for, stop the task.
-- **Check computer use separately.** Computer use (beta, Pro and Max) lets Claude click and type on your screen without the permission checks that gate other tools. Read Anthropic's guidance before turning it on.
+## Five habits
 
 :::figure
 id: habits
@@ -266,28 +279,41 @@ items:
 source: Lesson 5, Safety habits that scale
 :::
 
+- **Start narrow.** One folder, Manual mode. Widen later.
+- **Name the finish line.** Say which files should exist at the end.
+- **Forbid what you fear.** "Do not delete." "Do not send." "Do not contact anyone."
+- **Watch for hidden instructions.** Files and web pages can carry them, as you saw in Lesson 3. If Claude proposes something you didn't ask for, stop the job.
+- **Leave computer use off for now.** It lets Claude click and type on your screen. It is a beta and skips some of these checks.
+
 :::try-it
-Make a folder called "Cowork Inbox," drop in five harmless files (old drafts, screenshots, notes), connect it, set Manual mode, and ask Claude to rename and sort them. Approve or deny each step and see how it works.
+Run the Cowork Inbox job above in Manual mode. Say Deny to one step on purpose and see what Claude does next.
 :::
 
+## If it goes wrong
+
+- **You can't connect a folder.** You are in the web browser. Folders need the Claude app on your computer. Download it at claude.com/download.
+- **It asks you to upgrade.** File jobs need a paid plan.
+- **It did something to the wrong files.** Stop the job. Nothing is deleted without asking, so look in the folders it made. Next time connect a smaller folder.
+- **A scheduled job keeps failing.** It needs a folder on your computer and the app was closed. Keep the app open, or change the job to use connectors only.
+- **The plan it shows is not what you meant.** Say so before you allow anything. "Don't rename the PDFs. Only sort them."
+
 :::checkpoint
-Q: You set up a scheduled task that reads files in a folder on your laptop every night. It keeps failing. What is the most likely reason?
-- [ ] Scheduled tasks only run on Max
-- [x] The Claude Desktop app was closed, so the cloud task could not reach your local folder
-- [ ] Cowork cannot read files
-Why: Cowork tasks run in the cloud and reach local folders only through the desktop app while it is open. Use cloud files or connectors for unattended schedules, or keep the app running.
+Q: You set a job to read a folder on your laptop every night. It keeps failing. What is the most likely reason?
+- [ ] Scheduled jobs only run on the most expensive plan
+- [x] The Claude app was closed, so the job could not reach the folder on your laptop
+- [ ] Claude cannot read files
+Why: The work runs on Anthropic's computers and reaches your folders only through the app while it is open. For jobs that run while you sleep, use connectors or keep the app open.
 :::
 
 :::takeaways
-- Cowork does whole tasks; on Pro and Max it runs in the cloud and reaches local folders through the desktop app.
-- Give it one folder, folder instructions, and a clear finish line.
-- Start in Manual mode; use Auto for routine work you've checked; avoid Skip.
-- Keep sensitive files out, forbid deletes and sends in the prompt, and draft-only anything that leaves the business.
+- Claude can do whole file jobs: plan, read, rename, build, hand back
+- Give it one folder, standing rules and a clear finish line
+- Start in Manual. Use Auto for routine work you have checked. Avoid Skip
+- Keep sensitive files out, and forbid deletes and sends in the request
 :::
 
 ## Go deeper
 
-- [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) - the September 2026 merge and what changed
-- [Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) - plans, folders, permission modes and scheduling
-- [Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) - the October 6, 2026 move to cloud sessions
-- [Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) - risks, prompt injection and protective habits
+- [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) - what changed when the two were joined
+- [Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) - plans, folders, modes and scheduling
+- [Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) - risks and good habits
