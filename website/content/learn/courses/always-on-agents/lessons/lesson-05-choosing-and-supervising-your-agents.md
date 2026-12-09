@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 5
 course: always-on-agents
-template: v2
+template: v3
 checked: 2026-12
+needs: always-on-agents/2, always-on-agents/3, always-on-agents/4
+pairs: run-the-company/1, run-the-company/3
 ---
 
 # Lesson 5: Choosing and Supervising Your Agents
 
 :::key-concept
-Pick the always-on agent that fits the job, your main office and your region, not the one with the loudest launch. Then supervise it like staff: a daily glance at its queue, a weekly review with a simple scorecard, and slow, earned promotions. Approval gates on sends and money never go away.
+Pick the always-on agent that fits the job, the place you already work and your region. Do not pick the one with the loudest launch. Then supervise it like staff. Glance at its queue each day. Review it each week with a simple scorecard. Give it more freedom slowly. Your approval on sends and money never goes away.
 :::
 
 :::figure
@@ -36,16 +38,28 @@ source: Always-On Agents, Lesson 5
 
 ## What you'll be able to do
 
-- Choose between Claude Duet, OpenAI dots and Grok Bot for a specific job
-- Run a daily two-minute check and a weekly 15-minute review
+- Choose between Claude Duet, OpenAI dots and Grok Bot for one job
+- Run a two-minute daily check and a 15-minute weekly review
 - Score an agent's work and decide to promote, retrain or remove it
-- Handle incidents: wrong sends, runaway routines and access cleanup
+- Handle problems: a wrong send, a routine gone wrong and access cleanup
+
+## Before you start
+
+You need:
+
+- The job you wrote in Lesson 1
+- A list of the AI plans you already pay for
+- About 30 minutes
 
 ## Why this matters
 
-Three always-on agents launched in ten weeks. You do not need all three. Most solo founders need one, maybe two, each with a clear job. And an unsupervised agent drifts: rules get stale, routines break when a website changes, and small misreads repeat. Supervision is cheap. Cleaning up after a wrong email to fifty clients is not.
+Three always-on agents launched in ten weeks. You do not need all three. Most one-person businesses need one, maybe two, each with a clear job.
 
-## Choosing: a side-by-side
+An agent nobody supervises drifts. Rules go stale. Routines break when a website changes. Small misreads repeat.
+
+Supervising is cheap. Cleaning up after a wrong email to fifty clients is not.
+
+## Side by side
 
 | | Claude Duet | OpenAI dots | Grok Bot |
 |---|---|---|---|
@@ -58,7 +72,9 @@ Three always-on agents launched in ten weeks. You do not need all three. Most so
 | Can you watch it work? | Not yet | Yes, open its computer, Take over | Yes, Take over or Take control |
 | Several agents? | One Duet | First dot included; more planned | Several Bots in parallel |
 
-Three questions decide it:
+## Step 1: Choose one agent for one job
+
+Three questions decide it.
 
 :::figure
 id: choose
@@ -75,11 +91,11 @@ takeaway: Main office in Claude, Duet. In ChatGPT, a dot. Portal chores, Grok Bo
 source: Lesson 5, Choosing
 :::
 
-1. **Where does your work live?** If your main office is Claude, start with Duet. If it is ChatGPT, a dot. If your pain is repetitive web portals, Grok Bot.
-2. **Are you eligible?** Region, plan and waitlist come first. Duet is open in the US, India, Indonesia, Brazil and Japan only; dots on Plus are still rolling out, so check your account.
-3. **What is the job's trigger?** Inbox and calendar triggers suit Duet. Project and team-channel work suits a dot. Scheduled routines in web apps suit a Bot.
+1. **Where does your work live?** If you mostly work in Claude, start with Duet. If you mostly work in ChatGPT, start with a dot. If your pain is repeat chores on websites, start with Grok Bot.
+2. **Can you get it?** Region, plan and waitlist come first. Duet is open in five countries only. Dots on Plus are still arriving, so check your account.
+3. **What starts the job?** Inbox and calendar jobs suit Duet. Project and team-chat work suits a dot. Scheduled chores on websites suit a Bot.
 
-Use this prompt to decide:
+To get a second opinion, paste this into your AI assistant:
 
 ```text
 I'm a solo founder running [business], based in [country], with these plans:
@@ -90,15 +106,19 @@ and what could go wrong. Recommend one. Flag anything in preview or beta.
 Tell me which official pages to check before I decide.
 ```
 
-## Daily: the two-minute check
+You should have one agent chosen for one job.
 
-Every morning, open your agent's queue:
+## Step 2: Do the two-minute daily check
 
-- **Duet:** read the morning brief and the approvals waiting in the thread.
-- **Dots:** open **Activity** and look at In progress and anything waiting for you.
-- **Grok Bot:** read each Bot's conversation for pending or **Expired** approvals.
+Every morning, open your agent's queue.
 
-Ask yourself three things: Is anything waiting on me? Did it do anything I did not expect? Is anything stuck?
+- **Duet.** Read the morning brief and any approvals waiting in the chat.
+- **Dots.** Open **Activity**. Look at In progress and anything waiting for you.
+- **Grok Bot.** Read each Bot's chat for approvals that are waiting or **Expired**.
+
+Ask three things. Is anything waiting on me? Did it do anything I did not expect? Is anything stuck?
+
+You should be done in about two minutes.
 
 :::figure
 id: daily
@@ -117,9 +137,9 @@ items:
 source: Lesson 5, Daily
 :::
 
-## Weekly: the 15-minute review and scorecard
+## Step 3: Score the week
 
-On Friday, score each agent on five lines:
+1. Each Friday, copy this scorecard into your notes and fill it in for each agent:
 
 ```text
 AGENT SCORECARD - [agent] - week of [date]
@@ -130,8 +150,6 @@ AGENT SCORECARD - [agent] - week of [date]
 5. Surprises (actions I did not expect): ___
 One change for next week (brief, rule, access or schedule): __________
 ```
-
-Then do the housekeeping:
 
 :::figure
 id: score
@@ -157,15 +175,21 @@ notes:
 source: Lesson 5, Weekly scorecard
 :::
 
-- Check scheduled tasks and routines. Dots' **Pause** does not cancel scheduled runs, so review the **Scheduled** list directly. Pause any Grok Bot routine whose website or process changed.
-- Review connected apps. Remove any the agent did not use.
-- Check usage. Background checks and routines consume plan limits; if you hit limits midweek, cut check frequency or routines before upgrading.
+2. Check scheduled jobs. A dot's **Pause** does not cancel scheduled runs, so look at its **Scheduled** list. Pause any Grok Bot routine if its website or your process changed.
+3. Review linked apps. Remove any the agent did not use.
+4. Check usage. Background checks and routines use your plan's allowance. If you hit a limit midweek, cut checks or routines before you pay for more.
 
-## Promote, retrain or remove
+You should have five numbers and one change for next week.
 
-- **Promote** after four clean weeks: move one narrow action from "ask first" to "allowed", such as saving files or adding internal calendar holds. Never promote sends to customers, posts or anything with money.
-- **Retrain** when a miss repeats: add an example to the brief, tighten a rule, or narrow the trigger.
+## Step 4: Promote, retrain or remove
+
+- **Promote** after four clean weeks. Move one narrow action from "ask first" to "allowed", such as saving files or adding holds to your own calendar. Never promote sends to customers, public posts or anything with money.
+- **Retrain** when a miss repeats. Add an example to its instructions, tighten a rule or narrow what starts the job.
 - **Remove** when the same miss survives two retrains, or the job no longer exists.
+
+1. Write your decision for each agent under its scorecard.
+
+You should have one decision per agent.
 
 :::figure
 id: promote
@@ -191,11 +215,11 @@ source: Lesson 5, Promote, retrain or remove
 
 ## When something goes wrong
 
-1. **Stop the work.** Deny the pending action. Pause the dot, the routine or the job. For dots, also stop delegated tasks in Activity and disable scheduled ones.
-2. **Remember stopping is not undoing.** Sent emails stay sent. Fix the effect yourself: a short correction email, a restored file.
-3. **Cut access.** Disconnect the app in the agent, then revoke it in the app's own settings. For Grok Bot, also sign out of sites on the shared computer.
-4. **Write it down.** What happened, which rule should have caught it, and the change you made.
-5. **Report it.** Duet takes problem reports in its chat; use each vendor's feedback channel.
+1. **Stop the work.** Deny the waiting action. Pause the dot, the routine or the job. For a dot, also turn off its scheduled jobs.
+2. **Remember that stopping is not undoing.** Sent emails stay sent. Fix the result yourself, with a short correction email or a restored file.
+3. **Cut access.** Unlink the app in the agent. Then remove the agent in the app's own settings. For Grok Bot, also sign out of sites on the shared computer.
+4. **Write it down.** What happened, which rule should have caught it and what you changed.
+5. **Report it.** Duet takes problem reports in its chat. Use each maker's feedback page.
 
 :::figure
 id: incident
@@ -226,12 +250,19 @@ source: Lesson 5, When something goes wrong
 :::
 
 :::try-it
-Copy the scorecard into your notes and fill it in for any AI tool you used this week, even a chat assistant. Line 2 alone, drafts approved without edits, tells you how close it is to being trusted.
+Fill in the scorecard for any AI tool you used this week, even a chat assistant. Line 2, drafts approved without edits, tells you how close it is to being trusted.
 :::
 
 :::warning
-The more an agent earns your trust, the easier it is to approve without reading. That is the moment mistakes slip through. Read every external send and every action whose target you cannot name, no matter how good the agent's record is.
+The more an agent earns your trust, the easier it is to approve without reading. That is when mistakes slip through. Read every message that leaves the business and every action whose target you cannot name, however good the agent's record.
 :::
+
+## If it goes wrong
+
+- **You cannot choose between two.** Pick the one in the tool you already pay for. Try it for two weeks.
+- **You skip the daily check.** Put it in your calendar for the same time each morning.
+- **Line 5 on the scorecard is not zero.** Find the action. Add a rule that stops it next time.
+- **A routine broke after a website changed.** Pause it, teach the new steps and watch the next run.
 
 :::checkpoint
 Q: Your Grok Bot routine exported the wrong report two Mondays in a row after the invoicing site redesigned its menus. What should you do?
@@ -242,15 +273,15 @@ Why: Routines break when a website changes. Pause, retrain once, and watch the n
 :::
 
 :::takeaways
-- Choose by where your work lives, your eligibility and the job's trigger
-- Do a two-minute daily check and a 15-minute weekly scorecard per agent
-- Promote slowly; sends to customers and money never leave your approval
-- In an incident: stop, fix the effect, cut access, write it down
+- Choose by where you work, whether you can get it and what starts the job.
+- Do a two-minute daily check and a 15-minute weekly scorecard for each agent.
+- Promote slowly. Sends to customers and money never leave your approval.
+- When something goes wrong: stop, fix the result, cut access and write it down.
 :::
 
 ## Go deeper
 
-- [Control your dot](https://learn.chatgpt.com/docs/dots/controls) - Activity, Scheduled, pause and delete behavior
-- [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - removing access and least-privilege practices
-- [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) - limits, disconnecting apps and reporting issues
+- [Control your dot](https://learn.chatgpt.com/docs/dots/controls) - Activity, Scheduled, and what pause and delete do
+- [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - removing access and keeping access small
+- [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) - limits, unlinking apps and reporting problems
 - [Grok Bot for teams and enterprises](https://docs.x.ai/grok-bot/teams-and-enterprises) - a security baseline worth borrowing

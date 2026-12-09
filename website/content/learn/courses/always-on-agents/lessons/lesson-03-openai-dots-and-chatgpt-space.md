@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 3
 course: always-on-agents
-template: v2
+template: v3
 checked: 2026-12
+needs: always-on-agents/1
+pairs: always-on-agents/5, ai-sales/5
 ---
 
 # Lesson 3: OpenAI Dots and ChatGPT Space
 
 :::key-concept
-A dot is OpenAI's always-on agent inside ChatGPT, launched September 29, 2026. It has its own cloud computer, reaches thousands of apps through plugins, learns your preferences, and follows Custom rules you write about what it may do alone. ChatGPT Space is the shared workspace where you, ChatGPT and your dot work on the same pages and files.
+A dot is OpenAI's always-on agent inside ChatGPT. It launched on September 29, 2026. It has its own computer online and reaches thousands of apps. It learns what you like, and it follows Custom rules you write about what it may do alone. ChatGPT Space is the shared workspace where you, ChatGPT and your dot work on the same pages and files.
 :::
 
 :::figure
@@ -36,28 +38,38 @@ source: Always-On Agents, Lesson 3
 
 ## What you'll be able to do
 
-- Check eligibility and create your first dot
-- Connect plugins and write Custom rules that match your approval rule
-- Watch, pause and steer your dot through its profile and Activity
-- Use ChatGPT Space pages with your dot for shared, recurring work
+- Check whether you can get a dot, and create your first one
+- Link apps and write Custom rules that match your approval rule
+- Watch, pause and steer your dot
+- Use ChatGPT Space pages with your dot for shared, repeat work
+
+## Before you start
+
+You need:
+
+- A ChatGPT Plus, Pro or Business plan. Dots are still reaching Plus accounts, so yours may not show yet.
+- The ChatGPT app on your phone or computer
+- The job you wrote in Lesson 1
+- About 40 minutes
+
+No dot yet? Do Step 2 on paper. Your rules will be ready when it arrives.
 
 ## Why this matters
 
-If ChatGPT is already your main office, a dot turns it into a staff member. It can keep a project moving between your conversations, check work while you are out, and reach you in ChatGPT, Slack or Microsoft Teams with context that carries across. For a solo founder, the most useful pieces are the Custom rules (your approval rule, enforced) and the Activity view (your daily check).
+If ChatGPT is already your main office, a dot turns it into a staff member. It keeps a project moving between your chats and checks work while you are out.
+
+For a one-person business, two parts matter most. Custom rules are your approval rule, enforced. The Activity view is your daily check.
 
 ## Who can get a dot
 
-Checked December 2026:
+This was checked in December 2026.
 
-- **ChatGPT Plus ($20 a month):** added December 2, 2026 and rolling out gradually to adults 18+ in supported regions, now including the European Economic Area, the UK and Switzerland. Support can't turn it on early.
-- **ChatGPT Pro (from $100 a month):** included since launch.
-- **Business Premium and Business Standard:** in supported regions, subject to workspace eligibility. A Standard seat can create one personal dot.
-- **Enterprise, Edu and Healthcare:** generally available. Since November 18, 2026 dots are on by default unless an admin turns them off; billing starts January 14, 2027.
-- Rollout is gradual and can take several days to reach your account.
-- **Cost:** your first dot is included with your plan. Plus has a raised daily limit for now, which OpenAI says may go down; when you hit it, the dot can still chat but can't start new tasks until the limit resets. OpenAI says you will later be able to add more dots and scale speed or monthly volume; prices for that are not published. Conversations with your dot do not count toward ChatGPT usage limits, but tasks it runs in Codex or ChatGPT Work do.
-- **Model:** dots run on GPT-6 Astra.
+- **ChatGPT Plus, $20 a month.** Added December 2, 2026. It is reaching adults in supported regions bit by bit, now including Europe and the UK. Support cannot turn it on early.
+- **ChatGPT Pro, from $100 a month.** Included since launch.
+- **Business plans.** In supported regions.
+- **Cost.** Your first dot comes with your plan. Plus has a raised daily limit for now, which OpenAI says may go down. When you hit it, the dot can still chat but cannot start new jobs until the limit resets.
 
-Also in preview: **specialist dots**, which companies give their own identity and credentials for one defined job, are in focused enterprise pilots. Texting your dot is a **limited beta** for US Pro users.
+Texting your dot is a small test for US Pro users only.
 
 :::figure
 id: access
@@ -76,15 +88,23 @@ rows:
 source: Lesson 3, OpenAI help center, December 2026
 :::
 
-## Create and set up your dot
+## Step 1: Create your dot and link apps
 
-1. Create your dot in the ChatGPT mobile app (iOS or Android), the desktop app, or desktop web. Mobile web is not supported. You can also launch dots from Codex.
-2. Follow the onboarding prompts and name it. The default handle is @yourname-dot.
-3. **Connect apps.** On mobile, open your dot's profile, then **Customize > Plugins**. Pick an app, review its permissions, and connect. Plugin permissions control app actions separately from your rules. You can connect Slack and personal email; a dot cannot have its own email address at launch.
-4. **Write Custom rules.** On desktop and web: **Settings > Personalization > Custom rules** (under Permissions). On mobile: sidebar, **Customize**, then **Custom rules**. Select **Add**, describe the action, choose a behavior, and save.
-5. **Connect channels** such as Slack from the desktop app.
+1. Open the ChatGPT app on your phone or computer, or ChatGPT on a computer browser. A phone browser will not work.
+2. Follow the prompts to create your dot and name it.
+3. On your phone, open your dot's profile, then **Customize > Plugins**. A plugin is OpenAI's name for a link to an app.
+4. Pick one app, such as your email. Review what it can do, and connect.
 
-The four rule behaviors:
+You should see your dot's profile with one app linked.
+
+Link only what your Lesson 1 job needs.
+
+## Step 2: Write your Custom rules
+
+1. On a computer, open **Settings > Personalization > Custom rules**. On your phone, open the sidebar, then **Customize**, then **Custom rules**.
+2. Select **Add**. Describe the action, choose a behavior and save.
+
+There are four behaviors.
 
 | Behavior | Use it for |
 |---|---|
@@ -93,7 +113,7 @@ The four rule behaviors:
 | Ask before taking action | Anything sent to customers, posted, shared or deleted |
 | Hand off to you | Logins, contracts, payments, tax or legal steps |
 
-OpenAI's help center labels the second option "Take action if pre-approved" in one place, so the wording in your app may vary. It means: proceed only if you explicitly asked for this action in your prompt.
+OpenAI's help pages call the second one "Take action if pre-approved" in one place, so the wording in your app may differ.
 
 :::figure
 id: rules
@@ -121,7 +141,7 @@ note: Rules guide the dot; the automatic action review still checks risky action
 source: Lesson 3, Custom rules
 :::
 
-Starter rules for a small business:
+3. Add these six starter rules, in your own words:
 
 ```text
 Ask before taking action: sending any email, Slack or Teams message to
@@ -133,7 +153,11 @@ Hand off to you: signing in to a site, accepting terms, or signing documents.
 Take action without asking: saving research and summaries to my Space pages.
 ```
 
-Rules are instructions the dot tries to follow. They do not grant access, they do not override built-in safeguards, and the dot can still make mistakes. Behind them, an automatic **action review** checks anything that could affect your accounts or share information, and decides whether it proceeds, needs your approval, or must be done by you (changing a password always stays with you). When your dot does "proactive research" on its own, its app access is read-only.
+You should see six rules listed.
+
+Rules are instructions the dot tries to follow. They do not grant access, and the dot can still make mistakes.
+
+Behind your rules, an automatic **action review** checks anything that could affect your accounts or share information. It decides if the action goes ahead, needs your approval or must be done by you. Changing a password always stays with you.
 
 :::figure
 id: review
@@ -153,19 +177,6 @@ steps:
     icon: user-check
     who: you
 source: Lesson 3, Custom rules
-:::
-
-## Watch and steer: profile, Activity, Take over
-
-- **Activity:** in the desktop app, open your dot's profile and select **Activity**. Work is grouped as **In progress**, **Scheduled** and **Completed**. Open a waiting request to approve, connect an app or sign in.
-- **Scheduled:** check each recurring task's instructions, timing and destination. Change the schedule or turn it off here.
-- **Its computer:** open it from the profile. Under **Computers** you can **Take over** and later **Return control**.
-- **Your laptop:** access to your local computer is off by default. Turn it on with **Allow access** under Computers in the desktop app; turn it off with **Revoke access**. Leave it off unless a job truly needs it.
-- **Pause:** open the more options menu (•••) in the profile and select **Pause**. This stops the current main task, not delegated tasks or scheduled runs.
-- **Reset or Delete:** permanent. It removes conversations, memories and scheduled tasks, and does not reverse changes already made in your apps.
-
-:::try-it
-Write the six starter rules above in your own words for your business, before you even have a dot. If you already have ChatGPT, check **Settings > Personalization** for Custom rules and see what defaults are listed.
 :::
 
 :::figure
@@ -192,28 +203,21 @@ items:
 source: Lesson 3, starter rules
 :::
 
-## ChatGPT Space: where your dot does visible work
+## Step 3: Watch and steer
 
-ChatGPT Space is a shared, page-based workspace for Pro, Business and Enterprise users. It replaces the old Library and holds Pages, files, presentations and spreadsheets. It launched first on desktop and web, with mobile later.
+1. In the ChatGPT app on your computer, open your dot's profile and select **Activity**.
 
-How you work with your dot in Space:
+You should see work grouped as **In progress**, **Scheduled** and **Completed**.
 
-- Type **@** in a page or comment and choose your dot, or **@ChatGPT**, then your request.
-- Select text and use **Ask for change** to rewrite it, then review the edit.
-- Type **/** for **Generate**, **Visualize** or **Image** blocks.
-- **Recurring work:** the **Keep Updated** feature was not available at launch. To refresh a page on a schedule, ask in chat to set up a scheduled task, then check its timing in **Scheduled** and confirm one real run. Writing "update weekly" on a page does not schedule anything.
+2. Open any waiting request to approve it or sign in.
 
-A good first Space page for a founder:
+Learn these controls. All are on the dot's profile.
 
-```text
-@yourname-dot Create a page called "Weekly Pipeline". Pull this week's
-new leads and booked calls from my connected email and calendar.
-Show a table: name, source, last contact, next step. Do not contact anyone.
-Then set up a scheduled task to refresh this page every Monday at 8 a.m.
-and tell me when it is set.
-```
-
-**Sharing caution:** sharing a page does not expose your private chats or memory, but anything copied from memory onto a shared page is visible to everyone with access. Files uploaded into a page inherit its permissions.
+- **Scheduled.** Shows each repeat job with its instructions and timing. Change or turn off a schedule here.
+- **Its computer.** Under **Computers** you can **Take over**, and later **Return control**.
+- **Your own computer.** Access is off unless you turn it on with **Allow access**. Leave it off unless a job truly needs it. Turn it off with **Revoke access**.
+- **Pause.** Open the more options menu (•••) and select **Pause**. This stops the current main job. It does not stop scheduled runs.
+- **Reset or Delete.** These are for good. They remove chats, what the dot remembers and scheduled jobs. They do not undo changes already made in your apps.
 
 :::figure
 id: steer
@@ -243,9 +247,48 @@ items:
 source: Lesson 3, Watch and steer
 :::
 
-:::warning
-A dot can be allowed onto your own laptop and can use saved logins on supported sites (with your approval). Keep local access off by default, never connect banking or payment tools, and remember: deleting a dot does not recall messages already sent.
+## Step 4: Use a Space page with your dot
+
+ChatGPT Space is a shared workspace made of pages. It is for Pro, Business and Enterprise users, on a computer first. It holds pages, files, presentations and spreadsheets.
+
+On a page you can:
+
+- Type **@** and choose your dot, then type your request.
+- Select text and use **Ask for change** to rewrite it. Then review the edit.
+
+1. In Space, type this on a new page, with your own dot's name:
+
+```text
+@yourname-dot Create a page called "Weekly Pipeline". Pull this week's
+new leads and booked calls from my connected email and calendar.
+Show a table: name, source, last contact, next step. Do not contact anyone.
+Then set up a scheduled task to refresh this page every Monday at 8 a.m.
+and tell me when it is set.
+```
+
+2. Open **Scheduled** on your dot's profile and check the timing.
+3. Wait for one real run and check the page.
+
+You should see a "Weekly Pipeline" page with a table, and a Monday job under Scheduled.
+
+Writing "update weekly" on a page does not schedule anything. You have to ask for a scheduled job in chat.
+
+**Take care when sharing.** Sharing a page does not show your private chats. But anything the dot copies onto a shared page can be seen by everyone with access.
+
+:::try-it
+Write the six starter rules in your own words for your business, even before you have a dot. If you already use ChatGPT, look under **Settings > Personalization** for Custom rules.
 :::
+
+:::warning
+A dot can be allowed onto your own computer and can use saved logins on some sites, with your approval. Keep access to your computer off. Never link banking or payment tools. Deleting a dot does not take back messages it already sent.
+:::
+
+## If it goes wrong
+
+- **You cannot find dots in ChatGPT.** They may not have reached your account yet. It can take days.
+- **The dot did something a rule should have stopped.** Make the rule narrower and clearer. Check Activity for what it did.
+- **You paused it, but a job still ran.** Pause does not stop scheduled runs. Turn the schedule off under Scheduled.
+- **The page did not refresh on Monday.** No scheduled job was set. Ask for one in chat and check Scheduled.
 
 :::checkpoint
 Q: You want your dot to keep a "Weekly Pipeline" page in Space fresh every Monday. What actually makes that happen?
@@ -256,16 +299,16 @@ Why: OpenAI's docs say writing a cadence on a page schedules nothing, and Keep U
 :::
 
 :::takeaways
-- Dots launched September 29, 2026 and reached ChatGPT Plus ($20) on December 2, 2026, alongside Pro, Business and Enterprise
-- Custom rules have four behaviors; use "Ask before" for sends and "Hand off" for money and logins
-- Check Activity and Scheduled daily; Pause does not stop scheduled runs
-- Use Space pages for visible, shared work, and schedule refreshes through chat
+- Dots launched on September 29, 2026, and reached ChatGPT Plus on December 2, 2026.
+- Custom rules have four behaviors. Use "Ask before" for sends and "Hand off" for money and logins.
+- Check Activity and Scheduled daily. Pause does not stop scheduled runs.
+- Use Space pages for shared work, and set refreshes through chat.
 :::
 
 ## Go deeper
 
-- [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) - eligibility, setup, plugins, rules, pause and reset
+- [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) - who can get one, setup, rules, pause and reset
 - [Control your dot](https://learn.chatgpt.com/docs/dots/controls) - rule behaviors, action review and Activity
-- [Work with agents in Space](https://learn.chatgpt.com/docs/space/agents) - @mentions, Ask for change and recurring work
+- [Work with agents in Space](https://learn.chatgpt.com/docs/space/agents) - @mentions, Ask for change and repeat work
 - [Introducing dots](https://openai.com/index/introducing-dots/) - OpenAI's launch post
 - [OpenAI launches Dots and ChatGPT Space](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams) - Space details, sharing and data use
