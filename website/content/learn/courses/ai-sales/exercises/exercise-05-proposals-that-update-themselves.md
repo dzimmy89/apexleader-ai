@@ -11,7 +11,7 @@ template: v2
 You'll create an Offer facts sheet, a one-page proposal template, and a first proposal drafted by Claude. Then you'll set up an OpenAI Dot (or Cowork) to keep drafts current, and freeze a dated PDF ready to send.
 :::
 
-**Time:** 35 minutes · **You'll need:** Claude, ChatGPT with a Dot (Pro or Business Premium) or Claude Cowork, your Pipeline and call notes from Exercise 4 · **Builds on:** Lesson 5
+**Time:** 35 minutes · **You'll need:** Claude, ChatGPT with a Dot (Plus, Pro or Business) or Claude working on your files (formerly Cowork), your Pipeline and call notes from Exercise 4 · **Builds on:** Lesson 5
 
 :::video
 id: sales-ex5-setup

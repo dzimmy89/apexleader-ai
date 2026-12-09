@@ -3,6 +3,7 @@ module: 1
 lesson_number: 2
 course: t3-code
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 2: Send Each Job to the Right Plan
@@ -60,12 +61,12 @@ Prices change often. Check each vendor's pricing page before you buy or change a
 
 | Plan family | Prices | How limits work | Cheapest jobs to send it |
 |---|---|---|---|
-| Claude (Claude Code) | Pro $20/mo, Max 5x $100, Max 20x $200 | A 5-hour usage window plus weekly caps. Some models have their own weekly cap | Planning, writing and wording, long reasoning, reviewing a whole branch |
-| ChatGPT (Codex) | Go $8, Plus $20, Pro $100, Pro $200 | Plus has 5-hour windows plus weekly caps. Pro has no 5-hour limit, so the weekly allowance is the cap. Codex shares one pool with other ChatGPT agents | Building a planned feature, tests, routine fixes |
+| Claude (Claude Code) | Pro $20/mo, Max $100, Ultra $200 (Max 20x was renamed Ultra in November 2026) | A 5-hour usage window plus weekly caps; Ultra drops the 5-hour window once your account is verified. Some models have their own weekly cap | Planning, writing and wording, long reasoning, reviewing a whole branch |
+| ChatGPT (Codex) | Go $8, Plus $20, Pro $100, Pro $200, Pro $500 | Plus has 5-hour windows plus weekly caps. Pro has no 5-hour limit, so the weekly allowance is the cap. Since October 30, 2026, Pro $200 includes 10x Plus usage in Codex (down from 20x); Pro $500 adds faster output. Codex shares one pool with other ChatGPT agents | Building a planned feature, tests, routine fixes |
 | Cursor | Free, Plus $8, Premium $30, Super $100, Ultra $200 | One pool for Cursor's and Grok's own models (Premium has 4x Plus usage, Super 15x). On Premium, Claude and GPT models are billed at their API list price | Quick edits on Cursor's and Grok's models, Bugbot code review |
 | T3 Code | Free | Adds no usage and sets no caps | Sends the jobs above to the right plan |
 
-Cursor rebuilt its plans in October 2026. The old $20 Individual plan is gone and Hobby is now called Free.
+Cursor rebuilt its plans in October 2026, when it joined The X Subscription with Grok and Grok Bot. The old $20 Individual plan is gone and Hobby is now called Free.
 
 The rule to take away: **run each company's models on that company's plan.** Picking a Claude model inside Cursor works, but it's billed like the API, while the same work in Claude Code counts against the Claude plan you already pay for.
 
@@ -78,7 +79,7 @@ alt: Claude's plan, Pro 20 dollars and Max 100 or 200, covers Claude models with
 columns: Plan | Prices | Covers in-plan | API price
 rows:
   - Claude (Claude Code) | $20, $100, $200 | Claude models | None
-  - ChatGPT (Codex) | $8, $20, $100, $200 | Codex and GPT | None
+  - ChatGPT (Codex) | $8, $20, $100, $200, $500 | Codex and GPT | None
   - Cursor | Free, $8, $30, $100, $200 | Cursor and Grok models | Claude and GPT
   - T3 Code | Free | Adds no usage | None
 takeaway: Claude work to Claude Code, GPT work to Codex, Cursor and Grok work to Cursor.

@@ -11,7 +11,7 @@ template: v2
 You'll prepare everything Claude Duet needs to act as your chief of staff: the waitlist entry, the two connectors to start with, a morning brief spec, interrupt rules, and three first tasks. If you are not admitted yet, or not in the US, you'll run the same brief in Claude chat as a daily prompt so the work is ready on day one.
 :::
 
-**Time:** 30 minutes · **You'll need:** A Claude Pro or Max account (Duet path) or any Claude plan (fallback path), Gmail and Google Calendar, your Job Spec from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 30 minutes · **You'll need:** A Claude Pro, Max or Ultra account (Duet path) or any Claude plan (fallback path), Gmail and Google Calendar, your Job Spec from Exercise 1 · **Builds on:** Lesson 2
 
 :::figure
 id: start
@@ -48,7 +48,7 @@ Why: Anthropic's help center says Duet completes the rest of the task and return
 
 ## Steps
 
-1. **Check eligibility.** Duet is a research preview for US Claude Pro and Max accounts, by waitlist. If that is you, go to the Claude Duet product page, select **Join the waitlist**, use the same email as your Claude account, and describe the first job you'd hand off (paste your Job Spec's name and trigger). If not, use the fallback path in step 7.
+1. **Check eligibility.** Duet is a research preview for Claude Pro, Max and Ultra accounts in the US, India, Indonesia, Brazil and Japan, by waitlist or an invite from a current user. If that is you, go to the Claude Duet product page, select **Join the waitlist** (or accept a friend's invite), use the same email as your Claude account, and describe the first job you'd hand off (paste your Job Spec's name and trigger). If not, use the fallback path in step 7.
 
 2. **Prepare connectors.** In your Claude settings, connect Gmail and Google Calendar only. Duet uses the connectors you already set up in Claude. Do not connect payment tools, and do not add Link or Shop Pay inside Duet.
 
@@ -76,7 +76,7 @@ needs my approval. Everything else waits for tomorrow's brief.
 
 6. **Write your safety note** to paste as Duet's first message: what it may do alone, what needs approval (sends, scheduling with outsiders, deleting), and that it must never handle payments.
 
-7. **Fallback path (not admitted or outside the US).** In Claude chat with Gmail and Calendar connected, paste your brief spec and run it each morning as a prompt. Keep the same interrupt rules and gates. When Duet becomes available, you'll move this over unchanged.
+7. **Fallback path (not admitted yet, or outside the five Duet countries).** In Claude chat with Gmail and Calendar connected, paste your brief spec and run it each morning as a prompt. Keep the same interrupt rules and gates. When Duet becomes available, you'll move this over unchanged.
 
 8. **Run it once** (in Duet or the fallback) and note one thing to change.
 
@@ -134,7 +134,7 @@ id: result
 kind: compare
 eyebrow: Two paths, same setup
 title: Duet, or the fallback until you're admitted
-alt: Two paths. On the Duet path, for US Claude Pro and Max accounts on the waitlist, Duet builds the brief on its own each morning and interrupts only by your rules. On the fallback path, outside the US or not yet admitted, you paste the brief spec into Claude chat with Gmail and Calendar each morning. Both keep the same rules and gates and move over unchanged.
+alt: Two paths. On the Duet path, for Claude Pro, Max and Ultra accounts in a Duet country, Duet builds the brief on its own each morning and interrupts only by your rules. On the fallback path, outside those countries or not yet admitted, you paste the brief spec into Claude chat with Gmail and Calendar each morning. Both keep the same rules and gates and move over unchanged.
 before:
   label: Fallback path
   title: Claude chat, each morning
@@ -143,7 +143,7 @@ before:
     - Same interrupt rules and gates
 after:
   label: Duet path
-  title: US Pro or Max, admitted
+  title: Pro, Max or Ultra, admitted
   items:
     - The brief arrives on its own
     - Interrupts only by your rules

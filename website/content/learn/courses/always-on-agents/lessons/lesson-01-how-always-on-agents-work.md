@@ -3,6 +3,7 @@ module: 1
 lesson_number: 1
 course: always-on-agents
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 1: How Always-On Agents Work
@@ -53,9 +54,11 @@ A chat assistant stops when you stop typing. An always-on agent keeps going: it 
 | Memory | Context that builds over time | Uses your Claude memory, skills and past chats | Learns preferences from feedback | Context builds per Bot; shared files carry between Bots |
 | Triggers | What starts work | Morning brief; checks every few hours; your requests | Your requests, scheduled tasks, proactive research | Your requests, routines on a schedule, triggers, other Bots |
 | Approvals | Where it stops for you | Before send, pay, sign, delete | Custom rules plus automatic action review | Auto-review with Ask first and Allow automatically rules |
-| Channel | Where you talk to it | Duet app on iOS and Android, and claude.ai | ChatGPT app, web, Slack, Teams | Desktop and mobile apps |
+| Channel | Where you talk to it | Duet app on iOS and Android, and claude.ai | ChatGPT app, web, Slack, Teams | Desktop and mobile apps; Slack and Microsoft Teams for team plans |
 
 Notice the pattern. The names differ, but every product has a computer, access, memory, triggers, approvals and a channel.
+
+You will also meet **Meta Muse**, which Meta opened to small businesses on September 29, 2026. It is free with usage limits, links to your Facebook Page, Instagram professional account and Meta ad accounts, and connects to tools such as QuickBooks, Shopify, Stripe and Slack. Check its parts against the table above before you hire it; the same rules in this course apply. This course teaches the three above because they reach the most business apps.
 
 :::figure
 id: parts
@@ -160,16 +163,16 @@ source: Lesson 1, How it works when you are away
 ## The limits to plan around
 
 - **Mistakes.** Every vendor says so. Anthropic: Duet "might misread a thread or miscalibrate what's urgent." OpenAI: dots "can still make mistakes." SpaceXAI: ask a Bot to check the current source rather than trusting memory for important decisions.
-- **Usage.** Background work costs usage. Duet's brief and check-ins count toward your Claude limits. Grok Bot has weekly usage. Dots had extended limits during the first month after launch.
+- **Usage.** Background work costs usage. Duet's brief and check-ins count toward your Claude limits. Grok Bot has weekly usage. Dots on ChatGPT Plus have a raised daily limit for now, which OpenAI says may go down.
 - **Stopping is not undoing.** Pausing or deleting an agent does not reverse emails sent or records changed.
-- **Preview status.** Claude Duet is a research preview. Grok Bot launched in beta on August 11, 2026. Specialist dots for companies are in a pilot preview, and the dots texting channel is a limited beta for US Pro users.
+- **Still early.** Claude Duet is a research preview. Grok Bot left beta as version 1.0 on November 11, 2026, but it is only three months old. Dots reached ChatGPT Plus on December 2, 2026, and are still rolling out. Features change quickly on all three.
 
 :::figure
 id: limits
 kind: checklist
 eyebrow: The limits to plan around
 title: Four things to expect before you trust one
-alt: Plan for four limits. Every vendor says its agent makes mistakes, such as misreading a thread or misjudging urgency. Background work uses your plan's limits. Stopping an agent doesn't undo emails sent or records changed. And all three are early, Duet a research preview and Grok Bot in beta since August 11, 2026.
+alt: Plan for four limits. Every vendor says its agent makes mistakes, such as misreading a thread or misjudging urgency. Background work uses your plan's limits. Stopping an agent doesn't undo emails sent or records changed. And all three are early. Duet is a research preview, Grok Bot reached version 1.0 in November 2026, and dots are still rolling out.
 items:
   - status: ask
     title: Mistakes
@@ -181,7 +184,7 @@ items:
     title: Stopping is not undoing
     text: Sent stays sent
   - status: ask
-    title: Preview and beta
+    title: Still early
     text: Features change quickly
 source: Lesson 1, The limits to plan around
 :::

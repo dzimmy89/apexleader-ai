@@ -438,3 +438,25 @@ describe("sign-in redirects", () => {
     }
   });
 });
+
+describe("facts checked date", () => {
+  it("reads checked: YYYY-MM from a lesson's front matter, and only there", async () => {
+    const { factsChecked } = await import("../lib/learn/blocks");
+    assert.equal(factsChecked("---\nmodule: 1\nchecked: 2026-12\n---\n# Lesson"), "December 2026");
+    assert.equal(factsChecked("---\nmodule: 1\n---\n# Lesson\nchecked: 2026-12"), null);
+    assert.equal(factsChecked("---\nchecked: 2026-13\n---\n"), null);
+  });
+
+  it("every checked: line in a lesson is a real month", () => {
+    const root = path.join(process.cwd(), "content/learn/courses");
+    for (const course of fs.readdirSync(root)) {
+      const dir = path.join(root, course, "lessons");
+      if (!fs.existsSync(dir)) continue;
+      for (const file of fs.readdirSync(dir)) {
+        const raw = fs.readFileSync(path.join(dir, file), "utf8");
+        const line = raw.match(/^checked:.*$/m);
+        if (line) assert.match(line[0], /^checked: 20\d\d-(0[1-9]|1[0-2])$/, `${course}/${file}`);
+      }
+    }
+  });
+});

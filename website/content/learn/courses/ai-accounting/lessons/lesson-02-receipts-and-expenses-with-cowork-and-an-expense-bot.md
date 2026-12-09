@@ -3,6 +3,7 @@ module: 1
 lesson_number: 2
 course: ai-accounting
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 2: Receipts and Expenses With Cowork and an Expense Bot
@@ -165,7 +166,7 @@ transcript: Claude Cowork works on the files in folders you connect, and nothing
 
 ## Step 3: Hire an Expense Bot for vendor portals
 
-Some receipts only live behind a login: your web host, your software subscriptions, your phone carrier. Downloading them monthly is a classic job for an agent that can operate a browser. Grok Bot (SpaceXAI, in beta since August 2026) lists "Expense Manager" among its example roles.
+Some receipts only live behind a login: your web host, your software subscriptions, your phone carrier. Downloading them monthly is a classic job for an agent that can operate a browser. Grok Bot (SpaceXAI, version 1.0 since November 2026) lists "Expense Manager" among its example roles.
 
 Create a new Bot named "Expense Bot" and give it one job:
 

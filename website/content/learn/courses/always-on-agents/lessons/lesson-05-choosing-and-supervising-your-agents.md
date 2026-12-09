@@ -3,6 +3,7 @@ module: 1
 lesson_number: 5
 course: always-on-agents
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 5: Choosing and Supervising Your Agents
@@ -49,8 +50,8 @@ Three always-on agents launched in ten weeks. You do not need all three. Most so
 | | Claude Duet | OpenAI dots | Grok Bot |
 |---|---|---|---|
 | Launched | Oct 21, 2026 | Sep 29, 2026 | Aug 11, 2026 |
-| Status | Research preview, waitlist | Rolling out; Enterprise beta; specialist dots in preview | Beta; Enterprise rolling out |
-| Plans | Claude Pro, Max (US only) | ChatGPT Pro (not EEA, CH, UK), Business Premium | SuperGrok tiers, Cursor Premium and up |
+| Status (Dec 2026) | Research preview, waitlist or invite | Generally available; reaching Plus from Dec 2 | Version 1.0 since Nov 11 |
+| Plans | Claude Pro, Max, Ultra (US, India, Indonesia, Brazil, Japan) | ChatGPT Plus, Pro, Business, Enterprise | The X Subscription from Premium ($30) up |
 | Best at | Chief of staff: brief, triage, follow-ups, forecasts | Ongoing projects in ChatGPT, Slack, Teams and Space pages | Repeating routines inside web apps with no connector |
 | App access | 6,000+ connectors and plugins, cloud browser | 4,000+ apps via plugins, own cloud computer | Connectors and computer use on a shared cloud computer |
 | Approval control | Asks before send, pay, sign, delete | Custom rules (4 behaviors) plus action review | Auto-review: Ask first, Allow automatically; Allow once |
@@ -64,7 +65,7 @@ id: choose
 kind: table
 eyebrow: Choosing
 title: Which agent fits which job
-alt: Claude Duet, a US-only research preview on Claude Pro or Max, is best as a chief of staff for briefs, triage and follow-ups, but you can't watch it work yet. OpenAI dots, on ChatGPT Pro outside the EEA, Switzerland and the UK or Business Premium, suit ongoing projects in ChatGPT, Slack and Space. Grok Bot, a beta on SuperGrok or Cursor, suits repeating routines in web apps with no connector.
+alt: Claude Duet, a research preview on Claude Pro, Max or Ultra, is best as a chief of staff for briefs, triage and follow-ups, but you can't watch it work yet. OpenAI dots, now on ChatGPT Plus too, suit ongoing projects in ChatGPT, Slack and Space. Grok Bot suits repeating routines in web apps with no connector.
 columns: Agent | Best at | Watch it work?
 rows:
   - Claude Duet | Chief of staff, inbox and calendar | no
@@ -75,7 +76,7 @@ source: Lesson 5, Choosing
 :::
 
 1. **Where does your work live?** If your main office is Claude, start with Duet. If it is ChatGPT, a dot. If your pain is repetitive web portals, Grok Bot.
-2. **Are you eligible?** Region, plan and waitlist come first. Duet is US-only in the preview; dots on Pro exclude the EEA, Switzerland and the UK.
+2. **Are you eligible?** Region, plan and waitlist come first. Duet is open in the US, India, Indonesia, Brazil and Japan only; dots on Plus are still rolling out, so check your account.
 3. **What is the job's trigger?** Inbox and calendar triggers suit Duet. Project and team-channel work suits a dot. Scheduled routines in web apps suit a Bot.
 
 Use this prompt to decide:

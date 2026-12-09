@@ -3,12 +3,13 @@ module: 1
 lesson_number: 5
 course: claude-for-founders
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 5: Cowork: A Clerk in Your Folders
 
 :::key-concept
-Cowork is Claude doing whole tasks, not just answering: it plans the steps, reads and writes files, runs code, uses your connected apps and hands back finished documents. Give it one folder, one clear outcome and the right permission mode, and it works like a careful clerk you supervise.
+Cowork is Claude doing whole tasks, not just answering. It used to be a separate mode; since the fall of 2026 it is simply part of every Claude conversation, but the name is still everywhere in Anthropic's help pages. Claude it plans the steps, reads and writes files, runs code, uses your connected apps and hands back finished documents. Give it one folder, one clear outcome and the right permission mode, and it works like a careful clerk you supervise.
 :::
 
 :::figure
@@ -44,12 +45,12 @@ source: Claude for Founders, Lesson 5
 
 Founders lose hours to file chores: renaming downloads, merging notes into a report, turning a pile of documents into a spreadsheet. These are perfect clerk jobs. Cowork does them end to end while you work on something else. Because it acts on real files, it also needs the clearest boundaries of any tool in this course.
 
-## What Cowork is in October 2026
+## What Cowork is in December 2026
 
 Cowork has changed fast, so here is the current picture:
 
-- **Paid plans only.** Cowork needs Pro, Max, Team or Enterprise.
-- **Cowork and chat are merging.** Since September 16, 2026, Anthropic has been rolling out one combined experience to Pro and Max on web, desktop and mobile. You no longer pick a mode: describe the task and Claude decides whether it needs a quick answer or a full task. If your message box still shows **Chat** and **Cowork** options, select **Cowork** before you describe the task.
+- **Paid plans only.** File and task work needs Pro, Max, Ultra, Team or Enterprise.
+- **Cowork and chat are now one Claude.** Anthropic merged them starting September 16, 2026. The merge has reached Pro, Max and Ultra, Enterprise (October 23) and Team (November 12). You don't pick a mode any more: describe the task and Claude decides whether it needs a quick answer or a full task, with your projects, skills and connectors carried over. If an older app still shows **Chat** and **Cowork** options, update it.
 - **Tasks run in the cloud.** Since October 6, 2026, new Cowork tasks on Pro and Max run on Anthropic's servers. They keep going if you close your laptop, and scheduled tasks run with no device online.
 - **Your folders stay on your computer.** Claude reaches only the folders you connect, through the Claude Desktop app, and only while the app is open. When a task needs a file, Claude fetches a copy of just that file. Look for **Trusted folders** and **Storage folder** in Settings.
 - **Work everywhere.** Start, steer and review tasks on desktop, web or mobile.
@@ -59,12 +60,12 @@ If you need everything to stay on your machine, Anthropic points you to Claude C
 :::figure
 id: where
 kind: org
-eyebrow: What Cowork is in October 2026
+eyebrow: What Cowork is in December 2026
 title: Tasks run in the cloud, your folders stay home
 alt: Since October 6, 2026, Cowork tasks on Pro and Max run on Anthropic's servers and keep going when you close your laptop. Your folders stay on your computer. Claude reaches only the folders you connect, through the Claude Desktop app while it is open, fetching a copy of just the file a task needs. Connectors and cloud files are reachable any time. Cowork needs a paid plan.
 top:
   title: A Cowork task
-  text: Runs in the cloud on Pro and Max, keeps going when your laptop closes
+  text: Runs in the cloud on paid plans, keeps going when your laptop closes
   icon: cloud
 nodes:
   - role: Local
@@ -83,7 +84,7 @@ nodes:
     tone: muted
 takeaway: Need everything to stay on your machine? Use Claude Code in the desktop app instead.
 source: Claude help center, Cowork on web, desktop and mobile
-asof: October 2026
+asof: December 2026
 :::
 
 ## Your first task: one folder, one outcome

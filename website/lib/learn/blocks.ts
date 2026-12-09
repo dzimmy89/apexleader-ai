@@ -38,6 +38,21 @@ export function lessonBody(raw: string): { title: string; body: string } {
   return match ? { title: match[1]!.trim(), body: noFront.slice(match[0].length) } : { title: "", body: noFront };
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/**
+ * When a lesson's tools, plans and prices were last checked, from a
+ * `checked: YYYY-MM` front matter line, as "December 2026". Null when the
+ * lesson has no such line.
+ */
+export function factsChecked(raw: string): string | null {
+  const front = raw.match(/^---\n([\s\S]*?)\n---/);
+  const m = front?.[1]!.match(/^checked:\s*(\d{4})-(\d{2})\s*$/m);
+  if (!m) return null;
+  const month = MONTHS[Number(m[2]) - 1];
+  return month ? `${month} ${m[1]}` : null;
+}
+
 function fields(text: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const line of text.split("\n")) {

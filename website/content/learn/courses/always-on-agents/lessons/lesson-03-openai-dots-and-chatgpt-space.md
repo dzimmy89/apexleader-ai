@@ -3,6 +3,7 @@ module: 1
 lesson_number: 3
 course: always-on-agents
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 3: OpenAI Dots and ChatGPT Space
@@ -22,7 +23,7 @@ start:
   text: Work stops between conversations.
 steps:
   - title: Create a dot
-    text: Pro or Business Premium
+    text: Plus, Pro or Business
   - title: Write Custom rules
     text: Ask before, hand off
   - title: Watch Activity
@@ -46,13 +47,14 @@ If ChatGPT is already your main office, a dot turns it into a staff member. It c
 
 ## Who can get a dot
 
-As of October 2026:
+Checked December 2026:
 
-- **ChatGPT Pro:** rolling out to adults 18+, except in the European Economic Area, Switzerland and the UK.
-- **Business Premium:** in supported ChatGPT regions, subject to workspace eligibility.
-- **Enterprise, Edu and Healthcare:** a **beta** that a workspace admin must turn on; it is off by default.
+- **ChatGPT Plus ($20 a month):** added December 2, 2026 and rolling out gradually to adults 18+ in supported regions, now including the European Economic Area, the UK and Switzerland. Support can't turn it on early.
+- **ChatGPT Pro (from $100 a month):** included since launch.
+- **Business Premium and Business Standard:** in supported regions, subject to workspace eligibility. A Standard seat can create one personal dot.
+- **Enterprise, Edu and Healthcare:** generally available. Since November 18, 2026 dots are on by default unless an admin turns them off; billing starts January 14, 2027.
 - Rollout is gradual and can take several days to reach your account.
-- **Cost:** your first dot is included with Pro or Business Premium. Your plan includes an allowance for deeper work, with extended limits in the first month after launch. OpenAI says you will later be able to add more dots and scale speed or monthly volume; prices for that are not published. Conversations with your dot do not count toward ChatGPT usage limits, but tasks it runs in Codex or ChatGPT Work do.
+- **Cost:** your first dot is included with your plan. Plus has a raised daily limit for now, which OpenAI says may go down; when you hit it, the dot can still chat but can't start new tasks until the limit resets. OpenAI says you will later be able to add more dots and scale speed or monthly volume; prices for that are not published. Conversations with your dot do not count toward ChatGPT usage limits, but tasks it runs in Codex or ChatGPT Work do.
 - **Model:** dots run on GPT-6 Astra.
 
 Also in preview: **specialist dots**, which companies give their own identity and credentials for one defined job, are in focused enterprise pilots. Texting your dot is a **limited beta** for US Pro users.
@@ -61,16 +63,17 @@ Also in preview: **specialist dots**, which companies give their own identity an
 id: access
 kind: table
 eyebrow: Who can get a dot
-title: Dot access, October 2026
-alt: ChatGPT Pro users 18 and over get a dot, except in the European Economic Area, Switzerland and the UK. Business Premium gets one in supported regions. Enterprise, Edu and Healthcare get a beta an admin must turn on. Specialist dots are in enterprise pilots, and texting your dot is a limited beta for US Pro users. The first dot is included with Pro or Business Premium.
+title: Dot access, December 2026
+alt: ChatGPT Plus is getting dots gradually from December 2, 2026, including in Europe and the UK. Pro has had them since launch. Business Premium and Standard get them in supported regions. Enterprise, Edu and Healthcare have them on by default. Specialist dots are in enterprise pilots, and texting your dot is a limited beta for US Pro users. Your first dot is included with your plan.
 columns: Plan | Status
 rows:
-  - ChatGPT Pro | Rolling out, not EEA, CH, UK
-  - Business Premium | Supported regions
-  - Enterprise, Edu, Healthcare | Beta, admin turns it on
+  - ChatGPT Plus | Rolling out from Dec 2
+  - ChatGPT Pro | Included
+  - Business Premium, Standard | Supported regions
+  - Enterprise, Edu, Healthcare | On by default
   - Specialist dots | Enterprise pilots
   - Texting your dot | Limited beta, US Pro
-source: Lesson 3, OpenAI help center, October 2026
+source: Lesson 3, OpenAI help center, December 2026
 :::
 
 ## Create and set up your dot
@@ -253,7 +256,7 @@ Why: OpenAI's docs say writing a cadence on a page schedules nothing, and Keep U
 :::
 
 :::takeaways
-- Dots launched September 29, 2026 for ChatGPT Pro (not EEA, Switzerland or UK) and Business Premium; Enterprise is a beta
+- Dots launched September 29, 2026 and reached ChatGPT Plus ($20) on December 2, 2026, alongside Pro, Business and Enterprise
 - Custom rules have four behaviors; use "Ask before" for sends and "Hand off" for money and logins
 - Check Activity and Scheduled daily; Pause does not stop scheduled runs
 - Use Space pages for visible, shared work, and schedule refreshes through chat

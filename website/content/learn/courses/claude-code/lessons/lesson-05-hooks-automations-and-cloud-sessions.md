@@ -3,6 +3,7 @@ module: 1
 lesson_number: 5
 course: claude-code
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 5: Hooks, Automations and Cloud Sessions
@@ -181,7 +182,7 @@ source: Lesson 5, Subagents
 
 ## Cloud sessions: work while your laptop is closed
 
-A cloud session runs Claude Code on Anthropic's infrastructure instead of your computer. It keeps going after you close the laptop, and you can check on it from a browser or the Claude mobile app. As of October 2026, cloud sessions are on Pro, Max and Team plans, and Enterprise seats that include Claude Code. They count against your normal plan usage.
+A cloud session runs Claude Code on Anthropic's infrastructure instead of your computer. It keeps going after you close the laptop, and you can check on it from a browser or the Claude mobile app. As of December 2026, cloud sessions are on Pro, Max, Ultra and Team plans, and Enterprise seats that include Claude Code. They count against your normal plan usage.
 
 How to start one:
 

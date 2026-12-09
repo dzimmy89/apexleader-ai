@@ -3,6 +3,7 @@ module: 1
 lesson_number: 1
 course: ai-accounting
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 1: Set Up the Books

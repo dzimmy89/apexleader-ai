@@ -3,6 +3,7 @@ module: 3
 lesson_number: 12
 course: get-found
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 12: Measure AI Visibility

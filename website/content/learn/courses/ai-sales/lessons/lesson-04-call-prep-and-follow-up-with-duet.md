@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: ai-sales
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 4: Call Prep and Follow-Up With Duet
@@ -57,10 +58,10 @@ Calls are where deals move, and founders lose deals in the two places around the
 
 ## Meet Claude Duet
 
-Anthropic launched Claude Duet on October 21, 2026, as a research preview. Here's what's confirmed as of this week:
+Anthropic launched Claude Duet on October 21, 2026, as a research preview. Here's what's confirmed as of December 2026:
 
-- It's a standalone agent product, available on the web and as a Duet iOS app.
-- Access is by waitlist, for Claude Pro and Max subscribers in the United States.
+- It's a standalone agent product, available on claude.ai and as a Duet app for iPhone and Android.
+- Access is by waitlist or an invite from a current user, for Claude Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan. Everyone in the US who joined the waitlist by November 12 has been invited.
 - It sends a short morning brief of important items from your connected apps, and checks those apps every few hours to flag what needs attention.
 - It uses the memory, skills and connected apps from your Claude account, so if you've connected Gmail, Google Calendar or HubSpot to Claude, Duet can use them.
 - It runs in the cloud on a virtual machine with its own browser, so your computer doesn't need to be on.
@@ -76,7 +77,7 @@ kind: stats
 track: sales
 eyebrow: Meet Claude Duet
 title: What is confirmed at launch
-alt: Claude Duet launched on October 21, 2026, as a research preview. Access is by waitlist for Claude Pro and Max subscribers in the United States. It sends a morning brief and checks your connected apps every few hours, running in the cloud so your computer can be off. It asks before sending, paying, signing or deleting, and background checks count toward your plan's usage.
+alt: Claude Duet launched on October 21, 2026, as a research preview. Access is by waitlist or invite for Claude Pro, Max and Ultra subscribers in five countries, including the United States. It sends a morning brief and checks your connected apps every few hours, running in the cloud so your computer can be off. It asks before sending, paying, signing or deleting, and background checks count toward your plan's usage.
 items:
   - value: Oct 21, 2026
     label: Research preview
@@ -320,7 +321,7 @@ Why: Follow-ups should only confirm what you actually agreed. Fix the draft befo
 :::
 
 :::takeaways
-- Claude Duet (research preview, US Pro and Max, waitlist) is proactive: morning brief, periodic checks, one ongoing thread
+- Claude Duet (research preview, Pro, Max and Ultra, waitlist or invite) is proactive: morning brief, periodic checks, one ongoing thread
 - Connect only calendar, email, CRM and notes; it uses your Claude account's connectors and memory
 - A one-page brief before every call, and a follow-up plus CRM update within the hour after
 - Duet asks before sending messages; you approve every email and record calls only with consent

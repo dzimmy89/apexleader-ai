@@ -18,7 +18,7 @@ A client emails at 9 a.m. and your Claude Duet flags it around noon. What is the
 ---
 
 ## Question 2
-You are a US founder on Claude Pro. Which statement about Claude Duet is accurate as of October 2026?
+You are a US founder on Claude Pro. Which statement about Claude Duet is accurate as of December 2026?
 
 - A) It is generally available to all Claude plans worldwide
 - B) It costs a separate monthly fee
@@ -27,7 +27,7 @@ You are a US founder on Claude Pro. Which statement about Claude Duet is accurat
 
 **Answer:** C
 
-**Explanation:** Duet is a research preview for US Pro and Max accounts, admitted in waves, and the brief and checks count toward your usage limits.
+**Explanation:** Duet is a research preview for Pro, Max and Ultra accounts in five countries, admitted in waves or by invite, and the brief and checks count toward your usage limits.
 
 ---
 

@@ -11,7 +11,7 @@ template: v2
 You'll write a complete Custom rules set for a dot, decide which plugins it gets, and build a "Weekly Pipeline" page in ChatGPT Space that refreshes on a schedule. If you don't have a dot yet, you'll still finish with a ready-to-paste rulebook and a page plan.
 :::
 
-**Time:** 30 minutes · **You'll need:** ChatGPT Pro or Business Premium with a dot (full path) or any ChatGPT plan (planning path), your Job Spec from Exercise 1 · **Builds on:** Lesson 3
+**Time:** 30 minutes · **You'll need:** ChatGPT Plus, Pro or Business with a dot (full path) or any ChatGPT plan (planning path), your Job Spec from Exercise 1 · **Builds on:** Lesson 3
 
 :::figure
 id: start
@@ -48,7 +48,7 @@ Why: Invoices leave the business and involve money, so every send needs your app
 
 ## Steps
 
-1. **Check eligibility.** Dots are for ChatGPT Pro (adults 18+, not in the EEA, Switzerland or the UK) and Business Premium; Enterprise is a beta your admin must enable. If you are eligible, create your dot in the ChatGPT app or desktop web and name it after its role.
+1. **Check eligibility.** Dots are rolling out to ChatGPT Plus (from December 2, 2026) and are included with Pro, Business Premium, Business Standard and Enterprise, for adults 18+ in supported regions. If you're on Plus and don't see it yet, use the planning path for now. If you are eligible, create your dot in the ChatGPT app or desktop web and name it after its role.
 
 2. **Pick plugins.** From your Job Spec, list the apps the dot needs. Connect only those (on mobile: profile, **Customize > Plugins**). Review each plugin's permissions before connecting. No banking, payroll or payment plugins.
 

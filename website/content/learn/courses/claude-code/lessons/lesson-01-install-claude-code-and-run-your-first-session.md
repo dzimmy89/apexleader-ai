@@ -3,6 +3,7 @@ module: 1
 lesson_number: 1
 course: claude-code
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 1: Install Claude Code and Run Your First Session
@@ -46,7 +47,7 @@ Every business needs things built: a website, a pricing page, a small internal t
 
 ## What you need
 
-- **A paid Claude plan.** Claude Code is included in Pro, Max, Team and Enterprise, or with a Console (API) account. The Free plan does not include it. See [current plans](https://claude.com/pricing).
+- **A paid Claude plan.** Claude Code is included in Pro ($20 a month), Max (from $100), Ultra ($200, formerly Max 20x), Team and Enterprise, or with a Console (API) account. The Free plan does not include it. See [current plans](https://claude.com/pricing).
 - **A computer** running macOS 13 or later, Windows 10 (version 1809) or later, or a recent Ubuntu or Debian. 4 GB of RAM is the minimum.
 - **An internet connection.**
 
@@ -242,7 +243,7 @@ Q: You're on the Free Claude plan and the Code tab asks you to upgrade. What's g
 - [ ] The desktop app is broken and needs reinstalling
 - [x] Claude Code requires a paid plan such as Pro or Max, or a Console account
 - [ ] You need to install the terminal version first
-Why: Claude Code is included with Pro, Max, Team and Enterprise plans and Console accounts, not the Free plan, on every surface.
+Why: Claude Code is included with Pro, Max, Ultra, Team and Enterprise plans and Console accounts, not the Free plan, on every surface.
 :::
 
 :::takeaways

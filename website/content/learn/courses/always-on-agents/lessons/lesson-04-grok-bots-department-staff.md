@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: always-on-agents
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 4: Grok Bots: Department Staff
@@ -16,7 +17,7 @@ id: map
 kind: lessonmap
 eyebrow: Always-On Agents · Lesson 4 of 5
 title: From weekly portal chores to a small department of Bots
-alt: Many small-business tools have no good connector, like a niche booking system or a supplier portal. Grok Bots work in them by logging in and clicking, then repeat the routine weekly. The lesson covers plans and beta status, creating a Bot with a job, teaching a routine, setting Ask first rules and handling logins, and organizing several Bots without over-sharing the one computer they share.
+alt: Many small-business tools have no good connector, like a niche booking system or a supplier portal. Grok Bots work in them by logging in and clicking, then repeat the routine weekly. The lesson covers plans and status, creating a Bot with a job, teaching a routine, setting Ask first rules and handling logins, and organizing several Bots without over-sharing the one computer they share.
 start:
   title: Portal chores
   text: Sites with no connector, every week.
@@ -35,7 +36,7 @@ source: Always-On Agents, Lesson 4
 
 ## What you'll be able to do
 
-- Know which plans include Grok Bot and what is still beta
+- Know which plans include Grok Bot and what changed in version 1.0
 - Create a Bot, give it a job, and teach it a routine
 - Set Auto-review rules and handle approvals and logins safely
 - Organize several Bots as a department without over-sharing access
@@ -46,17 +47,17 @@ Many small-business tools have no good connector: a niche booking system, a supp
 
 ## Plans and status
 
-- **Beta:** Grok Bot launched in beta on August 11, 2026. Enterprise access is still rolling out by waitlist, and some features, such as teaching a task, may roll out gradually.
-- **Plans:** as of October 2026, Grok Bot is included with SuperGrok, SuperGrok Plus and SuperGrok Heavy subscriptions, and with Cursor plans from Premium up (Premium, Super, Ultra, Teams and Enterprise, per Cursor's pricing page after its October 12, 2026 plan change). Access has changed several times since the August beta, so check the FAQ before you buy. Cursor is the company SpaceX agreed to buy in 2026, and Bots' computers run in Cursor's cloud.
-- **Usage:** plans include weekly usage. Eligible accounts can add on-demand usage billed by model and token cost. If you have both a Cursor and a SuperGrok subscription, Bot uses whichever has more usage.
-- **Pricing note:** early coverage reported plan access and prices inconsistently (some articles said only top tiers included Bots). Trust the current x.ai and Cursor pages over older articles.
+- **Status:** Grok Bot started as a beta on August 11, 2026 and left beta as **Grok Bot 1.0** on November 11, 2026.
+- **What 1.0 added:** shared **Team Bots** (drafts until you publish them, with Collaborator, Manager and Owner roles), Slack and Microsoft Teams, meeting notes from Google Meet, Zoom and Teams calls, per-app choices about whose login a shared Bot uses, and a review step before a teammate's suggested learning is saved. Team Bots, Slack and Teams are for Team and Enterprise plans; an individual plan gets one Primary Bot.
+- **Plans, checked December 2026:** Grok Bot is sold as part of **The X Subscription**, which since October 12, 2026 bundles Grok, Grok Bot, Cursor and X Premium. The pricing page lists Free, Plus ($8), Premium ($30), Super ($100) and Ultra ($200) a month, with Grok Bot from Premium up. Older SuperGrok and Cursor plans that already included Grok Bot keep it until you switch. Check grok.com/pricing before you buy.
+- **Usage:** plans include weekly usage, shared across Grok, Grok Bot and Cursor. Eligible accounts can add on-demand usage billed by model and token cost.
 - **Platforms:** desktop apps for macOS, Windows and Linux; mobile on iPhone, iPad and Android. The same Bot is reachable from all of them.
 
 ## Create a Bot and give it a job
 
-The flow is short: create a Bot, describe the job, and grant access when it asks. Check the current Get started page for exact screens, since the beta changes quickly.
+The flow is short: create a Bot, describe the job, and grant access when it asks. Check the current Get started page for exact screens, since the app changes quickly.
 
-1. Install the Grok Bot app and sign in. Grok Bot uses Cursor authentication; you can link an individual SuperGrok plan.
+1. Install the Grok Bot app and sign in with the account that holds your X Subscription (or your older Cursor or SuperGrok plan).
 2. Create a Bot and name it after its role, such as "Ops-Billing".
 3. Describe its job in one message. Be explicit about where it must stop.
 4. When it needs an app, it asks. Use a connector where one exists. Otherwise, it opens the app in its browser and hands you the login.
@@ -68,7 +69,7 @@ id: create
 kind: flow
 eyebrow: Create a Bot and give it a job
 title: Four steps to a working Bot
-alt: Install the Grok Bot app and sign in, which uses Cursor authentication. Create a Bot named after its role, such as Ops-Billing. Describe its job in one message, explicit about where it must stop. When it needs an app it asks, using a connector where one exists or opening the site in its browser and handing you the login.
+alt: Install the Grok Bot app and sign in with the account that holds your plan. Create a Bot named after its role, such as Ops-Billing. Describe its job in one message, explicit about where it must stop. When it needs an app it asks, using a connector where one exists or opening the site in its browser and handing you the login.
 steps:
   - title: Install and sign in
     icon: download
@@ -254,7 +255,7 @@ Why: Bots share files, browser sessions and logins on one computer, so separate 
 :::
 
 :::takeaways
-- Grok Bot entered beta August 11, 2026 and is included with SuperGrok and paid Cursor plans; check current pages for terms
+- Grok Bot reached version 1.0 on November 11, 2026 and comes with The X Subscription from Premium ($30) up; check current pages for terms
 - Teach a routine once, save it as a skill, schedule it, and watch the first runs
 - Use Ask first rules and Allow once; unattended approvals expire in about 10 minutes
 - All Bots share one computer and its logins, so plan access for the whole department

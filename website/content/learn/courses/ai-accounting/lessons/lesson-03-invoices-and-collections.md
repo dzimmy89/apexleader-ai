@@ -3,6 +3,7 @@ module: 1
 lesson_number: 3
 course: ai-accounting
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 3: Invoices and Collections

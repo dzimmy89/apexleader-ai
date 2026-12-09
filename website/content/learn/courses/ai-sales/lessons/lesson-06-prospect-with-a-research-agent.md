@@ -3,6 +3,7 @@ module: 2
 lesson_number: 6
 course: ai-sales
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 6: Prospect With a Research Agent
@@ -61,7 +62,7 @@ Origami (origami.chat) is a Y Combinator startup founded in 2024. You describe w
 
 Independent reviewers note that Origami is strongest on local and offline businesses (food trucks, salons, trades, home services) because it crawls maps, review sites and license boards rather than relying on one database. That makes it a good fit for the sample business in this course: bookkeeping for independent food truck owners.
 
-**Pricing, as of November 2026.** Origami's homepage lists a Starter plan at $99 a month ("over 1,000 leads a month," unlimited teammates and plays, verified contact details) and a custom Teams plan, with no per-seat fees. Older pages and third-party reviews list different tiers and credit amounts, so check the [current pricing](https://origami.chat/) before you buy. A free plan has existed with tight limits (no export, no contact details), which is enough to see how searches work but not to build a real list.
+**Pricing, as of December 2026.** Origami's pricing page lists three plans, each with a 7-day free trial: Starter at $99 a month ($165 of usage, about 400 people reached a month), Pro at $299 and Max at $499. Verified emails cost about 7 cents each and verified phone numbers about 33 cents, and you aren't charged when no match is found. Older pages and third-party reviews list different tiers, so check the [current pricing](https://origami.chat/pricing) before you buy. A free plan has existed with tight limits (no export, no contact details), which is enough to see how searches work but not to build a real list.
 
 ## Step 1: Understand plays
 

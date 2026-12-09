@@ -3,6 +3,7 @@ module: 2
 lesson_number: 6
 course: build-product-and-site
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 6: Four Versions of Every Screen
@@ -73,7 +74,7 @@ In Cursor, type `/add-plugin paper-desktop` in the agent panel. Restart your age
 
 ### What it costs
 
-Paper has a free tier for trying it out. Pro, as of November 2026, is $16 a month or $144 a year and includes a weekly allowance of a million MCP tool calls, which is far more than a solo founder needs. Agents make many small calls while drawing, so if you hit the free limits during this lesson, that's why.
+Paper has a free tier for trying it out. Pro, as of December 2026, is $16 per editor a month billed yearly (more if you pay month to month) and includes a weekly allowance of a million MCP tool calls, which is far more than a solo founder needs. Agents make many small calls while drawing, so if you hit the free limits during this lesson, that's why.
 
 ## Four versions, on brand
 

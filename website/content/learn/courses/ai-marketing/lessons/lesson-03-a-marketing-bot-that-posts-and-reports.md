@@ -3,6 +3,7 @@ module: 1
 lesson_number: 3
 course: ai-marketing
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 3: A Marketing Bot That Posts and Reports
@@ -63,7 +64,7 @@ Writing posts is the easy part. The work that eats a founder's week is the shutt
 - **Approvals and Auto-review** decide which actions stop for you. You choose Allow once, Always allow or Deny on each request.
 - **Takeover** hands you the screen for passwords, two-factor codes, CAPTCHAs and payment confirmations. The Bot never sees your password typed there.
 
-Access runs through a Cursor account. Cursor's pricing page (after its October 12, 2026 plan change) lists Grok Bot on Premium and higher plans, and you can also link a SuperGrok subscription. Access has changed several times since launch, so check the [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) for what applies to you today. Usage is weekly, with optional on-demand billing.
+Grok Bot left beta as version 1.0 on November 11, 2026. Since October 12, 2026 it is sold as part of The X Subscription (with Grok, Cursor and X Premium), on the Premium plan ($30 a month) and up; older SuperGrok and Cursor plans that included it keep it until you switch. Check [grok.com/pricing](https://grok.com/pricing) and the [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) for what applies to you today. Usage is weekly, with optional on-demand billing.
 
 :::warning
 Because every Bot on your account shares one computer and its logins, anything your Marketing Bot can open, your other Bots can open too. Keep money tools (bank, payment processor, payroll) off this account entirely. Agents never move money.

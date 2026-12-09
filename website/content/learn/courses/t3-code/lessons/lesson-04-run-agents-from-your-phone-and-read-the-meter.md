@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: t3-code
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 4: Run Agents From Your Phone and Read the Meter
@@ -58,7 +59,7 @@ Agents stall when they wait on you. A job that needs one approval at 2pm can sit
 
 T3 Code runs on one computer, the **host**. That's the computer where your agents are installed and signed in. Every other device, a phone, a tablet or a browser, is a client that controls it. The host must stay on and awake, and it does all the work.
 
-You can connect a client in three ways, as of version 0.1.6:
+You can connect a client in three ways, as of version 0.1.6. Builds from December 2026 (0.1.15) also add T3 Connect, which links the machines on your account automatically, so check Settings for it first:
 
 :::figure
 id: connect

@@ -3,6 +3,7 @@ module: 1
 lesson_number: 5
 course: ai-sales
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 5: Proposals That Update Themselves
@@ -162,7 +163,7 @@ transcript: After the call, hand Claude three things: your notes, your template,
 
 Here's the "updates itself" part. OpenAI launched Dots and ChatGPT Space on September 29, 2026. As of October 2026:
 
-- **Dots** are always-on agents in ChatGPT, each with its own cloud computer and browser. The first Dot is included with ChatGPT Pro and Business Premium. Dots connect to apps through OpenAI's plugin ecosystem, and you can message them in ChatGPT, Slack or Microsoft Teams.
+- **Dots** are always-on agents in ChatGPT, each with its own cloud computer and browser. The first Dot is included with ChatGPT Pro and Business, and since December 2, 2026 it is rolling out to ChatGPT Plus too. Dots connect to apps through OpenAI's plugin ecosystem, and you can message them in ChatGPT, Slack or Microsoft Teams.
 - **ChatGPT Space** is a shared workspace (replacing the Library for Pro, Business and Enterprise users) that holds Pages, files, presentations and spreadsheets. Pages can stay synced with connected tools, and you can tell ChatGPT or a Dot which sources to check, which parts of a Page to update, and how often.
 - **Controls.** You choose which apps a Dot can reach. Custom Rules let you allow an action, require approval, or prohibit it. An Activity View shows what it did in the background.
 

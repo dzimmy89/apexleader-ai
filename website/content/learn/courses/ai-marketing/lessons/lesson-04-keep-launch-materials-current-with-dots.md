@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: ai-marketing
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 4: Keep Launch Materials Current With Dots
@@ -57,7 +58,7 @@ For a one-person company, inconsistency looks like carelessness. A prospect sees
 
 ## What Dots and ChatGPT Space are
 
-OpenAI launched Dots at DevDay on 29 September 2026. A Dot is a persistent agent that keeps working after you close the chat. Each Dot has its own cloud computer and browser, connects to apps through ChatGPT's connectors and plugins, learns your preferences over time, and can run several projects at once. You talk to it in ChatGPT and, if you connect them, in Slack or Microsoft Teams. At launch, the first Dot was included for Pro and Business Premium customers; check [OpenAI's current plans](https://openai.com/chatgpt/pricing) for what you have.
+OpenAI launched Dots at DevDay on 29 September 2026. A Dot is a persistent agent that keeps working after you close the chat. Each Dot has its own cloud computer and browser, connects to apps through ChatGPT's connectors and plugins, learns your preferences over time, and can run several projects at once. You talk to it in ChatGPT and, if you connect them, in Slack or Microsoft Teams. At launch, the first Dot was included for Pro and Business Premium customers. Since December 2, 2026 Dots are also rolling out to the $20 ChatGPT Plus plan, gradually, so check [OpenAI's current plans](https://openai.com/chatgpt/pricing) and your own account.
 
 ChatGPT Space launched alongside Dots. It is a shared workspace where you, ChatGPT, Codex and Dots work from the same context. It holds Pages, files, presentations and spreadsheets. Pages can stay synced with connected tools such as Google Drive and Slack, and you can tag a Dot in a Page to ask for help. OpenAI's own launch example fits this lesson exactly: a Dot that learns your audience and brand standards and revises launch materials when the product changes.
 

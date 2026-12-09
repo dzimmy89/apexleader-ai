@@ -11,7 +11,7 @@ template: v2
 You'll give Cowork a messy working folder and get back a clean, renamed, sorted folder with an index spreadsheet and a themes report, then schedule a weekly draft-only inbox brief. At the end you have an organized folder system and an automated Monday briefing.
 :::
 
-**Time:** 30 minutes · **You'll need:** A paid Claude plan (Pro or Max), the Claude Desktop app, 10 to 20 non-sensitive business files, Gmail connected from Exercise 3 · **Builds on:** Lesson 5
+**Time:** 30 minutes · **You'll need:** A paid Claude plan (Pro, Max or Ultra), the Claude Desktop app, 10 to 20 non-sensitive business files, Gmail connected from Exercise 3 · **Builds on:** Lesson 5
 
 :::figure
 id: start
