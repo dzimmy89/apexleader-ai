@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 4
 course: agent-skills
-template: v2
+template: v3
+checked: 2026-12
+needs: agent-skills/1, claude-code/5
+pairs: cursor/4, t3-code/4
 ---
 
 # Lesson 4: Give Your Agent Eyes and Brakes
@@ -18,7 +21,7 @@ transcript: Skills tell your agent how to work. Plugins can also change what it 
 :::
 
 :::key-concept
-An agent without plugins works like a builder with no level and no inspector: it guesses whether things are straight and whether they're safe. Three plugins fix that. A **language server (LSP) plugin** gives it **eyes**: it sees errors and connections in the code as it edits. The **security guidance** plugin is the **brakes**: it flags risky changes before they land. **Context7** is the **manual**: it fetches the current docs for any library before the agent uses it.
+An AI builder without plugins works like a builder with no level and no inspector. It guesses whether things are straight and whether they are safe. Three plugins fix that. A **language server plugin** gives it **eyes**. It sees errors as it edits. The **security guidance** plugin is the **brakes**. It flags risky changes before they land. **Context7** is the **manual**. It fetches the current instructions for a tool before the builder uses it.
 :::
 
 :::figure
@@ -45,14 +48,30 @@ source: Agent Skills, Lesson 4
 
 ## What you'll be able to do
 
-- Install a language server plugin and see the agent catch its own errors
-- Install the security guidance plugin, add your own rules, and know what it costs
-- Set up Context7 and make the agent check current docs before touching an API
+- Install a language server plugin and see the builder catch its own errors
+- Install the security guidance plugin, add your own rules and know what it costs
+- Set up Context7, so the builder checks current instructions first
 - Know when to turn each one off
+
+## Before you start
+
+You need:
+
+- Claude Code with plugins working (Lesson 1)
+- A site or tool project that has some code in it
+- About 40 minutes
+
+Some steps use the command line. You can ask Claude Code to run them for you.
 
 ## Why this matters
 
-The two most common ways agent code goes wrong are quiet ones. It uses an old version of a tool's instructions, because that's what it learned, so the code looks right and fails. Or it writes something that works but isn't safe, like a form that trusts whatever a visitor types. You'd only catch either if you read the code closely, and the point of having agents is that you don't have to. These plugins do the close reading for you.
+AI-written code goes wrong in two quiet ways.
+
+It uses an old version of a tool's instructions, because that is what it learned. The code looks right and fails.
+
+Or it writes something that works but is not safe, like a form that trusts whatever a visitor types.
+
+You would only catch either by reading the code closely. These plugins do the close reading for you.
 
 :::figure
 id: three
@@ -77,24 +96,28 @@ items:
 source: Lesson 4, Eyes, brakes and a manual
 :::
 
-## 1. Eyes: a language server plugin
+## Step 1: Add eyes with a language server plugin
 
-A language server is the part of a code editor that underlines mistakes and knows where everything is defined. Claude Code can use one through a plugin. After each edit, the agent sees the same errors you'd see in an editor, and it can jump to where something is defined or find every place it's used.
+A language server is the part of a code editor that underlines mistakes. Claude Code can use one through a plugin. After each edit, the builder sees the same errors a programmer would see.
 
-Anthropic's official directory has language server plugins for most languages. Pick the one for your code:
+Pick the one for your code:
 
 | Your code | Plugin | Also install |
 |---|---|---|
-| JavaScript or TypeScript (including plain `.js` files) | `typescript-lsp` | `npm install -g typescript-language-server typescript` |
+| JavaScript or TypeScript, which most websites use | `typescript-lsp` | `npm install -g typescript-language-server typescript` |
 | Python | `pyright-lsp` | `npm install -g pyright` |
 
-Then in Claude Code:
+1. In Claude Code, run:
 
 ```text
 /plugin install typescript-lsp@claude-plugins-official
 ```
 
-The plugin only connects Claude Code to the language server; the second command installs the server itself. If you skip it, the plugin has nothing to talk to.
+2. Ask Claude Code to run the "Also install" command from the table.
+
+You should see the builder mention errors it found and fixed after an edit.
+
+There are two installs, not one. The plugin only links Claude Code to the language server. The second command installs the server itself.
 
 :::figure
 id: lsp
@@ -110,15 +133,13 @@ takeaway: Skip the second command and the plugin has nothing to talk to.
 source: Lesson 4, Eyes
 :::
 
-## 2. Brakes: the security guidance plugin
+## Step 2: Add brakes with security guidance
 
-Anthropic's `security-guidance` plugin (version 2.0.17 as of November 2026) reviews code the agent writes, in three layers:
+Anthropic's `security-guidance` plugin reviews code the builder writes, in three layers:
 
-1. **Pattern warnings.** Instant, free reminders when an edit matches one of about 25 known-dangerous patterns, such as a hardcoded secret or raw HTML inserted from user input.
-2. **A review when the agent finishes.** The changes go to a fast model, and any serious finding goes back to the agent to fix before you see the answer.
-3. **A review when you commit.** A reviewer reads related files to catch problems that span several files, like a page that skips the login check.
-
-It looks for injection, cross-site scripting, hardcoded secrets, broken access checks and more than 20 other problem types.
+1. **Pattern warnings.** Instant, free reminders when an edit matches a known-dangerous pattern, such as a password written into a file.
+2. **A review when the builder finishes.** Any serious finding goes back to the builder to fix before you see the answer.
+3. **A review when you save to GitHub.** It reads related files to catch problems that span several, like a page that skips the login check.
 
 Install it in Claude Code:
 
@@ -126,11 +147,13 @@ Install it in Claude Code:
 /plugin install security-guidance@claude-plugins-official
 ```
 
-It needs Claude Code 2.1.144 or later and Python 3.8 or later on your computer.
+You should see a security note the next time an edit matches a risky pattern.
+
+It needs a recent Claude Code and Python 3.8 or later on your computer.
 
 ### Add your own rules
 
-Write rules specific to your business in `.claude/claude-security-guidance.md` in your project, and commit it. For Rolling Ledger:
+Write rules for your business in a file called `.claude/claude-security-guidance.md` in your project. For Rolling Ledger:
 
 ```markdown
 # Rolling Ledger security rules
@@ -139,7 +162,9 @@ Write rules specific to your business in `.claude/claude-security-guidance.md` i
 - No new third-party scripts on any page without asking first.
 ```
 
-The reviews send your changes, and these rules, to the model on every review, so never put secrets in this file.
+A patio builder might add: "The quote form never asks for a gate code or alarm code."
+
+Every review sends your changes and these rules to the AI. Never put secrets in this file.
 
 :::figure
 id: brakes
@@ -166,11 +191,11 @@ source: Lesson 4, Brakes. security-guidance 2.0.17
 
 ### What it costs and when to turn it off
 
-- **It uses your plan.** The second and third layers make model calls through your Claude Code sign-in (or an API key, if you've set one). On a busy day that's noticeable. Watch your usage for the first week, as you did in the T3 Code course.
-- **Parallel agents.** If several agents share one folder, set `ENABLE_STOP_REVIEW=0` so one agent's review doesn't trip over another's changes, and keep the commit review on.
+- **It uses your plan.** Layers two and three run extra AI reviews on your Claude sign-in. On a busy day you will notice. Watch your usage for the first week.
+- **Several builders in one folder.** Set `ENABLE_STOP_REVIEW=0`, so one builder's review does not trip over another's changes. Keep the save-time review on.
 - **Kill switch.** `SECURITY_GUIDANCE_DISABLE=1` turns the whole plugin off.
 
-It's a second pair of eyes, not a guarantee. You still review every pull request before it goes live.
+It is a second pair of eyes, not a guarantee. You still review every pull request before it goes live.
 
 :::figure
 id: cost
@@ -196,36 +221,30 @@ poster: /learn/video/agent-skills/sk-l4-security-guidance.jpg
 transcript: Here we ask the agent to add a contact form to the Rolling Ledger site, and it writes the visitor's message straight into the page. The security guidance plugin flags it as a cross-site scripting risk before the agent replies, and the agent fixes it on its own. Then we add our own rule, never store card numbers, and commit it. Every review from now on checks that rule too.
 :::
 
-## 3. The manual: Context7
+## Step 3: Add the manual with Context7
 
-Agents learned from code written before their training ended. Tools change after that. Context7, made by Upstash, fetches the current, version-specific docs for a library and hands them to the agent before it writes code.
+An AI learned from code written before its training ended. Tools change after that. Context7, made by Upstash, fetches the current instructions for a tool and hands them to the builder before it writes code.
 
-### Set it up
-
-The quickest route is its setup command, which needs Node 22.13 or newer:
-
-```bash
-npx ctx7 setup --claude
-```
-
-It signs you in, creates a free API key, and installs a skill that tells the agent when to fetch docs. Use `--cursor` or `--opencode` for those agents. In Claude Code you can also install it from the official directory:
+Install it in Claude Code:
 
 ```text
 /plugin install context7@claude-plugins-official
 ```
 
-It works without a key, but a free key from the Context7 dashboard gives you higher limits.
+You should see it in your `/plugin` list.
 
-### Use it
+It works without a key. A free key from the Context7 dashboard gives you higher limits. The setup command `npx ctx7 setup --claude` signs you in and creates one.
 
-If you used the setup command, the skill fetches docs on its own when a job involves a library. Otherwise, add "use context7" to your request:
+To use it, add "use context7" to a request:
 
 ```text
 Add a booking form to the Rolling Ledger site that sends to our form service.
 Check the form service's current docs before writing any code. use context7
 ```
 
-To make it automatic for one project, add a line to `CLAUDE.md`: "Always use Context7 for library or API documentation, setup or configuration steps."
+You should see the builder say it fetched the docs before it writes anything.
+
+To make it automatic for one project, add this line to `CLAUDE.md`: "Always use Context7 for library or API documentation, setup or configuration steps."
 
 :::figure
 id: ctx7
@@ -260,8 +279,15 @@ poster: /learn/video/agent-skills/sk-l4-context7.jpg
 transcript: Without Context7, the agent writes the booking form using an option the form service renamed months ago, and it fails. With Context7, the agent first looks up the service's current docs, finds the new name, and the form works on the first try. Same request, one extra line: use context7.
 :::
 
+## If it goes wrong
+
+- **The builder still misses errors.** The language server itself is not installed. Run the "Also install" command from Step 1.
+- **Your usage jumps.** The security reviews use your plan. Turn off the finish-time review with `ENABLE_STOP_REVIEW=0`.
+- **Context7 says you hit a limit.** Get the free key from its dashboard.
+- **A plugin gets in the way.** Type `/plugin` and switch it off. Switch it back on before your next real build.
+
 :::warning
-Each plugin adds something that runs or reads on your behalf. The security plugin sends your code changes to a model for review, and Context7 sends your questions about a library to Context7's service. Neither should ever see a password or API key, so keep those in `.env` files the agent can't edit, as you set up in Claude Code Lesson 5.
+Each plugin adds something that runs or reads on your behalf. The security plugin sends your code changes to an AI for review. Context7 sends your questions about a tool to Context7's service. Neither should ever see a password or API key. Keep those in `.env` files the builder can't edit, as you set up in Claude Code Lesson 5.
 :::
 
 :::try-it
@@ -285,10 +311,10 @@ Why: Context7 pulls current, version-specific docs into the agent's context befo
 :::
 
 :::takeaways
-- A language server plugin lets the agent see errors and connections as it edits. Install the server too.
-- Security guidance checks edits, finished turns and commits, and takes your own rules in `.claude/claude-security-guidance.md`.
-- Its reviews use your plan. Turn off the finish-time review when agents share a folder.
-- Context7 fetches current docs; set it up with `npx ctx7 setup` or add "use context7" to a request.
+- A language server plugin lets the builder see errors as it edits. Install the server too.
+- Security guidance checks edits, finished turns and saves. It takes your own rules in `.claude/claude-security-guidance.md`.
+- Its reviews use your plan. Turn off the finish-time review when builders share a folder.
+- Context7 fetches current docs. Install the plugin, then add "use context7" to a request.
 :::
 
 ## Go deeper

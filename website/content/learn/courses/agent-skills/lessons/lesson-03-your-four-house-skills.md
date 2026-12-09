@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 3
 course: agent-skills
-template: v2
+template: v3
+checked: 2026-12
+needs: agent-skills/2, brand-in-a-day/3
+pairs: claude-code/5, build-product-and-site/1
 ---
 
 # Lesson 3: Your Four House Skills
@@ -18,7 +21,7 @@ transcript: Downloaded skills make your agent better at general work. House skil
 :::
 
 :::key-concept
-A **house skill** captures how *your* business does a job, so the agent doesn't have to guess. Four cover most of a solo founder's work: **voice** (how you write), **design system** (how your brand looks), **specs** (how you describe work before it's built) and **mistakes** (rules learned the hard way). Keep the master copies in one place, in GitHub, so every agent installs the same version and every fix reaches all of them.
+A **house skill** captures how *your* business does a job, so the AI does not have to guess. Four cover most of a solo founder's work. **Voice** is how you write. **Design system** is how your brand looks. **Specs** is how you describe work before it is built. **Mistakes** holds rules learned the hard way. Keep the master copies in one place on GitHub, so every builder uses the same version.
 :::
 
 :::figure
@@ -46,21 +49,34 @@ source: Agent Skills, Lesson 3
 ## What you'll be able to do
 
 - Write a voice skill from your own past writing
-- Turn your Brand in a Day kit into a design system skill
+- Turn your brand kit into a design system skill
 - Write a spec skill that matches how you plan work
-- Turn each agent mistake into a rule, so it only happens once
-- Keep house skills in one GitHub repo and install them into every agent
+- Turn each AI mistake into a rule, so it only happens once
+- Keep house skills in one place and install them into every builder
+
+## Before you start
+
+You need:
+
+- `skill-creator` installed (Lesson 2)
+- Your brand kit from Brand in a Day: the voice guide, `colors.md` and `type.md`
+- Five things you wrote and are happy with, such as an email, a post and a page
+- About an hour
 
 ## Why this matters
 
-Greg Isenberg, who runs a large team largely through agents, put it in four words: "every agent mistake becomes a new skill." The founders who get the most from agents aren't writing better prompts each time. They write the prompt once, as a skill, and improve it every week. Your house skills are the closest thing your company has to a staff handbook, and unlike a handbook, your staff actually reads it.
+Greg Isenberg runs a large team largely through AI. He put it this way: "every agent mistake becomes a new skill."
+
+The founders who get the most from AI do not write a better request each time. They write it once, as a skill, and improve it every week.
+
+Your house skills are the closest thing your company has to a staff handbook. And this staff reads it.
 
 ## The four skills
 
 | Skill | What it holds | Where it comes from |
 |---|---|---|
 | `voice` | Tone, sentence length, words you use and avoid, two short examples | Your Brand in a Day voice guide, plus five pieces of your own writing |
-| `design-system` | Colours, fonts, spacing, components, what never to do | `colors.md` and `type.md` from your Brand in a Day kit |
+| `design-system` | Colours, fonts, spacing, parts of a page, what never to do | `colors.md` and `type.md` from your Brand in a Day kit |
 | `specs` | Your spec headings: Goal, Audience, Sections, Rules, Out of scope, Done when | The SPEC.md format from Build the Product, Lesson 1 |
 | `mistakes` | Dated rules, each from a real mistake, grouped by job | Your weekly review |
 
@@ -81,7 +97,7 @@ source: Lesson 3, The four skills
 
 ## What a house skill looks like
 
-Every skill starts with a short header. The `description` is the most important line, because it's what the agent reads to decide whether to use the skill. Keep the name under 64 characters and the description under 200, as in the Claude course.
+Every skill starts with a short header. The `description` is the most important line. The builder reads it to decide whether to use the skill. Keep the name under 64 characters and the description under 200.
 
 :::figure
 id: voice
@@ -125,13 +141,31 @@ Before: "Unlock seamless financial clarity for your food truck business."
 After: "We keep your books every month, so tax time takes an hour, not a weekend."
 ```
 
-### Voice
+A patio builder's voice skill might say: "Name the real paver and the real neighbourhood. Never promise a price or a date."
 
-If you made a brand skill in Brand in a Day Lesson 3, you already have a start: this lesson splits it into separate voice and design skills, so a writing job doesn't load your colour codes and a design job doesn't load your email rules. Don't describe your voice from memory; you'll describe the voice you wish you had. Give `skill-creator` your voice guide and five things you've written that you're happy with (an email, a post, a page) and ask it to write the skill from them. Then test it: have the agent rewrite one dull paragraph and see if it sounds like you.
+## Step 1: Write the voice skill
 
-### Design system
+Did you make a brand skill in Brand in a Day, Lesson 3? Then you have a start. This lesson splits it in two, so a writing job does not load your colour codes.
 
-Open your Brand in a Day kit. The design system skill lists the exact values: colour codes, font names and sizes, the spacing step, the button style, and a short "never" list ("no gradients", "no stock photos of laptops"). Tell the skill to use these values over anything the `frontend-design` skill suggests. That matters for Rolling Ledger: its kit is Ink #1F2A37, Coral #E8664A and Cream #FFF8F0, close to the cream-and-terracotta look `frontend-design` calls a cliché. It's a deliberate brand choice, so the design system skill says so ("cream and coral are our brand colours; keep them"), and the agent stops second-guessing it. Add one screenshot of a page you like as an example, if you have one.
+Do not describe your voice from memory. You will describe the voice you wish you had.
+
+1. Give `skill-creator` your voice guide and your five pieces of writing.
+2. Ask it to write the voice skill from them.
+3. Test it. Have the builder rewrite one dull paragraph.
+
+You should see a paragraph that sounds like you.
+
+## Step 2: Write the design system skill
+
+1. Open your Brand in a Day kit.
+2. Ask `skill-creator` to write a design system skill from `colors.md` and `type.md`.
+3. Check that it lists exact values: colour codes, font names and sizes, the button style.
+4. Add a short "never" list, such as "no gradients" and "no stock photos of laptops".
+5. Add this line: "Use these values over anything the `frontend-design` skill suggests."
+
+You should see your own colours and fonts the next time the builder makes a page.
+
+That last line matters for Rolling Ledger. Its kit is Ink #1F2A37, Coral #E8664A and Cream #FFF8F0. That is close to the cream-and-terracotta look `frontend-design` calls a cliché. It is a chosen brand colour, so the skill says "cream and coral are our brand colours; keep them".
 
 :::figure
 id: palette
@@ -159,9 +193,13 @@ takeaway: '"Cream and coral are our brand colours; keep them." Your values beat 
 source: Lesson 3, Design system. Rolling Ledger brand kit
 :::
 
-### Specs
+## Step 3: Write the specs skill
 
-Use the SPEC.md format from Build the Product and Site: Goal, Audience, Sections, Rules, Out of scope and Done when, under one page. That lesson had Claude interview you with a long prompt; the skill replaces the prompt. Add one instruction at the top: "Before writing a spec, run `/grill-me` until the goal and done-when are settled." Now every spec starts with an interview.
+Use the SPEC.md format from Build the Product and Site: Goal, Audience, Sections, Rules, Out of scope and Done when, on one page.
+
+Add one line at the top: "Before writing a spec, run `/grill-me` until the goal and done-when are settled."
+
+You should see every new spec start with an interview.
 
 :::video
 id: sk-l3-write-house-skills
@@ -173,9 +211,9 @@ poster: /learn/video/agent-skills/sk-l3-write-house-skills.jpg
 transcript: Here the Rolling Ledger founder pastes five past emails into Claude Code and asks skill creator for a voice skill. It drafts one, runs three test rewrites, and shows them side by side. The founder flags one phrase that sounds too formal, and the skill is updated. Next, the brand kit's colours and fonts go into a design system skill. Two skills done in about twenty minutes.
 :::
 
-## Mistakes become skills
+## Step 4: Turn mistakes into rules
 
-Every time an agent gets something wrong in a way that could happen again, write a rule. Not a long story, a rule:
+Each time the AI gets something wrong in a way that could happen again, write a rule. Not a long story. A rule:
 
 ```markdown
 ## Site edits
@@ -183,13 +221,20 @@ Every time an agent gets something wrong in a way that could happen again, write
 - 2026-11-04: Check the page on a 390-pixel-wide phone before saying it's done.
 ```
 
-Then decide where the rule belongs:
+Then decide where the rule belongs.
 
-- A rule for one job goes in that job's skill. A voice slip goes in `voice`, a spec gap in `specs`.
-- A rule that doesn't fit anywhere goes in `mistakes`.
-- A rule that must *never* be broken, like "never edit `.env`", is a job for a hook, not a skill. Skills are instructions the agent follows; hooks are locks it can't skip. You set those up in Claude Code Lesson 5.
+- A rule for one job goes in that job's skill. A voice slip goes in `voice`.
+- A rule that fits nowhere goes in `mistakes`.
+- A rule that must *never* be broken needs a lock, not a skill. A skill is an instruction the AI follows. A hook is a lock it cannot skip. Claude Code, Lesson 5 covers hooks.
 
-The fastest way: at the end of a session that went wrong, ask "What went wrong in this session, and what one rule would have prevented it? Add it to the right house skill." Then read the change before you accept it.
+The fastest way is to ask at the end of a session that went wrong:
+
+```text
+What went wrong in this session, and what one rule would have prevented it?
+Add it to the right house skill.
+```
+
+You should see one new dated line. Read it before you accept it.
 
 :::figure
 id: mistake
@@ -219,9 +264,9 @@ takeaway: Ask at session end, "What one rule would have prevented this?"
 source: Lesson 3, Mistakes become skills
 :::
 
-## Keep one copy for every agent
+## Step 5: Keep one copy for every builder
 
-Put your house skills in one private GitHub repo, for example `house-skills`, with one folder per skill:
+Put your house skills in one private GitHub project, for example `house-skills`, with one folder per skill.
 
 :::figure
 id: repo
@@ -256,12 +301,26 @@ house-skills/
     rolling-ledger-mistakes/SKILL.md
 ```
 
-- **Claude Code:** personal skills live in `~/.claude/skills/`, and project skills in `.claude/skills/` inside the project. Copy the folders there, or ask Claude Code to do it.
-- **Other agents:** each agent loads skills from its own folder. Open the agent in a clone of `house-skills` and ask it: "Install every skill in `skills/` where you load skills from, and tell me the folder you used." For a public repo, `npx skills add <your-github-name>/house-skills` does this for you.
-- **Updating:** change the skill in `house-skills`, commit it, then copy it out again. The repo's history shows you every rule you've added and when.
+Open each builder in your copy of `house-skills` and ask:
+
+```text
+Install every skill in skills/ where you load skills from, and tell me the
+folder you used.
+```
+
+You should see the builder name the folder. For Claude Code, personal skills live in `~/.claude/skills/` and project skills in `.claude/skills/`.
+
+To update, change the skill in `house-skills`, save it to GitHub, then install again. The history shows every rule you added and when.
+
+## If it goes wrong
+
+- **The voice skill sounds like a brochure.** You gave it a description, not samples. Feed it your five real pieces.
+- **The builder ignores your colours.** Check the "use these values over `frontend-design`" line is in the design skill.
+- **A rule keeps getting broken.** A skill is not a lock. Turn the rule into a hook.
+- **Two builders behave differently.** One has an old copy. Install from `house-skills` again.
 
 :::warning
-House skills describe how you work, so they're tempting places to put account details. Don't. No passwords, API keys, client names or bank details in any skill. Keep the repo private, and read every change an agent makes to a skill before you accept it, because a bad rule spreads to every agent at once.
+House skills describe how you work, so they are tempting places to put account details. Don't. No passwords, API keys, client names or bank details in any skill. Keep the GitHub project private. Read every change the AI makes to a skill before you accept it, because a bad rule spreads to every builder at once.
 :::
 
 :::try-it
@@ -286,9 +345,9 @@ Why: Your past writing shows how you really sound. A description from memory usu
 
 :::takeaways
 - Four house skills cover most solo work: voice, design system, specs and mistakes.
-- Write voice from your own writing, design from your brand kit, and specs from the Build the Product format with `/grill-me` first.
+- Write voice from your own writing, design from your brand kit, and specs with `/grill-me` first.
 - Every mistake becomes one dated rule in the right skill. Must-never rules become hooks.
-- Keep one copy in a private GitHub repo and install it into every agent.
+- Keep one private copy on GitHub and install it into every builder.
 :::
 
 ## Go deeper
