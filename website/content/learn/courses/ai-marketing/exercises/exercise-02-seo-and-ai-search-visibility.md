@@ -70,7 +70,7 @@ source: Exercise 2
 
 3. **Log the results.** Add a tab called `AI Visibility` to your calendar sheet with columns: Date | Assistant | Question | We were mentioned (Y/N) | We were linked (Y/N) | Who was cited instead | Notes. Fill one row per assistant per question (20 rows).
 
-4. **Check your crawlers.** Open `yoursite.com/robots.txt` in a browser. If you have a builder agent (Claude Code, Cursor or Codex) connected to your site repo, ask it:
+4. **Check your crawlers.** Open `yoursite.com/robots.txt` in a browser. If you have a builder agent (Claude Code, Grok Build or Codex) connected to your site repo, ask it:
 
    ```text
    Read robots.txt and our hosting or CDN bot settings. For Googlebot, Google-Extended,

@@ -62,9 +62,9 @@ That covers the dull, repeat web work other AI helpers cannot reach.
 ## Plans and status
 
 - **Status.** Grok Bot started as a test version on August 11, 2026. It became **Grok Bot 1.0** on November 11, 2026.
-- **Plans.** Grok Bot is part of **The X Subscription**, which bundles Grok, Grok Bot, Cursor and X Premium. The pricing page lists Free, Plus at $8, Premium at $30, Super at $100 and Ultra at $200 a month. Grok Bot comes with Premium and up.
+- **Plans.** Grok Bot is part of **The X Subscription**, which bundles Grok, Grok Bot, Grok Build and X Premium. The pricing page lists Free, Plus at $8, Premium at $30, Super at $100 and Ultra at $200 a month. Grok Bot comes with Premium and up.
 - **One Bot or many.** A single-person plan gets one Primary Bot. Shared Team Bots, Slack and Microsoft Teams are for Team and Enterprise plans.
-- **Usage.** Plans include a weekly allowance, shared across Grok, Grok Bot and Cursor.
+- **Usage.** Plans include a weekly allowance, shared across Grok, Grok Bot and Grok Build.
 - **Where it runs.** Apps for Mac, Windows and Linux computers, and for iPhone, iPad and Android. You reach the same Bot from all of them.
 
 ## Step 1: Create a Bot and give it a job

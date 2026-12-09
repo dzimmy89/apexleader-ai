@@ -128,7 +128,7 @@ note: Times are estimates
 :::example
 title: See an example result
 
-For Rolling Ledger on Claude Pro, ChatGPT Plus and Cursor Plus, the card sent copy, planning and reviews to Claude Code, the booking form fix, tests and blog layout to Codex, and typos to Cursor. Claude Code's plan for the toggle took one thread with a handoff note. Codex built it in a worktree in two rounds, with one diff comment to fix the button colour. The pull request showed the $149 monthly price and $1,490 annual price with "2 months free" under Annual.
+For Rolling Ledger on Claude Pro, ChatGPT Plus and Grok Build Plus, the card sent copy, planning and reviews to Claude Code, the booking form fix, tests and blog layout to Codex, and typos to Grok Build. Claude Code's plan for the toggle took one thread with a handoff note. Codex built it in a worktree in two rounds, with one diff comment to fix the button colour. The pull request showed the $149 monthly price and $1,490 annual price with "2 months free" under Annual.
 
 :::video
 id: t3-ex2-reveal
@@ -145,12 +145,12 @@ id: result
 kind: table
 eyebrow: Finished example
 title: Rolling Ledger's card, and who built the toggle
-alt: On Claude Pro, ChatGPT Plus and Cursor Plus, Rolling Ledger's card sent copy, planning and reviews to Claude Code, the booking form fix, tests and blog layout to Codex, and typos to Cursor. Claude Code planned the toggle in one thread with a handoff note. Codex built it in two rounds with one diff comment. The PR shows 149 dollars monthly and 1,490 dollars annual, 2 months free.
+alt: On Claude Pro, ChatGPT Plus and Grok Build Plus, Rolling Ledger's card sent copy, planning and reviews to Claude Code, the booking form fix, tests and blog layout to Codex, and typos to Grok Build. Claude Code planned the toggle in one thread with a handoff note. Codex built it in two rounds with one diff comment. The PR shows 149 dollars monthly and 1,490 dollars annual, 2 months free.
 columns: Job | Plan | Result
 rows:
   - Copy, planning, reviews | Claude Code | Toggle plan and handoff note
   - Form fix, tests, layout | Codex | Toggle built in 2 rounds
-  - Typos | Cursor | Small and fast
+  - Typos | Grok Build | Small and fast
   - The pull request | Both plans | $149 monthly, $1,490 annual
 source: Exercise 2, Rolling Ledger example
 :::

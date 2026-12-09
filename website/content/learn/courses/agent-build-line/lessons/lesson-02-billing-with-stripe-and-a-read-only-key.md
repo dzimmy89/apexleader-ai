@@ -46,7 +46,7 @@ source: The Agent Build Line, Lesson 2
 ## What you'll be able to do
 
 - Create a Stripe sandbox and know why the agent works there
-- Install the Stripe plugin in Claude Code, Codex or Cursor
+- Install the Stripe plugin in Claude Code, Codex or Grok Build
 - Have the agent build a monthly subscription and a checkout page in the sandbox
 - Create a restricted, read-only key for questions about live billing
 - Keep the switch from sandbox to live in your own hands
@@ -97,7 +97,7 @@ claude plugin install stripe@claude-plugins-official
 codex plugin add stripe@openai-curated
 ```
 
-In Cursor, type `/add-plugin stripe` in the agent panel. The plugin connects Stripe's hosted MCP server at `https://mcp.stripe.com`, which signs you in through the browser, and adds Stripe's skills, so the agent follows Stripe's current best practice and not last year's blog posts. When it asks which account, **pick the sandbox.**
+In Grok Build, type `/add-plugin stripe` in the agent panel. The plugin connects Stripe's hosted MCP server at `https://mcp.stripe.com`, which signs you in through the browser, and adds Stripe's skills, so the agent follows Stripe's current best practice and not last year's blog posts. When it asks which account, **pick the sandbox.**
 
 Then brief the agent:
 
@@ -238,7 +238,7 @@ Why: A restricted key can only do what you ticked. Read access answers the quest
 
 :::takeaways
 - The agent builds billing in a Stripe sandbox, with fake money and test cards.
-- Install Stripe's plugin for Claude Code, Codex or Cursor; it brings the MCP server and Stripe's own skills.
+- Install Stripe's plugin for Claude Code, Codex or Grok Build; it brings the MCP server and Stripe's own skills.
 - A restricted, read-only key answers live billing questions and can't change anything.
 - Going live is yours: live keys in hosting, one real payment, one refund.
 :::

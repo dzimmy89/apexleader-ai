@@ -8,7 +8,7 @@ needs: claude-code/1, build-product-and-site/1
 pairs: claude-code/3, github-for-founders/2
 ---
 
-# Lesson 2: Build the Site With Claude Code or Cursor
+# Lesson 2: Build the Site With Claude Code or Grok Build
 
 :::key-concept
 You hand your spec to an AI builder. It proposes a plan. You approve. It builds the page and checks its own work. Your job is to set the rules, approve the plan, look at what changed and say "not yet" until the page matches the spec.
@@ -19,7 +19,7 @@ id: map
 kind: lessonmap
 eyebrow: Build the Product and the Site · Lesson 2 of 8
 title: From a spec to a page you've checked on your phone
-alt: The difference between a good agent-built page and a mess isn't the tool, it's whether you run it like a manager. The lesson picks Claude Code or Cursor, sets up a project folder with a short rules file, runs the plan, build, verify loop with evidence against the spec, reviews the page, change list and report, and stops, rewinds or restarts when the agent drifts.
+alt: The difference between a good agent-built page and a mess isn't the tool, it's whether you run it like a manager. The lesson picks Claude Code or Grok Build, sets up a project folder with a short rules file, runs the plan, build, verify loop with evidence against the spec, reviews the page, change list and report, and stops, rewinds or restarts when the agent drifts.
 start:
   title: SPEC.md
   text: And a blank folder.
@@ -57,7 +57,7 @@ Not long ago, "build me a website" meant hiring someone or fighting a page build
 
 The tool is not what separates a good result from a mess. What matters is whether you run it like a manager: a clear order, a plan you review, proof that it is done, and small changes you can undo.
 
-## Claude Code or Cursor
+## Claude Code or Grok Build
 
 Both are AI builders. Both work. This lesson uses Claude Code in the Claude desktop app, since you already have it and it has buttons where others have a blank black window.
 
@@ -65,19 +65,19 @@ Both are AI builders. Both work. This lesson uses Claude Code in the Claude desk
 id: pick
 kind: table
 eyebrow: Pick one
-title: Claude Code or Cursor for this course
-alt: Claude Code is Anthropic's coding agent in the terminal, the Claude desktop app's Code tab, the web and VS Code, needing a Claude Pro or higher plan. It reads CLAUDE.md, and AGENTS.md if there's none. Cursor is a full editor built around agents with a free plan of limited requests, a built-in browser with Design Mode, and reads AGENTS.md. Both use Shift+Tab for plan mode.
-columns: Feature | Claude Code | Cursor
+title: Claude Code or Grok Build for this course
+alt: Claude Code is Anthropic's coding agent in the terminal, the Claude desktop app's Code tab, the web and VS Code, needing a Claude Pro or higher plan. It reads CLAUDE.md, and AGENTS.md if there's none. Grok Build is a full editor built around agents with a free plan of limited requests, a built-in browser with Design Mode, and reads AGENTS.md. Both use Shift+Tab for plan mode.
+columns: Feature | Claude Code | Grok Build
 rows:
   - Feels like | A builder in your folder | An editor with an agent panel
   - Preview | Browser pane, screenshots | Built-in browser, Design Mode
   - Plan mode | Shift+Tab | Shift+Tab
   - Rules file | CLAUDE.md | AGENTS.md
-takeaway: Never opened a terminal? Start with the desktop app's Code tab, or Cursor.
+takeaway: Never opened a terminal? Start with the desktop app's Code tab, or Grok Build.
 source: Lesson 2, as of October 2026
 :::
 
-Cursor is a second builder that works in much the same way. If you already use it, every step here has a match. The Cursor course covers it.
+Grok Build is a second builder that works in much the same way. It was called Cursor until November 30, 2026. If you already use it, every step here has a match. The Grok Build course covers it.
 
 ## Step 1: Set up the folder
 
@@ -272,7 +272,7 @@ id: drift
 kind: timeline
 eyebrow: When it goes wrong
 title: Four moves when the agent drifts
-alt: When the agent drifts, don't argue for twenty messages. Stop it with Esc in Claude Code. Rewind with Esc twice or the rewind command to restore an earlier state, or reject changes in Cursor. If you've corrected it more than twice on the same thing, start a fresh session with a better prompt. And fix the spec, since most drift traces back to a gap there.
+alt: When the agent drifts, don't argue for twenty messages. Stop it with Esc in Claude Code. Rewind with Esc twice or the rewind command to restore an earlier state, or reject changes in Grok Build. If you've corrected it more than twice on the same thing, start a fresh session with a better prompt. And fix the spec, since most drift traces back to a gap there.
 items:
   - when: Now
     title: Stop it
@@ -298,7 +298,7 @@ Why: "Looks great" is an opinion. Screenshots and a checklist tied to the spec a
 :::
 
 :::takeaways
-- Use one builder and learn it well. Claude Code and Cursor both plan, preview and read a rules file.
+- Use one builder and learn it well. Claude Code and Grok Build both plan, preview and read a rules file.
 - Put standing rules in CLAUDE.md. Keep them short and specific.
 - Plan, build, check. Ask for proof against the spec.
 - When the builder drifts: stop, rewind or restart, and fix the spec.
@@ -309,4 +309,4 @@ Why: "Looks great" is an opinion. Screenshots and a checklist tied to the spec a
 - [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) - install, sign in and first session
 - [Claude Code desktop app](https://code.claude.com/docs/en/desktop) - the Code tab, previews, modes and planning
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory) - CLAUDE.md, AGENTS.md and how long they should be
-- [Cursor quickstart](https://cursor.com/docs/get-started/quickstart) - the same loop in Cursor
+- [Cursor quickstart](https://cursor.com/docs/get-started/quickstart) - the same loop in Grok Build

@@ -10,6 +10,6 @@ export default function Image() {
   return renderOgImage({
     eyebrow: "The one-person company course",
     title: `${BRAND.tagline}.`,
-    footer: "Claude · Duet · Dots · Grok Bot · Gemini · Cursor · Codex · GitHub",
+    footer: "Claude · Duet · Dots · Grok Bot · Gemini · Grok Build · Codex · GitHub",
   });
 }

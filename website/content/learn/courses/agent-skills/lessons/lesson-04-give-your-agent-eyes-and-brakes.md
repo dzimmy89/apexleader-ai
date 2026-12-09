@@ -270,7 +270,7 @@ Install `typescript-lsp` and its language server. Ask the agent: "Rename a funct
 
 :::checkpoint
 Q: You installed the `typescript-lsp` plugin, but the agent still doesn't see errors. What's the likely cause?
-- [ ] The plugin only works in Cursor
+- [ ] The plugin only works in Grok Build
 - [x] The language server itself isn't installed, so run `npm install -g typescript-language-server typescript`
 - [ ] You need a paid plan
 Why: The plugin only connects Claude Code to a language server. The server is a separate program you install once.

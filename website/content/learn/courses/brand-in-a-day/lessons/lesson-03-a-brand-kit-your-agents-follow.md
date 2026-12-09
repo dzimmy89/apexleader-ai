@@ -326,7 +326,7 @@ If you built a site in Build the Product and the Site, your project already has 
 - Use logo files from /brand/logo only. Never generate a new logo.
 ```
 
-Cursor and other tools read a file called `AGENTS.md`. Write the same lines there with plain file paths.
+Grok Build and other tools read a file called `AGENTS.md`. Write the same lines there with plain file paths.
 
 :::warning
 A brand kit makes drafts faster. It does not make them safe to publish unread. Keep the approval rule everywhere you put the kit: AI drafts, and you approve anything that leaves the business. Do not put client names, private numbers or logins in brand files. They get copied into many tools.
@@ -364,4 +364,4 @@ Why: A skill loads automatically whenever the task matches its description, in a
 - [Agent Skills standard](https://agentskills.io) - the shared format. The Agent Skills and Plugins course splits this kit into voice and design skills.
 - [What are Projects?](https://support.claude.com/en/articles/9519177) - project knowledge, instructions and sharing
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory) - CLAUDE.md, AGENTS.md and `@path` imports
-- [Cursor rules](https://cursor.com/docs/rules) - AGENTS.md for Cursor
+- [Cursor rules](https://cursor.com/docs/rules) - AGENTS.md for Grok Build

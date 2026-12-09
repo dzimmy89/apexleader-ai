@@ -5,25 +5,25 @@ course: cursor
 template: v2
 ---
 
-# Exercise 1: Set Up Cursor and Plan Your Site
+# Exercise 1: Set Up Grok Build and Plan Your Site
 
 :::key-concept
-You'll install Cursor, set a safe run mode, and use Plan Mode to turn your business into a one-page site plan and a `SPEC.md` file. At the end you'll have a project folder with a spec that every later exercise builds from.
+You'll install Grok Build, set a safe run mode, and use Plan Mode to turn your business into a one-page site plan and a `SPEC.md` file. At the end you'll have a project folder with a spec that every later exercise builds from.
 :::
 
-**Time:** 25 minutes · **You'll need:** A computer (macOS, Windows or Linux), a Cursor account on any tier, your business description (or the sample business) · **Builds on:** Lesson 1
+**Time:** 25 minutes · **You'll need:** A computer (macOS, Windows or Linux), a Grok Build account on any tier, your business description (or the sample business) · **Builds on:** Lesson 1
 
 :::figure
 id: start
 kind: compare
 eyebrow: Exercise 1 · 25 minutes
 title: Where you start, and what you'll have in 25 minutes
-alt: You start with a computer, a Cursor account on any tier and a description of your business. You finish with Cursor installed and your tier noted, a safe run mode set, a project folder you can open in both the Agents Window and Editor, and a SPEC.md for a one-page site with an Out of scope list that every later exercise builds from.
+alt: You start with a computer, a Grok Build account on any tier and a description of your business. You finish with Grok Build installed and your tier noted, a safe run mode set, a project folder you can open in both the Agents Window and Editor, and a SPEC.md for a one-page site with an Out of scope list that every later exercise builds from.
 before:
   label: Where you start
   title: An account and an idea
   items:
-    - A Cursor account, any tier
+    - A Grok Build account, any tier
     - Your business description, or Rolling Ledger
 after:
   label: What you'll have
@@ -38,20 +38,20 @@ source: Exercise 1
 ## Warm-up
 
 :::checkpoint
-Q: A friend suggests switching Cursor to Run Everything "so it stops asking." Your laptop has client files and your bank logins saved. What do you do?
-- [ ] Switch, since Cursor's classifier will catch anything risky
+Q: A friend suggests switching Grok Build to Run Everything "so it stops asking." Your laptop has client files and your bank logins saved. What do you do?
+- [ ] Switch, since Grok Build's classifier will catch anything risky
 - [x] Keep Auto-review or a strict Allowlist; Run Everything runs every tool call with no checks
 - [ ] Switch only while the agent is working on the website
-Why: Run Everything removes the sandbox and classifier entirely, and even Auto-review is "not a security boundary" per Cursor's docs, so stricter is better on a computer with sensitive data.
+Why: Run Everything removes the sandbox and classifier entirely, and even Auto-review is "not a security boundary" per Grok Build's docs, so stricter is better on a computer with sensitive data.
 :::
 
 ## Steps
 
-1. **Install and sign in.** Download Cursor from cursor.com/downloads, install it and sign in. Note which tier you're on in your account settings, and look at cursor.com/pricing so you know what it includes.
+1. **Install and sign in.** Download Grok Build from cursor.com/downloads, install it and sign in. Note which tier you're on in your account settings, and look at cursor.com/pricing so you know what it includes.
 
 2. **Set your run mode.** Open Settings, then Agents, then Approvals & Execution. Choose **Auto-review** (default) or **Allowlist** with an empty list if you want to approve every command. Don't choose Run Everything.
 
-3. **Make the project folder.** Create a folder called `<yourbusiness>-site`. If you did the GitHub course, clone your site repo instead. Open it in Cursor. If you don't have a business settled, use **Rolling Ledger**, a monthly bookkeeping service for independent food truck owners.
+3. **Make the project folder.** Create a folder called `<yourbusiness>-site`. If you did the GitHub course, clone your site repo instead. Open it in Grok Build. If you don't have a business settled, use **Rolling Ledger**, a monthly bookkeeping service for independent food truck owners.
 
 4. **Open the Agents Window.** Press Cmd+Shift+P (Ctrl+Shift+P), type "Agents Window" and open it. Find the agent sidebar, then switch back to the Editor. Notice where the file tree is.
 
@@ -84,7 +84,7 @@ id: route
 kind: flow
 eyebrow: Exercise 1 · route map
 title: Your 25 minutes, step by step
-alt: Install Cursor, sign in and note your tier. Set the run mode to Auto-review or an empty Allowlist. Make the project folder and open the Agents Window and Editor. Start an agent in Plan Mode with the one-page site prompt, answer its questions and push back on scope. Save the agreed plan as SPEC.md only, then read the diff and find the checkpoint.
+alt: Install Grok Build, sign in and note your tier. Set the run mode to Auto-review or an empty Allowlist. Make the project folder and open the Agents Window and Editor. Start an agent in Plan Mode with the one-page site prompt, answer its questions and push back on scope. Save the agreed plan as SPEC.md only, then read the diff and find the checkpoint.
 steps:
   - title: Install, note your tier
     time: 4 min
@@ -112,7 +112,7 @@ note: Times are estimates
 
 ## Done when
 
-- [ ] Cursor is installed, signed in, and your tier is noted
+- [ ] Grok Build is installed, signed in, and your tier is noted
 - [ ] Run mode is Auto-review or Allowlist, not Run Everything
 - [ ] Your project folder contains a `SPEC.md` you've read and agree with
 - [ ] `SPEC.md` has an "Out of scope" list
@@ -123,7 +123,7 @@ note: Times are estimates
 
 1. Use Plan Mode to draft a spec for the most valuable small piece of software your business needs next (landing page, intake form, quote calculator), including who uses it and how you'll know it works.
 2. Ask the agent to list every account, key or customer data the build would touch, and mark which ones it must never see.
-3. Price it out: check your Cursor tier against cursor.com/pricing and decide whether you need Premium for cloud agents and Bugbot.
+3. Price it out: check your Grok Build tier against cursor.com/pricing and decide whether you need Premium for cloud agents and Bugbot.
 
 **Bring to your session:** your SPEC.md, the access list, and your tier decision.
 

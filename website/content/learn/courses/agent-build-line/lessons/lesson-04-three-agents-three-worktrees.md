@@ -53,7 +53,7 @@ source: The Agent Build Line, Lesson 4
 
 ## Why this matters
 
-You've already seen worktrees: T3 Code runs a job "in a new worktree," and Codex can work in one. Orca puts them at the centre. It runs Claude Code, Codex, OpenCode, Cursor's agent, Pi and others side by side, and it's free and open source under the MIT license.
+You've already seen worktrees: T3 Code runs a job "in a new worktree," and Codex can work in one. Orca puts them at the centre. It runs Claude Code, Codex, OpenCode, Grok Build's agent, Pi and others side by side, and it's free and open source under the MIT license.
 
 For a solo founder, parallel agents are how a morning of work becomes three finished pull requests. The skill isn't starting agents. It's picking jobs that won't collide, and keeping your review honest when three things finish at once.
 

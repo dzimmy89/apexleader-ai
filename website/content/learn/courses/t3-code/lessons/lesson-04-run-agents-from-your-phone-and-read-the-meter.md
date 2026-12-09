@@ -97,7 +97,7 @@ id: remote
 kind: flow
 eyebrow: Host and clients
 title: Your computer works, your phone is the remote
-alt: The host computer at home runs Claude Code, Codex and Cursor and holds the Rolling Ledger project. It creates a pairing link and QR code. A phone or laptop browser scans it and connects over home Wi-Fi or Tailscale, with T3 Connect as an option. You queue jobs and approve diffs from the phone, while the host stays awake and does all the work.
+alt: The host computer at home runs Claude Code, Codex and Grok Build and holds the Rolling Ledger project. It creates a pairing link and QR code. A phone or laptop browser scans it and connects over home Wi-Fi or Tailscale, with T3 Connect as an option. You queue jobs and approve diffs from the phone, while the host stays awake and does all the work.
 steps:
   - title: Host at home
     text: Agents and the project, awake
@@ -190,7 +190,7 @@ source: Lesson 4, Reading the meter
 :::
 
 - **"Cost" means API-equivalent.** It's what the same work would have cost at API prices. It's not your bill. On a subscription you pay the plan price, whatever this number says. It's still useful: if a $20 plan shows $180 of API-equivalent work in a week, it's good value.
-- **It only counts what ran through T3 Code on this host.** Work you did in the Claude app, Cursor's own window or the ChatGPT app isn't included. For plan limits, check each provider's own usage screen too. A Limits tab that shows each plan's quota windows is being built in T3 Code but wasn't released as of November 4, 2026.
+- **It only counts what ran through T3 Code on this host.** Work you did in the Claude app, Grok Build's own window or the ChatGPT app isn't included. For plan limits, check each provider's own usage screen too. A Limits tab that shows each plan's quota windows is being built in T3 Code but wasn't released as of November 4, 2026.
 
 :::video
 id: t3-l4-usage-page
@@ -222,12 +222,12 @@ id: report
 kind: table
 eyebrow: The Friday usage report
 title: Keep, upgrade or drop, one row per plan
-alt: An example Friday report. Claude Pro at 20 dollars hit its limit twice, so keep it. ChatGPT Plus at 20 dollars hit its limit three times, so upgrade. Cursor Plus at 8 dollars had almost no jobs and no limit hits, so drop it. Rules of thumb are upgrade after more than two limit hits, drop under a third used two weeks running, otherwise keep.
+alt: An example Friday report. Claude Pro at 20 dollars hit its limit twice, so keep it. ChatGPT Plus at 20 dollars hit its limit three times, so upgrade. Grok Build Plus at 8 dollars had almost no jobs and no limit hits, so drop it. Rules of thumb are upgrade after more than two limit hits, drop under a third used two weeks running, otherwise keep.
 columns: Plan | Price | Limit hits | Decision
 rows:
   - Claude Pro | $20 | 2 | Keep
   - ChatGPT Plus | $20 | 3 | Upgrade
-  - Cursor Plus | $8 | 0, few jobs | Drop
+  - Grok Build Plus | $8 | 0, few jobs | Drop
 takeaway: Upgrade after more than 2 hits. Drop under a third used two weeks running. Otherwise keep.
 note: Example only
 source: Lesson 4, The Friday usage report

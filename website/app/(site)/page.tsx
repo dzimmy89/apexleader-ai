@@ -96,7 +96,7 @@ const HOME_FAQ = [
   {
     question: "Which AI tools will we use?",
     answer:
-      "The ones that fit the job: Claude, Gemini, Grok bots, Cursor, Codex and others. We pick by task, not by hype.",
+      "The ones that fit the job: Claude, Gemini, Grok bots, Grok Build, Codex and others. We pick by task, not by hype.",
   },
   {
     question: "How much time does coaching take each week?",

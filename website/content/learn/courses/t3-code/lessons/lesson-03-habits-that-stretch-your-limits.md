@@ -149,7 +149,7 @@ notes:
 source: Lesson 3, Seven habits
 :::
 
-**6. Start small.** T3 Code accepts very long messages, but a focused prompt works better. Brief with goal, files, constraints and done-when, as in the Cursor course. Start with a read-only or tiny change before a big one.
+**6. Start small.** T3 Code accepts very long messages, but a focused prompt works better. Brief with goal, files, constraints and done-when, as in the Grok Build course. Start with a read-only or tiny change before a big one.
 
 **7. Wait for the reset instead of paying.** When a plan hits its limit, queue the next messages. Queued messages live on the computer doing the work, survive restarts and can be reordered. Since version 0.1.0, T3 Code can resume a thread on its own when the limit resets. That's usually better than switching to an API key, which bills every token.
 

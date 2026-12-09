@@ -11,7 +11,7 @@ template: v2
 You'll have an agent set up your monthly plan and a checkout in a Stripe sandbox, pay with a test card, and then create a restricted key that can read your billing but not change it. You'll prove the key's limits by asking it to cancel something and watching Stripe refuse.
 :::
 
-**Time:** 50 minutes · **You'll need:** A Stripe account, Claude Code, Codex or Cursor, your portal branch from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 50 minutes · **You'll need:** A Stripe account, Claude Code, Codex or Grok Build, your portal branch from Exercise 1 · **Builds on:** Lesson 2
 
 :::figure
 id: start
@@ -60,7 +60,7 @@ Why: The sandbox is a full copy with fake money. Live mode is for you, once the 
 
 1. **Make a sandbox.** In the Stripe dashboard's account menu, create a sandbox named `<your-business>-build`.
 
-2. **Install the plugin.** Claude Code: `claude plugin install stripe@claude-plugins-official`. Codex: `codex plugin add stripe@openai-curated`. Cursor: `/add-plugin stripe`. Sign in and choose the sandbox.
+2. **Install the plugin.** Claude Code: `claude plugin install stripe@claude-plugins-official`. Codex: `codex plugin add stripe@openai-curated`. Grok Build: `/add-plugin stripe`. Sign in and choose the sandbox.
 
 3. **Brief the agent.** Use the Lesson 2 prompt with your plan's name and price. Ask it to show each Stripe object before creating it.
 

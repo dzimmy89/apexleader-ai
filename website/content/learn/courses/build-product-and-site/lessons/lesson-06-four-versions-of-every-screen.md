@@ -267,6 +267,6 @@ Why: The point of several versions is that you can merge the best parts. Picking
 
 ## Go deeper
 
-- [Paper MCP](https://paper.design/docs/mcp) - connecting Claude Code, Codex and Cursor
+- [Paper MCP](https://paper.design/docs/mcp) - connecting Claude Code, Codex and Grok Build
 - [Paper](https://paper.design) - the design app and its pricing
 - [Agent Skills and Plugins, Lesson 3](/university/agent-skills) - writing the design system file this lesson uses

@@ -63,26 +63,26 @@ Prices change often. Check each vendor's pricing page before you buy or change a
 |---|---|---|---|
 | Claude (Claude Code) | Pro $20/mo, Max $100, Ultra $200 (Max 20x was renamed Ultra in November 2026) | A 5-hour usage window plus weekly caps; Ultra drops the 5-hour window once your account is verified. Some models have their own weekly cap | Planning, writing and wording, long reasoning, reviewing a whole branch |
 | ChatGPT (Codex) | Go $8, Plus $20, Pro $100, Pro $200, Pro $500 | Plus has 5-hour windows plus weekly caps. Pro has no 5-hour limit, so the weekly allowance is the cap. Since October 30, 2026, Pro $200 includes 10x Plus usage in Codex (down from 20x); Pro $500 adds faster output. Codex shares one pool with other ChatGPT agents | Building a planned feature, tests, routine fixes |
-| Cursor | Free, Plus $8, Premium $30, Super $100, Ultra $200 | One pool for Cursor's and Grok's own models (Premium has 4x Plus usage, Super 15x). On Premium, Claude and GPT models are billed at their API list price | Quick edits on Cursor's and Grok's models, Bugbot code review |
+| Grok Build | Free, Plus $8, Premium $30, Super $100, Ultra $200 | One pool for Grok Build's and Grok's own models (Premium has 4x Plus usage, Super 15x). On Premium, Claude and GPT models are billed at their API list price | Quick edits on Grok Build's and Grok's models, Bugbot code review |
 | T3 Code | Free | Adds no usage and sets no caps | Sends the jobs above to the right plan |
 
-Cursor rebuilt its plans in October 2026, when it joined The X Subscription with Grok and Grok Bot. The old $20 Individual plan is gone and Hobby is now called Free.
+Grok Build rebuilt its plans in October 2026, when it joined The X Subscription with Grok and Grok Bot. The old $20 Individual plan is gone and Hobby is now called Free.
 
-The rule to take away: **run each company's models on that company's plan.** Picking a Claude model inside Cursor works, but it's billed like the API, while the same work in Claude Code counts against the Claude plan you already pay for.
+The rule to take away: **run each company's models on that company's plan.** Picking a Claude model inside Grok Build works, but it's billed like the API, while the same work in Claude Code counts against the Claude plan you already pay for.
 
 :::figure
 id: plans
 kind: table
 eyebrow: Run each model on its own plan
 title: What each plan covers, November 4, 2026
-alt: Claude's plan, Pro 20 dollars and Max 100 or 200, covers Claude models with a 5-hour window and weekly caps. ChatGPT's plan, Go 8 to Pro 200, covers Codex in one shared pool. Cursor's plans, Free to Ultra 200, cover Cursor and Grok models but bill Claude and GPT at API prices. T3 Code is free and adds no usage. Run each company's models on that company's plan.
+alt: Claude's plan, Pro 20 dollars and Max 100 or 200, covers Claude models with a 5-hour window and weekly caps. ChatGPT's plan, Go 8 to Pro 200, covers Codex in one shared pool. Grok Build's plans, Free to Ultra 200, cover Grok Build and Grok models but bill Claude and GPT at API prices. T3 Code is free and adds no usage. Run each company's models on that company's plan.
 columns: Plan | Prices | Covers in-plan | API price
 rows:
   - Claude (Claude Code) | $20, $100, $200 | Claude models | None
   - ChatGPT (Codex) | $8, $20, $100, $200, $500 | Codex and GPT | None
-  - Cursor | Free, $8, $30, $100, $200 | Cursor and Grok models | Claude and GPT
+  - Grok Build | Free, $8, $30, $100, $200 | Grok Build and Grok models | Claude and GPT
   - T3 Code | Free | Adds no usage | None
-takeaway: Claude work to Claude Code, GPT work to Codex, Cursor and Grok work to Cursor.
+takeaway: Claude work to Claude Code, GPT work to Codex, Grok Build and Grok work to Grok Build.
 source: Lesson 2, vendor pricing pages, November 4, 2026
 :::
 
@@ -104,19 +104,19 @@ A routing card is a short table that says which plan does which kind of job. Wri
 |---|---|---|
 | Plan a new feature | Claude Code, plan mode | Strong at reasoning, and planning uses the Claude plan |
 | Build the planned feature | Codex, in a worktree | Uses the ChatGPT plan and leaves Claude's window for review |
-| Fix a typo or a colour | Cursor or Codex, current checkout | Small and fast, so use whichever plan has the most room |
+| Fix a typo or a colour | Grok Build or Codex, current checkout | Small and fast, so use whichever plan has the most room |
 | Write or rewrite page copy | Claude Code | Wording is Claude's strength |
-| Review a branch before merging | Claude Code, or Cursor Bugbot | A second agent catches what the builder missed |
+| Review a branch before merging | Claude Code, or Grok Build Bugbot | A second agent catches what the builder missed |
 | Write tests | Codex | Routine, well defined work |
 
-This is an example for a founder who pays for Claude Pro, ChatGPT Plus and Cursor Plus. Yours depends on the plans you actually pay for. If you only have two, the card has two columns of choices, not three.
+This is an example for a founder who pays for Claude Pro, ChatGPT Plus and Grok Build Plus. Yours depends on the plans you actually pay for. If you only have two, the card has two columns of choices, not three.
 
 :::figure
 id: card
 kind: table
 eyebrow: Your routing card
 title: Which plan does which job, Rolling Ledger
-alt: An example routing card for a founder on Claude Pro, ChatGPT Plus and Cursor Plus. Planning a new feature goes to Claude Code in plan mode. Building it goes to Codex in a worktree. A typo or colour fix goes to whichever plan has room. Page copy goes to Claude Code. Branch review goes to Claude Code or Cursor Bugbot. Tests go to Codex.
+alt: An example routing card for a founder on Claude Pro, ChatGPT Plus and Grok Build Plus. Planning a new feature goes to Claude Code in plan mode. Building it goes to Codex in a worktree. A typo or colour fix goes to whichever plan has room. Page copy goes to Claude Code. Branch review goes to Claude Code or Grok Build Bugbot. Tests go to Codex.
 columns: Job | Send to | Why
 rows:
   - Plan a new feature | Claude Code, plan mode | Reasoning, on the Claude plan
@@ -220,7 +220,7 @@ id: brief
 kind: org
 eyebrow: One brief for every agent
 title: One AGENTS.md, read by all three
-alt: Keep one AGENTS.md in your project with who you are, how you build, what's off limits and your routing card. Codex and Cursor read it automatically. Claude Code reads CLAUDE.md, so make that file one line, @AGENTS.md, to pull in the same rules. Don't type the rules into each thread, which repeats tokens and drifts between agents.
+alt: Keep one AGENTS.md in your project with who you are, how you build, what's off limits and your routing card. Codex and Grok Build read it automatically. Claude Code reads CLAUDE.md, so make that file one line, @AGENTS.md, to pull in the same rules. Don't type the rules into each thread, which repeats tokens and drifts between agents.
 top:
   title: AGENTS.md
   text: Who you are, how you build, off limits, routing card.
@@ -228,14 +228,14 @@ top:
 nodes:
   - name: Codex
     text: Reads it automatically
-  - name: Cursor
+  - name: Grok Build
     text: Reads it automatically
   - name: Claude Code
     text: Via CLAUDE.md, one line, @AGENTS.md
 source: Lesson 2, One brief for every agent
 :::
 
-- Keep one **`AGENTS.md`** in your project. Codex and Cursor read it automatically.
+- Keep one **`AGENTS.md`** in your project. Codex and Grok Build read it automatically.
 - Claude Code reads **`CLAUDE.md`**. Make that file one line, `@AGENTS.md`, so Claude Code pulls in the same rules.
 - Add your routing card to `AGENTS.md` under a heading like "Which agent does what", so any agent can tell you when a job belongs elsewhere.
 
@@ -248,11 +248,11 @@ Look at the last three jobs you gave a coding agent. For each, write which plan 
 :::
 
 :::checkpoint
-Q: You want a Claude model to plan a feature. You pay for Claude Pro and Cursor Premium. Where should the planning run?
-- [ ] In Cursor, because it's already open
+Q: You want a Claude model to plan a feature. You pay for Claude Pro and Grok Build Premium. Where should the planning run?
+- [ ] In Grok Build, because it's already open
 - [x] In Claude Code, so it counts against the Claude plan
 - [ ] It doesn't matter, the cost is the same
-Why: On Cursor's Premium plan, Claude models are billed at their API list price. In Claude Code, the same work uses the Claude plan you already pay for.
+Why: On Grok Build's Premium plan, Claude models are billed at their API list price. In Claude Code, the same work uses the Claude plan you already pay for.
 :::
 
 :::checkpoint
@@ -264,7 +264,7 @@ Why: Switching mid-thread is lossy. That's why every handoff ends with a short n
 :::
 
 :::takeaways
-- Each plan is cheapest on its own maker's models. Cursor bills Claude and GPT models at API prices on Premium.
+- Each plan is cheapest on its own maker's models. Grok Build bills Claude and GPT models at API prices on Premium.
 - A routing card decides once which plan does which job.
 - Plan on one agent, build on another, and always write a five-line handoff note.
 - One `AGENTS.md` for every agent, with `CLAUDE.md` pointing at it.

@@ -91,7 +91,7 @@ At the commit step, choose **Create a new branch for this commit**, name it `add
 
 7. **Read your history.** On `main`, click the commits link. Open your house-rules commit and find the green lines. Then open the **branches** view and see your draft branch listed.
 
-8. **Check app access.** Go to Settings, then Applications. Look at **Authorized OAuth Apps** and **Installed GitHub Apps**. Remove anything you don't recognize. This is where you'll later scope Cursor, Codex and Copilot to selected repos only.
+8. **Check app access.** Go to Settings, then Applications. Look at **Authorized OAuth Apps** and **Installed GitHub Apps**. Remove anything you don't recognize. This is where you'll later scope Grok Build, Codex and Copilot to selected repos only.
 
 :::figure
 id: route

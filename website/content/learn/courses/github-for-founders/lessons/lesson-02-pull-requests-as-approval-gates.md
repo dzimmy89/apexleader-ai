@@ -254,7 +254,7 @@ source: Lesson 2, Undo is one click
 | Tool | How it gets there |
 |---|---|
 | Claude Code | Asks to commit, push and open a PR |
-| Cursor | Works on a branch and can open a PR for you to review |
+| Grok Build | Works on a branch and can open a PR for you to review |
 | Codex | Ends a job with changes you can turn into a PR |
 | GitHub Copilot | You assign it a task and it opens a PR (Lesson 4) |
 

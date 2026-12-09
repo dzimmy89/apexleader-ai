@@ -103,7 +103,7 @@ codex plugin marketplace add mattpocock/skills
 codex plugin add mattpocock-skills@mattpocock
 ```
 
-For Cursor, OpenCode and others: `npx skills@latest add mattpocock/skills`. Install it one way per agent, not two, or you'll get every skill twice.
+For Grok Build, OpenCode and others: `npx skills@latest add mattpocock/skills`. Install it one way per agent, not two, or you'll get every skill twice.
 
 Then run `/setup-matt-pocock-skills` once in each project. It asks where you track work (GitHub issues, local files or something else), what labels you use, and where to save docs.
 

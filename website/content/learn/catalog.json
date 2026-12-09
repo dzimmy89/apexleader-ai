@@ -421,8 +421,8 @@
     },
     "cursor": {
       "id": "cursor",
-      "title": "Cursor: The AI Code Editor",
-      "description": "Work in an editor where agents write and fix code beside you: agent mode, parallel agents, rules and AI code review.",
+      "title": "Grok Build: The AI Code Editor",
+      "description": "Work in an editor where agents write and fix code beside you: agent mode, parallel agents, rules and AI code review. Grok Build is the new name for Cursor.",
       "icon": "🖱️",
       "estimatedHours": 3.0,
       "lessonCount": 5,
@@ -432,7 +432,7 @@
       "modules": [
         {
           "number": 1,
-          "title": "Building with Cursor",
+          "title": "Building in Grok Build",
           "quiz": "quiz-module-01",
           "lessons": [
             {
@@ -446,7 +446,7 @@
             },
             {
               "number": 1,
-              "title": "A Tour of Cursor",
+              "title": "A Tour of Grok Build",
               "slug": "lesson-01-a-tour-of-cursor",
               "minutes": 12,
               "exercise": "exercise-01-a-tour-of-cursor",
@@ -535,7 +535,7 @@
     "t3-code": {
       "id": "t3-code",
       "title": "T3 Code: One Desk for All Your Agents",
-      "description": "Run Claude Code, Codex and Cursor from one free app on the plans you already pay for: send each job to the right plan, keep threads lean, work from your phone and read your usage every week.",
+      "description": "Run Claude Code, Codex and Grok Build from one free app on the plans you already pay for: send each job to the right plan, keep threads lean, work from your phone and read your usage every week.",
       "icon": "🗂️",
       "estimatedHours": 3.5,
       "lessonCount": 4,
@@ -550,7 +550,7 @@
           "lessons": [
             {
               "number": 1,
-              "title": "One Desk for Claude Code, Codex and Cursor",
+              "title": "One Desk for Claude Code, Codex and Grok Build",
               "slug": "lesson-01-one-desk-for-claude-code-codex-and-cursor",
               "minutes": 13,
               "exercise": "exercise-01-one-desk-for-claude-code-codex-and-cursor",
@@ -587,7 +587,7 @@
     "agent-skills": {
       "id": "agent-skills",
       "title": "Agent Skills and Plugins: Teach Your Agents Once",
-      "description": "Install shared skills that work across Claude Code, Codex and Cursor, interview your ideas with /grill-me, write house skills for your voice, brand and specs, and give your agent a language server, security reviews and current docs.",
+      "description": "Install shared skills that work across Claude Code, Codex and Grok Build, interview your ideas with /grill-me, write house skills for your voice, brand and specs, and give your agent a language server, security reviews and current docs.",
       "icon": "🧰",
       "estimatedHours": 4.5,
       "lessonCount": 4,
@@ -923,7 +923,7 @@
             },
             {
               "number": 2,
-              "title": "Build the Site With Claude Code or Cursor",
+              "title": "Build the Site With Claude Code or Grok Build",
               "slug": "lesson-02-build-the-site-with-claude-code-or-cursor",
               "minutes": 15,
               "exercise": "exercise-02-build-the-site-with-claude-code-or-cursor",

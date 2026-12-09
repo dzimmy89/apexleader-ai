@@ -11,7 +11,7 @@ template: v2
 You'll build the first version of your site from `SPEC.md` with one agent, then run parallel agents in separate worktrees for independent jobs, and race several attempts at the hero section with `/best-of-n`. At the end you'll have a working one-page site and a feel for supervising more than one agent.
 :::
 
-**Time:** 35 minutes · **You'll need:** Cursor, your project folder with `SPEC.md` from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 35 minutes · **You'll need:** Grok Build, your project folder with `SPEC.md` from Exercise 1 · **Builds on:** Lesson 2
 
 :::figure
 id: start

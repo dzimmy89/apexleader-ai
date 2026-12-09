@@ -70,14 +70,14 @@ export const MODULES: readonly Module[] = [
       "Write a plain-English spec, have a coding agent build it, keep it in GitHub and put it live on your own domain.",
     lessons: [
       "Specs a coding agent can follow",
-      "Build a site with Claude Code or Cursor",
+      "Build a site with Claude Code or Grok Build",
       "Mockups and images with Codex",
       "GitHub for non-developers",
       "Deploy it and connect your domain",
       "Design with agents: four versions, references and a review",
       "The agent build line: database, billing, previews and overnight loops",
     ],
-    tools: ["Claude Code", "Cursor", "Codex", "T3 Code", "Agent skills", "GitHub", "Paper", "Supabase", "Stripe", "Vercel", "Orca"],
+    tools: ["Claude Code", "Grok Build", "Codex", "T3 Code", "Agent skills", "GitHub", "Paper", "Supabase", "Stripe", "Vercel", "Orca"],
     deliverable: "A live landing page on your own domain, stored in GitHub",
   },
   {
@@ -166,7 +166,7 @@ export const AGENT_TEAM: readonly Agent[] = [
   },
   {
     role: "Builder",
-    tool: "Claude Code · Cursor · Codex",
+    tool: "Claude Code · Grok Build · Codex",
     track: "build",
     task: "Ships the site, the product and the small tools you need.",
     rule: "Every change lands in GitHub",
@@ -210,7 +210,7 @@ export const TOOLS: readonly { name: string; maker: string; job: string; href: s
   { name: "OpenAI Dots", maker: "OpenAI", job: "Always-on agents in ChatGPT", href: "https://chatgpt.com" },
   { name: "Codex", maker: "OpenAI", job: "Builds, designs and automates", href: "https://openai.com/codex" },
   { name: "Grok Bot", maker: "SpaceXAI", job: "Bots that operate your apps", href: "https://grok.com" },
-  { name: "Cursor", maker: "Anysphere", job: "AI code editor with parallel agents", href: "https://cursor.com" },
+  { name: "Grok Build", maker: "SpaceXAI", job: "AI code editor with parallel agents, formerly Cursor", href: "https://docs.grok.com/build" },
   { name: "Gemini", maker: "Google", job: "Research, NotebookLM and Workspace", href: "https://gemini.google.com" },
   { name: "GitHub", maker: "GitHub", job: "Home for your code and free hosting", href: "https://github.com" },
 ];

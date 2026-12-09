@@ -39,7 +39,7 @@ steps:
     text: Five checks
 end:
   big: One procedure
-  text: The same skill serves Claude Code, Codex, Cursor and OpenCode.
+  text: The same skill serves Claude Code, Codex, Grok Build and OpenCode.
 source: Agent Skills, Lesson 1
 :::
 
@@ -52,7 +52,7 @@ source: Agent Skills, Lesson 1
 
 ## Why this matters
 
-You've already written rules for your agents: a `CLAUDE.md` in the Claude Code course, rules in the Cursor course, and a `t3.json` in the T3 Code course. Those files load in every session, so they need to stay short. Skills are for everything else, the procedures you only need sometimes, like "how we write a spec" or "how we review a pricing page." They cost almost nothing until they're used, because the agent only reads the one-line description until a job matches.
+You've already written rules for your agents: a `CLAUDE.md` in the Claude Code course, rules in the Grok Build course, and a `t3.json` in the T3 Code course. Those files load in every session, so they need to stay short. Skills are for everything else, the procedures you only need sometimes, like "how we write a spec" or "how we review a pricing page." They cost almost nothing until they're used, because the agent only reads the one-line description until a job matches.
 
 The second reason is that you probably use more than one agent now. If your spec process lives only in Claude Code, Codex will do it differently. A skill in the shared format fixes that: one procedure, every agent.
 
@@ -61,7 +61,7 @@ id: pieces
 kind: table
 eyebrow: Rules files, skills and plugins
 title: Four pieces, and when each one loads
-alt: Rules files like CLAUDE.md, AGENTS.md and Cursor rules load every session and hold project facts and always-on rules. A skill is a folder with SKILL.md that loads only when a job matches its description, for repeat procedures. A plugin bundles skills, commands, helper agents, hooks or connectors to install a kit at once. A marketplace is a catalog of plugins that never loads.
+alt: Rules files like CLAUDE.md, AGENTS.md and Grok Build rules load every session and hold project facts and always-on rules. A skill is a folder with SKILL.md that loads only when a job matches its description, for repeat procedures. A plugin bundles skills, commands, helper agents, hooks or connectors to install a kit at once. A marketplace is a catalog of plugins that never loads.
 columns: Piece | Loads | Good for
 rows:
   - CLAUDE.md, AGENTS.md, rules | Every session | Project facts, always-on rules
@@ -76,7 +76,7 @@ source: Lesson 1, Rules files, skills and plugins
 
 | Piece | What it is | Loads | Good for |
 |---|---|---|---|
-| `CLAUDE.md`, `AGENTS.md`, Cursor rules | One file of project rules | Every session | Facts about the project and rules that always apply |
+| `CLAUDE.md`, `AGENTS.md`, Grok Build rules | One file of project rules | Every session | Facts about the project and rules that always apply |
 | Skill | A folder with `SKILL.md`, sometimes with scripts or examples | Only when a job matches its description | A procedure you repeat, like writing a spec |
 | Plugin | A bundle of skills, commands, helper agents, hooks or connectors | Its parts load the same way as above | Installing a whole kit at once |
 | Marketplace | A list of plugins, usually a GitHub repo | Never; it's a catalog | Finding and updating plugins |
@@ -86,7 +86,7 @@ id: travel
 kind: annotated
 eyebrow: One skill, every agent
 title: What's inside a SKILL.md
-alt: A SKILL.md starts with a name and a one-line description of when to use it, followed by the steps. Every agent reads only the descriptions of the skills it has, and loads the full steps when a job matches. Because skills follow an open standard, one file serves Claude Code, Codex, Cursor and OpenCode.
+alt: A SKILL.md starts with a name and a one-line description of when to use it, followed by the steps. Every agent reads only the descriptions of the skills it has, and loads the full steps when a job matches. Because skills follow an open standard, one file serves Claude Code, Codex, Grok Build and OpenCode.
 lang: markdown
 code: |
   name: rolling-ledger-specs [1]
@@ -98,13 +98,13 @@ notes:
   - title: When to use
     text: The only line every agent reads until a job matches.
   - title: Steps
-    text: Loaded in full only when needed. Read by Claude Code, Codex, Cursor and OpenCode.
+    text: Loaded in full only when needed. Read by Claude Code, Codex, Grok Build and OpenCode.
 source: Lesson 1, Agent Skills open standard
 :::
 
 ## A shared collection: wshobson/agents
 
-The most widely shared collection is **wshobson/agents** on GitHub. As of November 2026 it lists 94 plugins holding 202 helper agents, 185 skills and 105 commands, under the MIT license. The plugins cover code review, testing, JavaScript and TypeScript, Python, security scanning, infrastructure and more. The same source is adapted for Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Antigravity and Pi.
+The most widely shared collection is **wshobson/agents** on GitHub. As of November 2026 it lists 94 plugins holding 202 helper agents, 185 skills and 105 commands, under the MIT license. The plugins cover code review, testing, JavaScript and TypeScript, Python, security scanning, infrastructure and more. The same source is adapted for Claude Code, Codex, Grok Build, OpenCode, GitHub Copilot, Antigravity and Pi.
 
 You don't want all 94. Pick the one or two that match how you build. For a founder whose site is HTML, CSS and JavaScript, like the Rolling Ledger site, start with:
 

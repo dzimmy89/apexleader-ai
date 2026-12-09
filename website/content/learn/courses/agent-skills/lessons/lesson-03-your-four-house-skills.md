@@ -240,7 +240,7 @@ nodes:
   - name: Codex
     role: Its own skills folder
     text: Installed from a clone
-  - name: Cursor
+  - name: Grok Build
     role: Its own skills folder
     text: Installed from a clone
 takeaway: Read every change to a skill. A bad rule spreads to every agent at once.

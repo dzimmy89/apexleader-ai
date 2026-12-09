@@ -154,7 +154,7 @@ You should see one report from each agent in the same place, in the same format.
 | Marketing | Marketing Bot (Grok Bot) | posts published, site visits, newsletter signups |
 | Sales | Sales Bot, Origami or Explee, plus Duet call prep | new leads, positive replies per channel, calls booked, pipeline value |
 | Accounting | Cowork and Expense Bot | cash in bank, invoices overdue, receipts unfiled |
-| Builder | Claude Code, Cursor or Codex | pull requests merged, open bugs, site uptime |
+| Builder | Claude Code, Grok Build or Codex | pull requests merged, open bugs, site uptime |
 | Research | Deep Research, NotebookLM or a Dot | questions answered, competitor changes spotted |
 
 :::warning
@@ -182,7 +182,7 @@ nodes:
     role: Cowork, Expense Bot
     text: Cash, overdue invoices
   - name: Builder
-    role: Claude Code, Cursor or Codex
+    role: Claude Code, Grok Build or Codex
     text: Merged PRs, bugs, uptime
   - name: Research
     role: Deep Research or a Dot

@@ -11,7 +11,7 @@ template: v2
 You'll have a coding agent build your landing page from SPEC.md on your own computer, using plan mode first and screenshots as proof. At the end you have a working index.html and styles.css that pass your own "Done when" checks.
 :::
 
-**Time:** 45 minutes · **You'll need:** Claude Code (Claude Pro or higher, or a Console account) or Cursor (free plan works to start), your project folder from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 45 minutes · **You'll need:** Claude Code (Claude Pro or higher, or a Console account) or Grok Build (free plan works to start), your project folder from Exercise 1 · **Builds on:** Lesson 2
 
 :::figure
 id: start
@@ -24,7 +24,7 @@ before:
   title: A spec and copy
   items:
     - SPEC.md and content/
-    - Claude Code or Cursor
+    - Claude Code or Grok Build
 after:
   label: What you'll have
   title: A built, checked page
@@ -50,7 +50,7 @@ Why: A long session full of failed attempts confuses the agent. A fresh session 
 
 1. **Install and open your tool.**
     - Claude Code: run the installer from the quickstart (macOS or Linux: `curl -fsSL https://claude.ai/install.sh | bash`; Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`), check with `claude --version`, then `cd` into your project folder and run `claude`. Or use the Code tab in the Claude desktop app and choose your folder.
-    - Cursor: install, sign in, **Open Folder**, then open Agent with Cmd+I or Ctrl+I.
+    - Grok Build: install, sign in, **Open Folder**, then open Agent with Cmd+I or Ctrl+I.
 
 2. **Write the rules file.** Ask the agent:
 
@@ -97,7 +97,7 @@ id: route
 kind: flow
 eyebrow: Exercise 2 · route map
 title: Your 45 minutes, step by step
-alt: Install and open Claude Code or Cursor in your project folder. Have the agent write the rules file. Ask for a plan in plan mode and fix the spec where it's wrong. Approve and let it build. Ask for screenshots and pass or fail on every done-when item. Review on your own phone with one batch of numbered feedback, then close the TODOs with your own copy.
+alt: Install and open Claude Code or Grok Build in your project folder. Have the agent write the rules file. Ask for a plan in plan mode and fix the spec where it's wrong. Approve and let it build. Ask for screenshots and pass or fail on every done-when item. Review on your own phone with one batch of numbered feedback, then close the TODOs with your own copy.
 steps:
   - title: Install and open
     time: 6 min

@@ -18,7 +18,7 @@ At the end you have a list of the AI plans you pay for, which builder comes with
 :::checkpoint
 Q: What is T3 Code?
 - [ ] A fourth builder that replaces the others
-- [x] A free app that runs Claude Code, Codex and Cursor in one window
+- [x] A free app that runs Claude Code, Codex and Grok Build in one window
 - [ ] A paid plan from Google
 Why: T3 Code builds nothing itself. It is one window for the builders you already pay for.
 :::
@@ -44,13 +44,13 @@ steps:
   - title: Decide and tidy
     text: Stay, add or cancel
     time: 3 min
-source: Cursor, Exercise 0
+source: Grok Build, Exercise 0
 note: Times are estimates
 :::
 
 1. **List your AI plans.** Look at your card statement. Write each AI plan you pay for and what it costs a month.
 
-2. **Write which builder comes with each.** A paid Claude plan has Claude Code. A paid ChatGPT plan has Codex. The X Subscription from Premium up has Cursor.
+2. **Write which builder comes with each.** A paid Claude plan has Claude Code. A paid ChatGPT plan has Codex. The X Subscription from Premium up has Grok Build.
 
 3. **Write when you last opened each one.**
 

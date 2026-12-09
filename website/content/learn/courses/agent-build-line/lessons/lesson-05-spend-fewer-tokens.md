@@ -161,7 +161,7 @@ headroom wrap claude
 
 `headroom wrap claude` starts Claude Code through Headroom for that session. It also registers a code-navigation helper called Serena for that project; add `--code-memory none` if you'd rather not. `headroom unwrap claude` undoes it all. `headroom doctor` checks it's working, and `headroom savings` shows what it saved.
 
-It works with Codex, Cursor, OpenCode and others too: `headroom wrap codex`.
+It works with Codex, Grok Build, OpenCode and others too: `headroom wrap codex`.
 
 ### When Headroom helps
 

@@ -188,7 +188,7 @@ export const LESSON_TRACKS: Record<LessonTrackId, LessonTrack> = {
       subject: "Teach it once",
       paragraphs: [
         "Every time you explain the same thing to an agent, you're paying twice. Write it down once as a skill: how you price, how you answer a refund request, how you format a report.",
-        "Install it once and Claude Code, Codex and Cursor all use it. The more skills you have, the less you type.",
+        "Install it once and Claude Code, Codex and Grok Build all use it. The more skills you have, the less you type.",
       ],
     },
     mistake: {

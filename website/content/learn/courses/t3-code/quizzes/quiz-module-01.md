@@ -18,30 +18,30 @@ You install T3 Code. What happens to your Claude plan's limits?
 ---
 
 ## Question 2
-Cursor shows grey in T3 Code's provider list. What's the first thing to check?
+Grok Build shows grey in T3 Code's provider list. What's the first thing to check?
 
 - A) Whether you've bought T3 Code
-- B) Whether Cursor is switched on in Settings → Providers and signed in on the host computer
+- B) Whether Grok Build is switched on in Settings → Providers and signed in on the host computer
 - C) Whether your phone is paired
 - D) Whether you have a Claude Max plan
 
 **Answer:** B
 
-**Explanation:** Cursor, Grok and OpenCode must be switched on in Settings → Providers first, and every agent must be installed and signed in on the computer running T3 Code.
+**Explanation:** Grok Build, Grok and OpenCode must be switched on in Settings → Providers first, and every agent must be installed and signed in on the computer running T3 Code.
 
 ---
 
 ## Question 3
-You pay for Claude Pro and Cursor Premium. Where should a Claude model plan your next feature?
+You pay for Claude Pro and Grok Build Premium. Where should a Claude model plan your next feature?
 
-- A) In Cursor, since it's the same model
+- A) In Grok Build, since it's the same model
 - B) In Claude Code, so the work counts against the Claude plan
 - C) Through an API key, because it's cheaper
 - D) It doesn't matter
 
 **Answer:** B
 
-**Explanation:** On Cursor's Premium plan, Claude and GPT models are billed at their API list price. In Claude Code, the same work uses the Claude plan you already pay for.
+**Explanation:** On Grok Build's Premium plan, Claude and GPT models are billed at their API list price. In Claude Code, the same work uses the Claude plan you already pay for.
 
 ---
 

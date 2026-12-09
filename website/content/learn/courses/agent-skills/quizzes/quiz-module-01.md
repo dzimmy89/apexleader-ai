@@ -32,16 +32,16 @@ You find a skill that includes a `scripts/` folder. What do you do before instal
 ---
 
 ## Question 3
-You want the same code review skill in Claude Code and Cursor. What's the simplest route?
+You want the same code review skill in Claude Code and Grok Build. What's the simplest route?
 
 - A) Write it twice, once for each tool
 - B) Install from a shared collection like wshobson/agents, or use `npx skills add` and pick each agent
-- C) Copy your Claude chat history into Cursor
+- C) Copy your Claude chat history into Grok Build
 - D) It can't be done; skills only work in one tool
 
 **Answer:** B
 
-**Explanation:** Skills follow an open format. wshobson/agents adapts one source for Claude Code, Codex, Cursor, OpenCode and others, and `npx skills add` installs a single skill into the agent you choose.
+**Explanation:** Skills follow an open format. wshobson/agents adapts one source for Claude Code, Codex, Grok Build, OpenCode and others, and `npx skills add` installs a single skill into the agent you choose.
 
 ---
 

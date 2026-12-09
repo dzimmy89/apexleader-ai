@@ -266,7 +266,7 @@ id: plan
 kind: loop
 eyebrow: Plan first, then build
 title: If the plan is wrong, the spec was unclear
-alt: In Plan mode, Shift+Tab in Claude Code or Cursor, the agent reads the spec and proposes a plan without editing anything. Ask it to list every assumption and ambiguity. Each item becomes a sentence you add to the spec or a decision you make. Then it re-plans from the better spec. Only build once the plan is right.
+alt: In Plan mode, Shift+Tab in Claude Code or Grok Build, the agent reads the spec and proposes a plan without editing anything. Ask it to list every assumption and ambiguity. Each item becomes a sentence you add to the spec or a decision you make. Then it re-plans from the better spec. Only build once the plan is right.
 steps:
   - title: Agent plans, edits nothing
     icon: map

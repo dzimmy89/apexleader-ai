@@ -315,4 +315,4 @@ Why: CLAUDE.md is guidance. A hook runs every time at a fixed point and blocks t
 - [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) - how cloud sessions work
 - [Get started with cloud sessions](https://code.claude.com/docs/en/web-quickstart) - connect GitHub, start a job, review and create a PR
 - [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) - timers, scope and who the task acts as
-- [T3 Code](https://t3.codes/) - run Claude Code beside Codex and Cursor from one window, covered in the T3 Code course
+- [T3 Code](https://t3.codes/) - run Claude Code beside Codex and Grok Build from one window, covered in the T3 Code course

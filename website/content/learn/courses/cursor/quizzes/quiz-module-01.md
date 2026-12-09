@@ -1,10 +1,10 @@
-# Module 1 Quiz: Cursor: The AI Code Editor
-Checks whether you can brief, run, constrain and review Cursor's agents safely as a non-technical founder.
+# Module 1 Quiz: Grok Build: The AI Code Editor
+Checks whether you can brief, run, constrain and review Grok Build's agents safely as a non-technical founder.
 
 ---
 
 ## Question 1
-You want Cursor to add a booking section that touches several files. What's the best first step?
+You want Grok Build to add a booking section that touches several files. What's the best first step?
 
 - A) Switch run mode to Run Everything so it doesn't pause
 - B) Turn on Plan Mode, review the plan, then let it build
@@ -18,16 +18,16 @@ You want Cursor to add a booking section that touches several files. What's the 
 ---
 
 ## Question 2
-Which statement about Cursor in October 2026 is accurate?
+Which statement about Grok Build in December 2026 is accurate?
 
-- A) Cursor is owned by OpenAI and only runs GPT models
+- A) Grok Build is owned by OpenAI and only runs GPT models
 - B) The Plus tier includes cloud agents and Bugbot
-- C) SpaceX owns Cursor, and OpenAI has said it will stop supplying models to Cursor, with November 12 proposed as the cutoff
-- D) Cursor removed the classic editor in Cursor 3
+- C) SpaceX owns Grok Build, which was called Cursor until November 30, 2026, and OpenAI has said it will stop supplying its models to it
+- D) Grok Build removed the classic editor in version 3
 
 **Answer:** C
 
-**Explanation:** SpaceX bought Anysphere in a deal announced in June 2026, and OpenAI said it would withdraw its models; the editor is still available alongside the Agents Window.
+**Explanation:** SpaceX bought Anysphere, the maker of Cursor, in a deal announced in June 2026 and renamed the app Grok Build on November 30. OpenAI said it would withdraw its models; the editor is still available alongside the Agents Window.
 
 ---
 
@@ -46,7 +46,7 @@ You want two agents to work at the same time without overwriting each other. Wha
 ---
 
 ## Question 4
-You can't decide how the hero section should look. Which Cursor feature fits?
+You can't decide how the hero section should look. Which Grok Build feature fits?
 
 - A) Bugbot
 - B) A user rule
@@ -60,16 +60,16 @@ You can't decide how the hero section should look. Which Cursor feature fits?
 ---
 
 ## Question 5
-You want every coding agent, in Cursor and other tools, to follow "never commit to main." Where should that rule live?
+You want every coding agent, in Grok Build and other tools, to follow "never commit to main." Where should that rule live?
 
 - A) In AGENTS.md at the project root
-- B) In your Cursor user rules only
+- B) In your Grok Build user rules only
 - C) In an @Docs index
 - D) In a chat message at the start of each session
 
 **Answer:** A
 
-**Explanation:** AGENTS.md is committed with the project and read by Cursor and other agents; @Docs was removed in Cursor 3.14.2.
+**Explanation:** AGENTS.md is committed with the project and read by Grok Build and other agents; @Docs was removed in Grok Build 3.14.2.
 
 ---
 
@@ -77,13 +77,13 @@ You want every coding agent, in Cursor and other tools, to follow "never commit 
 Your Bugbot reviews ignore the copy-style rules you wrote in .cursor/rules. Why?
 
 - A) Bugbot only runs on Ultra
-- B) Bugbot reads its own .cursor/BUGBOT.md file, not Cursor project rules
+- B) Bugbot reads its own .cursor/BUGBOT.md file, not Grok Build project rules
 - C) Rules must be written in JSON
 - D) Bugbot only reviews images
 
 **Answer:** B
 
-**Explanation:** Per Cursor's docs, project rules don't apply to Bugbot; review guidance goes in .cursor/BUGBOT.md at the root or in subfolders.
+**Explanation:** Per Grok Build's docs, project rules don't apply to Bugbot; review guidance goes in .cursor/BUGBOT.md at the root or in subfolders.
 
 ---
 

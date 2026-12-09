@@ -71,7 +71,7 @@ The tools are good enough. What most owners lack is the habit of managing them. 
 | Kind | How it works | Examples | Best for |
 |---|---|---|---|
 | Chat | You ask. It answers. It stops. | Claude, ChatGPT, Gemini, Grok | Thinking, drafting, research |
-| Desktop helper | Works on files on your computer while you watch | Claude working in your folders, Codex, Cursor | Building files, sites and spreadsheets |
+| Desktop helper | Works on files on your computer while you watch | Claude working in your folders, Codex, Grok Build (formerly Cursor) | Building files, sites and spreadsheets |
 | Always-on agent | Runs on its own computer in the cloud. Checks your apps on a schedule. Messages you first. | Claude Duet, OpenAI dots, Grok Bot | Watching, follow-ups, weekly routines |
 
 The first kind is what you used in AI Basics. The third kind is the new one. It keeps working when your laptop is closed.
@@ -101,11 +101,11 @@ id: launches
 kind: timeline
 eyebrow: What changed in 2026
 title: Four months that made AI staff possible
-alt: In June 2026 SpaceX agreed to buy Cursor's parent company. Grok Bot entered beta on August 11. OpenAI dots launched on September 29. Claude Duet was announced on October 21 as a research preview. Three always-on agents arrived in about ten weeks, and by December Grok Bot had left beta and dots had reached the $20 Plus plan.
+alt: In June 2026 SpaceX agreed to buy the company behind Cursor, which is now called Grok Build. Grok Bot entered beta on August 11. OpenAI dots launched on September 29. Claude Duet was announced on October 21 as a research preview. Three always-on agents arrived in about ten weeks, and by December Grok Bot had left beta and dots had reached the $20 Plus plan.
 items:
   - when: June
-    title: SpaceX agrees to buy Anysphere, Cursor's parent
-    text: Why Grok Bot now ships inside paid Cursor plans
+    title: SpaceX agrees to buy the maker of Cursor, now Grok Build
+    text: Why Grok Bot and Grok Build now come in one subscription
   - when: Aug 11
     title: Grok Bot enters beta
     text: Named Bots with a job and a cloud computer with a browser
@@ -286,4 +286,4 @@ Why: Drafting is safe to hand over. Sending to a customer leaves the business, s
 - [Introducing Claude Duet](https://claude.com/resources/articles/claude-duet) - Anthropic's launch post
 - [Introducing dots](https://openai.com/index/introducing-dots/) - OpenAI's launch post
 - [Grok Bot overview](https://docs.x.ai/grok-bot/overview) - how Bots and their routines work
-- [The X Subscription](https://grok.com/pricing) - current plans that include Grok Bot and Cursor
+- [The X Subscription](https://grok.com/pricing) - current plans that include Grok Bot and Grok Build

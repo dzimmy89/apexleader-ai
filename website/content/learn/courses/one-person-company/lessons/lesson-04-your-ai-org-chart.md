@@ -119,7 +119,7 @@ nodes:
     gate: Never pays
     tone: accounting
   - role: Product and website
-    name: Cursor or Codex on GitHub
+    name: Grok Build or Codex on GitHub
     text: Site, app and fixes
     gate: You merge
 action: Fill the box that cost you the most hours last week first. One agent, one owner per job.
