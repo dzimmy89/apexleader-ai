@@ -2,7 +2,10 @@
 module: 2
 lesson_number: 9
 course: ai-sales
-template: v2
+template: v3
+checked: 2026-12
+needs: ai-sales/3, ai-sales/7
+pairs: ai-marketing/6, ai-accounting/5
 ---
 
 # Lesson 9: Pick Your Outbound Stack and Measure It
@@ -18,7 +21,7 @@ transcript: Adding tools is easy. Knowing which one is working is not. This is A
 :::
 
 :::key-concept
-You now have three ways to do outbound: a Sales Bot that drafts while you send, Origami running sequences with approval, and Explee running on a capped budget. Each channel gets one tool, one owner and one daily cap, and every week the same five numbers per channel tell you what to keep, fix or stop.
+You now have three ways to reach strangers. A Sales Bot drafts while you send. Origami runs a sequence with your approval. Explee runs on a small capped budget. Give each channel one tool, one owner and one daily cap. Then the same few numbers every Friday tell you what to keep, fix or stop.
 :::
 
 :::figure
@@ -46,14 +49,28 @@ source: AI Sales, Lesson 9
 
 ## What you'll be able to do
 
-- Match each outbound job to the right tool, using a simple comparison
-- Write a one-page outbound plan with a tool, an owner and a cap for every channel
-- Tag leads by channel so your CRM can tell where each one came from
-- Build a Friday scorecard and use it to decide what changes next week
+- Match each job to the right tool with a simple comparison
+- Write a one-page plan with a tool, an owner and a cap for every channel
+- Mark each lead with its channel, so you know where it came from
+- Build a Friday scorecard and use it to decide next week's changes
+
+## Before you start
+
+You need:
+
+- Your Lead list sheet and your customer list from Lesson 3
+- At least one channel you have already tried, even for a week
+- About 40 minutes
+
+You do not need all three tools. The plan works with one.
 
 ## Why this matters
 
-Adding tools is easy. Knowing which one is working is not. Without a plan, a solo founder ends up with three tools sending to overlapping lists, no idea which channel produced the one good call, and a monthly bill for all of them. One page and one scorecard fix that, and they plug straight into the Monday operating rhythm you'll build in the Capstone.
+Adding tools is easy. Knowing which one works is not.
+
+Without a plan, a one-person business ends up with three tools writing to the same people. You cannot tell which one produced the one good call. You pay for all three.
+
+One page and one scorecard fix that.
 
 ## Step 1: Compare the three tools
 
@@ -67,7 +84,7 @@ Adding tools is easy. Knowing which one is working is not. Without a plan, a sol
 | Best for | Few, high-value leads in your own voice | Local or niche buyers; a list you own | Quickly testing whether a new audience responds |
 | Main risk | Slow | LinkedIn account restriction; credit spend | Sending before you've checked anything |
 
-A sensible starting stack for Rolling Ledger: Origami builds the list and runs the email sequence; the Sales Bot drafts personal notes for the top 10 leads each week; Explee is used only to test one new audience at a time; X is run the same way as email, with bots finding and drafting and you sending.
+Here is a sensible start for Rolling Ledger. Origami builds the list and runs the email sequence. The Sales Bot drafts personal notes for the top 10 leads each week. Explee only tests one new audience at a time. X works like email: a bot finds and drafts, and you send.
 
 :::figure
 id: tools
@@ -89,13 +106,14 @@ source: Lessons 2, 6, 7 and 8
 
 ## Step 2: One channel, one owner, one cap
 
-Write a one-page outbound plan. For each channel, fill one row:
+1. Add a tab called **Outbound plan** to your sheet.
+2. Paste this header row:
 
 ```text
 Channel | Tool | Who sends (me or tool with approval) | Daily cap | Lead source | Stop rule
 ```
 
-Example for Rolling Ledger:
+3. Fill one row for each channel you use. Here is Rolling Ledger's.
 
 | Channel | Tool | Who sends | Daily cap | Lead source | Stop rule |
 |---|---|---|---|---|---|
@@ -105,7 +123,9 @@ Example for Rolling Ledger:
 | New-audience test | Explee | Tool, after my review | $10 a day | Explee suggestion, pruned | No positive reply after $50 |
 | X | Grok Bot finds and drafts | Me | 10 DMs | Public posts with a buying signal | Any X warning |
 
-Two rules make this work:
+You should have one row per channel, each with a cap and a stop rule.
+
+Two rules make this work.
 
 :::figure
 id: plan
@@ -127,8 +147,8 @@ source: Lesson 9, Step 2
 note: Rolling Ledger example
 :::
 
-1. **No lead in two cold channels at once.** Before importing a list into a tool, check it against the others and your Do not contact tab. Someone getting the same pitch from Origami and Explee in one week is how complaints start.
-2. **Shared accounts share caps.** If you run more than one business from the same LinkedIn or X account, the cap is for the account, not per business. Split it in writing.
+1. **No lead in two cold channels at once.** Before you load a list into a tool, check it against the others and your "Do not contact" tab. The same pitch from two tools in one week is how complaints start.
+2. **Shared accounts share caps.** If you run two businesses from one LinkedIn or X account, the cap is for the account. Split it in writing.
 
 :::video
 id: sales-l9-plan
@@ -140,21 +160,25 @@ poster: /learn/video/ai-sales/sales-l9-plan.jpg
 transcript: Write a one-page outbound plan, with one row for each channel. Six columns: channel, tool, who sends, daily cap, lead source and stop rule. For Rolling Ledger, cold email runs on Origami's Sequencer, sent after approval, ten per inbox, with a stop rule at bounces over two percent or any spam complaint. Personal email runs through the Sales Bot, five a day, and the founder sends. The new-audience test runs on Explee, at ten dollars a day, and stops if there's no positive reply after fifty dollars. And X runs through a Grok Bot that finds and drafts, while the founder sends ten messages a day. Two rules make this work. One: no lead in two cold channels at once. Check every list against the others, and your do-not-contact tab, before you import it. Two: shared accounts share caps. If two businesses use one profile, the cap is per account. Next: tagging every lead.
 :::
 
-## Step 3: Tag every lead with its channel
+## Step 3: Mark every lead with its channel
 
-Your CRM from Lesson 3 needs to know where each lead came from. Add one field:
+Your customer list from Lesson 3 needs to know where each lead came from.
+
+1. Add one column to it.
 
 | Field | Allowed values | Rule |
 |---|---|---|
 | Source | Origami email, Origami LinkedIn, Explee, Sales Bot, X, Inbound | Set once, when the lead enters the CRM. Never overwritten. |
 
-For links in your messages, add UTM tags so your site analytics shows the channel too:
+2. For links in your messages, add a short tag on the end. It tells your website's visitor report which channel sent the click.
 
 ```text
 https://rollingledger.example/pricing?utm_source=origami&utm_medium=email&utm_campaign=new-location
 ```
 
-Use a different `utm_source` for each tool and a short `utm_campaign` name for each play or audience.
+3. Use a different `utm_source` for each tool. Use a short `utm_campaign` name for each play or audience.
+
+You should see the Source column filled in for every new lead.
 
 :::figure
 id: utm
@@ -182,15 +206,16 @@ notes:
 source: Lesson 9, Step 3. Google Analytics UTM help
 :::
 
-## Step 4: The Friday scorecard
+## Step 4: Build the Friday scorecard
 
-Add a **Scorecard** tab with one row per channel per week:
+1. Add a tab called **Scorecard** with this header row:
 
 ```text
 Week | Channel | Sent | Replies | Positive replies | Opt-outs or complaints | Calls booked | Spend | Cost per positive reply
 ```
 
-Then hand it to your chief of staff agent (Duet or a Claude Project with access to the sheet) every Friday:
+2. Every Friday, fill one row per channel.
+3. Give the sheet to your AI assistant. Use Duet, or a Claude Project that can read the sheet. Paste this:
 
 ```text
 Read the Scorecard tab and the Test log tab. For each channel, compare this week
@@ -201,7 +226,9 @@ with the last two weeks. Tell me in under 150 words:
 Use only the numbers in the sheet. Don't estimate revenue.
 ```
 
-The last line matters. Your scorecard measures activity and replies. It doesn't predict income, and neither should your agent.
+You should get a short answer with one change to test.
+
+The last line of the request matters. Your scorecard counts messages and replies. It does not predict income, and your assistant should not either.
 
 :::figure
 id: scorecard
@@ -237,13 +264,13 @@ transcript: Every Friday, one row per channel goes into a scorecard. The columns
 
 ## Step 5: Keep, fix or stop
 
-Every Friday, each channel gets one verdict:
+Every Friday, give each channel one verdict.
 
-- **Keep:** positive replies are steady or rising and no stop rule fired. Change nothing for one more week.
-- **Fix:** replies are flat but the channel is clean. Change one thing (the first line, the play, the audience) and measure again.
-- **Stop:** a stop rule fired, or two fixes in a row didn't help. Pause the channel and cancel the tool if nothing else uses it.
+- **Keep.** Positive replies are steady or rising and no stop rule fired. Change nothing for one more week.
+- **Fix.** Replies are flat but the channel is clean. Change one thing, such as the first line, the play or the audience. Measure again.
+- **Stop.** A stop rule fired, or two fixes in a row did not help. Pause the channel. Cancel the tool if nothing else uses it.
 
-Raise a cap only after two clean weeks, and by no more than 50% at a time.
+Raise a cap only after two clean weeks, and by no more than half at a time.
 
 :::figure
 id: verdict
@@ -268,8 +295,15 @@ source: Lesson 9, Step 5
 :::
 
 :::try-it
-Fill in just the first row of your outbound plan: your main channel, its tool, who sends, the cap and the stop rule. If you can't write the stop rule, you're not ready to turn the channel on.
+Fill in just the first row of your outbound plan: your main channel, its tool, who sends, the cap and the stop rule. If you cannot write the stop rule, you are not ready to turn the channel on.
 :::
+
+## If it goes wrong
+
+- **You cannot tell where a lead came from.** The Source column was skipped. Fill it in the moment a lead is added.
+- **Two tools wrote to the same person.** Say sorry once, by hand. Then remove them from one tool.
+- **The assistant guessed at income.** Add "Use only the numbers in the sheet" back to your request.
+- **Every channel looks flat.** Go back to your Lesson 1 profile. The list is usually the problem, not the tool.
 
 :::checkpoint
 Q: Origami and Explee both found the same 15 food trucks this week. What should you do?
@@ -280,14 +314,14 @@ Why: Getting the same cold pitch from two tools in one week reads as spam and in
 :::
 
 :::takeaways
-- Compare tools by job, sender, approval and risk, then give each channel one tool
-- One page: channel, tool, who sends, daily cap, lead source, stop rule
-- One cold channel per lead; shared accounts share caps
-- Tag leads with a Source field and UTM links
-- Every Friday: keep, fix or stop each channel, based on your own numbers
+- Compare tools by job, sender, approval and risk. Give each channel one tool.
+- One page: channel, tool, who sends, daily cap, lead source, stop rule.
+- One cold channel per lead. Shared accounts share caps.
+- Mark each lead with a Source and tag your links.
+- Every Friday: keep, fix or stop each channel, using your own numbers.
 :::
 
 ## Go deeper
 
-- [Google Analytics: URL builders and UTM parameters](https://support.google.com/analytics/answer/10917952) - how campaign tags show up in your reports
-- [Origami](https://origami.chat/) and [Explee](https://explee.com/) - check current plans before you commit to a stack
+- [Google Analytics: URL builders and UTM parameters](https://support.google.com/analytics/answer/10917952) - how link tags show up in your reports
+- [Origami](https://origami.chat/) and [Explee](https://explee.com/) - check current plans before you commit

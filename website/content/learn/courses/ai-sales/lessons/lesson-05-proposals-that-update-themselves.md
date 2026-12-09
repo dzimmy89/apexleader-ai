@@ -2,8 +2,10 @@
 module: 1
 lesson_number: 5
 course: ai-sales
-template: v2
+template: v3
 checked: 2026-12
+needs: ai-sales/4
+pairs: ai-marketing/4, ai-accounting/3
 ---
 
 # Lesson 5: Proposals That Update Themselves
@@ -19,7 +21,7 @@ transcript: Founders rewrite every proposal from scratch, then forget to update 
 :::
 
 :::key-concept
-A proposal is a template plus a few facts: the client's situation, your offer, your price. Keep those facts in one source of truth, let Claude write and pressure-test the words, and let an OpenAI Dot keep a live proposal Page in ChatGPT Space current as the facts change. The moment you send, you freeze a dated copy. Nothing goes to a client without your click.
+A proposal is a template plus a few facts: the client's situation, your offer and your price. Keep those facts in one sheet. Let Claude write the words and argue against them. Later, an always-on helper can keep your open drafts in step with the sheet. When you send, you freeze a dated copy. Nothing goes to a client without your click.
 :::
 
 :::figure
@@ -48,17 +50,27 @@ source: AI Sales, Lesson 5
 ## What you'll be able to do
 
 - Split your proposal into a reusable template and a short list of live facts
-- Use Claude to draft and critique a proposal from your call notes
-- Set up an OpenAI Dot to keep a draft proposal Page current from your pricing sheet and CRM
-- Freeze, approve and send a version without the risk of it changing after the client sees it
+- Use Claude to draft and test a proposal from your call notes
+- Keep open drafts current when your prices change
+- Freeze, approve and send a version that cannot change after the client sees it
+
+## Before you start
+
+You need:
+
+- Notes from one real or practice sales call, from Lesson 4
+- Claude and Google Sheets
+- About 40 minutes
 
 ## Why this matters
 
-Founders rewrite every proposal from scratch, then forget to update the old ones when prices or packages change. The result: inconsistent offers, stale numbers, and an evening lost every time a deal gets close. A template with live inputs means the next proposal takes 20 minutes, and every open draft reflects your current pricing.
+Owners rewrite every proposal from scratch. Then they forget to update the old ones when a price or a package changes. The result is offers that do not match, stale numbers and an evening lost each time a deal gets close.
+
+With a template and one facts sheet, the next proposal takes 20 minutes.
 
 ## Step 1: Separate the template from the facts
 
-Make a Google Sheet called "Offer facts." It's the single source of truth that every proposal reads from:
+1. Make a Google Sheet called "Offer facts". Give it four tabs.
 
 | Tab | Contents |
 |---|---|
@@ -67,7 +79,8 @@ Make a Google Sheet called "Offer facts." It's the single source of truth that e
 | Proof | Short results or testimonials you have permission to use, with the client's approval date |
 | Clients | One row per open deal: name, contact, needs from the call, chosen package, proposal status |
 
-Then write a proposal template with placeholders. Ask Claude to help:
+2. Fill in at least one package and your terms.
+3. Ask Claude for a template. Change the first line to your own business.
 
 ```text
 I sell monthly bookkeeping to independent food trucks.
@@ -81,7 +94,9 @@ Use placeholders in [brackets] that match these columns in my sheet: [Client nam
 Plain language, under 450 words, no hype.
 ```
 
-The rule for proof: only use results and quotes you can document and have permission to share. Claude will happily write "clients save 10 hours a month." Don't let it, unless that's true and you can show it.
+You should see a one-page template with blanks in square brackets.
+
+A rule for proof: use only results and quotes you can show and have leave to share. Claude will gladly write "clients save 10 hours a month". Do not let it, unless it is true.
 
 :::figure
 id: facts
@@ -113,9 +128,9 @@ takeaway: '"Clients save 10 hours a month" stays out unless it is true and you c
 source: Lesson 5, Step 1
 :::
 
-## Step 2: Draft and pressure-test with Claude
+## Step 2: Draft and test with Claude
 
-After a call (Lesson 4), give Claude the notes, the template and the Offer facts row:
+Paste your call notes, the template and the client's row from the facts sheet. Then:
 
 ```text
 Here are my call notes with Dana at Smoke and Salt Tacos, my proposal template, and their row from my Offer facts sheet.
@@ -123,7 +138,9 @@ Fill in the template. Use Dana's own words in "What we heard".
 Then, as a skeptical truck owner, list the three biggest reasons Dana might not sign and suggest one sentence I could add to address each. Don't add any claims that aren't in my facts sheet.
 ```
 
-You get a draft and a short critique. Make the edits you agree with. This is judgment work, and Claude is good at it.
+You should see a filled-in proposal and three reasons the client might say no, each with a sentence to add.
+
+Make the edits you agree with. Save the result as a Google Doc named for the client, with "Draft" in the name.
 
 :::figure
 id: skeptic
@@ -159,15 +176,13 @@ poster: /learn/video/ai-sales/sales-l5-draft.jpg
 transcript: After the call, hand Claude three things: your notes, your template, and the client's row from Offer facts. Ask it to fill the template, using the client's own words in the what we heard section. Then ask for the hard part. As a skeptical buyer, list the three biggest reasons this client might not sign, and suggest one sentence to address each. Don't add any claims that aren't in the sheet. You get a draft and a short critique. Make the edits you agree with. This is judgment work, and Claude is good at it. One rule for proof: only use results and quotes you can document, and have permission to share. Claude will happily write clients save ten hours a month. Don't let it, unless you can show where that number came from. Highlight every number in the draft, and trace each one back to your facts sheet. Next: keeping drafts current on their own.
 :::
 
-## Step 3: Let a Dot keep drafts current
+## Step 3: Keep drafts current
 
-Here's the "updates itself" part. OpenAI launched Dots and ChatGPT Space on September 29, 2026. As of October 2026:
+When a price changes, change it in the facts sheet first. Then bring your open drafts up to date.
 
-- **Dots** are always-on agents in ChatGPT, each with its own cloud computer and browser. The first Dot is included with ChatGPT Pro and Business, and since December 2, 2026 it is rolling out to ChatGPT Plus too. Dots connect to apps through OpenAI's plugin ecosystem, and you can message them in ChatGPT, Slack or Microsoft Teams.
-- **ChatGPT Space** is a shared workspace (replacing the Library for Pro, Business and Enterprise users) that holds Pages, files, presentations and spreadsheets. Pages can stay synced with connected tools, and you can tell ChatGPT or a Dot which sources to check, which parts of a Page to update, and how often.
-- **Controls.** You choose which apps a Dot can reach. Custom Rules let you allow an action, require approval, or prohibit it. An Activity View shows what it did in the background.
+**By hand.** Paste a draft and the new facts into Claude. Say: "Update this draft to match the facts sheet. List each change."
 
-Create a Page in Space for each open proposal from your template. Then give your Dot the job:
+**With an always-on helper.** An OpenAI Dot, or a scheduled Claude job, can do this every morning. Give it this job:
 
 ```text
 You maintain my draft proposals in Space.
@@ -179,7 +194,9 @@ Each morning:
 4. Post a short summary in this chat: which drafts changed and why.
 ```
 
-Then set Custom Rules: **prohibit** sharing Pages or sending messages outside the business, and **require approval** for anything else that leaves ChatGPT. If you use Claude for this instead, Cowork can do the same job on Word or Google documents in a connected folder as a scheduled task.
+With a Dot, also set two Custom Rules in Settings. Forbid sharing or sending anything outside the business. Require approval for anything else that leaves ChatGPT.
+
+You should get a short note each morning that says which drafts changed and why.
 
 :::figure
 id: rules
@@ -203,22 +220,24 @@ asof: October 2026
 :::
 
 :::warning
-Space Pages have their own sharing. OpenAI notes that anything copied onto a Page is visible to everyone who can open it, while sharing a Page doesn't expose your private chats or memory. Keep one Page per client, never paste another client's details into it, and keep internal notes (your margin, your walk-away price) in the facts sheet, not on the Page.
+Keep one document per client. Never paste another client's details into it. Keep private notes, such as your margin and your lowest price, in the facts sheet and not in the proposal. Anyone who can open a shared document can read all of it.
 :::
 
 ## Step 4: Freeze before you send
 
-A proposal that changes after the client reads it is a problem: they see one price, sign another. So when a draft is ready:
+A proposal that changes after the client reads it is a problem. They see one price and sign another. When a draft is ready:
 
-1. Read the whole Page yourself. Check every number against the facts sheet.
-2. Export or print it to PDF named `Proposal_SmokeAndSalt_2026-10-23_v1.pdf`.
-3. Change the Page tag to "Proposal - Sent" so the Dot stops updating it.
-4. Send the PDF (or an e-signature request) from your own email. You click send.
-5. Update the Clients tab: status Sent, date sent. Your CRM Keeper (Lesson 3) will pick it up.
+1. Read the whole thing yourself. Check every number against the facts sheet.
+2. Save it as a PDF with the client and the date in the name, such as `Proposal_SmokeAndSalt_2026-10-23_v1.pdf`.
+3. Rename the draft from "Draft" to "Sent", so nothing updates it.
+4. Send the PDF from your own email. You click send.
+5. Update the Clients tab: status Sent, and the date.
 
-If prices change later, the client keeps the price in the version you sent until you decide otherwise. If you want to send an updated version, make a v2 and say what changed in your email.
+You should have a dated PDF in your sent mail and a matching row in your sheet.
 
-Signing contracts is yours too. Even agents that can operate e-signature tools are built to ask first: Claude Duet, for example, asks for approval before signing a document. Keep it that way.
+If your price changes later, the client keeps the price in the copy you sent, until you decide otherwise. To send a new one, make a v2 and say what changed.
+
+Signing is yours too. Never let AI sign for you.
 
 :::figure
 id: freeze
@@ -261,7 +280,7 @@ transcript: A proposal that changes after the client reads it is a problem. They
 
 ## Step 5: Use proposals to improve your offer
 
-Once a month, ask Claude to review your proposals and outcomes:
+Once a month, ask Claude:
 
 ```text
 Here are my last 8 proposals and whether each was Won, Lost or No reply (with the reason if I know it).
@@ -269,11 +288,18 @@ What patterns do you see in package choice, price, and the "What we heard" secti
 Suggest one change to my packages and one change to my template. Keep it to 6 bullet points.
 ```
 
-Update the facts sheet, and the Dot rolls the change into every open draft by morning.
+You should see six points. Update the facts sheet with what you agree with.
 
 :::try-it
-Write your Offer facts "Packages" tab right now with one package: name, three things included, monthly price. That one row is the start of every proposal you'll send.
+Write the "Packages" tab of your Offer facts sheet right now with one package: its name, three things included and the monthly price. That one row is the start of every proposal you will send.
 :::
+
+## If it goes wrong
+
+- **Claude added a claim you cannot prove.** Delete it. Say again: "Use only what is in my facts sheet."
+- **The proposal runs to three pages.** Say: "One page. Under 450 words."
+- **A helper changed a sent proposal.** That should never happen. Check the name says "Sent", and resend your PDF if the client saw a wrong copy.
+- **The client asks for a discount.** Decide yourself. Then put the new price in their row and make a v2.
 
 :::checkpoint
 Q: You raise your monthly price in the Offer facts sheet. A proposal you sent last week is still waiting for a signature. What should happen to it?
@@ -284,15 +310,14 @@ Why: Sent proposals are frozen so the client signs what they read. Only drafts u
 :::
 
 :::takeaways
-- Proposals are a template plus a facts sheet; keep the facts in one place
-- Claude drafts from call notes and plays skeptical buyer before you send
-- An OpenAI Dot keeps draft Pages in ChatGPT Space matched to your facts, with Custom Rules blocking sharing and sending
-- Freeze a dated PDF before sending; you send and you sign
+- A proposal is a template plus a facts sheet. Keep the facts in one place.
+- Claude drafts from your call notes and plays the doubtful buyer before you send.
+- Drafts follow the facts sheet. Sent copies never change.
+- Freeze a dated PDF before you send. You send and you sign.
 :::
 
 ## Go deeper
 
-- [OpenAI launches Dots and ChatGPT Space (VentureBeat)](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams) - plans, Custom Rules, Pages that stay synced
-- [OpenAI launches Dots (TechCrunch)](https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/) - launch details and availability
-- [Claude Cowork overview](https://claude.com/cowork) - the Claude alternative for scheduled document updates
-- [Anthropic launches Claude Duet (MacRumors)](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/) - approval before signing or sending
+- [OpenAI launches Dots and ChatGPT Space (VentureBeat)](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams) - Dots, Custom Rules and pages that stay current
+- [OpenAI launches Dots (TechCrunch)](https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/) - what a Dot is and who can get one
+- [Claude Cowork overview](https://claude.com/cowork) - the Claude way to update documents on a timer
