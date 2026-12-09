@@ -3,6 +3,7 @@ module: 1
 lesson_number: 3
 course: agent-build-line
 template: v2
+needs: github-for-founders/2
 ---
 
 # Lesson 3: From Pull Request to Preview

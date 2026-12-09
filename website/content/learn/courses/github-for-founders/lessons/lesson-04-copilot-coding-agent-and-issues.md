@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: github-for-founders
 template: v2
+needs: github-for-founders/2
 ---
 
 # Lesson 4: Copilot Coding Agent and Issues

@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: build-product-and-site
 template: v2
+needs: github-for-founders/2
 ---
 
 # Lesson 4: Your GitHub Workflow

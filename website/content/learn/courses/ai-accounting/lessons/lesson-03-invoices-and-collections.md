@@ -4,6 +4,7 @@ lesson_number: 3
 course: ai-accounting
 template: v2
 checked: 2026-12
+pairs: agent-build-line/2
 ---
 
 # Lesson 3: Invoices and Collections

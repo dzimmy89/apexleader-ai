@@ -3,6 +3,7 @@ module: 1
 lesson_number: 3
 course: ai-sales
 template: v2
+pairs: claude-for-founders/3, always-on-agents/2
 ---
 
 # Lesson 3: Keep the CRM Clean Without Touching It

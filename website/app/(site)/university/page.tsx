@@ -7,7 +7,8 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { Chip, PageHeader } from "@/components/system";
 import { URLS } from "@/content/site";
 import { BRAND } from "@/lib/brand";
-import { getCourse, getStages, FREE_STAGE_IDS } from "@/lib/learn/catalog";
+import { courseLevel, getCourse, getStages, FREE_STAGE_IDS } from "@/lib/learn/catalog";
+import { getPaths } from "@/lib/learn/paths";
 
 export const metadata: Metadata = {
   title: "University",
@@ -51,6 +52,31 @@ export default function UniversityPage() {
           Sign in to open the courses and save your progress. Coaching clients: use the email you paid with.
         </p>
 
+        <section aria-labelledby="paths-heading" className="mt-14">
+          <p id="paths-heading" className="section-eyebrow">
+            Not sure where to start? Pick the problem you have.
+          </p>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {getPaths().map((p) => (
+              <li key={p.id} className="flex">
+                <Link href={`/university/paths/${p.id}`} className="panel group flex w-full flex-col p-5 transition-colors hover:border-[var(--color-border-strong)]">
+                  <h2 className="text-[1.25rem] leading-[1.2] text-[var(--color-text)] transition-colors group-hover:text-[var(--color-accent)]">{p.title}</h2>
+                  <p className="mt-2 text-[length:var(--text-small)] leading-relaxed text-[var(--color-text-muted)]">{p.for}</p>
+                  <span className="mt-auto pt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] text-[var(--color-text-muted)]">
+                    {p.steps.length} lessons, in order
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+            Hit a word you don&apos;t know?{" "}
+            <Link href="/university/glossary" className="underline underline-offset-2 hover:text-[var(--color-accent)]">
+              The glossary explains each one in plain English.
+            </Link>
+          </p>
+        </section>
+
         <div className="mt-16 space-y-20">
           {stages.map((stage) => {
             const free = FREE_STAGE_IDS.has(stage.id);
@@ -86,6 +112,7 @@ export default function UniversityPage() {
                               <span>
                                 {course.lessonCount} lessons · about {hours(course.estimatedHours)}
                               </span>
+                              {courseLevel(course) === "advanced" ? <Chip>Advanced · optional</Chip> : null}
                               {free ? (
                                 <Chip tone="success">Free</Chip>
                               ) : (

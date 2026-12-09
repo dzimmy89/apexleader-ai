@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: claude-for-founders
 template: v2
+pairs: agent-skills/1
 ---
 
 # Lesson 4: Skills and Artifacts

@@ -3,6 +3,8 @@ module: 1
 lesson_number: 4
 course: claude-code
 template: v2
+needs: github-for-founders/1
+pairs: github-for-founders/2, cursor/4
 ---
 
 # Lesson 4: Tests, Review and Git

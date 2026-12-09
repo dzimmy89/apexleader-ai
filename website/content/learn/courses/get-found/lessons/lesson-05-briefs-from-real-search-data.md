@@ -3,6 +3,7 @@ module: 2
 lesson_number: 5
 course: get-found
 template: v2
+pairs: google-gemini/2
 ---
 
 # Lesson 5: Briefs From Real Search Data

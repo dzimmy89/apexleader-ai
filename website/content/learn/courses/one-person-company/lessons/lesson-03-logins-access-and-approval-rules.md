@@ -3,6 +3,7 @@ module: 1
 lesson_number: 3
 course: one-person-company
 template: v2
+pairs: ai-sales/8, claude-for-founders/3
 ---
 
 # Lesson 3: Logins, Access and Approval Rules

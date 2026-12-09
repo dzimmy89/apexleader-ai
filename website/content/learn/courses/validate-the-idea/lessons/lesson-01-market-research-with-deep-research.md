@@ -3,6 +3,7 @@ module: 1
 lesson_number: 1
 course: validate-the-idea
 template: v2
+pairs: google-gemini/2
 ---
 
 # Lesson 1: Market Research With Deep Research

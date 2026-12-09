@@ -4,6 +4,7 @@ lesson_number: 6
 course: ai-sales
 template: v2
 checked: 2026-12
+pairs: ai-sales/1, get-found/2
 ---
 
 # Lesson 6: Prospect With a Research Agent

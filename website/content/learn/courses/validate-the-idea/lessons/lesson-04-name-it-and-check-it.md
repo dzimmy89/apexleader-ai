@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: validate-the-idea
 template: v2
+pairs: brand-in-a-day/2
 ---
 
 # Lesson 4: Name It and Check It

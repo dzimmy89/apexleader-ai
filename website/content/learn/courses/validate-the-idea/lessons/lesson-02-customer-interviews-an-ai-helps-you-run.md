@@ -3,6 +3,7 @@ module: 1
 lesson_number: 2
 course: validate-the-idea
 template: v2
+pairs: google-gemini/3
 ---
 
 # Lesson 2: Customer Interviews an AI Helps You Run

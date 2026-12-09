@@ -3,6 +3,7 @@ module: 1
 lesson_number: 6
 course: ai-marketing
 template: v2
+pairs: ai-sales/9
 ---
 
 # Lesson 6: Ads With Approval Gates

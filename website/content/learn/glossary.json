@@ -1,0 +1,541 @@
+{
+  "terms": [
+    {
+      "id": "agent",
+      "term": "Agent",
+      "plain": "An AI tool that does a job in steps on its own (reads, writes, clicks) instead of only answering a question.",
+      "match": [
+        "agents"
+      ]
+    },
+    {
+      "id": "agents-md",
+      "term": "AGENTS.md and CLAUDE.md",
+      "plain": "A short file of standing rules in your project that coding agents read at the start of every session.",
+      "match": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "id": "always-on-agent",
+      "term": "Always-on agent",
+      "plain": "An agent that keeps working on its own computer in the cloud, checks your apps on a schedule and messages you first.",
+      "match": [
+        "always-on agents"
+      ]
+    },
+    {
+      "id": "api",
+      "term": "API",
+      "plain": "A way for one piece of software to talk to another without a person clicking. You rarely touch it directly.",
+      "match": [
+        "APIs"
+      ]
+    },
+    {
+      "id": "api-key",
+      "term": "API key",
+      "plain": "A long password that lets one tool use another tool's API. Treat it like a bank PIN: never paste it into a chat or a public file.",
+      "match": [
+        "API keys"
+      ]
+    },
+    {
+      "id": "artifact",
+      "term": "Artifact",
+      "plain": "A finished thing Claude makes beside the chat, such as a document, a web page or a chart, that you can open and share.",
+      "match": [
+        "artifacts"
+      ]
+    },
+    {
+      "id": "branch",
+      "term": "Branch",
+      "plain": "A separate copy of your project where changes are made safely. Nothing on your live site changes until the branch is merged.",
+      "match": [
+        "branches"
+      ]
+    },
+    {
+      "id": "canonical",
+      "term": "Canonical link",
+      "plain": "A line on a web page that tells search engines which address is the real one when the same page has several.",
+      "match": [
+        "canonical"
+      ]
+    },
+    {
+      "id": "ci",
+      "term": "CI (automatic checks)",
+      "plain": "Checks that run by themselves every time the code changes, so mistakes are caught before they go live.",
+      "match": [
+        "CI"
+      ]
+    },
+    {
+      "id": "cloud",
+      "term": "Cloud",
+      "plain": "Someone else's computers, reached over the internet. Work done \"in the cloud\" keeps going when your laptop is closed.",
+      "match": [
+        "the cloud"
+      ]
+    },
+    {
+      "id": "cli",
+      "term": "Command line (CLI)",
+      "plain": "A tool you use by typing commands in the terminal instead of clicking buttons.",
+      "match": [
+        "CLI",
+        "command line",
+        "command-line"
+      ]
+    },
+    {
+      "id": "commit",
+      "term": "Commit",
+      "plain": "A saved snapshot of your project with a short note saying what changed. You can always go back to an earlier one.",
+      "match": [
+        "commits"
+      ]
+    },
+    {
+      "id": "connector",
+      "term": "Connector",
+      "plain": "A switch that lets an AI tool read or act in another app, such as Gmail or your calendar. You turn each one on yourself.",
+      "match": [
+        "connectors"
+      ]
+    },
+    {
+      "id": "context",
+      "term": "Context",
+      "plain": "Everything the AI can see while it answers: your message, the files you gave it and the chat so far.",
+      "match": [
+        "context window"
+      ]
+    },
+    {
+      "id": "crawler",
+      "term": "Crawler",
+      "plain": "A robot from a search engine or AI company that reads web pages so they can show up in results.",
+      "match": [
+        "crawlers",
+        "crawl"
+      ]
+    },
+    {
+      "id": "crm",
+      "term": "CRM",
+      "plain": "A list of your leads and customers with notes on where each one stands. It can be a simple spreadsheet or a paid app.",
+      "match": [
+        "CRM"
+      ]
+    },
+    {
+      "id": "database",
+      "term": "Database",
+      "plain": "An organised store of records, like a very large spreadsheet that software reads and writes.",
+      "match": [
+        "databases"
+      ]
+    },
+    {
+      "id": "deploy",
+      "term": "Deploy",
+      "plain": "To publish the latest version of your site or app so the public can see it.",
+      "match": [
+        "deploys",
+        "deployed",
+        "deployment",
+        "deploying"
+      ]
+    },
+    {
+      "id": "diff",
+      "term": "Diff",
+      "plain": "A before-and-after view of a change: removed lines in red, added lines in green.",
+      "match": [
+        "diffs"
+      ]
+    },
+    {
+      "id": "dns",
+      "term": "DNS",
+      "plain": "The internet's address book. DNS records tell browsers which computer serves your domain name.",
+      "match": [
+        "DNS"
+      ]
+    },
+    {
+      "id": "domain",
+      "term": "Domain",
+      "plain": "Your address on the internet, such as yourbusiness.com. You rent it by the year from a registrar.",
+      "match": [
+        "domain name",
+        "domains"
+      ]
+    },
+    {
+      "id": "env-var",
+      "term": "Environment variable",
+      "plain": "A setting kept outside the code, often a secret like an API key, so it never ends up in a public file.",
+      "match": [
+        "environment variable",
+        "environment variables",
+        ".env"
+      ]
+    },
+    {
+      "id": "frontmatter",
+      "term": "Front matter",
+      "plain": "A few lines of settings at the very top of a file, between two lines of dashes.",
+      "match": [
+        "front matter",
+        "frontmatter"
+      ]
+    },
+    {
+      "id": "geo",
+      "term": "GEO",
+      "plain": "Short for generative engine optimisation: making your pages easy for AI answers (ChatGPT, Google AI Overviews) to quote.",
+      "match": [
+        "GEO"
+      ]
+    },
+    {
+      "id": "git",
+      "term": "Git",
+      "plain": "The system that keeps the history of every change to a project. GitHub is a website built on top of it.",
+      "match": [
+        "Git"
+      ]
+    },
+    {
+      "id": "github",
+      "term": "GitHub",
+      "plain": "A website that stores your project and its full history, and shows every proposed change before it goes live.",
+      "match": [
+        "GitHub"
+      ]
+    },
+    {
+      "id": "github-actions",
+      "term": "GitHub Actions",
+      "plain": "GitHub's built-in robot. It runs checks or publishes your site whenever the project changes.",
+      "match": [
+        "GitHub Actions"
+      ]
+    },
+    {
+      "id": "search-console",
+      "term": "Google Search Console",
+      "plain": "Google's free report on how your site shows up in search: which pages are indexed and which searches find them.",
+      "match": [
+        "Search Console"
+      ]
+    },
+    {
+      "id": "hook",
+      "term": "Hook",
+      "plain": "A small rule that runs automatically at a set moment, for example \"run the checks before every save\".",
+      "match": [
+        "hooks"
+      ]
+    },
+    {
+      "id": "hosting",
+      "term": "Hosting",
+      "plain": "The service that keeps your website's files on a computer that is always on, so visitors can load them.",
+      "match": [
+        "hosting",
+        "web host"
+      ]
+    },
+    {
+      "id": "html",
+      "term": "HTML and CSS",
+      "plain": "The two plain-text languages every web page is made of. HTML is the content, CSS is the look.",
+      "match": [
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "id": "json",
+      "term": "JSON",
+      "plain": "A plain-text way to write structured data, using curly brackets, that software reads easily.",
+      "match": [
+        "JSON"
+      ]
+    },
+    {
+      "id": "localhost",
+      "term": "Localhost",
+      "plain": "Your own computer acting as a private website, for previewing work before anyone else can see it.",
+      "match": [
+        "localhost"
+      ]
+    },
+    {
+      "id": "markdown",
+      "term": "Markdown",
+      "plain": "A simple way to format text with symbols, such as # for a heading. Files end in .md.",
+      "match": [
+        "Markdown",
+        "markdown"
+      ]
+    },
+    {
+      "id": "mcp",
+      "term": "MCP",
+      "plain": "The standard plug that lets AI tools connect to other apps. A connector is usually an MCP server underneath.",
+      "match": [
+        "MCP",
+        "MCP server",
+        "MCP servers"
+      ]
+    },
+    {
+      "id": "memory",
+      "term": "Memory",
+      "plain": "Facts an AI tool keeps from one chat to the next, such as your business name and prices.",
+      "match": [
+        "memory"
+      ]
+    },
+    {
+      "id": "merge",
+      "term": "Merge",
+      "plain": "To accept a proposed change and make it part of the main version of your project.",
+      "match": [
+        "merges",
+        "merged",
+        "merging"
+      ]
+    },
+    {
+      "id": "llm",
+      "term": "Model",
+      "plain": "The AI \"brain\" behind a tool, such as Claude Opus or Gemini Flash. Bigger models think harder and use more of your allowance.",
+      "match": [
+        "model",
+        "models",
+        "LLM"
+      ]
+    },
+    {
+      "id": "plan-mode",
+      "term": "Plan mode",
+      "plain": "A setting where the agent only writes a plan and waits for your OK before changing anything.",
+      "match": [
+        "plan mode",
+        "Plan mode"
+      ]
+    },
+    {
+      "id": "plugin",
+      "term": "Plugin",
+      "plain": "An add-on that gives an AI tool extra abilities or a bundle of skills in one install.",
+      "match": [
+        "plugins"
+      ]
+    },
+    {
+      "id": "preview",
+      "term": "Preview link",
+      "plain": "A private, temporary copy of your site showing a proposed change, so you can look before it goes live.",
+      "match": [
+        "preview link",
+        "preview URL",
+        "preview deploy",
+        "preview links",
+        "preview URLs"
+      ]
+    },
+    {
+      "id": "project",
+      "term": "Project (in Claude)",
+      "plain": "A folder inside Claude that holds your files and instructions, so every chat in it already knows your business.",
+      "match": [
+        "Projects"
+      ]
+    },
+    {
+      "id": "prompt",
+      "term": "Prompt",
+      "plain": "What you type to an AI tool: the request plus any background you give it.",
+      "match": [
+        "prompts"
+      ]
+    },
+    {
+      "id": "prompt-injection",
+      "term": "Prompt injection",
+      "plain": "Hidden instructions in an email or web page that try to trick an AI tool into doing something you didn't ask for.",
+      "match": [
+        "prompt injection"
+      ]
+    },
+    {
+      "id": "pull-request",
+      "term": "Pull request (PR)",
+      "plain": "A proposed change waiting for your approval. You see exactly what will change, then accept or reject it.",
+      "match": [
+        "pull request",
+        "pull requests",
+        "PR",
+        "PRs"
+      ]
+    },
+    {
+      "id": "repo",
+      "term": "Repository (repo)",
+      "plain": "The folder that holds a whole project and its history, usually stored on GitHub.",
+      "match": [
+        "repo",
+        "repos",
+        "repository",
+        "repositories"
+      ]
+    },
+    {
+      "id": "rag",
+      "term": "Retrieval (RAG)",
+      "plain": "When you give an AI more files than it can read at once, it looks up just the relevant parts for each question.",
+      "match": [
+        "RAG"
+      ]
+    },
+    {
+      "id": "robots-txt",
+      "term": "robots.txt",
+      "plain": "A small file on your site that tells crawlers which pages they may read.",
+      "match": [
+        "robots.txt"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "term": "Sandbox",
+      "plain": "A sealed-off practice area where an agent or a payment system can be tested without touching anything real.",
+      "match": [
+        "sandbox",
+        "test mode"
+      ]
+    },
+    {
+      "id": "cron",
+      "term": "Scheduled job (cron)",
+      "plain": "A task a computer runs by itself at set times, such as every Monday at 7am.",
+      "match": [
+        "cron"
+      ]
+    },
+    {
+      "id": "schema",
+      "term": "Schema markup",
+      "plain": "Hidden labels on a web page that tell search engines what things are: a business, a price, a review.",
+      "match": [
+        "schema markup",
+        "structured data",
+        "JSON-LD"
+      ]
+    },
+    {
+      "id": "index",
+      "term": "Search index",
+      "plain": "The search engine's stored copy of the web. A page that isn't in the index can't appear in results.",
+      "match": [
+        "indexed",
+        "indexing"
+      ]
+    },
+    {
+      "id": "seo",
+      "term": "SEO",
+      "plain": "Search engine optimisation: the work that helps your pages show up when people search.",
+      "match": [
+        "SEO"
+      ]
+    },
+    {
+      "id": "skill",
+      "term": "Skill",
+      "plain": "A saved set of instructions for a job you repeat, such as \"how we write a quote\". The agent loads it only when needed.",
+      "match": [
+        "skills",
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "subagent",
+      "term": "Subagent",
+      "plain": "A helper agent that a main agent hands part of a job to.",
+      "match": [
+        "subagents",
+        "sub-agents"
+      ]
+    },
+    {
+      "id": "terminal",
+      "term": "Terminal",
+      "plain": "A window where you type commands instead of clicking. On a Mac it's the Terminal app; on Windows it's PowerShell.",
+      "match": [
+        "terminal"
+      ]
+    },
+    {
+      "id": "token",
+      "term": "Token",
+      "plain": "The unit AI tools count usage in, roughly three-quarters of a word. More reading and writing uses more tokens.",
+      "match": [
+        "tokens"
+      ]
+    },
+    {
+      "id": "usage-limit",
+      "term": "Usage limit",
+      "plain": "How much work your plan allows in a period (often five hours or a week) before the tool makes you wait.",
+      "match": [
+        "usage limits",
+        "usage limit",
+        "weekly limit",
+        "weekly limits"
+      ]
+    },
+    {
+      "id": "utm",
+      "term": "UTM tag",
+      "plain": "A label added to the end of a link so you can see which post or email a visitor came from.",
+      "match": [
+        "UTM",
+        "UTMs"
+      ]
+    },
+    {
+      "id": "webhook",
+      "term": "Webhook",
+      "plain": "A message one app sends to another the moment something happens, such as \"a payment just came in\".",
+      "match": [
+        "webhooks"
+      ]
+    },
+    {
+      "id": "worktree",
+      "term": "Worktree",
+      "plain": "A second working copy of the same project in its own folder, so two agents can work without colliding.",
+      "match": [
+        "worktrees"
+      ]
+    },
+    {
+      "id": "yaml",
+      "term": "YAML",
+      "plain": "A plain-text way to write settings as indented \"name: value\" lines.",
+      "match": [
+        "YAML"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ lesson_number: 2
 course: one-person-company
 template: v2
 checked: 2026-12
+pairs: t3-code/2
 ---
 
 # Lesson 2: Pick Your Stack at $20, $100 and $300 a Month

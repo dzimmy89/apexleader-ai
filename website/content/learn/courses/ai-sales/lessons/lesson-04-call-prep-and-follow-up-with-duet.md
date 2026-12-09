@@ -4,6 +4,8 @@ lesson_number: 4
 course: ai-sales
 template: v2
 checked: 2026-12
+needs: always-on-agents/1
+pairs: always-on-agents/2
 ---
 
 # Lesson 4: Call Prep and Follow-Up With Duet

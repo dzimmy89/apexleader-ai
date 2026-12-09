@@ -3,6 +3,7 @@ module: 1
 lesson_number: 1
 course: ai-marketing
 template: v2
+pairs: brand-in-a-day/1, claude-for-founders/2
 ---
 
 # Lesson 1: A 30-Day Content Calendar

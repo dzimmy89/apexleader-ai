@@ -22,7 +22,8 @@ const order = getCoursesInOrder().map((c) => c.id);
 describe("buildCourseList", () => {
   it("starts a new client at the first stage and keeps path order", () => {
     const { courseIds } = buildCourseList(clampInputs({ level: "new", focusStageIds: ["tool-mastery"], timelineWeeks: 104, hoursPerWeek: 40 }));
-    assert.deepEqual(courseIds, ["one-person-company", ...getStage("tool-mastery")!.courseIds]);
+    const optional = new Set(["cursor", "codex", "t3-code", "agent-skills"]);
+    assert.deepEqual(courseIds, ["one-person-company", ...getStage("tool-mastery")!.courseIds.filter((id) => !optional.has(id))]);
     assert.deepEqual([...courseIds].sort((a, b) => order.indexOf(a) - order.indexOf(b)), courseIds);
     assert.ok(!courseIds.includes("ai-marketing"), "Run the Business is not a prerequisite of Tool Mastery");
   });
@@ -36,7 +37,9 @@ describe("buildCourseList", () => {
     const inputs = clampInputs({ level: "new", focusStageIds: ["tool-mastery"], timelineWeeks: 1, hoursPerWeek: 0.5 });
     const { courseIds, laterCourseIds } = buildCourseList(inputs);
     assert.deepEqual(courseIds, ["one-person-company"], "always at least one course");
-    assert.deepEqual(laterCourseIds, getStage("tool-mastery")!.courseIds);
+    // The optional courses (other editors, agent plumbing) go to the very end for a beginner.
+    const optional = ["cursor", "codex", "t3-code", "agent-skills"];
+    assert.deepEqual(laterCourseIds, [...getStage("tool-mastery")!.courseIds.filter((id) => !optional.includes(id)), ...optional]);
   });
 
   it("defaults the focus by level", () => {

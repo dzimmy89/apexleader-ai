@@ -3,6 +3,7 @@ module: 1
 lesson_number: 5
 course: ai-marketing
 template: v2
+pairs: ai-sales/7
 ---
 
 # Lesson 5: Email Newsletter on Autopilot

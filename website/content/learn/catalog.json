@@ -112,6 +112,24 @@
       "beginner": "build-the-business",
       "intermediate": "run-the-business",
       "advanced": "capstone"
+    },
+    "laterByLevel": {
+      "new": [
+        "agent-build-line",
+        "agent-skills",
+        "codex",
+        "cursor",
+        "t3-code"
+      ],
+      "beginner": [
+        "agent-build-line",
+        "agent-skills",
+        "codex",
+        "cursor",
+        "t3-code"
+      ],
+      "intermediate": [],
+      "advanced": []
     }
   },
   "courses": {
@@ -124,6 +142,7 @@
       "lessonCount": 4,
       "stageId": "start-here",
       "stageNumber": 1,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -175,6 +194,7 @@
       "lessonCount": 5,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -234,6 +254,7 @@
       "lessonCount": 5,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -278,7 +299,8 @@
               "slug": "lesson-05-hooks-automations-and-cloud-sessions",
               "minutes": 14,
               "exercise": "exercise-05-hooks-automations-and-cloud-sessions",
-              "exerciseMinutes": 35
+              "exerciseMinutes": 35,
+              "level": "advanced"
             }
           ]
         }
@@ -293,6 +315,7 @@
       "lessonCount": 4,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "advanced",
       "modules": [
         {
           "number": 1,
@@ -344,6 +367,7 @@
       "lessonCount": 4,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "advanced",
       "modules": [
         {
           "number": 1,
@@ -395,6 +419,7 @@
       "lessonCount": 4,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "advanced",
       "modules": [
         {
           "number": 1,
@@ -446,6 +471,7 @@
       "lessonCount": 4,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "advanced",
       "modules": [
         {
           "number": 1,
@@ -497,6 +523,7 @@
       "lessonCount": 4,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -533,7 +560,8 @@
               "slug": "lesson-04-copilot-coding-agent-and-issues",
               "minutes": 13,
               "exercise": "exercise-04-copilot-coding-agent-and-issues",
-              "exerciseMinutes": 30
+              "exerciseMinutes": 30,
+              "level": "advanced"
             }
           ]
         }
@@ -548,6 +576,7 @@
       "lessonCount": 5,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -607,6 +636,7 @@
       "lessonCount": 5,
       "stageId": "tool-mastery",
       "stageNumber": 2,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -666,6 +696,7 @@
       "lessonCount": 4,
       "stageId": "build-the-business",
       "stageNumber": 3,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -717,6 +748,7 @@
       "lessonCount": 8,
       "stageId": "build-the-business",
       "stageNumber": 3,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -807,6 +839,7 @@
       "lessonCount": 6,
       "stageId": "build-the-business",
       "stageNumber": 3,
+      "level": "advanced",
       "modules": [
         {
           "number": 1,
@@ -874,6 +907,7 @@
       "lessonCount": 3,
       "stageId": "build-the-business",
       "stageNumber": 3,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -917,6 +951,7 @@
       "lessonCount": 6,
       "stageId": "run-the-business",
       "stageNumber": 4,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -984,6 +1019,7 @@
       "lessonCount": 12,
       "stageId": "run-the-business",
       "stageNumber": 4,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -1113,6 +1149,7 @@
       "lessonCount": 9,
       "stageId": "run-the-business",
       "stageNumber": 4,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -1211,6 +1248,7 @@
       "lessonCount": 5,
       "stageId": "run-the-business",
       "stageNumber": 4,
+      "level": "core",
       "modules": [
         {
           "number": 1,
@@ -1270,6 +1308,7 @@
       "lessonCount": 3,
       "stageId": "capstone",
       "stageNumber": 5,
+      "level": "core",
       "modules": [
         {
           "number": 1,

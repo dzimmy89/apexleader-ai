@@ -4,6 +4,8 @@ lesson_number: 2
 course: ai-accounting
 template: v2
 checked: 2026-12
+needs: ai-accounting/1
+pairs: claude-for-founders/5
 ---
 
 # Lesson 2: Receipts and Expenses With Cowork and an Expense Bot
