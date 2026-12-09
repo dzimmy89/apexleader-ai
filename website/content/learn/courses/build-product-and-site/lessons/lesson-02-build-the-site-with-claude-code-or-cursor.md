@@ -2,15 +2,16 @@
 module: 1
 lesson_number: 2
 course: build-product-and-site
-template: v2
-needs: claude-code/1, github-for-founders/1
+template: v3
+checked: 2026-12
+needs: claude-code/1, build-product-and-site/1
 pairs: claude-code/3, github-for-founders/2
 ---
 
 # Lesson 2: Build the Site With Claude Code or Cursor
 
 :::key-concept
-You hand your SPEC.md to a coding agent, it proposes a plan, you approve it, and it builds the page while checking its own work in a browser. Your job is to set the rules, approve the plan, review what changed and say "not yet" until the page matches the spec.
+You hand your spec to an AI builder. It proposes a plan. You approve. It builds the page and checks its own work. Your job is to set the rules, approve the plan, look at what changed and say "not yet" until the page matches the spec.
 :::
 
 :::figure
@@ -37,29 +38,28 @@ source: Build the Product and the Site, Lesson 2
 
 ## What you'll be able to do
 
-- Pick Claude Code or Cursor and get a first session running in a project folder
-- Give the agent standing rules in a CLAUDE.md or AGENTS.md file so you don't repeat yourself
-- Run the plan, build, verify loop on your landing page
-- Review changes and roll back cleanly when the agent goes off track
+- Get a first build session running in a project folder
+- Give the builder standing rules, so you do not repeat yourself
+- Run the plan, build, check loop on your landing page
+- Review changes and go back cleanly when the builder drifts
+
+## Before you start
+
+You need:
+
+- Your SPEC.md from Lesson 1
+- Claude Code working in the desktop app. Claude Code Lesson 1 shows you how. It needs a Pro plan ($20 a month) or higher.
+- About 45 minutes
 
 ## Why this matters
 
-A year ago, "build me a website" meant hiring someone or wrestling a page builder. Now a coding agent can produce a clean, fast, hand-coded page in under an hour. The difference between a good result and a mess is not the tool. It is whether you run it like a manager: clear brief, plan review, evidence of done, small changes you can undo.
+Not long ago, "build me a website" meant hiring someone or fighting a page builder. Now an AI builder can make a clean, fast page in under an hour.
 
-## Claude Code or Cursor: pick one
+The tool is not what separates a good result from a mess. What matters is whether you run it like a manager: a clear order, a plan you review, proof that it is done, and small changes you can undo.
 
-Both are coding agents. Both work. Pick the one that fits how you like to work and stick with it for this course.
+## Claude Code or Cursor
 
-| | Claude Code | Cursor |
-|---|---|---|
-| What it is | Anthropic's coding agent. Runs in the terminal, in the Claude desktop app (Code tab), on the web and in VS Code | A full code editor (a fork of VS Code) built around agents, from Anysphere |
-| Account | A Claude Pro, Max, Team or Enterprise plan, or a Claude Console account | Cursor account; the free plan has limited agent requests, paid plans add more |
-| Feels like | Chatting with a builder who works in your folder | An editor with an agent panel, plus an Agents Window for running several agents |
-| Preview your page | Desktop app has a Browser pane; Claude can start a local server and screenshot the result | Built-in browser; Design Mode lets you click or draw on the page to request changes |
-| Plan mode | Shift+Tab until plan mode is on | Shift+Tab in the agent input |
-| Standing rules file | CLAUDE.md (reads AGENTS.md if there is no CLAUDE.md) | AGENTS.md or rules in .cursor/rules |
-
-If you have never opened a terminal, start with the Claude desktop app's Code tab or with Cursor. Both give you buttons and panes instead of a blank black window. Plans and limits change often, so check the current pricing pages before you upgrade.
+Both are AI builders. Both work. This lesson uses Claude Code in the Claude desktop app, since you already have it and it has buttons where others have a blank black window.
 
 :::figure
 id: pick
@@ -77,11 +77,14 @@ takeaway: Never opened a terminal? Start with the desktop app's Code tab, or Cur
 source: Lesson 2, as of October 2026
 :::
 
-If you already pay for more than one coding agent, you don't have to choose. T3 Code (covered in Tool Mastery) runs Claude Code, Codex and Cursor from one window, so you can plan the site with one and build it with another.
+Cursor is a second builder that works in much the same way. If you already use it, every step here has a match. The Cursor course covers it.
 
-## Set up the project folder
+## Step 1: Set up the folder
 
-Make one folder for your site, for example `rolling-ledger-site`. Put three things in it before you start the agent:
+1. Make one folder for your site. Call it `rolling-ledger-site`, or use your own name.
+2. Put your SPEC.md in it.
+3. Make a folder inside it called `content`. Put your real words there, in plain text files: the headline, the FAQ, the About text.
+4. Make an empty folder inside it called `images`. Lesson 3 fills it.
 
 ```text
 rolling-ledger-site/
@@ -90,17 +93,9 @@ rolling-ledger-site/
   images/          (empty for now; Lesson 3 fills it)
 ```
 
-Then install and open your tool.
+5. Open the Claude desktop app. Click the **Code** tab. Choose your folder.
 
-- **Claude Code in a terminal:** the native installer is one command (`curl -fsSL https://claude.ai/install.sh | bash` on macOS and Linux; `irm https://claude.ai/install.ps1 | iex` in Windows PowerShell). Run `claude --version` to check it worked, then `cd` into your folder and type `claude`. You log in through your browser on first run.
-- **Claude Code in the desktop app:** install Claude, sign in, click the **Code** tab, and choose your folder for a new session.
-- **Cursor:** download it, sign in, open your folder, then open Agent with Cmd+I (Mac) or Ctrl+I (Windows and Linux).
-
-## Give the agent standing rules
-
-A spec describes one job. A rules file describes how you always work. Claude Code reads a file called CLAUDE.md at the start of every session; Cursor reads AGENTS.md or rules in `.cursor/rules`. Claude Code will also read AGENTS.md when there is no CLAUDE.md, so if you might use both tools, one AGENTS.md can serve both. In Claude Code you can run `/init` to generate a starter file.
-
-Keep it short. Anthropic's docs suggest staying under 200 lines and cutting any line that wouldn't change the agent's behavior. For a landing page, ten lines is plenty.
+You should see your folder name under the typing box.
 
 :::figure
 id: folder
@@ -124,6 +119,14 @@ nodes:
 source: Lesson 2, Set up the project folder
 :::
 
+## Step 2: Give the builder standing rules
+
+A spec covers one job. A rules file covers how you always work. Claude Code reads a file called CLAUDE.md at the start of every session.
+
+Keep it short. Ten lines is plenty for a landing page.
+
+Type: "Create CLAUDE.md in this folder with these rules, word for word." Then paste:
+
 ```text
 # How we work on this site
 - Read SPEC.md before any change. If a request conflicts with SPEC.md, ask me.
@@ -132,26 +135,39 @@ source: Lesson 2, Set up the project folder
 - Mobile first. Check every change at 375px and 1280px wide.
 - After each change: run the page locally, take screenshots, and list what you checked.
 - Never add analytics, tracking, cookies or third-party scripts without asking.
-- Never put passwords, API keys or tokens in any file.
+- Never put passwords or secret keys in any file.
 - Small changes. One section at a time. Tell me which files you changed.
 ```
 
-## The loop: plan, build, verify
+You should see a new file called CLAUDE.md in your folder.
 
-**1. Plan.** Switch to plan mode (Shift+Tab in either tool). In plan mode the agent reads and explores but does not edit your files. Ask for a plan:
+Other builders read a file called AGENTS.md. The exercise shows how one file can serve both.
+
+## Step 3: Plan
+
+1. Choose **Plan** in the mode selector under the typing box. In plan mode the builder reads and thinks. It does not change your files.
+2. Type:
 
 ```text
-Read SPEC.md, AGENTS.md and everything in /content.
+Read SPEC.md, CLAUDE.md and everything in /content.
 Propose a build plan: the files you will create, the order of sections,
 and how you will check each "Done when" item in SPEC.md.
 List every assumption and every [TODO] you expect. Don't build yet.
 ```
 
-Read the plan. Fix anything wrong by editing SPEC.md, then ask for a revised plan. In Claude Code you can press Ctrl+G to open the plan in a text editor; in Cursor you can edit the plan file or click to build when it's ready.
+You should see a written plan and no new files.
 
-**2. Build.** Approve the plan. Let the agent create `index.html` and `styles.css`.
+3. Read the plan. If something is wrong, fix SPEC.md and ask for a new plan.
 
-**3. Verify.** Ask for evidence, not reassurance.
+## Step 4: Build
+
+Approve the plan. Let the builder make the page.
+
+You should see two new files in your folder: `index.html` and `styles.css`.
+
+## Step 5: Check
+
+Ask for proof, not comfort. Type:
 
 ```text
 Start a local preview of index.html. Take screenshots at 375px and 1280px.
@@ -159,7 +175,9 @@ Go through every "Done when" item in SPEC.md and mark it pass or fail with evide
 Fix anything that fails, then show me the final screenshots and the list of [TODO]s.
 ```
 
-Claude Code's desktop app can run the page in its Browser pane and check its own changes; Cursor has a built-in browser too. Anthropic's guidance is blunt about why this matters: without a check it can run, "looks done" is the only signal the agent has, and you become the tester.
+You should see screenshots and a pass or fail list.
+
+Without a check it can run, "looks done" is all the builder has to go on, and you become the tester.
 
 :::figure
 id: loop
@@ -188,15 +206,13 @@ takeaway: Ask for evidence, not reassurance.
 source: Lesson 2, The loop
 :::
 
-## Review like an owner
+## Step 6: Review like an owner
 
-You don't need to read code. You need to read three things:
+You do not need to read code. Read three things.
 
-1. **The page itself**, on your phone and on a laptop. Does it say what SPEC.md says? Would your customer understand it in five seconds?
-2. **The change list.** Both tools show a diff: which files changed and what was added or removed. Look for surprises, like a new script tag or a file you didn't ask for.
-3. **The agent's own report.** Pass or fail on each check, with screenshots.
-
-Then give feedback in one batch, tied to the spec:
+1. **The page itself**, on your phone and on a laptop. Does it say what the spec says? Would your customer get it in five seconds?
+2. **The list of changes.** The app shows which files changed. Look for surprises, such as a file you did not ask for.
+3. **The builder's own report.** Pass or fail on each check, with screenshots.
 
 :::figure
 id: review
@@ -220,6 +236,8 @@ items:
 source: Lesson 2, Review like an owner
 :::
 
+Then give your feedback in one batch, tied to the spec:
+
 ```text
 Three changes, all in the hero:
 1. Headline is too clever. Use the exact headline from content/hero.md.
@@ -228,18 +246,26 @@ Three changes, all in the hero:
 Re-run the screenshots after.
 ```
 
-In Cursor's browser you can switch on Design Mode (Cmd/Ctrl+Shift+D) and click or circle the element you mean instead of describing it.
+You should see new screenshots with all three fixed.
 
-## When it goes wrong
+:::warning
+An AI builder can run commands on your computer. Work in a folder made for this project. Do not use your home folder or a folder with tax returns and contracts. Never paste passwords or secret keys into the chat. If a step needs a key, the builder should tell you where to put it, and you put it there yourself.
+:::
 
-Agents drift. When yours does, don't argue with it for twenty messages.
+:::try-it
+In your project folder, ask: "Read SPEC.md. Without building anything, tell me the three parts of this spec you find most ambiguous and suggest a fix for each." Add the fixes to SPEC.md.
+:::
 
-- **Stop it.** Press Esc in Claude Code to stop mid-action.
-- **Rewind.** Claude Code checkpoints file edits; press Esc twice or run `/rewind` to restore an earlier state. Cursor shows each change so you can reject it.
-- **Start fresh.** Anthropic's guidance: if you've corrected the agent more than twice on the same thing, clear the session and start again with a better prompt. A clean session with a sharper brief beats a long one full of failed attempts.
-- **Fix the spec.** Most drift traces back to a gap in SPEC.md.
+## If it goes wrong
 
-Checkpoints are not a backup. In Lesson 4 you put the site in GitHub so every version is saved for good.
+Builders drift. When yours does, do not argue with it for twenty messages.
+
+- **Stop it.** Click the stop button.
+- **Rewind.** Type `/rewind` and pick an earlier point.
+- **Start fresh.** Have you corrected it more than twice on the same thing? Start a new session with a sharper request.
+- **Fix the spec.** Most drift comes from a gap in SPEC.md.
+
+Rewind is not a backup. In Lesson 4 you put the site on GitHub, so every version is saved for good.
 
 :::figure
 id: drift
@@ -263,33 +289,24 @@ items:
 source: Lesson 2, When it goes wrong
 :::
 
-:::warning
-Coding agents can run commands on your computer. Work in a dedicated project folder, not your home folder or a folder with tax returns and contracts. Keep permission prompts on for anything outside the project, and never paste passwords or API keys into the chat. If a step needs a key, the agent should tell you where to put it, and you put it there yourself.
-:::
-
-:::try-it
-In your project folder, ask your agent: "Read SPEC.md. Without building anything, tell me the three parts of this spec you find most ambiguous and suggest a fix for each." Add the fixes to SPEC.md.
-:::
-
 :::checkpoint
 Q: The agent says "The landing page is done and looks great!" What should you ask for next?
 - [ ] A more detailed description of the design
 - [ ] A second agent to build a competing version
 - [x] Screenshots at phone and laptop width plus a pass or fail on each "Done when" item in SPEC.md
-Why: "Looks great" is an opinion. Screenshots and a checklist tied to the spec are evidence you can review in two minutes.
+Why: "Looks great" is an opinion. Screenshots and a checklist tied to the spec are proof you can review in two minutes.
 :::
 
 :::takeaways
-- Pick Claude Code or Cursor; both have plan mode, a preview browser and a rules file.
-- Put standing rules in CLAUDE.md or AGENTS.md, short and specific.
-- Run plan, build, verify, and ask for evidence against SPEC.md, not reassurance.
-- When the agent drifts, stop, rewind or restart, and fix the spec.
+- Use one builder and learn it well. Claude Code and Cursor both plan, preview and read a rules file.
+- Put standing rules in CLAUDE.md. Keep them short and specific.
+- Plan, build, check. Ask for proof against the spec.
+- When the builder drifts: stop, rewind or restart, and fix the spec.
 :::
 
 ## Go deeper
 
-- [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) - install commands, login and first session
-- [Claude Code desktop app](https://code.claude.com/docs/en/desktop) - Code tab, Browser pane, permission modes and plan mode
-- [How Claude remembers your project](https://code.claude.com/docs/en/memory) - CLAUDE.md, AGENTS.md, /init and size guidance
-- [Cursor quickstart](https://cursor.com/docs/get-started/quickstart) - install, Agent, reviewing changes and Plan Mode
-- [Cursor Design Mode](https://cursor.com/docs/agent/design-mode) - click, draw or speak changes on the running page
+- [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) - install, sign in and first session
+- [Claude Code desktop app](https://code.claude.com/docs/en/desktop) - the Code tab, previews, modes and planning
+- [How Claude remembers your project](https://code.claude.com/docs/en/memory) - CLAUDE.md, AGENTS.md and how long they should be
+- [Cursor quickstart](https://cursor.com/docs/get-started/quickstart) - the same loop in Cursor
