@@ -4,6 +4,7 @@ lesson_number: 4
 course: ai-marketing
 template: v2
 checked: 2026-12
+needs: always-on-agents/3
 ---
 
 # Lesson 4: Keep Launch Materials Current With Dots

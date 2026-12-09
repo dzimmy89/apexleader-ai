@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: google-gemini
 template: v2
+pairs: ai-accounting/4
 ---
 
 # Lesson 4: Gemini in Gmail, Docs and Sheets

@@ -120,12 +120,17 @@ export function buildCourseList(
     .filter((s) => wanted.has(s.id))
     .flatMap((s) => s.courseIds)
     .filter((id) => !skip.has(id) && getCourse(id));
+  // Optional courses (other code editors, agent plumbing) wait until the
+  // main path is done, so a beginner's plan starts with what they need.
+  const optional = new Set(planner.laterByLevel?.[inputs.level] || []);
+  const main = ordered.filter((id) => !optional.has(id));
+  const afterwards = ordered.filter((id) => optional.has(id));
 
   const budget = inputs.timelineWeeks * inputs.hoursPerWeek * 60;
   const courseIds: string[] = [];
   const laterCourseIds: string[] = [];
   let used = 0;
-  for (const id of ordered) {
+  for (const id of main) {
     const minutes = courseMinutes(getCourse(id)!);
     // Always plan at least one course, and keep path order: once one
     // course spills over, everything after it is "later".
@@ -136,7 +141,7 @@ export function buildCourseList(
       laterCourseIds.push(id);
     }
   }
-  return { courseIds, laterCourseIds };
+  return { courseIds, laterCourseIds: [...laterCourseIds, ...afterwards] };
 }
 
 export interface SyllabusItem {

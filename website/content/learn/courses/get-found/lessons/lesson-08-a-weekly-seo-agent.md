@@ -3,6 +3,8 @@ module: 2
 lesson_number: 8
 course: get-found
 template: v2
+needs: get-found/3
+pairs: claude-code/5, always-on-agents/1
 ---
 
 # Lesson 8: A Weekly SEO Agent

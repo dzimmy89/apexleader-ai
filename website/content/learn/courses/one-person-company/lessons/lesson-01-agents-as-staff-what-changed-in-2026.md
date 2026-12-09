@@ -4,6 +4,7 @@ lesson_number: 1
 course: one-person-company
 template: v2
 checked: 2026-12
+needs: ai-basics/1
 ---
 
 # Lesson 1: Agents as Staff: What Changed in 2026

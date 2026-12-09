@@ -3,6 +3,7 @@ module: 1
 lesson_number: 2
 course: claude-code
 template: v2
+pairs: cursor/3, brand-in-a-day/3
 ---
 
 # Lesson 2: CLAUDE.md and Plan Mode

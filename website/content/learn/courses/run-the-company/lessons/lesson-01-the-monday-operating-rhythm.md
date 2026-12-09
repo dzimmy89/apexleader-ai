@@ -4,6 +4,8 @@ lesson_number: 1
 course: run-the-company
 template: v2
 checked: 2026-12
+needs: one-person-company/4
+pairs: always-on-agents/5, ai-marketing/3
 ---
 
 # Lesson 1: The Monday Operating Rhythm

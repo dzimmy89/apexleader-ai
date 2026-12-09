@@ -3,6 +3,7 @@ module: 1
 lesson_number: 3
 course: codex
 template: v2
+pairs: build-product-and-site/3, brand-in-a-day/2
 ---
 
 # Lesson 3: Images and Mockups

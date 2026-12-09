@@ -4,6 +4,7 @@ lesson_number: 2
 course: ai-sales
 template: v2
 checked: 2026-12
+needs: always-on-agents/4
 ---
 
 # Lesson 2: Hire a Sales Bot

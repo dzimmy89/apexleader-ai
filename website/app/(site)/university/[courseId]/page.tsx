@@ -6,7 +6,7 @@ import { SectionReveal } from "@/components/SectionReveal";
 import { LockedNotice } from "@/components/learn/LockedNotice";
 import { ProgressBar } from "@/components/learn/ProgressBar";
 import { ButtonLink, Chip, Panel } from "@/components/system";
-import { allLessons, exerciseKey, getCourse, getStage, lessonKey, quizKey, PASSING_QUIZ_SCORE } from "@/lib/learn/catalog";
+import { allLessons, courseLevel, exerciseKey, getCourse, getStage, lessonKey, lessonLevel, LEVEL_LABEL, quizKey, PASSING_QUIZ_SCORE } from "@/lib/learn/catalog";
 import { courseLock, getViewer } from "@/lib/learn/gate";
 import { getProgress } from "@/lib/learn/progress";
 import { cn } from "@/lib/utils";
@@ -75,6 +75,7 @@ export default async function CoursePage({ params }: PageProps) {
             </h1>
             <p className="page-intro">{course.description}</p>
             <div className="mt-5 flex flex-wrap gap-2">
+              {courseLevel(course) === "advanced" ? <Chip tone="warning">Advanced · optional</Chip> : null}
               <Chip>{course.modules.length} modules</Chip>
               <Chip>{course.lessonCount} lessons</Chip>
               <Chip>
@@ -156,6 +157,7 @@ export default async function CoursePage({ params }: PageProps) {
                         </Link>
                         <span className={cn("flex shrink-0 items-center gap-4 pl-9 sm:pl-0", META)}>
                           {isNext ? <Chip tone="warning">{done > 0 ? "Up next" : "Start here"}</Chip> : null}
+                          {lessonLevel(course, lesson) !== courseLevel(course) ? <Chip>{LEVEL_LABEL[lessonLevel(course, lesson)]}</Chip> : null}
                           <span className="tabular-nums">{lesson.minutes} min</span>
                           {lesson.exercise ? (
                             <Link

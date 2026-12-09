@@ -4,6 +4,7 @@ lesson_number: 5
 course: claude-code
 template: v2
 checked: 2026-12
+needs: claude-code/2
 ---
 
 # Lesson 5: Hooks, Automations and Cloud Sessions

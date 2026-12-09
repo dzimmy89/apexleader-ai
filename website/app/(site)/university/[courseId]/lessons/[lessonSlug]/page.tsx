@@ -10,7 +10,10 @@ import { MarkComplete } from "@/components/learn/MarkComplete";
 import { PaidStep } from "@/components/learn/PaidStep";
 import { PieceLayout } from "@/components/learn/PieceLayout";
 import { RelatedLessons, relatedLessons } from "@/components/learn/RelatedLessons";
-import { findLesson, getCourse, lessonByLegacySlug, lessonKey } from "@/lib/learn/catalog";
+import { BeforeThisLesson, LessonWords, WorksWellWith } from "@/components/learn/LessonLinks";
+import { findLesson, getCourse, lessonByLegacySlug, lessonKey, lessonLevel, LEVEL_LABEL } from "@/lib/learn/catalog";
+import { termsInLesson } from "@/lib/learn/glossary";
+import { lessonLinks } from "@/lib/learn/links";
 import { factsChecked, lessonBody, lessonSections } from "@/lib/learn/blocks";
 import { cheatSheetFigureCount, cheatSheetHref } from "@/lib/learn/cheatsheet";
 import { readPiece } from "@/lib/learn/content";
@@ -60,6 +63,10 @@ export default async function LessonPage({ params }: PageProps) {
   if (!raw) notFound();
   const { body } = lessonBody(raw);
   const checked = factsChecked(raw);
+  const level = lessonLevel(course, lesson);
+  const needs = lessonLinks(raw, "needs");
+  const pairs = lessonLinks(raw, "pairs");
+  const words = termsInLesson(body);
   const figureCount = cheatSheetFigureCount(body);
 
   // Every lesson is open to read. The course lock decides quizzes, progress
@@ -121,7 +128,7 @@ export default async function LessonPage({ params }: PageProps) {
       lock={lock}
       exercisesOpen={exLock === "open"}
       sections={lessonSections(body)}
-      eyebrow={`Module ${moduleOf.number} · Lesson ${lesson.number}`}
+      eyebrow={`Module ${moduleOf.number} · Lesson ${lesson.number}${level === "core" ? "" : ` · ${LEVEL_LABEL[level]}`}`}
       title={lesson.title}
       minutes={lesson.minutes}
       prev={prev ? { href: `/university/${course.id}/lessons/${prev.slug}`, label: prev.title } : null}
@@ -134,6 +141,13 @@ export default async function LessonPage({ params }: PageProps) {
     >
       <FunnelBeacon step="lesson_view" courseId={course.id} lessonSlug={lesson.slug} />
       {!viewer.email && !viewer.reader && !freeLesson ? <FreeLessonMarker lesson={thisKey} /> : null}
+      {level === "advanced" ? (
+        <p className="mb-6 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+          This one is optional. Skip it until the core lessons feel easy.
+        </p>
+      ) : null}
+      <BeforeThisLesson items={needs} />
+      <LessonWords terms={words} />
       <LessonBody body={head} />
       {readLocked ? <ExerciseGate variant="read" {...gateProps} /> : null}
       {gated && rest ? (
@@ -172,6 +186,7 @@ export default async function LessonPage({ params }: PageProps) {
         />
       ) : null}
       {gated ? <GateBar label={`Exercise ${lesson.number} · ${lesson.exerciseMinutes ? `${lesson.exerciseMinutes} min · ` : ""}free`} /> : null}
+      <WorksWellWith items={pairs} />
       {isClient ? null : (
         <>
           <PaidStep courseTitle={course.title} />

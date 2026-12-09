@@ -1,0 +1,176 @@
+{
+  "paths": [
+    {
+      "id": "start-from-zero",
+      "title": "Start from zero",
+      "for": "You have never used an AI tool for work, or you tried one and it didn't stick.",
+      "result": "You can give Claude a job in plain words, keep your business facts in one place, and know which tools are worth paying for.",
+      "steps": [
+        {
+          "ref": "ai-basics/1",
+          "why": "See what an AI helper is good at, and what stays with you."
+        },
+        {
+          "ref": "ai-basics/2",
+          "why": "Set up Claude on your phone and computer. Free to start."
+        },
+        {
+          "ref": "ai-basics/3",
+          "why": "Learn to ask for a job the way you would brief a new hire."
+        },
+        {
+          "ref": "ai-basics/4",
+          "why": "Turn photos of receipts and long documents into something you can use."
+        },
+        {
+          "ref": "ai-basics/5",
+          "why": "Catch made-up facts, and know what never to type in."
+        },
+        {
+          "ref": "ai-basics/6",
+          "why": "Answer a customer, write a quote and plan your week with it."
+        },
+        {
+          "ref": "ai-basics/7",
+          "why": "Learn the twelve words everyone else assumes you know."
+        },
+        {
+          "ref": "claude-for-founders/2",
+          "why": "Put your prices, services and tone in one place so you stop repeating yourself."
+        },
+        {
+          "ref": "one-person-company/3",
+          "why": "Set the rule that nothing gets sent or spent without your OK."
+        },
+        {
+          "ref": "claude-for-founders/3",
+          "why": "Let Claude read your email and calendar, safely."
+        }
+      ]
+    },
+    {
+      "id": "get-more-customers",
+      "title": "Get more customers",
+      "for": "The work is good but the phone doesn't ring enough, and you have no time for marketing.",
+      "result": "People nearby can find you, you post every week without it eating your evenings, and no lead goes unanswered.",
+      "steps": [
+        {
+          "ref": "brand-in-a-day/1",
+          "why": "Write down how you talk to customers so every post sounds like you."
+        },
+        {
+          "ref": "get-found/1",
+          "why": "Check how you show up on Google today. It takes one sitting."
+        },
+        {
+          "ref": "get-found/4",
+          "why": "Fix your Google Business Profile and reviews. For a local business this comes first."
+        },
+        {
+          "ref": "ai-marketing/1",
+          "why": "Plan a month of posts in one hour."
+        },
+        {
+          "ref": "ai-marketing/2",
+          "why": "Make your pages answer the questions buyers type in."
+        },
+        {
+          "ref": "ai-sales/1",
+          "why": "Build a list of the people most likely to buy."
+        },
+        {
+          "ref": "ai-sales/3",
+          "why": "Keep every lead and its next step in one list."
+        },
+        {
+          "ref": "ai-sales/7",
+          "why": "Follow up on a schedule, with you approving each message."
+        },
+        {
+          "ref": "ai-marketing/5",
+          "why": "Stay in front of past customers with a short monthly email."
+        }
+      ]
+    },
+    {
+      "id": "get-paid-and-keep-the-books",
+      "title": "Get paid and keep the books",
+      "for": "Receipts live in the truck, invoices go out late and tax season is a scramble.",
+      "result": "Receipts are filed the day you get them, invoices go out on time, and you know how much cash you will have in 90 days.",
+      "steps": [
+        {
+          "ref": "ai-accounting/1",
+          "why": "Set up simple books once, the right way."
+        },
+        {
+          "ref": "ai-accounting/2",
+          "why": "Turn a pile of receipts into a clean list."
+        },
+        {
+          "ref": "ai-accounting/3",
+          "why": "Send invoices on time and chase late ones politely."
+        },
+        {
+          "ref": "google-gemini/4",
+          "why": "Use Gemini inside Sheets for the sums you do every month."
+        },
+        {
+          "ref": "ai-accounting/4",
+          "why": "See the next 90 days of cash before they happen."
+        },
+        {
+          "ref": "ai-sales/5",
+          "why": "Write quotes and proposals faster from the same numbers."
+        },
+        {
+          "ref": "ai-accounting/5",
+          "why": "Hand your accountant a tidy folder at tax time."
+        }
+      ]
+    },
+    {
+      "id": "build-my-website",
+      "title": "Build my website",
+      "for": "Your site is old, someone else controls it, or you don't have one.",
+      "result": "A site you own, that you can change by asking in plain words, live on your own domain.",
+      "steps": [
+        {
+          "ref": "github-for-founders/1",
+          "why": "Learn where your site's files live and how every change is saved."
+        },
+        {
+          "ref": "claude-code/1",
+          "why": "Install the tool that does the building."
+        },
+        {
+          "ref": "claude-code/2",
+          "why": "Give it your house rules and make it show a plan before it changes anything."
+        },
+        {
+          "ref": "build-product-and-site/1",
+          "why": "Write down what the site needs, in a form the builder can follow."
+        },
+        {
+          "ref": "build-product-and-site/2",
+          "why": "Build the first pages."
+        },
+        {
+          "ref": "github-for-founders/2",
+          "why": "Approve each change before it goes live."
+        },
+        {
+          "ref": "build-product-and-site/4",
+          "why": "Settle into a simple routine for every change after that."
+        },
+        {
+          "ref": "build-product-and-site/5",
+          "why": "Put the site on the internet under your own domain."
+        },
+        {
+          "ref": "get-found/3",
+          "why": "Make sure Google can read it."
+        }
+      ]
+    }
+  ]
+}

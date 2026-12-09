@@ -3,6 +3,8 @@ module: 1
 lesson_number: 2
 course: build-product-and-site
 template: v2
+needs: claude-code/1, github-for-founders/1
+pairs: claude-code/3, github-for-founders/2
 ---
 
 # Lesson 2: Build the Site With Claude Code or Cursor

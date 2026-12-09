@@ -3,6 +3,7 @@ module: 1
 lesson_number: 4
 course: get-found
 template: v2
+pairs: ai-marketing/2, brand-in-a-day/1
 ---
 
 # Lesson 4: Local and Trust Signals

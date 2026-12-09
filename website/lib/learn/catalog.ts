@@ -5,6 +5,11 @@ import catalogJson from "@/content/learn/catalog.json";
  * courses, and each course's markdown lives under
  * content/learn/courses/<courseId>/. Pure data, safe on client and server.
  */
+/** How much a piece assumes: starter needs nothing, core is the main path, advanced is optional. */
+export type ContentLevel = "starter" | "core" | "advanced";
+
+export const LEVEL_LABEL: Record<ContentLevel, string> = { starter: "Starter", core: "Core", advanced: "Advanced" };
+
 export interface LearnLesson {
   number: number;
   title: string;
@@ -12,6 +17,8 @@ export interface LearnLesson {
   minutes: number;
   exercise: string | null;
   exerciseMinutes: number;
+  /** Set only where a lesson differs from its course, such as an advanced lesson in a core course. */
+  level?: ContentLevel;
 }
 
 export interface LearnModule {
@@ -30,6 +37,7 @@ export interface LearnCourse {
   lessonCount: number;
   stageId: string;
   stageNumber: number;
+  level?: ContentLevel;
   modules: LearnModule[];
 }
 
@@ -52,6 +60,8 @@ export interface PlannerConfig {
   skipByLevel: Record<string, string[]>;
   /** The stage to aim for when the intake names none. */
   defaultFocusByLevel: Record<string, string>;
+  /** Optional courses a client at this level leaves until after the main path. */
+  laterByLevel?: Record<string, string[]>;
 }
 
 interface Catalog {
@@ -90,6 +100,15 @@ export function getCoursesInOrder(): LearnCourse[] {
 
 export function getCatalogSource() {
   return catalog.source;
+}
+
+export function courseLevel(course: LearnCourse): ContentLevel {
+  return course.level ?? "core";
+}
+
+/** A lesson's own level, or its course's. */
+export function lessonLevel(course: LearnCourse, lesson: LearnLesson): ContentLevel {
+  return lesson.level ?? courseLevel(course);
 }
 
 export function isFreeCourse(course: LearnCourse): boolean {

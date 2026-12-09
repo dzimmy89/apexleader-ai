@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PORTFOLIO } from "@/content/portfolio";
 import { allLessons, getCoursesInOrder } from "@/lib/learn/catalog";
+import { getPaths } from "@/lib/learn/paths";
 import { absoluteUrl } from "@/lib/seo/site-url";
 
 const CORE_PATHS = [
@@ -15,10 +16,11 @@ const CORE_PATHS = [
 ] as const;
 
 function universityPaths(): string[] {
-  return getCoursesInOrder().flatMap((course) => [
+  const courses = getCoursesInOrder().flatMap((course) => [
     `/university/${course.id}`,
     ...allLessons(course).map((lesson) => `/university/${course.id}/lessons/${lesson.slug}`),
   ]);
+  return ["/university/glossary", ...getPaths().map((p) => `/university/paths/${p.id}`), ...courses];
 }
 
 export function sitemapPaths(): string[] {

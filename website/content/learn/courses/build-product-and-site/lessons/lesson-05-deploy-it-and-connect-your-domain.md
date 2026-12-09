@@ -3,6 +3,8 @@ module: 1
 lesson_number: 5
 course: build-product-and-site
 template: v2
+needs: github-for-founders/1
+pairs: github-for-founders/3, get-found/3
 ---
 
 # Lesson 5: Deploy It and Connect Your Domain
