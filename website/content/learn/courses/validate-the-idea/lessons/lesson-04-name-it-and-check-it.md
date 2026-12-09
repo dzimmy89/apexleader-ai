@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 4
 course: validate-the-idea
-template: v2
-pairs: brand-in-a-day/2
+template: v3
+checked: 2026-12
+needs: validate-the-idea/3
+pairs: brand-in-a-day/2, build-product-and-site/5
 ---
 
 # Lesson 4: Name It and Check It
 
 :::key-concept
-A good business name is easy to say, easy to spell, hints at what you do, and isn't already taken by someone in your space. AI is great at generating long lists of names. Your job is to filter hard and run four checks: domain, social handles, business-name registries and trademarks, before you print anything.
+A good business name is easy to say and easy to spell. It hints at what you do. Nobody in your field is already using it. AI is great at long lists of names. Your job is to filter hard and run four checks before you print anything: the web address, social handles, business name records and trademarks.
 :::
 
 :::figure
@@ -38,16 +40,29 @@ source: Validate the Idea, Lesson 4
 
 - Write a naming brief and get a useful long list from AI
 - Filter names with a simple scorecard and real people
-- Check domain and social handle availability
-- Run a basic trademark and business-name search, and know when to call a lawyer
+- Check whether the web address and social handles are free
+- Run a basic trademark and business name search, and know when to call a lawyer
+
+## Before you start
+
+You need:
+
+- Your one-sentence offer and two customer quotes from Lessons 2 and 3
+- About an hour
 
 ## Why this matters
 
-Renaming after launch is expensive: new domain, new logo, new signage, lost search ranking, confused customers. Worse is getting a letter from a company that owns the trademark. Twenty minutes of checking now prevents that. For a solo founder, a clear, descriptive name also does marketing work for you, because people understand what you do before they click.
+Changing your name after launch is costly. You need a new web address, a new logo and new signs. You lose your place in search, and customers get confused.
 
-## Write a naming brief
+Worse is a letter from a company that owns the trademark. Twenty minutes of checking now prevents that.
 
-Names come out better when the AI knows your offer, customer and constraints. Pull from your Validated Offer Doc:
+A clear name also does marketing for you. People understand what you do before they click.
+
+## Step 1: Write a naming brief
+
+Names come out better when the AI knows your offer, your customer and your limits.
+
+1. Paste this into your AI assistant, filled in from your Validated Offer Doc:
 
 ```text
 Help me name a new business.
@@ -59,11 +74,14 @@ Give me 30 names in five styles: descriptive, benefit-led, metaphor, founder-nam
 For each, one line on why it fits.
 ```
 
-Then push for more in the direction you like: "More like number 7 and 12, less like the invented ones."
+You should get 30 names, each with a reason.
 
-## Filter with a scorecard
+2. Push it toward what you like: "More like number 7 and 12, less like the invented ones."
 
-Cut the list to about eight with a quick gut pass, then score each from 1 to 5:
+## Step 2: Filter with a scorecard
+
+1. Cut the list to about eight by gut feel.
+2. Score each name from 1 to 5 on these tests.
 
 | Test | Question |
 |---|---|
@@ -73,7 +91,11 @@ Cut the list to about eight with a quick gut pass, then score each from 1 to 5:
 | Room to grow | Will it still fit if you add a service or a new customer type? |
 | Feels right | Would your interviewees be comfortable recommending it? |
 
-Then test the top three with real people. Send them to two or three of your interviewees: "Which of these would you trust with your books, and why?" Their answer beats any AI score.
+3. Send your top three to two or three people you interviewed. Ask: "Which of these would you trust with your books, and why?"
+
+Their answer beats any AI score.
+
+You should have a top three, in order.
 
 :::figure
 id: score
@@ -126,25 +148,28 @@ takeaway: Buy the domain the moment all four pass.
 source: Lesson 4, Checks 1 to 4
 :::
 
-## Check 1: Domain
+## Step 3: Check the web address and social handles
 
-Search the exact name as a .com at any domain registrar. If it's taken:
+1. At any site that sells web addresses, search for your exact name as a .com.
+2. If it is taken, try a short, natural version. Add "hq", "co" or your field, such as "rollingledger.co" or "getrollingledger.com".
+3. Avoid hyphens and numbers. People forget them.
+4. Look at the site on the taken address. If it is an active business in your field, drop the name.
+5. Check the social sites your customers really use. For food truck owners, that is often Instagram and Facebook. You want the same handle on each, or a close one.
 
-- Try a short, natural variant: add "hq," "co," or your niche ("rollingledger.co" or "getrollingledger.com").
-- Avoid hyphens and numbers. People forget them.
-- Look at the site on the taken domain. If it's an active business in your field, drop the name entirely.
+You should know whether the address and handles are free for each of your top three.
 
-You can see who registered a domain and when with ICANN's lookup tool, though many owners hide their details. Buy your chosen domain as soon as the name passes all four checks. Domains are cheap; losing the one you wanted is not.
+A free address with a well-known competitor on the matching handle is a warning sign.
 
-## Check 2: Social handles
+Do not buy the address yet. Buy it as soon as the name passes all four checks.
 
-Check the platforms your customers actually use (for food truck owners, often Instagram and Facebook). You want the same handle everywhere, or a close variant. A name with a free domain but a well-known competitor on the matching handle is a warning sign.
+## Step 4: Check business name records
 
-## Check 3: Business-name registries
+1. In the US, find your state's Secretary of State website. It has a free business name search.
+2. Search for your name and close spellings.
 
-In the US, your state's Secretary of State (or similar office) has a free business entity search. If an identical or very similar name is registered in your state, you may not be able to register yours as a company name there. Outside the US, check your national company register.
+If the same or a very similar name is registered in your state, you may not be able to register yours there. Outside the US, check your national company register.
 
-Note: registering a company name with your state does **not** give you trademark rights, and a free state name doesn't mean the name is free to use as a brand.
+Registering a company name with your state does **not** give you trademark rights. A free state name does not mean the name is free to use as a brand.
 
 :::figure
 id: rights
@@ -161,17 +186,21 @@ rows:
 source: Lesson 4, USPTO guidance
 :::
 
-## Check 4: Trademarks
+## Step 5: Check trademarks
 
-In the US, search the USPTO's free Trademark Search system at [tmsearch.uspto.gov](https://tmsearch.uspto.gov/). Search for:
+1. Open the free search at [tmsearch.uspto.gov](https://tmsearch.uspto.gov/). The USPTO is the US trademark office.
+2. Search for the exact name.
+3. Search for sound-alikes and other spellings, such as "Roling Ledger".
+4. Search for the most unusual word by itself.
+5. Look only at live marks.
 
-- The exact name.
-- Sound-alikes and spelling variants ("Rolling Ledger," "Roling Ledger," "Food Truck Bookkeeping").
-- The most distinctive word on its own.
+The USPTO asks one question: could buyers confuse the two? It looks at whether the marks look or sound alike, mean something alike and cover related goods or services. Related does not mean the same. Services sold to the same buyers can clash.
 
-Focus on live marks. The USPTO's question is "likelihood of confusion": does a mark look or sound similar, mean something similar, and cover related goods or services? Related doesn't mean identical. Services sold to the same buyers or advertised together can conflict. The USPTO also warns that narrowing your search by class is risky because you can miss related marks filed in another class. If you sell outside the US, the WIPO Global Brand Database searches many countries' trademark records.
+The USPTO also warns against narrowing your search by class. You can miss a related mark filed in another class.
 
-Then search the web and app stores for the name plus your category. The USPTO notes that someone with common law rights, from simply using a name in commerce, can act against you even if they never registered it.
+6. Search the web and the app stores for the name plus your field. A business that simply uses a name can have rights to it, even if it never registered.
+
+If you sell outside the US, the WIPO Global Brand Database searches many countries.
 
 :::figure
 id: confusion
@@ -198,22 +227,33 @@ takeaway: AI widens the search. Registries, and a lawyer when needed, make the c
 source: Lesson 4, USPTO Trademark Search
 :::
 
-Use AI to widen the search, not to make the call:
+Use AI to widen the search, not to make the call. Paste this:
 
 ```text
 I want to name my business "[name]" for [offer]. List 15 spelling and sound-alike variants I should search in a trademark database and on Google.
 Then list the trademark classes that probably cover [my services], with a one-line reason for each, and remind me what to confirm with a trademark attorney.
 ```
 
-This is general information, not legal advice. If you plan to invest in branding, file your own trademark, or find anything close, book a short consult with a trademark attorney. It costs far less than a rebrand. The USPTO also points to lower-cost help such as law school clinics.
+You should have a name that passed all four checks, or a clear reason to drop it.
+
+This is general information, not legal advice. If you plan to spend real money on branding, want to file your own trademark or find anything close, book a short talk with a trademark lawyer. It costs far less than a new name later. The USPTO also lists lower-cost help, such as law school clinics.
+
+When your name passes, buy the web address and add the name to your Validated Offer Doc.
 
 :::try-it
-Take one name you like and spend five minutes: check the .com, the Instagram handle, and run the exact name in the USPTO Trademark Search. Write down what you find. Most founders learn their favorite is taken.
+Take one name you like and spend five minutes. Check the .com, the Instagram handle and the exact name in the USPTO search. Write down what you find. Most founders learn their favorite is taken.
 :::
 
 :::warning
-Don't buy signage, print materials or ads until the name passes all four checks. Don't rely on an AI assistant's statement that a name is "available" or "not trademarked." It can't see current registries reliably; search them yourself.
+Do not buy signs, printing or ads until the name passes all four checks. Do not trust an AI assistant that says a name is "available" or "not trademarked". It cannot see current records reliably. Search them yourself.
 :::
+
+## If it goes wrong
+
+- **Every good .com is taken.** Add a short word, or go back to your long list.
+- **You found a similar live trademark in a related field.** Treat the name as high risk. Pick another or ask a lawyer.
+- **Your interviewees dislike your favorite.** Go with theirs. They are the buyers.
+- **The search results confuse you.** Watch the USPTO's training in Go deeper, or pay for one hour with a lawyer.
 
 :::checkpoint
 Q: Your favorite name is free as a .com, and your state registry shows no match, but an active company in a related service uses a nearly identical name. What should you do?
@@ -224,10 +264,10 @@ Why: A free domain and state registration don't give trademark rights. A similar
 :::
 
 :::takeaways
-- Give AI a real naming brief from your offer and interview quotes, then filter hard.
+- Give AI a real naming brief from your offer and customer quotes. Then filter hard.
 - Test your top three names with real customers.
-- Run four checks: domain, social handles, business-name registry and trademark search.
-- AI widens the search; registries and, when needed, a lawyer make the call.
+- Run four checks: web address, social handles, business name records and trademarks.
+- AI widens the search. The records, and a lawyer when needed, make the call.
 :::
 
 ## Go deeper

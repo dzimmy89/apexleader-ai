@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 1
 course: validate-the-idea
-template: v2
-pairs: google-gemini/2
+template: v3
+checked: 2026-12
+needs: ai-basics/5
+pairs: google-gemini/2, validate-the-idea/2
 ---
 
 # Lesson 1: Market Research With Deep Research
 
 :::key-concept
-Before you build anything, find out who already solves this problem, what they charge, and what customers complain about. A Deep Research tool can do the first pass in minutes. You then check its sources and turn what's still uncertain into questions for real customers.
+Before you build anything, find out three things. Who already solves this problem? What do they charge? What do customers complain about? A Deep Research tool can do the first pass in minutes. You then check its sources and turn what is still unsure into questions for real customers.
 :::
 
 :::figure
@@ -36,24 +38,35 @@ source: Validate the Idea, Lesson 1
 
 ## What you'll be able to do
 
-- Write a research brief that tests your idea instead of flattering it
+- Write a research brief that tests your idea, not one that flatters it
 - Run a Deep Research pass and edit its plan before it starts
-- Size the market from the bottom up with numbers you can defend
-- Turn the research into a short list of risky assumptions to test with customers
+- Estimate your first-year sales with numbers you can defend
+- Turn the research into a short list of risky beliefs to test with customers
+
+## Before you start
+
+You need:
+
+- A business idea. If you have none, use the course sample: **Rolling Ledger**, monthly bookkeeping for independent food truck owners in the US.
+- A free Google account, for Gemini
+- About an hour
+
+You will carry one idea through all four lessons. You finish with one document, your **Validated Offer Doc**.
 
 ## Why this matters
 
-Most new businesses don't fail because the founder couldn't build the thing. They fail because not enough people wanted it at that price. Research is the cheapest place to find that out. An afternoon with a Deep Research tool replaces weeks of tab-opening. But AI research tells you what's written online, not what your future customers will do. Treat it as the map, then go and walk the ground in Lesson 2.
+Most new businesses do not fail because the founder could not build the thing. They fail because too few people wanted it at that price.
 
-## Pick your idea and your tool
+Research is the cheapest place to find that out. An afternoon with a Deep Research tool replaces weeks of opening browser tabs.
 
-If you don't have an idea locked in, use the course sample: **Rolling Ledger**, monthly bookkeeping for independent food truck owners in the US. You'll carry one idea through all four exercises and finish with a single **Validated Offer Doc**.
+But AI research tells you what is written online. It does not tell you what your future customers will do. Treat it as the map. In Lesson 2 you go and walk the ground.
 
-Any of the big assistants has a deep research mode. This lesson uses Gemini Deep Research because it's available on every Google plan, including Free, and exports straight to Google Docs. In the Gemini app on the web: in the text box click **Add Files**, then **Deep Research**, type your brief, click **Submit**, review the plan, then **Start research**. Reports usually take 5 to 10 minutes. If you use ChatGPT or Claude instead, the brief below works the same way.
+## Step 1: Write a brief that tries to kill the idea
 
-## Write a brief that tries to kill the idea
+The most common mistake is a question that invites a yes. "Is there a market for bookkeeping for food truck owners?" gets you a cheerful report. Ask the AI to look for reasons the idea will not work.
 
-The most common mistake is asking a question that invites a yes. "Is there a market for bookkeeping for food truck owners?" will get you an enthusiastic report. Ask the AI to look for reasons it won't work:
+1. Open a blank note.
+2. Paste this brief and change it to fit your idea:
 
 ```text
 I'm testing a business idea and I want the honest case for and against.
@@ -68,7 +81,7 @@ Constraints: prefer 2025-2026 sources; flag anything older than 2024.
 Output: one-paragraph verdict, competitor table, customer quotes, market count with sources, top 5 risks, and 8 questions I should ask real food truck owners.
 ```
 
-When the plan appears, click **Edit plan** and tighten it. Cut anything that doesn't serve the decision ("history of food truck"). Add anything missing ("find two food truck owner business coaches and what tools they recommend").
+You should have a brief that names your customer and asks for the case against.
 
 :::figure
 id: brief
@@ -93,9 +106,24 @@ after:
 source: Lesson 1, Write a brief
 :::
 
-## Size the market from the bottom up
+## Step 2: Run Deep Research and edit the plan
 
-AI reports love big top-down numbers: "the food truck market is worth billions." That number won't help you. What helps is a bottom-up estimate you can explain in one line:
+This lesson uses Gemini Deep Research. It is on every Google plan, including Free, and it exports to Google Docs. ChatGPT and Claude have a similar research feature, and the same brief works there.
+
+1. Open the Gemini app on the web.
+2. In the text box, click **Add Files**, then **Deep Research**.
+3. Paste your brief and click **Submit**.
+
+You should see a research plan.
+
+4. Click **Edit plan**. Cut anything that does not help you decide, such as "history of food trucks". Add anything missing, such as "find two business coaches for food truck owners and the tools they recommend".
+5. Click **Start research**.
+
+You should get a report with sources in about 5 to 10 minutes.
+
+## Step 3: Estimate your first-year sales
+
+AI reports love one big number: "the food truck market is worth billions". That number will not help you. Build your own estimate from small numbers you can explain.
 
 | Step | Example (check every number yourself) |
 |---|---|
@@ -105,14 +133,18 @@ AI reports love big top-down numbers: "the food truck market is worth billions."
 | What would each pay per year? | From competitor prices, later tested in interviews |
 | Year-one revenue range | customers reached x annual price |
 
-Ask the AI to do the math, but write the assumptions down so you can change them:
+1. In the same chat, paste this:
 
 ```text
 Using only numbers from your report, build a bottom-up estimate of year-one revenue for a solo founder.
 Show each assumption on its own line with its source, and give a low, middle and high case.
 ```
 
-If the high case can't pay you a salary, you've learned something valuable for free.
+2. Copy each line it assumed into your notes, so you can change the numbers later.
+
+You should see a low, middle and high case.
+
+If the high case cannot pay you a wage, you have learned something useful for free.
 
 :::figure
 id: size
@@ -142,22 +174,24 @@ action: If the high case can't pay you a salary, you've learned something for fr
 source: Lesson 1, Size the market
 :::
 
-## Check before you believe
+## Step 4: Check before you believe
 
-Every claim you'll use in your Validated Offer Doc needs to pass three checks:
+Every claim you will use in your Validated Offer Doc must pass three checks.
 
 1. **Open the source.** Does it really say that?
 2. **Check the date.** Prices and counts from 2022 are leads, not facts.
-3. **Count the sources.** One blog post isn't a trend.
+3. **Count the sources.** One blog post is not a trend.
 
-Then ask the tool to audit itself:
+Then ask the tool to check itself. Paste this:
 
 ```text
 List every number and every customer quote in your report with its source link and date.
 Mark anything you inferred rather than read directly.
 ```
 
-Competitor prices change, so open each pricing page yourself and record the date you checked.
+You should get a list where each number has a link and a date.
+
+Competitor prices change. Open each pricing page yourself and write down the date you checked.
 
 :::figure
 id: check
@@ -181,16 +215,21 @@ items:
 source: Lesson 1, Check before you believe
 :::
 
-## From research to assumptions
+## Step 5: Turn research into risky beliefs
 
-The real output of research isn't the report. It's a list of **riskiest assumptions**: the beliefs that, if wrong, kill the business. For Rolling Ledger they might be:
+The real result of research is not the report. It is a list of your **riskiest beliefs**. These are the things that, if wrong, kill the business. For Rolling Ledger they might be:
 
 - Food truck owners find bookkeeping painful enough to pay someone.
-- They don't already have a relative or cheap bookkeeper doing it.
-- They'll pay at least what general bookkeepers charge.
-- You can reach them through food truck owner communities.
+- They do not already have a relative or a cheap bookkeeper doing it.
+- They will pay at least what general bookkeepers charge.
+- You can reach them through food truck owner groups.
 
-Rank them by "how deadly if wrong" and "how little evidence we have." The top three become the focus of your customer interviews in Lesson 2.
+1. Write your own list.
+2. Rank each belief on two things: how deadly it is if wrong, and how little proof you have.
+3. Mark the top three.
+4. Start a document called "Validated Offer Doc". Paste in the competitor table, your estimate and the top three beliefs.
+
+You should have three risky beliefs to test in Lesson 2.
 
 :::figure
 id: risks
@@ -209,8 +248,15 @@ source: Lesson 1, From research to assumptions
 :::
 
 :::try-it
-Open your assistant's deep research mode and type only the first line of the brief above with your own idea. Before starting, read the plan and write down one thing you'd cut and one you'd add. That habit alone improves every report.
+Open Deep Research and type only the first line of the brief with your own idea. Before you start it, read the plan. Write down one thing you would cut and one you would add. That habit improves every report.
 :::
+
+## If it goes wrong
+
+- **The report is all good news.** Your brief invited a yes. Add "What would make this idea fail?" and run it again.
+- **A source link is dead or says something else.** Drop that claim.
+- **You cannot find Deep Research in Gemini.** The menu may have moved. Check Google's help page in Go deeper.
+- **The report has no customer counts.** Ask for counts in one state or city. Small areas are easier to find.
 
 :::checkpoint
 Q: Your research says "the global food truck market is worth tens of billions." What do you do with that number?
@@ -222,9 +268,9 @@ Why: Top-down market totals don't tell you how many customers a solo founder can
 
 :::takeaways
 - Ask your research tool for the case against your idea, not just the case for it.
-- Edit the plan, then check sources, dates and the number of sources.
-- Size the market bottom-up with assumptions you can change.
-- The real output is a ranked list of risky assumptions to test with customers.
+- Edit the plan. Then check sources, dates and how many sources agree.
+- Build your sales estimate from small numbers you can change.
+- The real result is a ranked list of risky beliefs to test with customers.
 :::
 
 ## Go deeper

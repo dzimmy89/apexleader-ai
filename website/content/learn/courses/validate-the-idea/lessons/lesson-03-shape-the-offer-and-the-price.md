@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 3
 course: validate-the-idea
-template: v2
+template: v3
+checked: 2026-12
+needs: validate-the-idea/2
+pairs: ai-sales/5, ai-marketing/1
 ---
 
 # Lesson 3: Shape the Offer and the Price
 
 :::key-concept
-An offer is a specific promise to a specific customer: what they get, what changes for them, what it costs and what happens next. Build it from your interview evidence, price it against the customer's alternatives and the value of the outcome, then test it by asking for a real commitment before you build.
+An offer is a clear promise to one kind of customer. It says what they get, what changes for them, what it costs and what happens next. Build it from what you heard in interviews. Price it against what the customer uses now and what the result is worth. Then test it by asking for a real commitment before you build.
 :::
 
 :::figure
@@ -35,18 +38,30 @@ source: Validate the Idea, Lesson 3
 
 ## What you'll be able to do
 
-- Write a one-paragraph offer built from your interview evidence
-- Set a price using three anchors: alternatives, value and your own costs
-- Design simple tiers without overcomplicating your first product
-- Test the offer with a pre-sale or a letter of intent before building
+- Write a one-paragraph offer built from your interview notes
+- Set a price using three anchors: what they use now, what it is worth and your own costs
+- Design simple tiers without making your first product complicated
+- Test the offer by asking for money or a signed note before you build
+
+## Before you start
+
+You need:
+
+- Your interview summary and scored beliefs from Lesson 2
+- The competitor table from Lesson 1
+- About an hour
 
 ## Why this matters
 
-Founders tend to underprice and overbuild. You spend weeks on features nobody asked for, then charge too little to stay in business. A clear offer fixes both. It narrows what you build to what customers said they need, and it makes the price feel obvious because it's tied to an outcome they care about. AI is a good sparring partner here: it can draft options fast and argue the customer's side. The decision stays yours.
+Founders tend to charge too little and build too much. You spend weeks on features nobody asked for. Then you charge too little to stay in business.
 
-## Build the offer from evidence
+A clear offer fixes both. It limits what you build to what customers said they need. It also ties the price to a result they care about.
 
-Go back to your interview synthesis. Your offer should use the customer's own words for the pain and the outcome. Use this structure:
+AI is a good sparring partner here. It drafts options fast and argues the customer's side. The decision stays yours.
+
+## Step 1: Build the offer from what you heard
+
+Your offer should use the customer's own words for the pain and the result. Use this structure.
 
 | Part | Rolling Ledger example |
 |---|---|
@@ -58,7 +73,7 @@ Go back to your interview synthesis. Your offer should use the customer's own wo
 | What it's not | Not tax filing, not payroll |
 | Proof or risk reversal | First month free if the books aren't done by the 10th |
 
-Ask AI to draft from your actual notes, not from its imagination:
+1. Paste this into your AI assistant, with your real notes:
 
 ```text
 Here is my interview synthesis: [paste].
@@ -67,7 +82,10 @@ Each must: use at least one phrase customers actually said, name a concrete outc
 Version A: simplest possible. Version B: premium. Version C: one I probably haven't considered.
 ```
 
-Pick one. Cut anything customers didn't ask for.
+You should get three short versions.
+
+2. Pick one.
+3. Cut anything customers did not ask for.
 
 :::figure
 id: offer
@@ -98,13 +116,17 @@ items:
 source: Lesson 3, Rolling Ledger example
 :::
 
-## Price with three anchors
+## Step 2: Price with three anchors
 
-There's no perfect formula, but three anchors keep you honest.
+There is no perfect formula. Three anchors keep you honest.
 
-1. **Alternatives.** What does the customer use now, and what does it cost? From your research and interviews: software subscriptions, a general bookkeeper, their own evenings. Your price sits in relation to these.
-2. **Value.** What's the outcome worth to them? Hours saved times what their time is worth, fees or penalties avoided, stress gone before tax season. Price as a fraction of that value.
-3. **Your floor.** Your hours, tools and costs per customer, plus a margin. If the price is below this, the offer doesn't work no matter how much they want it.
+1. **What they use now.** What does it cost? Think of software, a general bookkeeper or their own evenings. Your price sits near these.
+2. **What it is worth.** Count hours saved, fees avoided and stress gone before tax season. Charge a part of that.
+3. **Your floor.** Your hours and tools for each customer, plus profit. Below this, the offer does not work, however much they want it.
+
+Now ask AI to work through it.
+
+1. Paste this, with your own details:
 
 ```text
 Help me price this offer: [paste offer].
@@ -116,7 +138,9 @@ Show your reasoning step by step and list which inputs are weakest.
 Then argue against your recommended price as a skeptical customer would.
 ```
 
-Watch for the AI's bias toward cheap prices. If your interviews showed people already pay a bookkeeper, you can usually charge in that range or above for a specialist.
+You should get a floor, a ceiling and a suggested price, plus the customer's pushback.
+
+2. Watch for AI leaning toward cheap prices. If people in your interviews already pay a bookkeeper, a specialist can usually charge the same or more.
 
 :::figure
 id: price
@@ -141,17 +165,21 @@ takeaway: AI leans cheap. If they already pay a bookkeeper, charge in that range
 source: Lesson 3, Price with three anchors
 :::
 
-Tax treatment of what you sell (sales tax, VAT) varies by place and product. That's general information; check with an accountant before you publish prices.
+Sales tax on what you sell differs by place and product. Check with an accountant before you publish prices.
 
-## Keep tiers simple
+## Step 3: Keep tiers simple
 
-Three tiers is a common pattern because many buyers pick the middle one. For a first offer, two or three is plenty:
+Three tiers is common because many buyers pick the middle one. For a first offer, two or three is plenty.
 
-- **Starter:** the core outcome, nothing extra.
-- **Standard:** core plus the most-requested extra from interviews. This is the one you want most people to buy.
-- **Cleanup or premium:** a one-time or higher-touch option for people who are behind or want more.
+- **Starter.** The main result and nothing extra.
+- **Standard.** The main result plus the extra most people asked for. You want most people to buy this one.
+- **Cleanup or premium.** A one-time or more personal option for people who are behind or want more.
 
-Every tier should map to something customers asked for. If you can't point to an interview quote for a feature, leave it out.
+1. Write your two or three tiers.
+2. Next to each feature, write the interview quote that asked for it.
+3. Remove any feature with no quote.
+
+You should have tiers where every feature points to something a customer said.
 
 :::figure
 id: tiers
@@ -174,25 +202,14 @@ items:
 source: Lesson 3, Keep tiers simple
 :::
 
-## Test it before you build
+## Step 4: Test it before you build
 
-Interviews tell you about the problem. Only a real ask tells you about the offer. Pick one test:
+Interviews tell you about the problem. Only a real ask tells you about the offer. Pick one test.
 
-- **Pre-sale.** Offer the first 5 founding customers a discount for paying now, with a full refund if you don't deliver by a date.
-- **Letter of intent.** For bigger B2B deals, a short signed note that says they intend to buy at a stated price when it's ready.
-- **Waitlist with a deposit.** A small refundable deposit beats an email address.
-- **Concierge pilot.** Deliver the outcome by hand for one or two customers before you automate anything.
-
-Go back to the most interested people from your interviews first. Let AI draft the message, then you edit and send it yourself:
-
-```text
-Write a short follow-up email to a food truck owner I interviewed last week.
-Thank her, remind her of the problem she described ([quote]).
-Offer to be one of 5 founding customers: [offer], [price], founding discount [X], full refund if not delivered by [date].
-One clear call to action: reply "in" or book a 15-minute call. No pressure language.
-```
-
-Set a pass bar before you send, for example: "At least 3 of 10 say yes with money or a signed letter." Write it down so you can't move the goalposts later.
+- **Pre-sale.** Offer the first 5 customers a discount for paying now. Promise a full refund if you do not deliver by a date.
+- **Letter of intent.** For bigger deals between businesses, a short signed note. It says they plan to buy at a stated price when it is ready.
+- **Waitlist with a deposit.** A small deposit they can get back beats an email address.
+- **Pilot by hand.** Do the work by hand for one or two customers before you automate anything.
 
 :::figure
 id: tests
@@ -210,13 +227,36 @@ takeaway: 'Write the pass bar first: "3 of 10 say yes with money."'
 source: Lesson 3, Test it before you build
 :::
 
+1. Set a pass mark before you send anything. For example: "At least 3 of 10 say yes with money or a signed note." Write it in your Validated Offer Doc.
+2. Go back first to the most interested people from your interviews.
+3. Paste this into your AI assistant:
+
+```text
+Write a short follow-up email to a food truck owner I interviewed last week.
+Thank her, remind her of the problem she described ([quote]).
+Offer to be one of 5 founding customers: [offer], [price], founding discount [X], full refund if not delivered by [date].
+One clear call to action: reply "in" or book a 15-minute call. No pressure language.
+```
+
+4. Edit the email and send it yourself.
+5. Count the results against your pass mark.
+
+You should know, in numbers, whether the offer passed.
+
 :::try-it
-Write your offer in one sentence: "For [who], who [problem in their words], I [outcome] for [price], unlike [main alternative]." Then ask an AI chat to play a skeptical customer and give you their three toughest objections.
+Write your offer in one sentence: "For [who], who [problem in their words], I [result] for [price], unlike [what they use now]." Then ask an AI chat to play a doubtful customer and give you their three toughest objections.
 :::
 
 :::warning
-Taking money before you deliver is a promise. Use a payment link you control, state the delivery date and refund terms clearly, and keep the founding-customer list small enough that you can deliver by hand. Never let an AI agent send offers or take payments on your behalf without your review.
+Taking money before you deliver is a promise. Use a payment link you control. State the delivery date and refund terms clearly. Keep the first group small enough to serve by hand. Never let AI send offers or take payments for you without your review.
 :::
+
+## If it goes wrong
+
+- **Nobody commits.** Ask two people why. The problem may not be urgent, or the price or the customer may be wrong.
+- **Everyone picks the cheapest tier.** The middle tier's extra is not something they asked for. Go back to the quotes.
+- **AI suggests a very low price.** Give it the prices people already pay and ask again.
+- **You are tempted to lower the pass mark.** Do not. That is why you wrote it down first.
 
 :::checkpoint
 Q: Ten interviewees loved your offer. You asked for a small refundable deposit and nobody paid. What does that tell you?
@@ -227,13 +267,13 @@ Why: Commitments are the real test. Praise without payment usually means the pro
 :::
 
 :::takeaways
-- Build the offer from interview evidence, using the customer's own words.
-- Price with three anchors: alternatives, value and your cost floor.
-- Keep tiers simple and tie every feature to something customers asked for.
-- Validate the offer with a real commitment, against a pass bar you set in advance.
+- Build the offer from interviews, in the customer's own words.
+- Price with three anchors: what they use now, what it is worth and your cost floor.
+- Keep tiers simple. Tie every feature to something customers asked for.
+- Test the offer with a real commitment, against a pass mark you set first.
 :::
 
 ## Go deeper
 
-- [Google AI plans](https://gemini.google/subscriptions/) - see how a large vendor structures free, mid and premium tiers
-- [Manage your tasks and workflows in Gemini Apps](https://support.google.com/gemini/answer/17094507) - why an agent should ask before sending or buying, from Google's own safety notes
+- [Google AI plans](https://gemini.google/subscriptions/) - see how a large company sets out free, middle and premium tiers
+- [Manage your tasks and workflows in Gemini Apps](https://support.google.com/gemini/answer/17094507) - why AI should ask before sending or buying, from Google's own safety notes
