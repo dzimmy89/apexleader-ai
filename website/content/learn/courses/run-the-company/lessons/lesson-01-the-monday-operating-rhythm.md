@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 1
 course: run-the-company
-template: v2
+template: v3
 checked: 2026-12
 needs: one-person-company/4
-pairs: always-on-agents/5, ai-marketing/3
+pairs: always-on-agents/5, ai-marketing/3, run-the-company/2
 ---
 
 # Lesson 1: The Monday Operating Rhythm
 
 :::key-concept
-A company of agents runs on rhythm, not on heroics. Every department agent reports to one place by Monday morning, you read one page, make the week's decisions in one sitting, and hand each agent its priorities with the approval rules attached. Ninety minutes on Monday buys you a calm week.
+A company run with AI agents needs a rhythm, not heroics. Every agent reports to one place by Monday morning. You read one page and make the week's decisions in one sitting. Then you hand each agent its jobs for the week, with the approval rules attached. Ninety minutes on Monday buys you a calm week.
 :::
 
 :::figure
@@ -38,14 +38,28 @@ source: Run the Company, Lesson 1
 
 ## What you'll be able to do
 
-- Set up a single "reports" place every department agent writes to
-- Build a one-page company scorecard with five to seven numbers
-- Run a 90-minute Monday session: read, decide, assign, check access
-- Write weekly assignments each agent can act on without guessing
+- Set up one "reports" place that every agent writes to
+- Build a one-page scorecard with five to seven numbers
+- Run a 90-minute Monday session: read, decide, assign and check access
+- Write weekly assignments an agent can act on without guessing
+
+## Before you start
+
+You need:
+
+- At least two AI helpers from earlier courses that do regular work for you. A marketing bot and a sales bot are enough.
+- A Google Drive folder, an email label or a chat channel you can use for reports
+- About 90 minutes
+
+An **agent** is an AI that does a job in steps and reports back. In this course, each agent runs one department.
 
 ## Why this matters
 
-By now you have staff: a Marketing Bot, a sales agent, an accounting setup with Cowork and an expense bot, a builder (Claude Code, Cursor or Codex), and a research helper. Each one works. Together, without a rhythm, they bury you in notifications, drafts and approval requests at random hours. Human companies solved this long ago with a weekly meeting and a scorecard. Your version is the same idea, scaled down to one founder and a handful of agents, and it's the foundation the rest of this capstone runs on.
+By now you have staff. You may have a Marketing Bot, a sales agent, a bookkeeping setup, an AI builder and a research helper.
+
+Each one works. Together, with no rhythm, they bury you in drafts and approval requests at random hours.
+
+Human companies solved this long ago with a weekly meeting and a scorecard. Yours is the same idea, sized for one founder and a few agents.
 
 ## The shape of the week
 
@@ -57,7 +71,9 @@ By now you have staff: a Marketing Bot, a sales agent, an accounting setup with 
 | Tuesday to Thursday | Daily brief, approvals, short check-ins (Lesson 2) | You and Duet |
 | Friday afternoon | Review, fix and scale (Lesson 3) | You |
 
-Claude Duet launched as a research preview on 21 October 2026. As of December 2026 it is open to Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan, through a waitlist or an invite. If you don't have access yet, the rhythm still works: a scheduled task in Claude, a Dot, or Gemini can compile the same summary from the same reports place. The rhythm matters more than the tool.
+Claude Duet is Anthropic's assistant that sends you a morning brief. As of December 2026 it is an early preview. It is open to Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan, by waitlist or invite.
+
+No Duet yet? The rhythm still works. A scheduled job in Claude, a Dot or Gemini can write the same summary from the same reports place. The rhythm matters more than the tool.
 
 :::figure
 id: week
@@ -83,15 +99,17 @@ takeaway: The rhythm matters more than the tool.
 source: Lesson 1, The shape of the week
 :::
 
-## Step 1: One reports place
+## Step 1: Set up one reports place
 
-Duet reads from apps you connect: email, calendar, documents and more. So the simplest design is to make every agent report somewhere Duet (or your fallback) can read. Pick one:
+Duet reads from apps you link to it, such as email, calendar and documents. So make every agent report somewhere Duet can read.
 
-- **An email label**: each agent emails a report to a reports address that forwards into your inbox with a label.
-- **A shared folder**: each agent writes `YYYY-MM-DD <department>.md` or a doc into a `Reports` folder in Google Drive.
-- **A chat channel**: each agent posts into one `#reports` channel in Slack.
+1. Pick one:
 
-Then give each agent the same report format, so you can read five reports in ten minutes:
+- **An email label.** Each agent emails a report to one address, and the reports get a label in your inbox.
+- **A shared folder.** Each agent writes a file named `YYYY-MM-DD <department>.md` into a `Reports` folder in Google Drive.
+- **A chat channel.** Each agent posts into one `#reports` channel in Slack.
+
+2. Give every agent the same report format. Paste this into each agent's instructions:
 
 :::figure
 id: report
@@ -127,6 +145,10 @@ Weekly report: [department], week ending [date]
 Keep it under 300 words. Link every number to its source.
 ```
 
+3. Tell each agent to post its report by Monday 8:00 AM.
+
+You should see one report from each agent in the same place, in the same format.
+
 | Department | Agent (from earlier courses) | Owns these numbers |
 |---|---|---|
 | Marketing | Marketing Bot (Grok Bot) | posts published, site visits, newsletter signups |
@@ -136,7 +158,7 @@ Keep it under 300 words. Link every number to its source.
 | Research | Deep Research, NotebookLM or a Dot | questions answered, competitor changes spotted |
 
 :::warning
-Reports are a place where sensitive data piles up. Agents should report totals and links, not full customer records, card numbers or bank details. Keep the reports place shared only with you and the agents' scoped logins, and never paste passwords or API keys into a report or a chat.
+Private data piles up in reports. Agents should report totals and links, not full customer records, card numbers or bank details. Share the reports place only with yourself and each agent's limited login. Never paste passwords or secret keys into a report or a chat.
 :::
 
 :::figure
@@ -169,9 +191,11 @@ takeaway: Reports carry totals and links, never card numbers or bank details.
 source: Lesson 1, Step 1
 :::
 
-## Step 2: The scorecard
+## Step 2: Build the scorecard
 
-Pick five to seven numbers that tell you if the business is healthy. Each one has an owner (an agent reports it), a target, and a red line that triggers action.
+Pick five to seven numbers that tell you if the business is healthy. Each number has an owner, a target and a red line. An agent reports it. Crossing the red line means you act.
+
+1. Attach this week's reports to Claude and paste this:
 
 ```text
 Build me a one-page scorecard from these weekly reports (attached). Columns:
@@ -180,7 +204,13 @@ watch, off track). Use only numbers that appear in the reports, with links.
 If a number is missing, mark it "missing" rather than estimating.
 ```
 
-For Rolling Ledger, a first scorecard might be: newsletter signups, discovery calls booked, new customers, monthly recurring revenue, cash in bank, invoices overdue more than 14 days, and hours you spent on approvals. That last one matters. If approvals take more than four hours a week, an agent's job is too loose. If you built the Scorecard tab in AI Sales Exercise 9, add it to the reports: positive replies per channel is often the best early sales number. If you took Get Found, add two marketing numbers from your weekly SEO brief and AI-visibility dashboard: organic search clicks, and mentions in your monthly prompt panel.
+You should get a one-page table with a status for each number.
+
+For Rolling Ledger, a first scorecard might be: newsletter signups, calls booked, new customers, monthly income from subscriptions, cash in bank, invoices more than 14 days late and hours you spent on approvals.
+
+That last one matters. If approvals take more than four hours a week, an agent's job is too loose.
+
+If you built a scorecard in AI Sales Lesson 9 or a weekly search report in Get Found, add those numbers here.
 
 :::figure
 id: scorecard
@@ -201,15 +231,18 @@ takeaway: Over four hours of approvals a week means an agent's job is too loose.
 source: Lesson 1, Step 2
 :::
 
-## Step 3: The 90-minute session
+## Step 3: Run the 90-minute session
 
-Run the same agenda every Monday. Put it in your calendar as a recurring event with the agenda in the description.
+1. Put a repeating 90-minute event in your calendar for Monday morning. Paste this agenda into it.
+2. Run the same agenda every week.
 
-1. **Scorecard (15 min).** Read it top to bottom. Anything off track becomes a decision.
-2. **Decisions (30 min).** Go through every "needs your decision" item from every report. For each: approve, reject, or ask for more information. Write the answer in one line.
-3. **Priorities (20 min).** Pick the week's three company priorities. No more than three.
-4. **Assignments (20 min).** Turn priorities and decisions into one message per agent.
-5. **Access check (5 min).** Did any report list a tool outside that agent's job? If so, find out why and remove it.
+- **Scorecard, 15 minutes.** Read it top to bottom. Anything off track becomes a decision.
+- **Decisions, 30 minutes.** Go through every "needs your decision" item. Approve, reject or ask for more. Write each answer in one line.
+- **Priorities, 20 minutes.** Pick the week's three priorities. No more than three.
+- **Assignments, 20 minutes.** Turn priorities and decisions into one message per agent.
+- **Access check, 5 minutes.** Did any report list a tool outside that agent's job? Find out why and remove it.
+
+You should finish with three priorities and one message ready for each agent.
 
 :::figure
 id: session
@@ -233,9 +266,11 @@ items:
 source: Lesson 1, Step 3
 :::
 
-## Step 4: Assignments agents can act on
+## Step 4: Write assignments agents can act on
 
-A good assignment says what, by when, what done looks like, what the agent may not do, and where the approval point is.
+A good assignment says what, by when and what "done" looks like. It also says what the agent may not do, and where it must stop for your approval.
+
+1. Write one message per agent, like this:
 
 ```text
 Marketing Bot, this week:
@@ -246,7 +281,8 @@ Marketing Bot, this week:
 Not this week: no new channels, no replies to comments, no ads changes.
 ```
 
-Send each assignment in that agent's own channel (its Grok Bot conversation, the Dot's thread, your Claude Code session), then tell Duet the week's three priorities so its daily briefs rank items against them:
+2. Send each message in that agent's own chat.
+3. Tell Duet the week's three priorities, so its daily briefs rank things against them:
 
 ```text
 This week's priorities: 1) book 5 discovery calls, 2) send the overdue invoice
@@ -254,9 +290,18 @@ reminders I approve, 3) ship the new pricing page. Rank everything you flag this
 week against these. Don't send, pay, sign or delete anything without asking me.
 ```
 
+You should see each agent confirm its jobs for the week.
+
 :::try-it
-Write your scorecard on paper right now: five numbers, who owns each, and the target. If you can't name an owner for a number, that's a gap in your org chart, not in your scorecard.
+Write your scorecard on paper right now: five numbers, who owns each and the target. If you cannot name an owner for a number, that is a gap in your team, not in your scorecard.
 :::
+
+## If it goes wrong
+
+- **A report is missing on Monday.** Check that agent's schedule. Ask it for the report by hand this week.
+- **Reports come in different formats.** Paste the format into each agent's instructions again.
+- **The session runs past 90 minutes.** You have too many decisions. Ask agents to give a recommendation with each one.
+- **A number is marked "missing".** No agent owns it. Assign it to one.
 
 :::checkpoint
 Q: On Monday your accounting report lists "Marketing Bot accessed invoicing tool" under access used. What do you do?
@@ -267,14 +312,14 @@ Why: Least access is a standing rule. An agent touching a tool outside its job i
 :::
 
 :::takeaways
-- Every agent reports to one place, in one format, by Monday 8:00 AM
-- Five to seven numbers on one scorecard, each with an owner, a target and a red line
-- One 90-minute session: scorecard, decisions, three priorities, assignments, access check
-- Assignments name the approval point and what the agent may not do this week
+- Every agent reports to one place, in one format, by Monday 8:00 AM.
+- Five to seven numbers on one scorecard, each with an owner, a target and a red line.
+- One 90-minute session: scorecard, decisions, three priorities, assignments and an access check.
+- Assignments name the approval point and what the agent may not do this week.
 :::
 
 ## Go deeper
 
-- [SiliconANGLE: Anthropic introduces Claude Duet](https://siliconangle.com/2026/10/22/anthropic-introduces-claude-duet-a-proactive-ai-agent-for-professionals/) - what Duet does for professionals and small business owners
-- [MacRumors: Anthropic launches Claude Duet](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/) - availability, approvals and how often Duet checks your apps
-- [Grok Bot: Skills, routines and automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) - scheduling each department Bot's weekly report as a routine
+- [SiliconANGLE: Anthropic introduces Claude Duet](https://siliconangle.com/2026/10/22/anthropic-introduces-claude-duet-a-proactive-ai-agent-for-professionals/) - what Duet does for small business owners
+- [MacRumors: Anthropic launches Claude Duet](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/) - who can get it, approvals and how often it checks your apps
+- [Grok Bot: Skills, routines and automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) - scheduling each Bot's weekly report

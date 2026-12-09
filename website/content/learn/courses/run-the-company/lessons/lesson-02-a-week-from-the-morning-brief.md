@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 2
 course: run-the-company
-template: v2
+template: v3
 checked: 2026-12
+needs: run-the-company/1
+pairs: ai-sales/4, run-the-company/3
 ---
 
 # Lesson 2: A Week From the Morning Brief
 
 :::key-concept
-Claude Duet's morning brief becomes your company's daily stand-up. Each department agent reports into the places Duet reads, Duet tells you what needs you, and you spend 20 minutes approving, deciding and delegating. The rest of the day the agents work and Duet stays quiet until something needs you.
+Claude Duet's morning brief becomes your company's daily check-in. Each agent reports into the places Duet reads. Duet tells you what needs you. You spend 20 minutes approving, deciding and handing off. For the rest of the day the agents work, and Duet stays quiet until something needs you.
 :::
 
 :::figure
@@ -37,24 +39,36 @@ source: Run the Company, Lesson 2
 ## What you'll be able to do
 
 - Shape Duet's morning brief around your scorecard and the week's three priorities
-- Triage the brief in 20 minutes with four moves: approve, decide, delegate, ignore
-- Run each weekday with a theme so every department gets your attention once
-- Handle the approvals Duet and your other agents ask for, safely and quickly
+- Clear the brief in 20 minutes with four moves: approve, decide, delegate or ignore
+- Give each weekday a theme, so every department gets your attention once
+- Handle approval requests safely and quickly
+
+## Before you start
+
+You need:
+
+- Your reports place, scorecard and three priorities from Lesson 1
+- Claude Duet, or another tool that can write a morning summary, such as a scheduled job in Claude
+- 20 minutes each weekday morning
 
 ## Why this matters
 
-On Monday you set the week. The risk now is drift: a sales reply waits three days, an invoice reminder never goes, a bug report sits unread. A daily brief stops drift without pulling you into the tools all day. Anthropic built Duet for exactly this: it sends a short brief each morning from your connected apps, checks them every few hours, and alerts you when something needs attention. You stay the founder. The agents stay staff.
+On Monday you set the week. The risk now is drift. A sales reply waits three days. An invoice reminder never goes. A bug report sits unread.
+
+A daily brief stops drift without pulling you into the tools all day.
+
+You stay the founder. The agents stay staff.
 
 ## How Duet works, briefly
 
-- **Launched** on 21 October 2026 as a research preview: a standalone app on the web and mobile, for US Pro and Max subscribers through a waitlist. Team and Enterprise plans weren't included at launch. By December 2026 it had added Ultra and four more countries (India, Indonesia, Brazil and Japan), and the US waitlist had been invited.
-- **Setup is light.** Duet uses the memory, skills and connected apps already in your Claude account. You talk to it in one ongoing thread, by text or voice.
-- **It works in the cloud** on its own computer with its own browser, so your laptop can be closed.
-- **It asks first** before actions like sending a message, making a payment, signing a document or deleting a file. Anthropic says Duet doesn't see your passwords when you give it account access.
-- **It counts against your plan.** Duet and its background checks use your existing Claude usage limits.
-- **It's early.** Anthropic says it may misread a thread or misjudge what's urgent, and it can miss something that arrives between check-ins.
+- **It is a preview.** Duet launched on October 21, 2026. By December 2026 it was open to Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan. Team and Enterprise plans were not included at launch.
+- **Setup is light.** Duet uses what is already set up in your Claude account. You talk to it in one ongoing chat, by text or voice.
+- **It works online.** It has its own computer and browser, so your laptop can be closed.
+- **It asks first** before it sends a message, makes a payment, signs a document or deletes a file. Anthropic says Duet does not see your passwords.
+- **It uses your plan's allowance.** Duet and its background checks count against your Claude limits.
+- **It is early.** Anthropic says it may misread a thread or misjudge what is urgent. It can miss something that arrives between checks.
 
-Duet isn't the boss of your Grok Bots or Dots. It can't reach inside them. It reads what they write to your email, calendar, documents and chat, which is why the reports place from Lesson 1 matters.
+Duet is not the boss of your Grok Bots or Dots. It cannot reach inside them. It reads what they write to your email, calendar, documents and chat. That is why the reports place from Lesson 1 matters.
 
 :::figure
 id: reads
@@ -82,7 +96,9 @@ source: Lesson 2, How Duet works
 
 ## Step 1: Shape the brief
 
-Tell Duet once what a good brief looks like. It remembers in the thread.
+Tell Duet once what a good brief looks like.
+
+1. Open your Duet chat and paste this:
 
 ```text
 Every weekday morning, send my brief in this order:
@@ -95,11 +111,15 @@ Rank everything against this week's priorities. Skip newsletters and promotions.
 If a department agent's daily note is missing, say so.
 ```
 
-Then ask each department agent to post a short daily note (three lines: done, next, needs you) to the reports place by 8:00 AM. Keep the full weekly report for Mondays.
+2. Ask each agent to post a short daily note to the reports place by 8:00 AM. Three lines: done, next, needs you.
 
-## Step 2: Triage with four moves
+Keep the full weekly report for Mondays.
 
-Read the brief once, top to bottom, and give every line one of four moves:
+You should get a brief tomorrow morning in that order.
+
+## Step 2: Clear the brief with four moves
+
+Read the brief once, top to bottom. Give every line one of four moves.
 
 | Move | When | Example |
 |---|---|---|
@@ -108,7 +128,14 @@ Read the brief once, top to bottom, and give every line one of four moves:
 | **Delegate** | Work an agent can do within its job | "Sales Bot: research these two leads and draft outreach for my review" |
 | **Ignore** | Not important this week | A vendor webinar invite |
 
-Before you approve a send, check the recipient, subject, body and attachments. Approving the wording isn't the same as approving the send, and approving one message doesn't approve the next. If you can't tell what an action will do, don't approve it. Aim for 20 minutes. If triage takes longer, the brief is too long or an agent is asking you things it should already know.
+1. Before you approve a send, check four things: who it goes to, the subject, the body and any attachments.
+2. If you cannot tell what an action will do, do not approve it.
+
+Approving the wording is not the same as approving the send. Approving one message does not approve the next.
+
+You should clear the brief in about 20 minutes.
+
+If it takes longer, the brief is too long, or an agent is asking things it should already know.
 
 :::figure
 id: moves
@@ -136,12 +163,12 @@ source: Lesson 2, Step 2
 :::
 
 :::warning
-Duet asks before sending, paying, signing or deleting. Keep it that way: never tell any agent "just send it from now on" for customer emails, invoices or anything involving money. Agents never move money. Payments, refunds and transfers are your click in your bank or payment tool, every time.
+Duet asks before it sends, pays, signs or deletes. Keep it that way. Never tell any agent "just send it from now on" for customer emails, invoices or anything about money. Agents never move money. Payments, refunds and transfers are your click in your bank or payment tool, every time.
 :::
 
-## Step 3: Theme the days
+## Step 3: Give each day a theme
 
-Give each weekday a department focus, so every part of the business gets one deeper look a week without crowding the others.
+Give each weekday one department. Every part of the business gets one deeper look a week.
 
 :::figure
 id: days
@@ -180,7 +207,8 @@ source: Lesson 2, Step 3
 | Thursday | Market | Approve queued posts, read the newsletter test email, check ads |
 | Friday | Money and review | Approve invoices and reminders, check cash, run the Lesson 3 review |
 
-Use Duet for the cross-department glue during the day:
+1. Add the five themes to your calendar.
+2. During the day, use Duet for jobs that cross departments. Paste requests like these:
 
 ```text
 Prep me for my 2 PM call with [customer]. Pull the last email thread, any notes
@@ -197,16 +225,20 @@ After my 2 PM call I'll tell you what we agreed. Draft the follow-up email
 and a task list for the Sales Bot. Wait for my approval before sending anything.
 ```
 
+You should see each request answered with a draft that waits for you.
+
 ## Step 4: Close the day
 
-Spend five minutes before you stop. Ask Duet one question:
+1. Five minutes before you stop, paste this into Duet:
 
 ```text
 What did I approve today, what's still waiting on me, and what will the agents
 do overnight? Flag anything that will need me before 10 AM tomorrow.
 ```
 
-This catches the approval you forgot and the overnight routine you didn't mean to leave running. It also builds a trail you can review on Friday.
+You should get a short list of what is done, what is waiting and what runs overnight.
+
+This catches the approval you forgot and the overnight job you did not mean to leave on. It also leaves a record you can review on Friday.
 
 :::figure
 id: close
@@ -233,12 +265,19 @@ source: Lesson 2, Step 4
 :::
 
 :::try-it
-Open your email and calendar and pretend you're Duet: write a five-line brief for today using the format from Step 1. Notice which items you'd approve, decide, delegate or ignore. That's the muscle you're training.
+Open your email and calendar and pretend you are Duet. Write a five-line brief for today in the Step 1 format. Notice which lines you would approve, decide, delegate or ignore.
 :::
 
 ## When the brief is wrong
 
-Duet will sometimes misjudge urgency or miss a thread, and your other agents will sometimes file reports with wrong numbers. Treat each miss as a coaching note, not a crisis. Tell Duet in the thread ("That vendor email wasn't urgent; anything from our customers is"). Note agent mistakes in a `Corrections` doc. You'll use both on Friday.
+Duet will sometimes misjudge what is urgent or miss a thread. Your other agents will sometimes report wrong numbers.
+
+Treat each miss as a coaching note, not a crisis.
+
+1. Tell Duet in the chat. For example: "That vendor email wasn't urgent. Anything from our customers is."
+2. Write agent mistakes in a document called `Corrections`.
+
+You will use both on Friday.
 
 :::figure
 id: money
@@ -256,6 +295,13 @@ takeaway: Agents never move money. Refunds and payments are your click, every ti
 source: Lesson 2, Step 2 warning
 :::
 
+## If it goes wrong
+
+- **No brief arrived.** Check that Duet can still read your reports place. Ask for the brief by hand.
+- **The brief is too long.** Cap "Anything else" at three lines, and add more senders to skip.
+- **An agent's daily note is missing.** Check its schedule. Duet should flag the gap.
+- **You approved something by mistake.** Tell the customer if you need to. Write it in Corrections, and slow down on sends.
+
 :::checkpoint
 Q: Duet's brief says a customer asked for a refund and recommends approving it. The Accounting agent has drafted the refund in your payment tool. What do you do?
 - [ ] Tell Duet to approve refunds under $200 automatically from now on
@@ -265,15 +311,15 @@ Why: Refunds move money. Agents can recommend and prepare, but the payment itsel
 :::
 
 :::takeaways
-- Duet's brief is your daily stand-up; agents feed it by writing to the apps it reads
-- Triage every line with one of four moves: approve, decide, delegate, ignore
-- Theme the weekdays so each department gets one deep look a week
-- Close the day with one question so nothing waits overnight by accident
+- Duet's brief is your daily check-in. Agents feed it by writing to the apps it reads.
+- Give every line one of four moves: approve, decide, delegate or ignore.
+- Theme the weekdays, so each department gets one deep look a week.
+- Close the day with one question, so nothing waits overnight by accident.
 :::
 
 ## Go deeper
 
-- [MacRumors: Anthropic launches Claude Duet](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/) - approvals, check-ins every few hours and usage limits
+- [MacRumors: Anthropic launches Claude Duet](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/) - approvals, checks every few hours and usage limits
 - [SiliconANGLE: Anthropic introduces Claude Duet](https://siliconangle.com/2026/10/22/anthropic-introduces-claude-duet-a-proactive-ai-agent-for-professionals/) - dashboards, forecasts and known limits
 - [The Rundown: Claude Duet guide](https://app.therundown.ai/guides/claude-duet-guide) - a careful first test of the morning brief and approvals
-- [CellCog: Claude Duet explained](https://cellcog.ai/blog/claude-duet/) - a summary of Anthropic's announcement, platforms and limits
+- [CellCog: Claude Duet explained](https://cellcog.ai/blog/claude-duet/) - a summary of Anthropic's announcement
