@@ -2,8 +2,10 @@
 module: 3
 lesson_number: 12
 course: get-found
-template: v2
+template: v3
 checked: 2026-12
+needs: get-found/9
+pairs: get-found/8, ai-marketing/2
 ---
 
 # Lesson 12: Measure AI Visibility
@@ -19,7 +21,7 @@ transcript: You can't see inside ChatGPT or Gemini, but you can measure enough t
 :::
 
 :::key-concept
-AI visibility is how often assistants mention, cite and send visitors to you for the questions your buyers ask. Measure it from four sources: a prompt panel (the same questions, asked the same way, every month), Search Console's Generative AI performance report, Bing Webmaster Tools' AI Performance report, and AI-assistant referrals in your analytics. Answers vary from run to run, so watch trends over months, not single answers. Paid trackers run the panel for you at scale; none can see inside the assistants' systems.
+AI visibility is how often AI assistants mention you, link to you and send you visitors, for the questions your buyers ask. Measure it from four places. A fixed list of questions you ask every month. Google's AI report in Search Console. Bing's AI report. Visits from AI assistants in your site's visitor numbers. Answers change from one run to the next, so watch trends over months, not single answers.
 :::
 
 :::figure
@@ -48,26 +50,44 @@ note: Free to read
 
 ## What you'll be able to do
 
-- Build a prompt panel and run it consistently
+- Build a fixed question list and run it the same way each month
 - Read the two free AI reports side by side
-- Find AI-assistant visits in your analytics
-- Decide whether, and which, paid tracker to use
+- Find visits from AI assistants in your visitor numbers
+- Decide whether to pay for a tracker, and which one
+
+## Before you start
+
+You need:
+
+- 10 to 20 buyer questions, from Lesson 2
+- Search Console and Bing Webmaster Tools, from Lesson 1
+- A spreadsheet
+- About 45 minutes the first time, then an hour a month
 
 ## Why this matters
 
-Without measurement, GEO turns into guessing and buying tools. With a simple monthly dashboard you'll see which pages and mentions actually move citations, and you'll stop spending time on what doesn't. It also protects you from vendors: Google says no third-party tool has access to its internal ranking or AI systems, so any tracker's numbers are samples, not truth.
+Without measuring, this work turns into guessing and buying tools. With a simple monthly sheet, you see which pages and mentions really move the numbers. You stop spending time on what does not.
 
-## Source 1: the prompt panel
+It also protects you from sellers. Google says no outside tool can see inside its ranking or AI systems. Any tracker's numbers are samples, not truth.
 
-A prompt panel is a fixed list of buyer questions you ask each assistant the same way every month. You started one in AI Marketing Exercise 2. Make it a measurement tool:
+## Step 1: Build your question list
 
-- **10 to 20 questions** across problem, comparison and purchase stages, from your question bank.
-- **The same wording every time.** Change a question and you've started a new series.
-- **Five assistants:** ChatGPT (search on), Gemini, Perplexity, Claude (web search on) and Copilot. Add Google AI Mode if your buyers use it.
-- **Fresh sessions,** signed out or with memory off where you can, so past chats don't skew results.
-- **Record:** mentioned (Y/N), linked (Y/N), position in the answer (first, middle, last), and who else was cited.
+People call this a prompt panel. It is a fixed list of buyer questions that you ask each assistant the same way every month.
 
-Answers vary between runs. Run each question twice if you can, and only trust a change that holds for two months.
+1. In a sheet, list 10 to 20 questions. Mix early questions, comparisons and ready-to-buy questions.
+2. Add columns: Assistant, Mentioned (yes or no), Linked (yes or no), Place in the answer, Who else was named.
+3. Open a fresh chat in ChatGPT with search on. Ask the first question. Fill in the row.
+4. Repeat in Gemini, Perplexity, Claude with web search on, and Copilot.
+
+You should have one filled row for each question and each assistant.
+
+Five rules make the list a real measure:
+
+- **Use the same wording every time.** Change a question and you have started a new series.
+- **Use a fresh chat** each time, so old chats do not bend the result.
+- **Use the same five assistants.**
+- **Run each question twice** if you can. Answers vary.
+- **Trust only a change that holds for two months.**
 
 :::figure
 id: panel
@@ -91,7 +111,7 @@ action: Run each question twice if you can. Trust a change only when it holds fo
 source: Lesson 12, Source 1
 :::
 
-## Source 2 and 3: the free AI reports
+## Step 2: Read the free AI reports
 
 | Report | What it shows | What it doesn't |
 |---|---|---|
@@ -99,7 +119,9 @@ source: Lesson 12, Source 1
 | Search Console: Performance (Web) | Clicks from AI Overviews and AI Mode, counted with normal web clicks | AI clicks on their own |
 | Bing Webmaster Tools: AI Performance (Feb 2026) | Citations in Copilot and Bing AI answers, cited pages, and grounding queries | Clicks; other assistants |
 
-Put them side by side each month: which pages gained AI impressions in Google, and which gained citations in Bing. When both move for the same page, it's probably the page, not noise.
+Each month, put them side by side. Which pages showed up more in Google's AI answers? Which were quoted more by Bing?
+
+When both move for the same page, it is likely the page and not chance.
 
 :::figure
 id: sources
@@ -143,15 +165,21 @@ poster: /learn/video/get-found/gf-l12-prompt-panel.jpg
 transcript: Here's the Rolling Ledger panel run. Twelve questions, five assistants, fresh sessions, same wording as last month. For "best bookkeeping app for a food truck owner", Perplexity now cites the comparison page, and ChatGPT mentions Rolling Ledger without a link. Gemini and Claude don't mention it yet. Each answer goes into the sheet as a row: mentioned, linked, position, and who else was cited. It takes about forty minutes a month.
 :::
 
-## Source 4: AI referrals in analytics
+## Step 3: Find AI visits in your visitor numbers
 
-When an assistant sends someone to your site, analytics usually records the referrer. In Google Analytics, open the traffic acquisition report, show **Session source**, and look for sources such as `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com` and `claude.ai`. ChatGPT adds `utm_source=chatgpt.com` to many of the links it shows.
+When an assistant sends someone to your site, your visitor tool usually records where they came from.
 
-Some AI visits arrive with no referrer and show up as direct traffic, so this undercounts. It's still the best signal of which assistants send people who actually do something, such as start a trial.
+1. Open Google Analytics, if your site uses it.
+2. Open the traffic acquisition report. Show **Session source**.
+3. Look for `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com` and `claude.ai`.
 
-## Do you need a paid tracker?
+You should see a row for each assistant that has sent you a visitor.
 
-Paid trackers run your prompt panel automatically, every day, across assistants, and chart mentions, citations and competitors. Entry prices as of November 2026 (check before you buy):
+Some AI visits arrive with no source and get counted as direct visits. So this number runs low. It is still your best sign of which assistants send people who go on to do something, such as book a call.
+
+## Step 4: Decide about a paid tracker
+
+A paid tracker runs your question list for you every day and charts the results. These were the entry prices in late 2026. Check before you buy.
 
 | Tracker | Entry plan | What it covers |
 |---|---|---|
@@ -160,7 +188,9 @@ Paid trackers run your prompt panel automatically, every day, across assistants,
 | [Semrush AI Visibility Toolkit](https://www.semrush.com/) | $99/mo per domain, 25 prompts | ChatGPT, AI Overviews, Gemini and Perplexity |
 | [Ahrefs Brand Radar](https://ahrefs.com/) | With Ahrefs Lite at $129/mo, 5 custom prompts | AI Overviews, AI Mode, Gemini, ChatGPT, Perplexity and Copilot |
 
-A simple rule for a one-person company: **stay manual until the panel stops fitting in an hour a month,** usually past about 20 questions, or until you need daily data for a launch. Then start with the cheapest tracker that covers the assistants your buyers use, and keep running five of your panel questions by hand to check it.
+A simple rule for a one-person company: **stay with the hand-run list until it no longer fits in an hour a month.** That is usually past about 20 questions, or when you need daily numbers for a launch.
+
+Then start with the cheapest tracker that covers the assistants your buyers use. Keep running five of your questions by hand to check it.
 
 :::figure
 id: trackers
@@ -192,6 +222,12 @@ action: Whatever you buy, keep running five panel questions by hand to check it.
 source: Lesson 12, Do you need a paid tracker?
 asof: Nov 2026
 :::
+
+## Step 5: Put it on one page
+
+Make one sheet tab with four blocks: your question list results, Google's AI numbers, Bing's AI numbers and AI visits. Add one line: what you will do next month.
+
+You should have a one-page view you can update in an hour.
 
 :::figure
 id: dashboard
@@ -232,12 +268,19 @@ transcript: Now the free reports side by side. Search Console's Generative AI re
 :::
 
 :::warning
-Don't change your site every time one answer changes. Assistant answers vary from run to run and day to day. Act on changes that hold for at least two monthly runs and show up in more than one source.
+Do not change your site every time one answer changes. Answers vary from run to run and from day to day. Act on a change that holds for at least two monthly runs and shows up in more than one of your four places.
 :::
 
 :::try-it
-Open your analytics and filter session source for `chatgpt.com` and `perplexity.ai` over the last 90 days. Which landing pages did those visitors arrive on?
+Open your visitor numbers and look for `chatgpt.com` and `perplexity.ai` as a source over the last 90 days. Which pages did those visitors land on?
 :::
+
+## If it goes wrong
+
+- **No assistant mentions you.** That is a normal starting point. It is your baseline. Go back to Lessons 10 and 11.
+- **The answers differ each time you ask.** That is expected. Run each question twice and record both.
+- **You have no Generative AI report.** Google has not turned it on for your site yet. Use the other three places.
+- **Your site has no visitor tool.** Ask your AI builder to add one in a pull request. Skip step 3 for now.
 
 :::checkpoint
 Q: A vendor says its tracker shows "exactly how Google's AI ranks you". What should you think?
@@ -256,15 +299,15 @@ Why: The manual panel teaches you what matters and costs nothing. A tracker pays
 :::
 
 :::takeaways
-- Measure AI visibility from four sources: prompt panel, Search Console's Generative AI report, Bing's AI Performance and analytics referrals.
-- Keep the panel's wording fixed and read trends over months.
-- Act on changes that hold for two runs and show up in more than one source.
-- Stay manual until the panel stops fitting in an hour; then pick the cheapest tracker that covers your buyers' assistants.
+- Measure from four places: your question list, Google's AI report, Bing's AI report and AI visits.
+- Keep the wording fixed. Read trends over months.
+- Act on a change that holds for two runs and shows up in more than one place.
+- Run the list by hand until it no longer fits in an hour. Then pick the cheapest tracker that covers your buyers' assistants.
 :::
 
 ## Go deeper
 
 - [Google: Search Generative AI performance reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) - what the Search Console report shows
-- [Bing's AI Performance dashboard](https://explodingtopics.com/blog/bing-ai-performance) - citations and grounding queries explained
-- [AI visibility tools pricing compared](https://www.get-ryze.ai/blog/ai-visibility-tools-pricing-compared-2026) - entry prices and prompt allowances, August 2026
-- [Semrush AI Toolkit vs Ahrefs Brand Radar](https://resources.rework.com/tools/aeo-ai-visibility/semrush-ai-toolkit-vs-ahrefs-brand-radar) - a pricing comparison, October 2026
+- [Bing's AI Performance dashboard](https://explodingtopics.com/blog/bing-ai-performance) - what its numbers mean
+- [AI visibility tools pricing compared](https://www.get-ryze.ai/blog/ai-visibility-tools-pricing-compared-2026) - entry prices and question allowances
+- [Semrush AI Toolkit vs Ahrefs Brand Radar](https://resources.rework.com/tools/aeo-ai-visibility/semrush-ai-toolkit-vs-ahrefs-brand-radar) - a price comparison

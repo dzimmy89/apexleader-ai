@@ -2,7 +2,10 @@
 module: 2
 lesson_number: 7
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+needs: get-found/6
+pairs: get-found/8
 ---
 
 # Lesson 7: Internal Links and Content Refresh
@@ -18,7 +21,7 @@ transcript: Publishing is the start, not the end. Pages slip as competitors publ
 :::
 
 :::key-concept
-Content decay is when a page that used to get clicks gets fewer, because results changed, competitors improved, or the page went out of date. A refresh updates the facts, fills new questions and improves the answer, without starting over. Internal links are links between your own pages; they help search engines find pages and understand which ones matter most. Together they're the highest-return SEO work for a site with a few dozen pages.
+A page that used to get clicks can slip. The results change, a competitor improves or your facts go out of date. A refresh updates the facts, answers new questions and sharpens the answer, without starting over. Internal links are links between your own pages. They help search engines find pages and see which ones matter most. For a site with a few dozen pages, these two jobs pay back the most.
 :::
 
 :::figure
@@ -47,20 +50,35 @@ note: Free to read
 
 ## What you'll be able to do
 
-- Find pages that are slipping using a Search Console date comparison
+- Find pages that are slipping, with a date comparison in Search Console
 - Decide whether to refresh, merge or leave a page
-- Have an agent propose internal links from your strongest pages
+- Have your AI builder propose links from your strongest pages
 - Update a page honestly, with a real "last updated" date
+
+## Before you start
+
+You need:
+
+- Search Console with at least six months of numbers. A newer site can read this lesson now and do it later.
+- Claude
+- About 40 minutes
 
 ## Why this matters
 
-A solo founder can write maybe one great page a week. If three older pages are each losing a third of their clicks, refreshing them recovers more traffic than the new page will earn for months. AI answers add urgency: one study of Bing's citation data found Copilot citations to one site's pages dropped sharply within weeks when the pages weren't updated. The lesson it drew was simple: publish-and-forget doesn't work.
+One person can write maybe one great page a week. If three older pages have each lost a third of their clicks, refreshing them wins back more visitors than the new page will earn for months.
 
-## Find the slipping pages
+AI answers add urgency. One study of Bing's numbers found that Copilot quoted a site's pages far less within weeks when the pages were not updated. Publish-and-forget does not work.
 
-In Search Console, open **Performance**, click **Date**, choose **Compare**, and compare the last 3 months with the previous 3 months. Switch to the **Pages** tab and sort by **Clicks difference**. Export the table.
+## Step 1: Find the slipping pages
 
-Then ask Claude Code or Claude to read the export:
+1. In Search Console, open **Performance**.
+2. Click **Date**, then **Compare**. Compare the last 3 months with the 3 months before.
+3. Click the **Pages** tab. Sort by **Clicks difference**.
+4. Click **Export** and save the file.
+
+You should have a file that lists your pages, with clicks for both periods.
+
+5. Attach the file in Claude and paste:
 
 ```text
 Here's a Search Console Pages export comparing two periods (CSV attached).
@@ -69,7 +87,9 @@ more than 3, and had at least 50 impressions. For each, give: URL, clicks
 before and after, position before and after. Then sort by clicks lost.
 ```
 
-## Refresh, merge or leave
+You should see a short list of pages, worst first.
+
+## Step 2: Refresh, merge or leave
 
 | What you see | What to do |
 |---|---|
@@ -77,6 +97,8 @@ before and after, position before and after. Then sort by clicks lost.
 | Two of your pages compete for the same queries | **Merge** into the stronger page and redirect the weaker one to it |
 | Impressions steady, clicks down, position steady | The results page changed, often an AI Overview now answers it. Improve the title and the opening answer; check the Generative AI performance report |
 | Seasonal drop that happens every year | **Leave** it and note the pattern |
+
+Mark each page on your list with one of the three.
 
 :::figure
 id: decay
@@ -111,15 +133,15 @@ poster: /learn/video/get-found/gf-l7-spotting-decay.jpg
 transcript: Here's the comparison on Rolling Ledger. Last three months against the three before, sorted by clicks lost. Three pages stand out. The quarterly tax page lost 41 percent, and its deadlines are last year's. The fuel page and the truck deduction page compete for the same queries, so they'll be merged. The pricing guide's clicks fell while its position held, because an AI Overview now answers the question, so it needs a sharper opening answer.
 :::
 
-## Refresh honestly
+## Step 3: Refresh honestly
 
-When you refresh a page:
+A real refresh changes five things.
 
-1. **Update facts, numbers and dates** in the content, and check every link still works.
-2. **Answer new questions** from your question bank and People Also Ask.
-3. **Strengthen the opening answer** so it's the clearest one on the results page.
-4. **Add an experience insert** if the page has none.
-5. **Change "Last updated" and `dateModified`** only when you changed the content meaningfully. Changing the date without changing the page misleads readers and doesn't help.
+1. **Facts, numbers and dates.** Update them, and check that every link still works.
+2. **New questions.** Answer the ones buyers now ask.
+3. **The opening answer.** Make it the clearest one on the results page.
+4. **Experience.** Add an insert if the page has none.
+5. **The date.** Change "Last updated" only when you changed the page in a way that matters. A new date on an old page misleads readers and does not help.
 
 :::figure
 id: refresh
@@ -149,6 +171,8 @@ action: Two of your pages competing for the same queries? Merge them, and 301-re
 source: Lesson 7, Refresh honestly
 :::
 
+Paste the page's text into Claude with this:
+
 ```text
 Refresh this page (current text and its Search Console queries attached).
 Keep the URL and the structure that works. Update anything dated, answer
@@ -156,9 +180,13 @@ these new questions: [list], and tighten the opening answer to 50 words.
 Mark every change so I can review it, and mark any fact I need to confirm.
 ```
 
-## Internal links from strong pages
+You should see the page with each change marked. Check every marked fact before you publish.
 
-Pages that already get clicks and links pass some of that strength to the pages they link to. Point them at the pages you're refreshing.
+## Step 4: Link from your strong pages
+
+A page that already gets clicks passes some of its strength to the pages it links to. Point your strong pages at the ones you are refreshing.
+
+Ask your AI builder:
 
 ```text
 Here are our pages with clicks (Search Console export) and our sitemap.
@@ -167,6 +195,8 @@ strongest related pages: the source page, the sentence where the link fits,
 and the link text. Link text should describe the target page, not "click here".
 Then open one pull request with the links. Don't change anything else.
 ```
+
+You should see a pull request that adds a few links and nothing else. Review it and approve it.
 
 :::figure
 id: links
@@ -208,12 +238,19 @@ transcript: Now the links. Claude Code reads the Search Console export and the s
 :::
 
 :::warning
-When you merge two pages, always redirect the old address to the new one with a permanent (301) redirect. Deleting a page that has links and clicks without a redirect throws away what it earned and gives visitors a dead end.
+When you merge two pages, always send the old address to the new one with a permanent redirect. Your AI builder can set this up. If you delete a page that has links and clicks without a redirect, you throw away what it earned and give visitors a dead end.
 :::
 
 :::try-it
-Open Search Console and compare the last 3 months with the previous 3 months on the Pages tab. Which page lost the most clicks? Write down one reason you think it slipped.
+Open Search Console. Compare the last 3 months with the 3 months before on the Pages tab. Which page lost the most clicks? Write down one reason you think it slipped.
 :::
+
+## If it goes wrong
+
+- **The export is almost empty.** Your site is too new. Come back in three months.
+- **Every page dropped at once.** That is not one page slipping. Run the eight checks from Lesson 3.
+- **Claude changed the page's whole structure.** Say: "Keep the headings. Change only what is dated."
+- **A refreshed page has not moved in two weeks.** Wait. A refresh can take four to eight weeks to show.
 
 :::checkpoint
 Q: A page's impressions and position are steady, but clicks fell by a third. What's the likely cause?
@@ -224,14 +261,14 @@ Why: Steady impressions and position mean you're still shown. Fewer clicks usual
 :::
 
 :::takeaways
-- Refreshing slipping pages often beats writing new ones for a small site.
-- Find decay with a Search Console date comparison on the Pages tab.
-- Refresh, merge with a 301 redirect, or leave seasonal dips alone.
-- Link from your strongest pages with descriptive link text, and update dates only for real changes.
+- For a small site, refreshing a slipping page often beats writing a new one.
+- Find slipping pages with a date comparison on the Pages tab.
+- Refresh, merge with a redirect or leave a seasonal dip alone.
+- Link from your strongest pages with link text that describes the target. Change dates only for real changes.
 :::
 
 ## Go deeper
 
-- [Google: Links best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) - crawlable links and good anchor text
-- [Google: Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) - when and how to use permanent redirects
-- [What 20,000 Copilot citations taught us](https://www.searchinfluence.com/blog/bing-ai-performance-report-copilot-citations/) - one site's study of citation decay in Bing's AI Performance data
+- [Google: Links best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) - links Google can follow and good link text
+- [Google: Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) - when and how to use a permanent redirect
+- [What 20,000 Copilot citations taught us](https://www.searchinfluence.com/blog/bing-ai-performance-report-copilot-citations/) - one site's study of pages that stopped being quoted

@@ -2,7 +2,10 @@
 module: 3
 lesson_number: 10
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+needs: get-found/6
+pairs: get-found/9
 ---
 
 # Lesson 10: Pages That Get Cited
@@ -18,7 +21,7 @@ transcript: When an assistant writes an answer, it looks for passages that settl
 :::
 
 :::key-concept
-A citable page gives an assistant something it can quote and stand behind: the answer in the first sentences, specifics such as numbers, prices, dates and named options, a clear structure where each section answers one sub-question, a visible author and "last updated" date, and something nobody else has, such as original data or first-hand results. Comparison pages with real specifics and pages with original data are the two formats a small business can win most often.
+A page gets quoted when it gives an AI assistant something it can stand behind. The answer comes in the first sentences. It has specifics: numbers, prices, dates and named options. Each section answers one smaller question. The author and the "last updated" date are easy to see. And it holds something nobody else has, such as your own numbers. A small business wins most often with two kinds of page: an honest comparison, and a page with its own data.
 :::
 
 :::figure
@@ -47,26 +50,38 @@ note: Free to read
 
 ## What you'll be able to do
 
-- Spot what makes a passage quotable
-- Restructure a page so each section answers one sub-question
-- Build an honest comparison page with a specifics table
-- Publish original data from your own business, safely
+- Spot what makes a passage easy to quote
+- Reshape a page so each section answers one smaller question
+- Build an honest comparison page with a table of specifics
+- Publish numbers from your own business, safely
+
+## Before you start
+
+You need:
+
+- One page you wrote in Lesson 6
+- Claude
+- About 40 minutes
 
 ## Why this matters
 
-An assistant cites a few sources per answer, and it picks the ones that support its sentences best. A page of general advice supports nothing in particular. A table that says app A handles cash sales and app B doesn't, checked on a date, supports a precise claim. One study of Bing's citation data found that a detailed comparison page, with pricing, features and named vendors, earned most of one site's Copilot citations. Specifics are the cheapest advantage a small business has.
+An assistant links only a few sources per answer. It picks the ones that back its sentences best.
 
-## The shape of a citable page
+A page of general advice backs nothing in particular. A table that says app A handles cash sales and app B does not, checked on a date, backs a precise claim.
 
-1. **Question as the H1**, in the buyer's words.
-2. **The answer in two or three sentences**, before anything else. If someone read only this, they'd have the answer.
-3. **One section per sub-question**, each with an H2 that is itself a question or a clear label, and the answer at the top of the section.
-4. **Specifics everywhere**: numbers with units, prices with dates, named options, real examples.
-5. **A table** wherever you compare things on the same attributes.
-6. **Author and date**: who wrote it, why they know, when it was last checked.
-7. **Sources** linked for any fact that isn't yours.
+One study of Bing's numbers found that a detailed comparison page earned most of one site's mentions in Copilot. It had prices, features and named sellers. Specifics are the cheapest edge a small business has.
 
-All of this is text on the page. Don't put key facts only in images or video, and don't hide them behind tabs that need a click to load.
+## The shape of a page that gets quoted
+
+1. **The question as the main heading**, in the buyer's words.
+2. **The answer in two or three sentences**, before anything else. Someone who read only this would have the answer.
+3. **One section per smaller question.** Put the answer at the top of each section.
+4. **Specifics everywhere.** Numbers with units. Prices with dates. Named options. Real examples.
+5. **A table** where you compare things on the same points.
+6. **Author and date.** Who wrote it, why they know and when it was last checked.
+7. **Sources** linked for any fact that is not yours.
+
+All of this must be text on the page. Do not put key facts only in a picture or a video.
 
 :::figure
 id: anatomy
@@ -112,14 +127,25 @@ poster: /learn/video/get-found/gf-l10-answer-first.jpg
 transcript: Here's a Rolling Ledger page before and after. Before, the first paragraph talks about how busy food truck owners are. The answer is in paragraph four. After, the first two sentences say which app fits a food truck owner and why, with the price and date. Each section opens with its own answer. We asked Perplexity the same question a few weeks later, and the opening sentence was the passage it quoted.
 :::
 
-## The honest comparison page
+## Step 1: Fix your opening
 
-Buyers ask assistants "X or Y?" and "best X for Y" constantly. A comparison page answers that, and it's citable when it's specific and fair.
+1. Open your page from Lesson 6.
+2. Read only the first two sentences.
+3. Ask: do they fully answer the main question, with at least one specific?
+4. If not, rewrite them now.
 
-- **Compare on what buyers actually decide on**, from your question bank, not on what flatters you.
-- **One row per option, one column per attribute**, with units and the date you checked.
-- **Include yourself honestly**, and say who each option is best for, including when it isn't you.
-- **Link each vendor's pricing page** and re-check prices when you refresh the page.
+You should have an opening that would make sense quoted alone.
+
+## Step 2: Build an honest comparison
+
+Buyers ask assistants "X or Y?" and "best X for Y" all the time. A comparison page answers that. It gets quoted when it is specific and fair.
+
+- **Compare on what buyers decide on.** Use your question list, not what flatters you.
+- **One row per option, one column per point.** Give units and the date you checked.
+- **Include yourself honestly.** Say who each option is best for, even when it is not you.
+- **Link each seller's pricing page.** Check the prices again when you refresh.
+
+Paste the sellers' pricing pages into Claude with this:
 
 ```text
 Build a comparison table for "[question]". Options: [list, including us].
@@ -129,7 +155,9 @@ Write "not stated" where a source doesn't say. Add the date checked.
 Then write a 2-sentence verdict per type of buyer. Be fair to competitors.
 ```
 
-Check every cell against the vendor's own page before you publish. A comparison with one wrong fact about a competitor costs you more trust than it ever earns.
+You should see a table and a short verdict for each kind of buyer.
+
+Check every cell against the seller's own page before you publish. One wrong fact about a competitor costs you more trust than the page will ever earn.
 
 :::figure
 id: comparison
@@ -154,15 +182,17 @@ items:
 source: Lesson 10, The honest comparison page
 :::
 
-## Original data
+## Step 3: Publish your own numbers
 
-Assistants and journalists love numbers nobody else has. You have some: from your customers, your own operations, or a small survey.
+Assistants and reporters love numbers nobody else has. You have some.
 
-- **Your operations:** "Across 40 trucks, month-end close took a median of 6 hours before switching and 1.8 after."
-- **A small survey:** ask 50 customers three questions and publish the results with the method.
-- **A benchmark:** time five tools doing the same task and publish the method and results.
+- **From your work:** "Across 40 trucks, month-end close took a median of 6 hours before switching and 1.8 after."
+- **From a small survey:** ask 50 customers three questions. Publish the results and how you asked.
+- **From a test:** time five tools doing the same task. Publish how you tested and what you found.
 
-Rules: get consent, never publish anything that identifies a customer without permission, say how many people or cases the number covers, and describe the method in a sentence. Small, honest data beats big, vague claims.
+Follow four rules. Get consent. Never publish anything that could identify a customer without their say-so. Say how many people or cases the number covers. Say in one sentence how you got it.
+
+Small, honest numbers beat big, vague claims.
 
 :::figure
 id: original-data
@@ -220,19 +250,30 @@ poster: /learn/video/get-found/gf-l10-comparison-table.jpg
 transcript: Now the comparison table. We give Claude the four apps' pricing and feature pages and our own facts. It builds a table on cash sales, fuel, quarterly estimates and price, with "not stated" where a vendor doesn't say. Then we check every cell against the vendor pages ourselves, fix one wrong price, and add the date checked. The verdict names the best fit for single-truck, multi-truck and catering owners, and for one of them, it isn't us.
 :::
 
-## Make it machine-clear too
+## Step 4: Make it clear to machines too
 
-- Mark up the page with **Article** structured data, author and `dateModified` (Lesson 3), matching what's visible.
-- Use real HTML tables for tables, not images of tables.
-- Keep the URL stable. Refresh the page instead of publishing "2027 edition" copies.
+Ask your AI builder to do three things in one pull request:
+
+- Add Article structured data with the author and the date, matching what the page shows. Lesson 3 covers this.
+- Make every table a real table, not a picture of one.
+- Keep the page's address the same. Refresh the page. Do not publish a new "2027 edition" copy.
+
+You should see a pull request that touches only that page.
 
 :::warning
-Never invent data, quotes or "studies" to look citable, and never publish false claims about a competitor. Assistants and readers both check, and false comparative claims can expose you to legal complaints. If you can't verify a cell, write "not stated".
+Never invent numbers, quotes or "studies" to look quotable. Never publish a false claim about a competitor. Assistants and readers both check, and a false claim about a rival can bring a legal complaint. If you cannot confirm a cell, write "not stated".
 :::
 
 :::try-it
-Take your pillar page from Exercise 6 and read only its first two sentences. Do they fully answer the H1 question, with at least one specific? If not, rewrite them now.
+Take your main page from Exercise 6 and read only its first two sentences. Do they fully answer the main question, with at least one specific? If not, rewrite them now.
 :::
+
+## If it goes wrong
+
+- **Claude filled a cell you cannot confirm.** Change it to "not stated".
+- **The table makes you look worse than a rival on one point.** Leave it. That honesty is why people trust the rest.
+- **You have no numbers of your own.** Start counting one thing this month: jobs, hours saved or days to finish.
+- **The comparison is out of date in three months.** Add it to your refresh list from Lesson 7.
 
 :::checkpoint
 Q: Which passage is most likely to be cited by an assistant?
@@ -243,14 +284,14 @@ Why: It answers directly with specifics an assistant can stand behind: who it's 
 :::
 
 :::takeaways
-- Put the answer first, then one sub-question per section, in text.
+- Put the answer first. Then give one smaller question per section, as text.
 - Specifics win: numbers, prices with dates, named options and tables.
-- Honest comparison pages and original data are a small business's best citation formats.
-- Check every fact, especially about competitors, and write "not stated" when unsure.
+- Honest comparisons and your own numbers are a small business's best bets.
+- Check every fact, most of all about competitors. Write "not stated" when unsure.
 :::
 
 ## Go deeper
 
-- [Google: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) - original information and first-hand expertise
-- [What 20,000 Copilot citations taught us](https://www.searchinfluence.com/blog/bing-ai-performance-report-copilot-citations/) - why a specific comparison page dominated one site's citations
-- [Google: Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article) - author and date markup
+- [Google: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) - original information and first-hand knowledge
+- [What 20,000 Copilot citations taught us](https://www.searchinfluence.com/blog/bing-ai-performance-report-copilot-citations/) - why one specific comparison page won most of a site's mentions
+- [Google: Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article) - labels for author and date

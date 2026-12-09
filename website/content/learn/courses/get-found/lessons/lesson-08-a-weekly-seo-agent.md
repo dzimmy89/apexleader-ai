@@ -2,7 +2,8 @@
 module: 2
 lesson_number: 8
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
 needs: get-found/3
 pairs: claude-code/5, always-on-agents/1
 ---
@@ -20,7 +21,7 @@ transcript: SEO rewards whoever keeps looking. But nobody running a business alo
 :::
 
 :::key-concept
-A weekly SEO agent is a scheduled job that reads your search data and reports, with limits. It reads Search Console (and later your AI-visibility log), spots changes, and drafts a brief: what moved, what broke, and up to three suggested actions. Every action that changes your site goes back through you as a pull request or an approval. The agent watches; you decide.
+A weekly SEO agent is a job that runs on a timer. It reads your search numbers and reports, within limits. It spots what changed and drafts a brief: what moved, what broke and up to three things you might do. Anything that would change your site comes back to you for a yes. The agent watches. You decide.
 :::
 
 :::figure
@@ -49,18 +50,28 @@ note: Free to read
 
 ## What you'll be able to do
 
-- Pick which always-on agent runs your weekly SEO brief
-- Give it read-only access to Search Console
-- Write the job description and the brief format
+- Pick which always-on agent writes your weekly brief
+- Give it look-only access to Search Console
+- Write its job description and the shape of the brief
 - Keep every change behind your approval
+
+## Before you start
+
+You need:
+
+- Search Console, from Lesson 1
+- One always-on agent already set up. The Always-On Agents course covers this. No agent yet? Start with its starter lesson.
+- About 30 minutes
 
 ## Why this matters
 
-The work in this course pays off only if someone notices when things change: a page drops out of the index, a refresh starts working, a new query appears that deserves a page. For a solo founder, that someone is usually nobody. A Monday brief takes the agent minutes and takes you five to read. It's the habit that keeps the rest of the course working.
+The work in this course only pays off if someone notices when things change. A page drops out of Google. A refresh starts to work. A new search appears that deserves a page.
 
-## Pick the agent
+For a one-person business, that someone is usually nobody. A Monday brief takes the agent minutes to write and takes you five minutes to read. It is the habit that keeps the rest of the course working.
 
-Use whichever always-on agent you already set up in Always-On Agents or AI Marketing.
+## Step 1: Pick the agent
+
+Use the always-on agent you already have.
 
 | Agent | How it gets the data | Good fit when |
 |---|---|---|
@@ -91,11 +102,16 @@ options:
 source: Lesson 8, Pick the agent
 :::
 
-## Give it the least access
+## Step 2: Give it the least access
 
-Search Console lets you add users with limited permission. In **Settings → Users and permissions**, add the agent's login as a **Restricted** user: it can view most data but can't change settings or add users. Never give an agent your own Google account, and never make it an Owner.
+1. In Search Console, click **Settings**, then **Users and permissions**.
+2. Click **Add user**.
+3. Type the agent's own login email. Never use your own Google account for an agent.
+4. Set the permission to **Restricted**. Click **Add**.
 
-For a Claude Code session, give it a branch to work on and no permission to merge. Repository changes always arrive as pull requests.
+You should see the agent's email in the list, marked Restricted. It can view most numbers. It cannot change settings or add users.
+
+If your agent is a Claude Code session, do not let it merge. Any change to your site must arrive as a pull request.
 
 :::figure
 id: loop
@@ -134,7 +150,9 @@ poster: /learn/video/get-found/gf-l8-scheduling.jpg
 transcript: Here's the setup with the Rolling Ledger Marketing Bot. First, in Search Console, we add the Bot's own login as a Restricted user. Then we add an SEO section to its Monday routine: read last week's Performance and Pages reports, compare with the week before, check the refresh log, and draft the brief. Auto-review stays on for anything that sends or changes. We run it once by hand to check the output before it goes on the schedule.
 :::
 
-## The job description
+## Step 3: Write the job description
+
+Paste this into your agent as a new scheduled job. Put your site and your sheet in the brackets.
 
 ```text
 Every Monday at 7:00, prepare the weekly SEO brief for [site].
@@ -150,6 +168,8 @@ Send me the brief in this format, under 250 words:
 5. Refreshed pages: how each page in the Refresh Log has done since
 6. Three suggested actions, each one line, each needing my OK
 ```
+
+You should see the job in your agent's schedule, with next Monday as its next run.
 
 :::figure
 id: job
@@ -185,6 +205,14 @@ notes:
 source: Lesson 8, The job description
 :::
 
+## Step 4: Test it now
+
+Do not wait for Monday. Ask the agent to run the job once today.
+
+You should get a brief with six numbered parts, under 250 words. Check one number against Search Console yourself.
+
+Each Monday after that, read the brief. Say yes to the actions you want. Ignore the rest.
+
 :::video
 id: gf-l8-reading-the-brief
 kind: inline
@@ -196,12 +224,19 @@ transcript: Here's a Monday brief for Rolling Ledger. Clicks up 8 percent. The r
 :::
 
 :::warning
-Watch for an agent that starts doing instead of reporting: "I've updated the title to fix this." Its job description says never change anything. If it does, stop the routine, check what changed, and tighten its permissions before you turn it back on.
+Watch for an agent that starts doing when it should be reporting, such as "I've updated the title to fix this." Its job description says never change anything. If it does, stop the job. Check what changed. Tighten its access before you turn it back on.
 :::
 
 :::try-it
-Write down the three numbers you'd want to see every Monday if you could only see three. Put them at the top of your agent's brief format.
+Write down the three numbers you would want to see every Monday if you could see only three. Put them at the top of your agent's brief.
 :::
+
+## If it goes wrong
+
+- **The agent cannot sign in to Search Console.** Check that you added the same email the agent signs in with.
+- **The numbers in the brief do not match.** Ask the agent which dates it used. Fix the dates in the job description.
+- **The brief is too long.** Add "Under 250 words. No intro." to the job.
+- **No brief arrived on Monday.** Open the agent's schedule and check the job is on. Run it by hand once.
 
 :::checkpoint
 Q: What access should your weekly SEO agent have in Search Console?
@@ -212,14 +247,14 @@ Why: The agent only needs to read. A Restricted user can view the data but can't
 :::
 
 :::takeaways
-- A Monday SEO brief keeps the rest of the course working, for five minutes a week.
-- Use one always-on agent you already run: Marketing Bot, Dots or a Claude Code session.
-- Give it its own login as a Restricted user, and no power to merge or publish.
+- A Monday brief keeps the rest of the course working, for five minutes a week.
+- Use one always-on agent you already run.
+- Give it its own login as a Restricted user. Give it no power to merge or publish.
 - The brief ends with three suggested actions. Each one waits for your OK.
 :::
 
 ## Go deeper
 
-- [Search Console: Managing owners, users and permissions](https://support.google.com/webmasters/answer/7687615) - Owner, Full and Restricted permissions
+- [Search Console: Managing owners, users and permissions](https://support.google.com/webmasters/answer/7687615) - Owner, Full and Restricted
 - [Grok Bot overview](https://docs.x.ai/grok-bot/overview) - Bots, routines and approvals
-- [Search Console API](https://developers.google.com/webmaster-tools) - how tools read Search Console data
+- [Search Console for developers](https://developers.google.com/webmaster-tools) - how tools read Search Console numbers

@@ -2,7 +2,10 @@
 module: 3
 lesson_number: 9
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+needs: get-found/1
+pairs: get-found/3
 ---
 
 # Lesson 9: How AI Answers Pick Sources
@@ -18,7 +21,7 @@ transcript: When someone asks ChatGPT, Gemini, Perplexity, Claude or Copilot a q
 :::
 
 :::key-concept
-AI answers that cite sources work in three steps: the assistant rewrites the question into one or more search queries, retrieves pages from a search index or its own crawler, and writes an answer grounded in a few of them. To be cited, your page has to be retrievable (crawled and indexed), relevant to those queries, and the clearest, most trustworthy source for the claim. Google treats optimizing for its AI features as ordinary SEO and ignores special files like llms.txt. ChatGPT, Perplexity and Claude also need their search crawlers allowed.
+An AI answer that names its sources is built in three steps. The assistant turns the question into one or more searches. It fetches pages, from a search engine's library or with its own crawler. It writes an answer from a few of them and links them. To be quoted, your page has to be reachable, on topic and the clearest source for the claim. Google treats this as normal search work.
 :::
 
 :::figure
@@ -48,21 +51,31 @@ note: Free to read
 ## What you'll be able to do
 
 - Explain how an assistant turns a question into sources
-- Tell search crawlers from training crawlers for each assistant, and decide on each
-- Sort the common GEO myths from what the platforms actually say
-- Find out which AI bots actually visit your site, from your server logs
+- Tell a search crawler from a training crawler, and decide on each
+- Sort the common myths from what the companies really say
+- Find out which AI crawlers visit your site
+
+## Before you start
+
+You need:
+
+- A live site, and your AI builder with access to its files
+- Free accounts on ChatGPT and Perplexity, for the test at the end
+- About 30 minutes
 
 ## Why this matters
 
-A whole industry now sells "GEO" as something new and mysterious. Most of it is SEO with a new name, and some of it is wasted effort. Knowing how retrieval really works stops you buying tricks and points you at the few things that matter: access, clear pages and real mentions. And because Copilot grounds in Bing and ChatGPT's search has its own crawler, being findable outside Google matters more than it used to.
+A whole industry now sells "GEO" as something new and mysterious. GEO means getting quoted in AI answers. Most of it is normal search work with a new name. Some of it is wasted effort.
 
-## The pipeline
+Once you know how the fetching really works, you stop buying tricks. You put your effort into the few things that count: access, clear pages and real mentions.
 
-1. **Rewrite.** The assistant turns the question into search queries. Google calls this "query fan-out" in AI Mode: one question becomes several searches on its parts. Bing's AI Performance report shows the resulting **grounding queries** that found your pages.
-2. **Retrieve.** It fetches candidate pages from a search index (Google's own, Bing's, or the assistant's) or by crawling them live.
-3. **Ground and cite.** It writes the answer from the passages that best support each claim, and links some of them.
+## The three steps
 
-Each step is a filter. A page blocked from the crawler never reaches step 2. A page that buries the answer, or says nothing specific, loses at step 3.
+1. **Rewrite.** The assistant turns the question into searches. One question often becomes several searches on its parts.
+2. **Fetch.** It collects pages that might help, from a search engine's library or by visiting them live.
+3. **Write and link.** It writes the answer from the passages that best back each claim, and links some of them.
+
+Each step is a filter. A page that blocks the crawler never reaches step 2. A page that buries the answer, or says nothing specific, loses at step 3.
 
 :::figure
 id: pipeline
@@ -93,7 +106,9 @@ poster: /learn/video/get-found/gf-l9-search-vs-training.jpg
 transcript: Each AI company runs separate bots for separate jobs. The search bot decides whether you can be cited in answers. The training bot collects pages to train future models. They're separate settings. You can let OAI-SearchBot in so ChatGPT can cite you, and block GPTBot so OpenAI doesn't train on you. For Google, normal Googlebot covers AI Overviews and AI Mode, and Google-Extended controls Gemini training, not Search.
 :::
 
-## Search crawlers versus training crawlers
+## Search crawlers and training crawlers
+
+Each AI company runs two kinds of crawler. A **search crawler** decides whether you can be quoted in answers. A **training crawler** collects pages to teach future versions of the AI. They are separate choices.
 
 | Assistant | Crawler that decides if you can be cited | Training crawler (a separate choice) |
 |---|---|---|
@@ -103,9 +118,7 @@ transcript: Each AI company runs separate bots for separate jobs. The search bot
 | Claude | Claude-SearchBot | ClaudeBot |
 | Microsoft Copilot | Bingbot (Copilot grounds in Bing) | Bing's own controls |
 
-There are also **user agents** such as ChatGPT-User, Perplexity-User and Claude-User, which fetch a page because a person asked about it. OpenAI and Perplexity say robots.txt may not apply to those visits.
-
-Allow every search crawler. Decide on training crawlers on purpose; it's a business choice, and either answer is fine.
+Allow every search crawler. Decide about training crawlers on purpose. It is a business choice, and either answer is fine.
 
 :::figure
 id: crawlers
@@ -126,7 +139,7 @@ source: Lesson 9, Search crawlers versus training crawlers
 asof: Nov 2026
 :::
 
-Then check your host and CDN. Some firewalls and CDNs block AI bots by default or offer a one-click block; Cloudflare, for example, added settings in 2025 that can block AI crawlers on new sites. A search crawler blocked by a firewall is as invisible as one blocked in robots.txt.
+One more place can block a crawler. Some website services have a safety filter that blocks AI crawlers unless you turn that off. Cloudflare is one. A crawler stopped by a filter is just as blind as one stopped by robots.txt.
 
 ## Myth or fact
 
@@ -178,9 +191,22 @@ poster: /learn/video/get-found/gf-l9-reading-bot-logs.jpg
 transcript: Robots.txt says who's allowed. Your logs say who actually came. Here we ask Claude Code to search a week of our hosting logs for AI user agents. Googlebot and Bingbot visit every day. OAI-SearchBot and Claude-SearchBot came to the pillar page and the pricing guide. PerplexityBot got a 403 from the firewall, so it was being blocked even though robots.txt allows it. That's one setting to fix.
 :::
 
-## See who actually visits
+## Step 1: Check who is allowed
 
-Robots.txt says who's allowed; your server logs say who came. Most hosts let you search request logs by user agent. Ask your builder agent:
+Ask your AI builder:
+
+```text
+Read our robots.txt. Tell me in plain English which of these crawlers are
+allowed and which are blocked: Googlebot, Bingbot, OAI-SearchBot, GPTBot,
+PerplexityBot, Claude-SearchBot, ClaudeBot, Google-Extended.
+Change nothing.
+```
+
+You should see a list of eight names, each marked allowed or blocked. Every search crawler in the table above should be allowed.
+
+## Step 2: See who really visits
+
+robots.txt says who is allowed. Your site's visit records say who came. Ask your AI builder:
 
 ```text
 Search our hosting request logs for the last 7 days for these user agents:
@@ -191,7 +217,9 @@ that weren't 200 (especially 403 or 429, which mean we blocked them).
 Read only. Tell me how to run the same search myself next month.
 ```
 
-A search bot getting 403 or 429 responses is being blocked by a firewall or rate limit, whatever robots.txt says.
+You should see a count of visits for each crawler.
+
+Look at the codes. 200 means the page was served. 403 or 429 means your site turned the crawler away, whatever robots.txt says.
 
 :::figure
 id: logs
@@ -210,12 +238,19 @@ source: Lesson 9, See who actually visits
 :::
 
 :::warning
-User-agent names can be faked. Bad bots sometimes call themselves Googlebot. If you ever write a firewall rule to allow AI crawlers, use the verification method each company publishes (such as published IP ranges) rather than trusting the name alone. Make firewall changes through your normal reviewed process.
+A crawler's name can be faked. Bad ones sometimes call themselves Googlebot. If you ever write a rule to let AI crawlers in, use the check each company publishes, and do not trust the name alone. Make that kind of change through a pull request you review.
 :::
 
 :::try-it
-Ask ChatGPT (with search on) and Perplexity a question your best page answers. Click every source they cite. What do the cited pages have that yours doesn't?
+Ask ChatGPT, with search on, and Perplexity a question your best page answers. Click every source they name. What do those pages have that yours lacks?
 :::
+
+## If it goes wrong
+
+- **Your builder cannot find any visit records.** Some simple website services do not keep them. Do step 1 and the try-it test, and move on.
+- **A search crawler is blocked in robots.txt.** Ask for a pull request that allows it. Review it with care, as in Lesson 3.
+- **A crawler gets 403.** Look in your website service's settings for a filter that blocks AI crawlers. Turn it off for search crawlers.
+- **No AI crawler has visited.** Your site may be new. Check again in a month.
 
 :::checkpoint
 Q: You want Claude to be able to cite your site, but you don't want Anthropic training on it. What do you set?
@@ -234,15 +269,15 @@ Why: A 403 means the server refused the request. Firewalls and CDNs can block bo
 :::
 
 :::takeaways
-- Assistants rewrite the question, retrieve pages, and cite the clearest passages.
-- Search crawlers decide whether you can be cited; training crawlers are a separate choice.
-- Google says GEO for its AI features is SEO, and it ignores llms.txt.
-- Check your logs: a bot blocked by a firewall is invisible, whatever robots.txt says.
+- An assistant rewrites the question, fetches pages and links the clearest passages.
+- Search crawlers decide whether you can be quoted. Training crawlers are a separate choice.
+- Google says getting into its AI answers is normal search work. It ignores llms.txt.
+- Check your visit records. A blocked crawler cannot see you, whatever robots.txt says.
 :::
 
 ## Go deeper
 
 - [Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) - what to do and what not to do, from Google
 - [OpenAI: Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots) - OAI-SearchBot, GPTBot and ChatGPT-User
-- [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md) - PerplexityBot, Perplexity-User and firewall guidance
+- [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md) - its crawlers and its advice on filters
 - [Anthropic: Does Anthropic crawl data from the web?](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web) - ClaudeBot, Claude-SearchBot and Claude-User
