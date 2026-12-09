@@ -2,8 +2,10 @@
 module: 1
 lesson_number: 2
 course: t3-code
-template: v2
+template: v3
 checked: 2026-12
+needs: t3-code/1
+pairs: cursor/2, claude-code/3
 ---
 
 # Lesson 2: Send Each Job to the Right Plan
@@ -19,7 +21,7 @@ transcript: Every AI plan is cheapest when you use its maker's own models. Claud
 :::
 
 :::key-concept
-Each AI plan gives you the most for your money on its own maker's models. When one plan does every job, you run out of that plan's limits while the others sit idle. T3 Code lets you route: send each job to the plan that covers it best, and hand work from one agent to another with a short written note. It's like a small firm that sends drafting to one contractor and building to another, and pays each at their own rate.
+Each AI plan gives you the most for your money on its own maker's AI. When one plan does every job, it runs out while the others sit idle. T3 Code lets you route. You send each job to the plan that covers it best. You hand work from one builder to the next with a short written note. It is like a small firm that sends drafting to one contractor and building to another.
 :::
 
 :::figure
@@ -46,44 +48,54 @@ source: T3 Code, Lesson 2
 
 ## What you'll be able to do
 
-- Read what each of your plans covers in-plan and what it bills at API prices
+- Read what each of your plans covers, and what it bills extra
 - Fill a routing card that names which plan does which job
-- Plan with one agent and build with another, with a handoff note
-- Keep one shared brief that every agent reads
+- Plan with one builder and build with another, using a handoff note
+- Keep one shared brief that every builder reads
+
+## Before you start
+
+You need:
+
+- T3 Code set up with two or more builders ready (Lesson 1)
+- A list of the AI plans you pay for and their prices
+- About 30 minutes
 
 ## Why this matters
 
-Solo founders usually hit a usage limit on one plan in the middle of a job, then either wait or pay extra, while another plan they pay for goes half used. Routing fixes that. If Claude plans a feature and Codex builds it, each plan carries part of the load. And the job often goes better too, because you're using each agent for what it's good at.
+Solo founders often hit a limit on one plan in the middle of a job. Then they wait or pay extra, while another plan they pay for goes half used.
 
-## What each plan covers, as of November 4, 2026
+Routing fixes that. If Claude plans a feature and Codex builds it, each plan carries part of the load. The job often goes better too, because each builder does what it is good at.
 
-Prices change often. Check each vendor's pricing page before you buy or change a plan.
+## What each plan covers in December 2026
+
+Prices change often. Check each company's pricing page before you buy or change a plan.
 
 | Plan family | Prices | How limits work | Cheapest jobs to send it |
 |---|---|---|---|
-| Claude (Claude Code) | Pro $20/mo, Max $100, Ultra $200 (Max 20x was renamed Ultra in November 2026) | A 5-hour usage window plus weekly caps; Ultra drops the 5-hour window once your account is verified. Some models have their own weekly cap | Planning, writing and wording, long reasoning, reviewing a whole branch |
-| ChatGPT (Codex) | Go $8, Plus $20, Pro $100, Pro $200, Pro $500 | Plus has 5-hour windows plus weekly caps. Pro has no 5-hour limit, so the weekly allowance is the cap. Since October 30, 2026, Pro $200 includes 10x Plus usage in Codex (down from 20x); Pro $500 adds faster output. Codex shares one pool with other ChatGPT agents | Building a planned feature, tests, routine fixes |
-| Grok Build | Free, Plus $8, Premium $30, Super $100, Ultra $200 | One pool for Grok Build's and Grok's own models (Premium has 4x Plus usage, Super 15x). On Premium, Claude and GPT models are billed at their API list price | Quick edits on Grok Build's and Grok's models, Bugbot code review |
+| Claude (Claude Code) | Pro $20/mo, Max $100, Ultra $200 | A 5-hour usage window plus weekly caps. Ultra drops the 5-hour window once your account is verified | Planning, writing and wording, long reasoning, reviewing a whole change |
+| ChatGPT (Codex) | Go $8, Plus $20, Pro $100, Pro $200, Pro $500 | Plus has 5-hour windows plus weekly caps. Pro has no 5-hour limit, so the weekly allowance is the cap. Codex shares one pool with ChatGPT Work | Building a planned feature, tests, routine fixes |
+| Grok Build | Free, Plus $8, Premium $30, Super $100, Ultra $200 | One pool for Grok's own AI. Claude and GPT picked inside Grok Build are billed at their makers' list prices | Quick edits on Grok's own AI, Bugbot code review |
 | T3 Code | Free | Adds no usage and sets no caps | Sends the jobs above to the right plan |
 
-Grok Build rebuilt its plans in October 2026, when it joined The X Subscription with Grok and Grok Bot. The old $20 Individual plan is gone and Hobby is now called Free.
+Grok Build was called Cursor until November 30, 2026. It now comes with the same subscription as Grok.
 
-The rule to take away: **run each company's models on that company's plan.** Picking a Claude model inside Grok Build works, but it's billed like the API, while the same work in Claude Code counts against the Claude plan you already pay for.
+The rule to take away: **run each company's AI on that company's plan.** Picking Claude inside Grok Build works, but it is billed at list price. The same work in Claude Code counts against the Claude plan you already pay for.
 
 :::figure
 id: plans
 kind: table
 eyebrow: Run each model on its own plan
-title: What each plan covers, November 4, 2026
-alt: Claude's plan, Pro 20 dollars and Max 100 or 200, covers Claude models with a 5-hour window and weekly caps. ChatGPT's plan, Go 8 to Pro 200, covers Codex in one shared pool. Grok Build's plans, Free to Ultra 200, cover Grok Build and Grok models but bill Claude and GPT at API prices. T3 Code is free and adds no usage. Run each company's models on that company's plan.
+title: What each plan covers, December 2026
+alt: Claude's plan, Pro 20 dollars and Max 100 or 200, covers Claude models with a 5-hour window and weekly caps. ChatGPT's plan, Go 8 to Pro 200, covers Codex in one shared pool. Grok Build's plans, Free to Ultra 200, cover Grok's own models but bill Claude and GPT at API prices. T3 Code is free and adds no usage. Run each company's models on that company's plan.
 columns: Plan | Prices | Covers in-plan | API price
 rows:
   - Claude (Claude Code) | $20, $100, $200 | Claude models | None
   - ChatGPT (Codex) | $8, $20, $100, $200, $500 | Codex and GPT | None
-  - Grok Build | Free, $8, $30, $100, $200 | Grok Build and Grok models | Claude and GPT
+  - Grok Build | Free, $8, $30, $100, $200 | Grok's own models | Claude and GPT
   - T3 Code | Free | Adds no usage | None
-takeaway: Claude work to Claude Code, GPT work to Codex, Grok Build and Grok work to Grok Build.
-source: Lesson 2, vendor pricing pages, November 4, 2026
+takeaway: Claude work to Claude Code, GPT work to Codex, Grok work to Grok Build.
+source: Lesson 2, vendor pricing pages, checked December 2026
 :::
 
 :::video
@@ -96,9 +108,9 @@ poster: /learn/video/t3-code/t3-l2-api-price-trap.jpg
 transcript: Here's the trap. In Cursor you can pick a Claude model, and it works. But on Cursor's Premium plan, Claude and GPT models are billed at their API list price, not from the plan pool. The same planning job in Claude Code counts against the Claude plan you already pay for. So in T3 Code, run Claude jobs on Claude Code, GPT jobs on Codex, and keep Cursor for Cursor's and Grok's own models.
 :::
 
-## Your routing card
+## Step 1: Write your routing card
 
-A routing card is a short table that says which plan does which kind of job. Write it once, keep it in your project, and stop deciding job by job.
+A routing card is a short table. It says which plan does which kind of job. Write it once, keep it in your project and stop deciding job by job.
 
 | Job | Send to | Why |
 |---|---|---|
@@ -106,17 +118,25 @@ A routing card is a short table that says which plan does which kind of job. Wri
 | Build the planned feature | Codex, in a worktree | Uses the ChatGPT plan and leaves Claude's window for review |
 | Fix a typo or a colour | Grok Build or Codex, current checkout | Small and fast, so use whichever plan has the most room |
 | Write or rewrite page copy | Claude Code | Wording is Claude's strength |
-| Review a branch before merging | Claude Code, or Grok Build Bugbot | A second agent catches what the builder missed |
+| Review a change before it goes live | Claude Code, or Grok Build Bugbot | A second builder catches what the first missed |
 | Write tests | Codex | Routine, well defined work |
 
-This is an example for a founder who pays for Claude Pro, ChatGPT Plus and Grok Build Plus. Yours depends on the plans you actually pay for. If you only have two, the card has two columns of choices, not three.
+This example is for a founder who pays for Claude Pro, ChatGPT Plus and Grok Plus. Yours depends on the plans you pay for. With only two plans, the card has two choices, not three.
+
+1. Copy the table into a note.
+2. Cross out any plan you do not pay for.
+3. Fill the "Send to" column with your own plans.
+
+You should see one named plan beside every job.
+
+A patio builder's card might send "write the paver care page" to Claude Code and "fix the quote form button" to Codex.
 
 :::figure
 id: card
 kind: table
 eyebrow: Your routing card
 title: Which plan does which job, Rolling Ledger
-alt: An example routing card for a founder on Claude Pro, ChatGPT Plus and Grok Build Plus. Planning a new feature goes to Claude Code in plan mode. Building it goes to Codex in a worktree. A typo or colour fix goes to whichever plan has room. Page copy goes to Claude Code. Branch review goes to Claude Code or Grok Build Bugbot. Tests go to Codex.
+alt: An example routing card for a founder on Claude Pro, ChatGPT Plus and Grok Plus. Planning a new feature goes to Claude Code in plan mode. Building it goes to Codex in a worktree. A typo or colour fix goes to whichever plan has room. Page copy goes to Claude Code. Branch review goes to Claude Code or Grok Build Bugbot. Tests go to Codex.
 columns: Job | Send to | Why
 rows:
   - Plan a new feature | Claude Code, plan mode | Reasoning, on the Claude plan
@@ -129,13 +149,13 @@ takeaway: Keep the card in AGENTS.md under "Which agent does what".
 source: Lesson 2, Your routing card
 :::
 
-## Plan on one, build on another
+## Step 2: Plan on one, build on another
 
-T3 Code gives you two ways to split a job across agents.
+T3 Code gives you two ways to split a job.
 
-**1. Switch at a handoff point.** Plan in one thread with Claude Code in **plan mode**, which studies the project and writes a plan without changing files. Then switch that thread to Codex, or start a new Codex thread, to build it.
+**1. Switch at a handoff point.** Plan in one thread with Claude Code in **plan mode**. Plan mode studies the project and writes a plan without changing files. Then switch that thread to Codex, or start a new Codex thread, to build it.
 
-The switch is lossy. The new agent doesn't see the old one's reasoning, tool calls or attachments, only the visible conversation. So always end a plan with a **handoff note**: five lines the next agent can work from.
+The switch loses things. The new builder sees only the visible chat. It does not see the first one's reasoning, actions or attachments. So always end a plan with a **handoff note**: a few lines the next builder can work from.
 
 :::figure
 id: handoff
@@ -173,7 +193,14 @@ Done when: Toggle works at 375px and 1280px, screenshots attached.
 Don't: change the header, footer or any other page.
 ```
 
-**2. Delegate from inside a thread.** Since version 0.1.0, T3 Code gives agents a `delegate_task` tool. One agent can start a helper agent on another provider or model, wait for the result and carry on. You can ask for it in plain English: "Write the plan, then delegate the build to Codex in a new worktree and review what it returns."
+**2. Delegate from inside a thread.** One builder can start a helper on another plan, wait for the result and carry on. Ask in plain English:
+
+```text
+Write the plan, then delegate the build to Codex in a new worktree and
+review what it returns.
+```
+
+You should see a second builder start, finish and report back in the same thread.
 
 :::figure
 id: route
@@ -211,9 +238,9 @@ poster: /learn/video/t3-code/t3-l2-delegate.jpg
 transcript: Here's a delegated job on the Rolling Ledger site. Claude Code in plan mode reads the pricing page and writes a plan with a five-line handoff note. Then we ask it to delegate the build to Codex in a new worktree. Codex builds the toggle, Claude Code checks the result against the note, and the change becomes a pull request for us to review. Two plans shared the work, and neither hit its limit.
 :::
 
-## One brief for every agent
+## Step 3: Keep one brief for every builder
 
-Every agent needs the same standing rules: who you are, how you build, and what's off limits. Don't type them into each thread. That repeats the same tokens every time and drifts between agents.
+Every builder needs the same standing rules: who you are, how you build and what is off limits. Do not type them into each thread. That repeats the same words every time, and the rules drift apart.
 
 :::figure
 id: brief
@@ -235,12 +262,21 @@ nodes:
 source: Lesson 2, One brief for every agent
 :::
 
-- Keep one **`AGENTS.md`** in your project. Codex and Grok Build read it automatically.
-- Claude Code reads **`CLAUDE.md`**. Make that file one line, `@AGENTS.md`, so Claude Code pulls in the same rules.
-- Add your routing card to `AGENTS.md` under a heading like "Which agent does what", so any agent can tell you when a job belongs elsewhere.
+1. Keep one **`AGENTS.md`** file in your project. Codex and Grok Build read it on their own.
+2. Claude Code reads **`CLAUDE.md`**. Make that file one line, `@AGENTS.md`. Then Claude Code pulls in the same rules.
+3. Add your routing card to `AGENTS.md` under a heading like "Which agent does what".
+
+You should see any builder tell you when a job belongs elsewhere.
+
+## If it goes wrong
+
+- **The second builder ignores the plan.** It only saw the visible chat. Paste the handoff note as your first message to it.
+- **A plan runs out mid-job.** Check your routing card. Move planning or review to the plan with room.
+- **You were billed extra.** You likely picked another company's AI inside a builder. Run each company's AI on its own plan.
+- **Builders follow different rules.** Check that `CLAUDE.md` is the one line `@AGENTS.md`.
 
 :::warning
-Routing never means pooling. Use one account per provider, and a separate work account only if you genuinely have one. Don't use tools or proxies that rotate several accounts to get around limits. They break the providers' terms and can get every account banned. If you keep running out, the answer is a different plan, which Lesson 4 helps you choose.
+Routing never means pooling. Use one account with each company, and a separate work account only if you truly have one. Don't use tools that rotate several accounts to get around limits. They break the companies' terms and can get every account banned. If you keep running out, the answer is a different plan. Lesson 4 helps you choose.
 :::
 
 :::try-it
@@ -264,10 +300,10 @@ Why: Switching mid-thread is lossy. That's why every handoff ends with a short n
 :::
 
 :::takeaways
-- Each plan is cheapest on its own maker's models. Grok Build bills Claude and GPT models at API prices on Premium.
+- Each plan is cheapest on its own maker's AI. Grok Build bills Claude and GPT at list price.
 - A routing card decides once which plan does which job.
-- Plan on one agent, build on another, and always write a five-line handoff note.
-- One `AGENTS.md` for every agent, with `CLAUDE.md` pointing at it.
+- Plan on one builder, build on another, and always write a handoff note.
+- One `AGENTS.md` for every builder, with `CLAUDE.md` pointing at it.
 :::
 
 ## Go deeper
@@ -275,5 +311,5 @@ Why: Switching mid-thread is lossy. That's why every handoff ends with a short n
 - [T3 Code](https://t3.codes/) - supported agents and multi-agent threads
 - [A deep dive into T3 Code](https://flaviocopes.com/t3-code/) - model switching, `delegate_task` and plan mode
 - [Codex usage limits and pricing](https://www.developersdigest.tech/blog/codex-usage-limits-pricing-2026) - ChatGPT plans and Codex windows, updated October 2026
-- [Cursor plan changes](https://pricingsaas.com/companies/cursor/diffs/2026W43) - the October 19, 2026 plan rebuild
+- [Grok plans](https://grok.com/pricing) - current prices for the subscription that includes Grok Build
 - [The Agent Build Line, Lesson 4](/university/agent-build-line) - run Claude Code and Codex side by side in worktrees with Orca

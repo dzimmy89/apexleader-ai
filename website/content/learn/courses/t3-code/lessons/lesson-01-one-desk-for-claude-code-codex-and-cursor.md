@@ -2,8 +2,10 @@
 module: 1
 lesson_number: 1
 course: t3-code
-template: v2
+template: v3
 checked: 2026-12
+needs: claude-code/2, cursor/0
+pairs: cursor/1, codex/1
 ---
 
 # Lesson 1: One Desk for Claude Code, Codex and Grok Build
@@ -19,7 +21,7 @@ transcript: You already pay for Claude, ChatGPT or Cursor, and each one comes wi
 :::
 
 :::key-concept
-T3 Code is a free, open-source control desk for coding agents. It doesn't come with an AI of its own. It runs the agents you already pay for, such as Claude Code, Codex and Grok Build, from one window, using each one's own login. Think of it as one office with a door for each contractor: the contractors and their bills stay the same, but you can see and manage all of them in one place.
+T3 Code is a free control desk for AI builders. It has no AI of its own. It runs the builders you already pay for, such as Claude Code, Codex and Grok Build, from one window. Each one uses its own login. Think of one office with a door for each contractor. The contractors and their bills stay the same. You just see them all in one place.
 :::
 
 :::figure
@@ -46,32 +48,48 @@ source: T3 Code, Lesson 1
 
 ## What you'll be able to do
 
-- Explain what T3 Code does and doesn't do, and how it differs from T3 Chat
-- Install T3 Code and connect two or more agents you already pay for
-- Start a thread on your main folder or in its own worktree
-- Set safe permissions, and know where your code and prompts go
+- Say what T3 Code does and does not do
+- Install T3 Code and connect two or more builders you already pay for
+- Start a job on your main folder or on a safe copy
+- Set safe permissions, and know where your work goes
+
+## Before you start
+
+This is an advanced, optional course. It only helps if you pay for two or more AI builders. With one, skip it.
+
+You need:
+
+- At least one builder installed and signed in on your computer: Claude Code, Codex or Grok Build
+- A project folder, such as your site
+- About 40 minutes
 
 ## Why this matters
 
-By now you've met three builders: Claude Code, Grok Build and Codex. Each lives in its own app, keeps its own history and counts usage its own way. Most solo founders end up paying for two of them and using one, because switching is a hassle. T3 Code removes that hassle. With every agent on one desk, you can give each job to the plan that handles it best, run two jobs at once without them colliding, and see in one place what you've used. Lessons 2 to 4 turn that into real savings. This lesson gets the desk set up.
+By now you may have met three builders: Claude Code, Grok Build and Codex. Each lives in its own app. Each keeps its own history and counts usage its own way.
 
-## What T3 Code is, as of November 2026
+Most solo founders end up paying for two and using one, because switching is a hassle. T3 Code removes the hassle. You can give each job to the plan that handles it best. You can run two jobs at once. You can see what you used in one place.
 
-T3 Code is made by Ping Labs, the company behind Theo Browne's t3.gg channel and the T3 Stack. Its site is t3.codes.
+Lessons 2 to 4 turn that into real savings. This lesson sets up the desk.
 
-- **Free and open source.** It uses the MIT license. Its FAQ says there's nothing to buy and no way to pay for it.
-- **Bring your own plans.** It works with your Claude Code, Codex, Grok Build, Grok, OpenCode and Google Antigravity logins. You keep paying those providers exactly as before.
-- **Everywhere.** There's a desktop app for Mac, Windows and Linux, a command-line version, a web client and phone apps for iOS and Android.
-- **Very early.** Version 0.1.0 shipped on October 15, 2026, and 0.1.6 on October 31. The project's own page says "Expect bugs." This lesson was written against 0.1.6. By December 2026, builds had reached 0.1.15, with changes such as faster usage reports and automatic connections between your machines, so if a menu has moved, look for it under Settings.
+## What T3 Code is in December 2026
 
-Don't confuse it with **T3 Chat**, Theo's separate paid chat app. T3 Chat is a chatbot. T3 Code is a desk for coding agents.
+T3 Code is made by Ping Labs, the company behind Theo Browne's t3.gg channel. Its site is t3.codes.
+
+- **Free.** Its FAQ says there is nothing to buy and no way to pay for it. Anyone can read how it is built.
+- **Bring your own plans.** It works with your Claude Code, Codex, Grok Build, OpenCode and Google Antigravity logins. You keep paying those companies as before.
+- **Everywhere.** There is a desktop app for Mac, Windows and Linux, a web version and phone apps for iOS and Android.
+- **Very early.** Version 0.1.0 shipped on October 15, 2026. By December 2026, builds had reached 0.1.15. The project's own page says "Expect bugs." If a menu has moved, look under Settings.
+
+One naming note. Cursor was renamed Grok Build on November 30, 2026. In early December, T3 Code's list still called it Cursor. It is the same thing.
+
+Do not mix it up with **T3 Chat**, Theo's separate paid chat app. T3 Chat is a chatbot. T3 Code is a desk for builders.
 
 :::figure
 id: desk
 kind: org
 eyebrow: What T3 Code is
 title: T3 Code is the desk, not the worker
-alt: Your Claude, ChatGPT and Grok Build plans power Claude Code, Codex and Grok Build through their own logins, and you keep paying those providers as before. T3 Code sits on top as one free, open-source window where you give the jobs and approve the changes. It adds no tokens, installs no agents and never pools accounts.
+alt: Your Claude, ChatGPT and Grok plans power Claude Code, Codex and Grok Build through their own logins, and you keep paying those providers as before. T3 Code sits on top as one free, open-source window where you give the jobs and approve the changes. It adds no tokens, installs no agents and never pools accounts.
 top:
   title: T3 Code, one window
   text: You give jobs and approve changes. Free, MIT licensed.
@@ -82,25 +100,26 @@ nodes:
   - name: Codex
     text: Your ChatGPT plan
   - name: Grok Build
-    text: Your Grok Build plan
+    text: Your Grok plan
 takeaway: It adds no tokens, installs no agents and never pools accounts.
 source: Lesson 1, What T3 Code is. t3.codes FAQ
 :::
 
-### What it doesn't do
+### What it does not do
 
-- **It doesn't add tokens.** Every job still counts against the plan of the agent doing it.
-- **It doesn't install the agents.** You install and sign in to each agent first. T3 Code then finds them.
-- **It doesn't pool accounts.** It won't switch between several accounts for the same provider to dodge limits. The FAQ says that's to protect you from bans, and this course follows the same rule.
+- **It adds no usage.** Every job still counts against the plan of the builder that does it.
+- **It does not install the builders.** You install and sign in to each one first. T3 Code then finds them.
+- **It does not pool accounts.** It will not switch between several accounts with one company to dodge limits. The FAQ says that protects you from bans. This course follows the same rule.
 
-## Setting it up
+## Step 1: Set it up
 
-You need at least one coding agent already installed and signed in on the computer that will do the work. If you took the Claude Code, Grok Build and Codex courses, you're most of the way there.
+1. Sign in to each builder's own app on this computer. For Claude Code the command is `claude auth login`. For Codex it is `codex login`. Grok Build signs in through your browser from inside T3 Code.
+2. Install the T3 Code desktop app from t3.codes.
+3. Open **Settings → Providers**. A provider is one of your builders.
+4. Switch on any provider that is off. Grok Build and OpenCode start switched off.
+5. Add a project. Point T3 Code at your site's folder. Only add folders that hold one project.
 
-1. **Sign in to each agent's own tool on this computer.** For Claude Code that's `claude auth login`, and for Codex it's `codex login`. Grok Build signs in through your browser from inside T3 Code.
-2. **Install T3 Code.** Use the desktop app from t3.codes (Homebrew on a Mac: `brew install --cask t3-code`), or try it from a terminal with `npx t3@latest`, which needs Node 22.16 or newer. Intel Macs use the desktop app.
-3. **Check the providers.** Open **Settings → Providers**. Each agent it found shows as ready. Grok Build, Grok and OpenCode have to be switched on there first.
-4. **Add a project.** Point T3 Code at your site's folder, for example the Rolling Ledger site from Build the Product and Site. Only add folders that hold one project.
+You should see each builder marked as ready, and your project in the list.
 
 :::video
 id: t3-l1-install-and-connect
@@ -136,20 +155,20 @@ steps:
 source: Lesson 1, Setting it up
 :::
 
-If a provider stays grey, the cause is almost always that its tool isn't installed, isn't signed in, or isn't on the computer's path. Sign in again in a terminal on that computer, or set the tool's location in that provider's settings.
+## Step 2: Start a thread in the right place
 
-## Threads, folders and worktrees
+Every job in T3 Code is a **thread**. A thread remembers which builder it uses, which folder it works in, every message and every change. Threads stay on the computer that does the work, even after you close the window.
 
-Every job in T3 Code is a **thread**. A thread remembers which agent and model it uses, which folder it works in, every message and every change. Threads stay on the computer doing the work, even after you close the window.
-
-When you start a thread, you choose where it works:
+When you start a thread, you choose where it works. A worktree is a separate copy of your project.
 
 | Where | What it means | Use it for |
 |---|---|---|
-| Current checkout | Works directly in your project folder | One small job you're watching |
-| New worktree | Its own copy and branch of the project, sharing the same history | Anything risky, or two agents at once |
+| Current checkout | Works directly in your project folder | One small job you are watching |
+| New worktree | Its own copy of the project, sharing the same history | Anything risky, or two builders at once |
 
-The rule from the Grok Build course still holds: **one agent, one job, one copy of the project.** Two threads in the same folder can edit the same file and undo each other's work, which wastes both time and tokens.
+The rule from the Grok Build course still holds: **one builder, one job, one copy of the project.** Two threads in one folder can edit the same file and undo each other's work. That wastes time and usage.
+
+You should see the thread open with the folder or copy you picked.
 
 :::figure
 id: where
@@ -184,9 +203,16 @@ poster: /learn/video/t3-code/t3-l1-threads-and-worktrees.jpg
 transcript: A thread is one job for one agent. Here, Claude Code fixes the Rolling Ledger booking form in the main folder while Codex builds a new pricing section in its own worktree. Each has its own copy, so neither can overwrite the other. When a job is done, its branch becomes a pull request, and you decide whether it goes in.
 :::
 
-## Permissions and privacy
+## Step 3: Set permissions
 
-T3 Code has four permission modes: **Supervised**, **Auto-accept edits**, **Auto** and **Full access**. As of version 0.1.6 the default is **Full access**, which lets an agent run any command without asking. Change it. Use **Supervised** while you learn, so every command waits for your OK, the same approval rule you set in The One-Person Company.
+T3 Code has four permission modes: **Supervised**, **Auto-accept edits**, **Auto** and **Full access**.
+
+In version 0.1.6 the default was **Full access**. That lets a builder run any command without asking. Check yours and change it.
+
+1. Open the permission mode for your thread.
+2. Choose **Supervised**.
+
+You should see every command wait for your OK. A patio builder would do the same before letting a new hire order materials: check each order at first.
 
 :::figure
 id: modes
@@ -215,7 +241,7 @@ id: privacy
 kind: flow
 eyebrow: Privacy
 title: Where your work goes
-alt: Your code and prompts go from your computer, where T3 Code and the agents run, straight to each provider, Anthropic, OpenAI or Grok Build. They never pass through T3's servers. Ping Labs receives only usage counts such as provider, model and token totals, with no prompts or file contents, and you can switch that off with T3CODE_TELEMETRY_ENABLED=false.
+alt: Your code and prompts go from your computer, where T3 Code and the agents run, straight to each provider, Anthropic, OpenAI or SpaceXAI. They never pass through T3's servers. Ping Labs receives only usage counts such as provider, model and token totals, with no prompts or file contents, and you can switch that off with T3CODE_TELEMETRY_ENABLED=false.
 steps:
   - title: Your computer
     text: T3 Code and the agents run here
@@ -234,18 +260,25 @@ steps:
 source: Lesson 1, Permissions and privacy. T3 Code FAQ
 :::
 
-Per T3 Code's FAQ:
+T3 Code's FAQ says this about privacy:
 
-- Your code and prompts go from your computer straight to each provider. They don't pass through T3's servers.
-- T3 Code sends basic product usage data such as provider, model and token totals, but no prompts or file contents. To turn it off, set the environment variable `T3CODE_TELEMETRY_ENABLED=false` on the computer that runs it.
+- Your work goes from your computer straight to each AI company. It does not pass through T3's servers.
+- T3 Code sends basic counts, such as which builder ran and how much it used. It sends no messages or file contents. To turn that off, set `T3CODE_TELEMETRY_ENABLED=false` on the computer that runs it. Ask a builder to do this for you.
 
 ## Two limits to know about
 
-- **Claude's 5-hour window can run down faster.** T3 Code's FAQ says Claude usage through T3 Code can use up the 5-hour limit faster than the Claude Code app does. It blames a bug on Anthropic's side that affects every tool built on Claude's Agent SDK, and says weekly limits aren't affected. Watch your Claude usage for the first week. Lesson 4 shows you how.
-- **Your terms still apply.** The FAQ says T3 Code stays within the terms of Claude Code, Codex and Antigravity, and that it built the Grok Build and Grok connections with SpaceXAI. It also says it can't promise nobody will ever be banned. Use one personal account per provider, and a separate work account if you have one. Never use tools that pool or rotate several accounts.
+- **Claude's 5-hour window can run down faster.** The FAQ says Claude usage through T3 Code can use up the 5-hour limit faster than the Claude Code app does. It blames a bug on Anthropic's side. It says weekly limits are not affected. Watch your Claude usage for the first week. Lesson 4 shows you how.
+- **Your terms still apply.** The FAQ says T3 Code stays within the terms of Claude Code, Codex and Antigravity. It cannot promise nobody will ever be banned. Use one personal account with each company. Never use tools that pool or rotate accounts.
+
+## If it goes wrong
+
+- **A builder stays grey.** It is not installed or not signed in on this computer. Sign in again in that builder's own app, then check Settings → Providers.
+- **You cannot find Grok Build in the list.** Look for Cursor. Older builds use the old name.
+- **A menu from this lesson is missing.** T3 Code changes weekly. Look under Settings.
+- **A builder ran a command without asking.** You are not in Supervised mode. Switch now.
 
 :::warning
-T3 Code's default permission mode lets agents run any command. Switch to Supervised before your first real task. Only add project folders, never your whole home folder. Don't paste passwords, API keys or client data into a thread. T3 Code is early software, so keep your work in GitHub and review every change before it goes in.
+T3 Code's default permission mode may let builders run any command. Switch to Supervised before your first real job. Only add project folders, never your whole home folder. Don't paste passwords, API keys or client data into a thread. T3 Code is early software, so keep your work on GitHub and review every change before it goes in.
 :::
 
 :::try-it
@@ -270,9 +303,9 @@ Why: T3 Code only finds agents that are installed and signed in on the computer 
 
 :::takeaways
 - T3 Code is a free desk that runs Claude Code, Codex, Grok Build and others from one window, on your own plans.
-- It doesn't add tokens, install agents or pool accounts.
-- One thread per job. Use a worktree for anything risky or for two agents at once.
-- Switch the default Full access mode to Supervised, and know that only usage counts leave your computer for T3.
+- It adds no usage, installs no builders and pools no accounts.
+- One thread per job. Use a worktree for anything risky or for two builders at once.
+- Switch to Supervised mode. Only usage counts leave your computer for T3.
 :::
 
 ## Go deeper
