@@ -2,21 +2,24 @@
 module: 1
 lesson_number: 1
 course: cursor
-template: v2
+template: v3
+checked: 2026-12
+needs: cursor/0, claude-code/2
+pairs: cursor/2, t3-code/1
 ---
 
-# Lesson 1: A Tour of Cursor
+# Lesson 1: A Tour of Grok Build
 
 :::key-concept
-Cursor is a code editor built around agents: you describe the work, agents read your project, make changes and show you a diff to approve. Since Cursor 3 (April 2026), the main screen is an Agents Window where you supervise several agents at once, with the classic editor one click away. Your job is to brief, review and approve, not to type code.
+Grok Build is a code editor built around AI agents. It was called Cursor until November 30, 2026. You describe the work. An agent reads your project, makes changes and shows you what it changed. The main screen is the Agents Window, where you supervise several agents at once. Your job is to brief, review and approve. You do not type code.
 :::
 
 :::figure
 id: map
 kind: lessonmap
-eyebrow: Cursor · Lesson 1 of 4
+eyebrow: Grok Build · Lesson 1 of 4
 title: From hiring a developer for each small tool to managing agents
-alt: A solo founder needs small pieces of software, and hiring a developer for each is slow and expensive. The lesson covers what changed at Cursor in 2026, installing it and opening a project folder, the Agents Window and Editor, starting an agent in Plan Mode and reviewing its diff, and picking a safe run mode. You finish as the manager who briefs, reviews and approves.
+alt: A solo founder needs small pieces of software, and hiring a developer for each is slow and expensive. The lesson covers what changed at Grok Build in 2026, installing it and opening a project folder, the Agents Window and Editor, starting an agent in Plan Mode and reviewing its diff, and picking a safe run mode. You finish as the manager who briefs, reviews and approves.
 start:
   title: A developer for every small tool
   text: Slow, expensive, and you wait.
@@ -30,73 +33,104 @@ steps:
 end:
   big: Manager
   text: You brief, review and approve. Agents type the code.
-source: Cursor, Lesson 1
+source: Grok Build, Lesson 1
 :::
 
 ## What you'll be able to do
 
-- Install Cursor, sign in and open a project folder
+- Install Grok Build, sign in and open a project folder
 - Find your way around the Agents Window and the Editor
-- Start an agent, use Plan Mode, and review what it changed
-- Pick a safe run mode so agents don't run commands without your say
+- Start an agent, use Plan Mode and review what it changed
+- Pick a safe run mode, so agents do not run commands without your say
+
+## Before you start
+
+This is an advanced, optional course. Lesson 0 helps you decide if you need it.
+
+You need:
+
+- A computer running macOS, Windows or Linux
+- A Grok account. The Free plan is enough for this lesson.
+- About 40 minutes
 
 ## Why this matters
 
-As a solo founder you will need small pieces of software: a landing page, a booking form, an intake tool, a script that tidies a spreadsheet. Hiring a developer for each is slow and expensive. Cursor lets you hand that work to coding agents while you stay the manager. It's also where much of the AI coding market has consolidated in 2026, so it's worth knowing who runs it and what that means for your plan.
+You will need small pieces of software: a landing page, a booking form, a script that tidies a spreadsheet. Hiring a developer for each is slow and costly.
 
-## Cursor in October 2026: what changed
+Grok Build lets you hand that work to AI agents while you stay the manager.
 
-A few facts shape how you'll use Cursor today:
+## What changed in 2026
 
-- **New owner.** SpaceX announced on June 16, 2026 that it would buy Anysphere, the company behind Cursor, for $60 billion, and the deal closed in August. Cursor now sits alongside SpaceXAI's Grok models.
-- **New plans.** On October 12, 2026, SpaceX folded Cursor, Grok and X Premium into one "X Subscription" with Free, Plus, Premium, Super and Ultra tiers. Cursor's pricing page lists what each includes. The short version: Plus uses Grok models only; Premium and above add cloud agents, Bugbot code review and Grok Bot; models from other providers, such as Anthropic's Claude, are billed separately at API list price. Check [cursor.com/pricing](https://cursor.com/pricing) before you pick.
-- **Model changes.** OpenAI said it will stop supplying its models to Cursor after the acquisition, with November 12, 2026 proposed as the cutoff. If you rely on GPT models, plan to switch models, bring your own OpenAI API key for chat and agent requests, or use OpenAI's own Codex (see the Codex course).
-- **Cursor 3.** Released April 2, 2026, it rebuilt the app around agents running in parallel, locally and in the cloud.
+A few facts shape how you use it today.
 
-None of this changes the core skill. You brief an agent, it works, you review. The durable pattern outlasts any plan name.
+- **New owner and new name.** SpaceX bought the company behind Cursor in August 2026. On November 30, 2026, it renamed the app Grok Build. The app works the way it did. Older guides and videos still say Cursor.
+- **One subscription.** Grok Build now comes with the same subscription as Grok. The tiers are Free, Plus at $8, Premium at $30, Super at $100 and Ultra at $200 a month. Cloud agents start at Premium. Check [grok.com/pricing](https://grok.com/pricing) before you pick.
+- **Other companies' AI costs extra.** Claude and other outside models are billed at their makers' list prices, from credit you buy in advance.
+- **OpenAI is leaving.** OpenAI said in August 2026 that it would stop supplying its models. The cutoff was delayed past November 12. As of early December, neither company has said where it stands. Do not plan around GPT models here. Use OpenAI's own Codex for those.
+- **Keep it updated.** Desktop versions older than 3.18 stop working on December 14, 2026.
+
+None of this changes the core skill. You brief an agent, it works and you review.
 
 :::figure
 id: year
 kind: timeline
-eyebrow: Cursor in 2026
-title: The changes that shape how you use Cursor today
-alt: In April 2026 Cursor 3 rebuilt the app around parallel agents. In June SpaceX announced it would buy Anysphere, Cursor's maker, for 60 billion dollars, closing in August. On October 12 Cursor, Grok and X Premium were folded into one X Subscription with Free, Plus, Premium, Super and Ultra tiers. November 12 is the proposed date OpenAI stops supplying models to Cursor.
+eyebrow: Grok Build in 2026
+title: The changes that shape how you use Grok Build today
+alt: In April 2026 Cursor 3 rebuilt the app around parallel agents. In August SpaceX finished buying the maker of Cursor. On October 12 the app joined one subscription with Grok, with Free, Plus, Premium, Super and Ultra tiers. On November 12 the date OpenAI proposed for ending its supply of models passed with an extension. On November 30 the app was renamed Grok Build.
 items:
   - when: Apr 2
     title: Cursor 3
     text: Rebuilt around agents in parallel, local and cloud
-  - when: Jun 16
-    title: SpaceX to buy Anysphere
-    text: $60 billion, closed in August
+  - when: Aug
+    title: SpaceX completes the purchase
+    text: Announced June 16 at $60 billion
   - when: Oct 12
-    title: One X Subscription
+    title: One subscription
     text: Free, Plus, Premium, Super, Ultra. Plus is Grok only.
   - when: Nov 12
-    title: OpenAI models proposed to end
-    text: Switch models, bring your own key, or use Codex
+    title: OpenAI cutoff delayed
+    text: Still unsettled in early December. Use Codex for GPT.
     tone: bad
+  - when: Nov 30
+    title: Renamed Grok Build
+    text: Same app, new name. Old guides still say Cursor.
 takeaway: Plan names change. Brief, work, review does not.
-source: Lesson 1, Cursor in October 2026. cursor.com/pricing
+source: Lesson 1, Grok Build in December 2026. grok.com/pricing
 :::
 
-## Install and open your first project
+## Step 1: Install it and open a project
 
-1. Download Cursor from cursor.com/downloads. It runs on macOS 12 or later, Windows 10 or later, and Linux.
-2. Open it and sign in.
-3. Create an empty folder on your computer called `rolling-ledger-site` (or your business name) and open it in Cursor. A folder is a project. Everything the agent does happens inside it.
+1. Download Grok Build from [grok.com/product/download](https://grok.com/product/download#build).
+2. Open the file and install it. On a Mac, drag Grok Build into Applications. On Windows, run the installer.
+3. Open Grok Build and sign in.
+4. On your computer, make an empty folder called `rolling-ledger-site`, or use your business name.
+5. In Grok Build, choose **File** > **Open Folder** and pick that folder.
 
-If you followed the GitHub for Non-Developers course, clone your site repo instead so every change can go through a pull request.
+You should see your folder's name in the app.
 
-## The two main views
+A folder is a project. Everything the agent does happens inside it.
 
-**The Agents Window** is the agent-first home introduced in Cursor 3. Open it from the Command Palette (Cmd+Shift+P on Mac, Ctrl+Shift+P on Windows), then choose "Agents Window." You'll see:
+If you did the GitHub course, open your site's folder from there. Then every change can go through a pull request.
 
-- A sidebar listing your agents, local and cloud, across projects
-- The conversation with the selected agent, including its plan and progress
-- A diff view of what it changed, with built-in commit and pull request controls
-- A built-in browser where the agent can open your site and click around, plus Design Mode for pointing at parts of a page
+## Step 2: Learn the two main views
 
-**The Editor** is the classic layout: file tree on the left, open files in the middle, and an agent panel on the side. Press Cmd+I (Ctrl+I on Windows) to open Agent there. You can switch between the two views at any time.
+**The Agents Window** is the home screen for managing agents.
+
+1. Open the Command Palette. Press Cmd+Shift+P on a Mac or Ctrl+Shift+P on Windows.
+2. Choose "Agents Window".
+
+You should see:
+
+- A sidebar that lists your agents across projects
+- Your chat with the selected agent, with its plan and progress
+- A view of what it changed
+- A built-in browser where the agent can open your site and click around
+
+**The Editor** is the classic layout. Files are on the left, open files are in the middle and the agent panel is at the side.
+
+3. Press Cmd+I, or Ctrl+I on Windows, to open the agent panel there.
+
+You can switch between the two views at any time. You will spend most of your time in the Agents Window. Use the Editor when you want to look at one file.
 
 :::figure
 id: views
@@ -121,11 +155,54 @@ after:
 source: Lesson 1, The two main views
 :::
 
-For a founder, the Agents Window is where you'll spend most time. The Editor is useful when you want to look at a specific file.
+## Step 3: Set your safety rails
 
-## Start an agent the right way
+Agents in Grok Build can run commands on your computer. Choose how much freedom they get before you start.
 
-Start small. A good first prompt asks the agent to explain before it builds:
+1. Open **Settings > Agents > Approvals & Execution**.
+2. Pick a run mode.
+
+:::figure
+id: modes
+kind: picker
+eyebrow: Your safety rails
+title: Which run mode should agents use?
+alt: Under Settings, Agents, Approvals and Execution. Auto-review is the default, where allowlisted commands run, others run in a sandbox, and the rest go to a classifier, which Grok Build says is not a security boundary. Allowlist runs only listed commands without approval, and an empty list means you approve every command. Run Everything runs every tool call with no checks, so avoid it.
+question: How closely do you want to approve commands?
+options:
+  - name: Auto-review
+    tag: Default
+    when: Most everyday work
+    text: Allowlist, sandbox, then a classifier. "Not a security boundary."
+  - name: Allowlist, empty
+    tag: Approve all
+    when: A computer with client files or banking logins
+    text: Every command waits for your OK
+  - name: Run Everything
+    tag: Avoid
+    when: Never, for a founder
+    text: No checks. You accept all the risk.
+source: Lesson 1, Settings, Agents, Approvals and Execution
+:::
+
+| Run mode | What it does | Founder advice |
+|---|---|---|
+| Auto-review (default) | Allowlisted commands run; others run in a sandbox when possible; the rest go to a classifier | Fine for most work. Grok Build's docs say it is "not a security boundary" |
+| Allowlist | Only commands on your list run without approval | Use an empty list if you want to approve every command |
+| Run Everything | Every tool call runs with no checks | Avoid. You accept all the risk |
+
+You should see Auto-review or Allowlist selected.
+
+:::warning
+Never paste passwords, secret keys or customer data into an agent chat. Do not keep them in plain files in your project. Do not use Run Everything on a computer that holds client files or your banking logins. When Grok Build asks to connect GitHub, choose only the projects it needs.
+:::
+
+## Step 4: Start an agent the right way
+
+Start small. A good first request asks the agent to explain before it builds.
+
+1. In the agent's typing box, press Shift+Tab until you reach **Plan**. This is Plan Mode.
+2. Paste this:
 
 ```text
 This folder will hold the website for Rolling Ledger, a monthly bookkeeping
@@ -135,15 +212,24 @@ HTML and CSS: sections, files, and what you'll need from me (copy, images,
 contact email). Ask me any questions first.
 ```
 
-For anything bigger than a small edit, switch on **Plan Mode** by pressing Shift+Tab in the agent input. Cursor's docs describe it this way: the agent researches, asks clarifying questions, drafts a plan, and waits for your approval before building. That is exactly the habit you want: plan, approve, then build.
+You should see questions, then a written plan. Nothing has been built.
 
-When the agent does make changes:
+3. Read the plan. Change anything you do not like.
+4. Click **Build**.
 
-- **Read the diff.** Green lines were added, red removed. Ask "why did you change this file?" about anything unexpected.
-- **Use checkpoints.** Agent takes snapshots before significant changes, and you can restore one from the chat timeline. Checkpoints are local, separate from Git, so commit work you want to keep.
-- **Ask it to check its work.** "Open the page in the browser at phone width and take a screenshot" catches most visual problems.
+In Plan Mode the agent looks around, asks questions, drafts a plan and waits for your approval. That is the habit you want: plan, approve, then build.
 
-You can keep typing while the agent works. Pressing Enter queues your message for after the current task; **Send now** steers it at its next step.
+## Step 5: Review what it changed
+
+1. Read the changes. Green lines were added. Red lines were removed.
+2. Ask "why did you change this file?" about anything you did not expect.
+3. Ask it to check its work. Paste: "Open the page in the browser at phone width and take a screenshot."
+
+You should see a screenshot of your page.
+
+If a change went badly, use **Revert** at the bottom right of an earlier chat message. It rolls the files back to that point.
+
+You can keep typing while the agent works. Pressing Enter queues your message for after the current job.
 
 :::figure
 id: loop
@@ -165,49 +251,19 @@ steps:
 source: Lesson 1, Start an agent the right way
 :::
 
-## Set your safety rails before you start
-
-Agents in Cursor can run terminal commands on your computer. Under Settings, then Agents, then Approvals & Execution, pick a run mode:
-
-:::figure
-id: modes
-kind: picker
-eyebrow: Your safety rails
-title: Which run mode should agents use?
-alt: Under Settings, Agents, Approvals and Execution. Auto-review is the default, where allowlisted commands run, others run in a sandbox, and the rest go to a classifier, which Cursor says is not a security boundary. Allowlist runs only listed commands without approval, and an empty list means you approve every command. Run Everything runs every tool call with no checks, so avoid it.
-question: How closely do you want to approve commands?
-options:
-  - name: Auto-review
-    tag: Default
-    when: Most everyday work
-    text: Allowlist, sandbox, then a classifier. "Not a security boundary."
-  - name: Allowlist, empty
-    tag: Approve all
-    when: A computer with client files or banking logins
-    text: Every command waits for your OK
-  - name: Run Everything
-    tag: Avoid
-    when: Never, for a founder
-    text: No checks. You accept all the risk.
-source: Lesson 1, Settings, Agents, Approvals and Execution
-:::
-
-| Run mode | What it does | Founder advice |
-|---|---|---|
-| Auto-review (default) | Allowlisted commands run; others run in a sandbox when possible; the rest go to a classifier | Fine for most work. Cursor's docs say it is "not a security boundary" |
-| Allowlist | Only commands on your list run without approval | Use an empty list if you want to approve every command |
-| Run Everything | Every tool call runs with no checks | Avoid. You accept all the risk |
-
-:::warning
-Never paste passwords, API keys or customer data into an agent chat, and don't keep them in plain files in your project. Don't use Run Everything on a computer that holds client files or your banking logins. When Cursor asks to connect GitHub, choose only the repositories it needs.
-:::
-
 :::try-it
-Open Cursor, open any folder with a few documents in it, press Cmd+I (Ctrl+I), and ask: "List the files in this folder and describe what each one is in one line. Don't change anything." Watch how the agent searches and reads before it answers.
+Open Grok Build and open any folder with a few documents in it. Press Cmd+I or Ctrl+I, and ask: "List the files in this folder and describe what each one is in one line. Don't change anything." Watch how the agent searches and reads before it answers.
 :::
+
+## If it goes wrong
+
+- **The app says it is out of date.** Update it. Versions older than 3.18 stop working on December 14, 2026.
+- **You cannot find Plan Mode.** Click in the agent's typing box first. Then press Shift+Tab until it says Plan.
+- **The agent started building before you approved.** You were not in Plan Mode. Use Revert and start again.
+- **A guide tells you to open Cursor.** It is the same app under its old name.
 
 :::checkpoint
-Q: You want Cursor to add a booking section that touches three files. What's the best first move?
+Q: You want Grok Build to add a booking section that touches three files. What's the best first move?
 - [ ] Switch to Run Everything so it finishes faster
 - [x] Turn on Plan Mode, review the plan, then let it build
 - [ ] Ask it to build immediately and fix problems later
@@ -215,16 +271,16 @@ Why: Plan Mode makes the agent research and propose before writing code, so you 
 :::
 
 :::takeaways
-- Cursor 3 is agent-first: the Agents Window supervises many agents, the Editor is one click away.
-- In October 2026 Cursor is owned by SpaceX, sold through X Subscription tiers, and losing OpenAI models; check the pricing page before you buy.
-- Plan first (Shift+Tab), then build, then read the diff and use checkpoints.
-- Keep the default Auto-review or a strict Allowlist; never Run Everything on a computer with sensitive data.
+- Grok Build is the new name for Cursor. The Agents Window manages many agents. The Editor is one click away.
+- It comes with the Grok subscription. Outside models cost extra, and OpenAI's are on the way out.
+- Plan first with Shift+Tab. Then build, read the changes and use Revert when needed.
+- Keep Auto-review or a strict Allowlist. Never use Run Everything near private data.
 :::
 
 ## Go deeper
 
-- [Cursor quickstart](https://cursor.com/docs/get-started/quickstart) - install, open a folder, start an agent and use Plan Mode
-- [Cursor 3.0 changelog](https://cursor.com/changelog/3-0) - the Agents Window, Design Mode and parallel agents
-- [Cursor pricing](https://cursor.com/pricing) - current X Subscription tiers and what each includes
-- [Run modes](https://cursor.com/docs/agent/security/run-modes) - Auto-review, Allowlist and Run Everything explained
-- [OpenAI is leaving Cursor in November](https://www.tomsguide.com/ai/openai-is-leaving-cursor-in-november-here-are-your-3-options) - what the model cutoff means and your options
+- [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build) - the November 30, 2026 announcement
+- [Install Grok Build](https://docs.grok.com/build/agents-window/help/getting-started/install) - install steps for each system
+- [Plan Mode](https://docs.grok.com/build/agents-window/help/ai-features/plan-mode) - plan, review, then Build
+- [Run modes](https://docs.grok.com/build/agents-window/agent/security/run-modes) - Auto-review, Allowlist and Run Everything
+- [Grok pricing](https://grok.com/pricing) - current tiers and what each includes
