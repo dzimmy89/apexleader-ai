@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 2
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+needs: get-found/1
+pairs: validate-the-idea/1, ai-marketing/1
 ---
 
 # Lesson 2: Find the Questions Buyers Ask
@@ -18,7 +21,7 @@ transcript: People don't search in keywords anymore. They ask full questions, to
 :::
 
 :::key-concept
-A keyword is a short label; a question is what a buyer actually types or asks. Start from real questions, then check demand, then group them. A topic cluster is one main page that answers the big question, plus a few supporting pages for the narrower ones, all linked together. One page per question variant is the mistake: Google says its systems understand synonyms, and making a page for every small variation can count as scaled content abuse.
+A keyword is a short label. A question is what a buyer really types or asks. Start from real questions. Then check that people search for them. Then group them. Each group gets one main page that answers the big question, plus a few smaller pages for the narrow ones. Do not make a page for every wording of the same question. Google treats that as spam.
 :::
 
 :::figure
@@ -47,16 +50,31 @@ note: Free to read
 
 ## What you'll be able to do
 
-- Collect real buyer questions from five free sources
-- Use Grok and Claude to find more, without inventing any
-- Check rough demand with Search Console, Keyword Planner and People Also Ask
-- Group the questions into a topic map: one main page per topic
+- Collect real buyer questions from five free places
+- Use Claude to find more, without inventing any
+- Check rough demand with free tools
+- Group the questions into a topic map, with one main page per topic
+
+## Before you start
+
+You need:
+
+- Your email inbox and any notes from sales calls
+- Claude, and a spreadsheet
+- Search Console from Lesson 1. It helps, but a new site can skip it.
+- About 40 minutes
 
 ## Why this matters
 
-Most founders guess what to write, then wonder why nobody comes. The questions your buyers ask are already written down: in emails to you, in reviews of your competitors, in forum threads. Answering those questions well is the whole game, for search and for AI answers. And because AI assistants handle long, specific questions, the narrow, honest question a buyer asks is often easier to win than the short, crowded keyword.
+Most owners guess what to write. Then they wonder why nobody comes.
 
-## Five places real questions live
+The questions your buyers ask are already written down. They are in emails to you, in reviews of your competitors and in online forums. Answering them well is the whole game, for search and for AI answers.
+
+AI assistants get long, specific questions. The narrow, honest question a buyer asks is often easier to win than the short, crowded keyword.
+
+## Step 1: Collect real questions
+
+Open a new sheet with three columns: Question, Where it came from, Demand. Then work down this table.
 
 | Source | How to collect | What it's best for |
 |---|---|---|
@@ -65,6 +83,8 @@ Most founders guess what to write, then wonder why nobody comes. The questions y
 | People Also Ask and autocomplete | Search your main topic in Google and open every question box | Questions Google sees often, and how they branch |
 | Reddit, forums and X | Search `site:reddit.com your topic`, or ask Grok to search X and the web | Frustrations, comparisons, and the words people use when they complain |
 | Competitor reviews | Read 2- and 3-star reviews of the tools your buyers use today | Gaps your page can fill |
+
+You should have 20 or more questions in your sheet, each with its source.
 
 :::figure
 id: funnel
@@ -97,9 +117,12 @@ poster: /learn/video/get-found/gf-l2-where-questions-live.jpg
 transcript: Let's collect questions for Rolling Ledger. Our inbox has twelve, like "can I deduct my food truck?" Search Console shows eight we already appear for on page two. People Also Ask adds a branch of tax questions. Grok searches X and Reddit and finds food truck owners complaining about tracking cash sales and card payouts, with links to each post. Every question keeps its source, so nothing in the bank is made up.
 :::
 
-## Use AI to find more, not to invent
+## Step 2: Use AI to find more, not to invent
 
-Grok can search X and the web in real time, and Claude's Research mode can read many pages and cite them. Both are good at finding questions. Neither should make them up. Ask for sources every time:
+Claude can search the web and read many pages. It is good at finding questions. It must not make them up. Ask for a link every time.
+
+1. In Claude, turn on web search or Research.
+2. Paste this, with your own details in the brackets:
 
 ```text
 Search Reddit, X and industry forums for questions that [customer type]
@@ -107,6 +130,8 @@ ask about [your topic] in the last 12 months. Return a table: question
 in the person's own words | link to where it was asked | date. Only
 include questions you can link to. No paraphrased or invented questions.
 ```
+
+You should see a table where every row has a link.
 
 :::figure
 id: prompt
@@ -132,18 +157,20 @@ action: Open two or three links yourself. If a link doesn't show the question, d
 source: Lesson 2, Use AI to find more
 :::
 
-Then check two or three links yourself. If a link doesn't show the question, delete the row.
+3. Open two or three of the links yourself. If a link does not show the question, delete the row.
+4. Add the rows that pass to your sheet.
 
-## Check demand, roughly
+## Step 3: Check demand, roughly
 
-You don't need exact search volumes. You need to know which questions have some demand and which are just yours.
+You do not need exact numbers. You need to know which questions many people ask and which are only yours.
 
-- **Search Console** is the best signal you have: real impressions for your own site.
-- **[Google Keyword Planner](https://ads.google.com/home/tools/keyword-planner/)** is free with a Google Ads account. Without active ad spend it shows ranges such as "100 to 1K", which is enough.
-- **People Also Ask** and autocomplete show that Google sees a question often.
-- **Keywords Everywhere** is an optional, low-cost browser add-on that shows volume next to Google results.
+- **Search Console** is your best signal. It shows real searches that led to your own site.
+- **[Google Keyword Planner](https://ads.google.com/home/tools/keyword-planner/)** is free with a Google Ads account. It shows ranges such as "100 to 1K". That is enough.
+- **People Also Ask** boxes on Google show that Google sees a question often.
 
-Mark each question High, Some or Unknown. Don't throw out Unknown questions from real buyers. AI assistants get long, specific questions that never show up in keyword tools.
+Mark each question High, Some or Unknown in the Demand column.
+
+Do not throw out an Unknown question that came from a real buyer. AI assistants get long questions that never show up in keyword tools.
 
 :::figure
 id: demand
@@ -165,9 +192,11 @@ source: Lesson 2, Check demand, roughly
 note: Example rows and numbers
 :::
 
-## Group into a topic map
+## Step 4: Group into a topic map
 
-A topic map is one row per topic: the main question, the main page that answers it, and the supporting questions under it. Ask Claude to do the first pass:
+A topic map has one row per topic. Each row holds the main question, the page that answers it and the smaller questions under it.
+
+Paste your sheet into Claude with this:
 
 ```text
 Here is our question bank (pasted below, with sources). Group the questions
@@ -176,6 +205,8 @@ can answer well, 2 to 4 supporting questions that need their own short page
 or a section of the main page, and which questions are near-duplicates that
 belong on the same page. Don't add questions that aren't in the bank.
 ```
+
+You should see five to eight topics, each with a main question and a few smaller ones. Save it. Lesson 5 turns each topic into a page plan.
 
 :::figure
 id: cluster
@@ -222,12 +253,19 @@ transcript: Now Claude groups forty questions into six topics. "Can I deduct my 
 :::
 
 :::warning
-Don't plan a page for every variation of a question. Google says its systems understand synonyms and that mass-producing pages to target small variations can violate its scaled content abuse policy. One strong page per topic beats ten thin ones.
+Do not plan a page for every wording of a question. Google says it understands words that mean the same thing. It also says that mass-producing pages for small differences can break its spam rules. One strong page per topic beats ten thin ones.
 :::
 
 :::try-it
-Open your sent and received email for the last three months and search for "?". Copy every question a prospect or customer asked into a sheet. Most founders find 15 or more in ten minutes.
+Open your email for the last three months and search for "?". Copy every question a prospect or customer asked into a sheet. Most owners find 15 or more in ten minutes.
 :::
+
+## If it goes wrong
+
+- **Your inbox has few questions.** Read competitor reviews and forums first. Or ask your next three customers what they searched for.
+- **Claude's links do not show the question.** Delete those rows. Ask again and say: "Quote the exact sentence from each page."
+- **Keyword Planner asks you to start an ad.** Look for the link to skip ad setup, or switch to expert mode. You do not have to pay.
+- **Claude made 20 topics.** Say: "Merge these into eight at most."
 
 :::checkpoint
 Q: Three questions in your bank are "Can food truck owners deduct their truck?", "Is a food truck tax deductible?" and "Truck write-off for food truck owners". How many pages should they get?
@@ -239,9 +277,9 @@ Why: They're the same question in different words. Google understands synonyms, 
 
 :::takeaways
 - Start from real questions with sources, not invented keywords.
-- Grok and Claude are good at finding questions. Make them link to every one.
-- Rough demand is enough: Search Console, Keyword Planner ranges and People Also Ask.
-- Group questions into topics. One main page per topic, never one page per variation.
+- Claude is good at finding questions. Make it link to every one.
+- Rough demand is enough.
+- Group questions into topics. One main page per topic, never one page per wording.
 :::
 
 ## Go deeper

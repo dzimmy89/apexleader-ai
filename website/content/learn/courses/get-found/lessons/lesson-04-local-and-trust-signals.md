@@ -2,7 +2,9 @@
 module: 1
 lesson_number: 4
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+needs: get-found/0
 pairs: ai-marketing/2, brand-in-a-day/1
 ---
 
@@ -19,7 +21,7 @@ transcript: Search engines and AI assistants both ask the same question about yo
 :::
 
 :::key-concept
-Trust signals are the evidence that a real, qualified person stands behind your site. Google's quality guidelines call this E-E-A-T: experience, expertise, authoritativeness and trust, and trust matters most. For a solo founder that means a complete business listing where you're eligible for one, honest reviews on the sites your buyers check, the same name, description and contact details everywhere, and an author page that shows first-hand experience. AI assistants rely on the same evidence when they decide whom to name.
+Trust signals are the proof that a real, skilled person stands behind your site. For a one-person business that means four things. A complete business listing, if you can have one. Honest reviews where your buyers look. The same name and contact details everywhere. An About page that shows first-hand experience. AI assistants lean on the same proof when they decide whom to name.
 :::
 
 :::figure
@@ -49,17 +51,31 @@ note: Free to read
 ## What you'll be able to do
 
 - Decide whether your business can have a Google Business Profile, and set it up if so
-- Ask for reviews in a way that follows Google's and the FTC's rules
-- Keep your business details consistent across the web
-- Write an author or about page that shows real experience
+- Ask for reviews in a way that follows the rules
+- Keep your business details the same across the web
+- Write an About page that shows real experience
+
+## Before you start
+
+You need:
+
+- A Google account
+- Your business name, phone, email and the areas you serve, written down one way
+- About 40 minutes
 
 ## Why this matters
 
-Large companies get trust for free: everyone already knows them. A one-person company has to show it. The good news is that trust signals are cheap. A listing is free, reviews come from customers you already have, and an about page takes an afternoon. They also compound: the same profile and reviews help you in Maps, in normal search, and in AI answers that recommend a business.
+Big companies get trust for free. Everyone knows them. A one-person company has to show it.
 
-## Google Business Profile: who can have one
+The good news is that trust is cheap to show. A listing is free. Reviews come from customers you already have. An About page takes an afternoon.
 
-[Google Business Profile](https://www.google.com/business/) is your listing in Google Maps and local results. Google only allows it for businesses that meet customers in person: at your location, or by travelling to them.
+It also adds up. The same listing and reviews help you in Maps, in normal search and in AI answers that suggest a business.
+
+Google's own word for this is E-E-A-T: experience, expertise, authority and trust. Trust counts most.
+
+## Step 1: Check if you can have a Google Business Profile
+
+[Google Business Profile](https://www.google.com/business/) is your listing in Google Maps and local results. Google only allows it for a business that meets customers in person.
 
 | Your business | Eligible? | What to do |
 |---|---|---|
@@ -67,7 +83,19 @@ Large companies get trust for free: everyone already knows them. A one-person co
 | You travel to customers, such as a food truck that parks in different spots | Yes, as a service-area business | Hide your home address; list the areas you serve |
 | Online only, such as software or a course | No | Skip it. Put your effort into reviews on the platforms your buyers use and into Lesson 11's mentions |
 
-If you're eligible, fill in everything: the right primary category, services, hours, photos of real work, and a description in your own words. Add **Bing Places**, which can import from Google.
+A trade that works at the customer's home, such as a patio builder, is a service-area business.
+
+If you can have one:
+
+1. Go to [google.com/business](https://www.google.com/business/). Sign in. Add your business.
+2. Pick the main category that fits best.
+3. Fill in everything: services, hours, the areas you serve and a description in your own words.
+4. Add photos of real work.
+5. Prove the business is yours. Google tells you how.
+
+You should see your profile marked as verified. This can take a few days.
+
+Then add **Bing Places**. It can copy your details from Google.
 
 :::figure
 id: signals
@@ -118,16 +146,14 @@ poster: /learn/video/get-found/gf-l4-business-profile.jpg
 transcript: Here's a service-area profile for a food truck, one of Rolling Ledger's customers. It parks in different spots, so it's eligible, but the home address is hidden and the service area lists three towns. The primary category is "Food truck", the services list matches the website, and the photos are real shots of the truck and menu. Rolling Ledger itself is software sold online, so it isn't eligible, and puts its effort into reviews and mentions instead.
 :::
 
-## Reviews, the honest way
+## Step 2: Ask for reviews the honest way
 
-Ask every happy customer, at the moment they're happiest: right after a job or a result. Give them a direct link to the review form. Then reply to every review, good or bad, in a calm, specific voice.
+Ask every customer, at the moment they are happiest. That is right after a job or a result. Give them a direct link to the review form. Then reply to every review, good or bad, in a calm voice.
 
-Two sets of rules apply:
+Two sets of rules apply.
 
-- **Google's review policy** bars offering anything in exchange for reviews and bars "review gating": asking only happy customers, or filtering people before sending them to Google.
-- **The US Federal Trade Commission's rule on fake reviews**, in force since October 2024, bans buying or selling fake reviews, reviews by people who aren't customers, and undisclosed reviews by employees or family.
-
-Ask your marketing agent to draft the request, and send it yourself:
+- **Google's review rules** forbid a reward for a review. They also forbid asking only your happy customers.
+- **The US Federal Trade Commission's rule on fake reviews** bans buying or selling fake reviews. It bans reviews by people who are not customers. It bans hidden reviews by staff or family.
 
 :::figure
 id: reviews
@@ -155,6 +181,8 @@ after:
 source: Lesson 4, Reviews; FTC rule in force since Oct 2024
 :::
 
+Ask Claude to draft the request. Send it yourself.
+
 ```text
 Draft a short review request to a customer who just [result]. Thank them
 for one specific thing. Ask for an honest review and include this link:
@@ -162,13 +190,15 @@ for one specific thing. Ask for an honest review and include this link:
 Under 60 words.
 ```
 
-## Consistency everywhere
+You should see a short, warm note with your link and no reward.
 
-Search engines and assistants connect mentions of you by matching details. Pick one version and use it everywhere:
+## Step 3: Be the same everywhere
 
-- **Name** exactly as you want it shown
+Search engines and AI assistants connect mentions of you by matching details. Pick one version and use it everywhere:
+
+- **Name**, just as you want it shown
 - **One-line description** of what you do and for whom
-- **Website, email and phone** (and address, if you show one)
+- **Website, email and phone**, and address if you show one
 - **Founder name and title**
 
 :::figure
@@ -191,17 +221,25 @@ action: Ask an agent to list every profile it finds and flag any that differ.
 source: Lesson 4, Consistency everywhere
 :::
 
-Ask an agent to check: "Search for [business name] and list every profile or directory page you find, with the name, description and contact details each shows. Flag any that differ from these: [your details]."
+Ask Claude, with web search on:
 
-## The about and author page
+```text
+Search for [business name] and list every profile or directory page you find,
+with the name, description and contact details each shows. Flag any that
+differ from these: [your details].
+```
 
-An author page proves experience. It's linked from every article you write and marked up as a Person (Lesson 3). It should answer:
+You should see a list of pages, with the ones that differ flagged. Fix those by hand.
 
-1. **Who you are**, with a real photo
-2. **What you've actually done** in this field: years, numbers, clients or results you can stand behind
-3. **Why you started this business**
-4. **How to check you**: links to your LinkedIn, X or other official profiles
-5. **How to reach you**
+## Step 4: Write your About page
+
+An About page proves experience. Every article you write should link to it. It should answer five questions.
+
+1. **Who are you?** Use a real photo.
+2. **What have you really done** in this field? Give years, numbers or results you can stand behind.
+3. **Why did you start** this business?
+4. **How can someone check you?** Link to your LinkedIn, X or other official pages.
+5. **How can someone reach you?**
 
 :::figure
 id: about
@@ -241,12 +279,19 @@ transcript: Here's the Rolling Ledger founder page before and after. Before, it 
 :::
 
 :::warning
-Don't invent credentials, client counts or results, even in a draft. If an AI writes "trusted by hundreds of businesses", delete it unless you can prove it. A false claim on your about page undoes every other trust signal, and in many places it's also unlawful advertising.
+Do not invent training, client counts or results, not even in a draft. If AI writes "trusted by hundreds of businesses", delete it unless you can prove it. One false claim on your About page undoes every other trust signal. In many places it is also against the law.
 :::
 
 :::try-it
-Search your business name in Google, ChatGPT and Perplexity. Does each one describe you correctly? Write down every wrong or outdated detail; each one points to a profile you need to fix.
+Search your business name in Google, ChatGPT and Perplexity. Does each one describe you correctly? Write down every wrong or old detail. Each one points to a page you need to fix.
 :::
+
+## If it goes wrong
+
+- **Google will not verify you.** Check that the name and address match your other records to the letter. Then try the other method it offers.
+- **A customer leaves a bad review.** Reply once, calmly. Say what you did to put it right. Do not argue.
+- **Nobody leaves a review.** Ask sooner, on the day of the job, and send the direct link by text.
+- **An old listing shows the wrong phone number.** Claim the listing on that site and correct it.
 
 :::checkpoint
 Q: You run an online-only course business. Should you create a Google Business Profile?
@@ -265,14 +310,14 @@ Why: Google bars incentives and review gating, and the FTC bans buying reviews. 
 :::
 
 :::takeaways
-- Trust signals tell search engines and assistants a real, qualified person stands behind your site.
+- Trust signals show that a real, skilled person stands behind your site.
 - Set up Google Business Profile only if you meet customers in person or in a service area.
-- Ask every customer for an honest review, with no incentive and no gating.
-- Keep your name and details identical everywhere, and publish an author page with checkable experience.
+- Ask every customer for an honest review. Offer no reward and do not pick only the happy ones.
+- Keep your name and details the same everywhere. Publish an About page people can check.
 :::
 
 ## Go deeper
 
-- [Google Business Profile guidelines](https://support.google.com/business/answer/3038177) - who is eligible and how to represent your business
+- [Google Business Profile guidelines](https://support.google.com/business/answer/3038177) - who can have one and how to describe your business
 - [Google: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) - E-E-A-T in Google's words
-- [FTC: Rule on fake reviews and testimonials](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) - what US businesses can't do
+- [FTC: Rule on fake reviews and testimonials](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) - what US businesses must not do

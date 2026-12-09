@@ -2,7 +2,10 @@
 module: 2
 lesson_number: 6
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+needs: get-found/5
+pairs: claude-for-founders/1, ai-marketing/1
 ---
 
 # Lesson 6: Write With AI, Edit Like an Expert
@@ -18,7 +21,7 @@ transcript: Google doesn't penalise a page because AI helped write it. It penali
 :::
 
 :::key-concept
-AI is a fast first-draft writer and a tireless editor. You are the expert. Google says using AI to create content is fine when the content is helpful, but generating many pages mainly to manipulate rankings breaks its scaled content abuse policy, however they're made. The safe and effective workflow is: a brief with your facts in, an AI draft, your experience added, an expert edit pass, then your name and date on the page.
+AI is a fast first-draft writer and an editor that never tires. You are the expert. Google says using AI to write is fine when the page helps people. Making many pages just to game the rankings breaks its spam rules, however they are made. The safe way: a brief with your facts goes in, AI drafts, you add your experience, you edit like an expert, and your name and the date go on the page.
 :::
 
 :::figure
@@ -47,14 +50,24 @@ note: Free to read
 
 ## What you'll be able to do
 
-- Tell helpful AI-assisted content from scaled content abuse
-- Draft a page from a brief so the AI uses your facts, not its guesses
+- Tell helpful AI-assisted writing from spam
+- Draft a page from a brief, so the AI uses your facts and not its guesses
 - Add "experience inserts" that only you could write
-- Run a seven-point expert edit before you publish
+- Run a seven-point edit before you publish
+
+## Before you start
+
+You need:
+
+- Your brief from Lesson 5, with every fact filled in
+- Claude
+- About 45 minutes
 
 ## Why this matters
 
-Most AI content reads the same: long intros, vague advice, no numbers, no point of view. Readers leave, rankings don't come, and assistants have no reason to cite it. Your edge as a solo founder is that you've actually done the work. The workflow in this lesson keeps AI doing the typing while your experience does the convincing.
+Most AI writing reads the same. Long intros. Vague advice. No numbers. No point of view. Readers leave. Rankings do not come. AI assistants have no reason to quote it.
+
+Your edge is that you have done the work. In this lesson, AI does the typing and your experience does the convincing.
 
 ## Where the line is
 
@@ -66,7 +79,7 @@ Most AI content reads the same: long intros, vague advice, no numbers, no point 
 | Author named, date shown | No author, no date, or a made-up persona |
 | Published at the pace you can review, such as one a week | Hundreds of pages at once |
 
-Google's guidance for its AI features adds two more don'ts: don't chunk content into tiny pages for AI, and don't rewrite pages just for AI systems. Write for people.
+Google adds two more don'ts. Do not chop your writing into tiny pages for AI. Do not rewrite pages just for AI systems. Write for people.
 
 :::figure
 id: line
@@ -107,9 +120,9 @@ poster: /learn/video/get-found/gf-l6-scaled-content-line.jpg
 transcript: Here's the line in practice. An agent offers to write "bookkeeping for food truck owners in" every one of fifty cities, same page, city name swapped. That's scaled content abuse, and it can hurt the whole site. Instead, Rolling Ledger writes one strong page on choosing bookkeeping software, from the founder's real numbers, and publishes it after she edits it. Same tools. Different purpose, and a different result.
 :::
 
-## Draft from the brief
+## Step 1: Draft from the brief
 
-Give Claude the brief, with your facts filled in, and tight rules:
+Open Claude. Paste your brief, then these rules:
 
 ```text
 Write the page from this brief (pasted below). Rules:
@@ -122,23 +135,27 @@ Write the page from this brief (pasted below). Rules:
   example from me would make the point stronger.
 ```
 
-## Add experience inserts
+You should see a draft with three `[EXPERIENCE]` markers. It may have some `[NEED]` markers too.
 
-Each `[EXPERIENCE]` marker is a place for two to four sentences only you could write: what happened, what you did, the result, ideally with a number. For example: "When I moved a food truck owner from a shoebox of receipts to a mileage app, her deductible fuel miles went from a guess to 11,400 for the year."
+## Step 2: Add your experience
 
-These inserts are what readers remember, what Google's guidance means by first-hand experience, and what assistants quote.
+Each `[EXPERIENCE]` marker is a place for two to four sentences only you could write. Say what happened, what you did and the result. Add a number if you can.
 
-## The seven-point expert edit
+For example: "When I moved a food truck owner from a shoebox of receipts to a mileage app, her deductible fuel miles went from a guess to 11,400 for the year."
 
-Ask Claude to help with the edit, but make the calls yourself:
+Readers remember these. Google means these when it asks for first-hand experience. AI assistants quote these.
 
-1. **Answer first.** Does the page answer the H1 question in the first two or three sentences?
-2. **Every fact checked.** Is every number and claim from your brief or a source you link? Delete the rest.
+Write all three now. Then fill or delete every `[NEED]` marker.
+
+## Step 3: Run the seven-point edit
+
+1. **Answer first.** Does the page answer its main question in the first two or three sentences?
+2. **Every fact checked.** Does every number and claim come from your brief or a source you link? Delete the rest.
 3. **No filler.** Cut any sentence that would fit on a competitor's page unchanged.
-4. **Experience in.** Are all three experience inserts written, in your voice?
-5. **Specifics over adjectives.** Replace "affordable" with the price, "fast" with the time.
-6. **Name and date.** Author line linking to your author page, and "Last updated" with the date.
-7. **One next step.** One link to your offer or the next page in the cluster.
+4. **Experience in.** Are all three inserts written, in your voice?
+5. **Specifics, not adjectives.** Swap "affordable" for the price. Swap "fast" for the time.
+6. **Name and date.** Add your name with a link to your About page, and "Last updated" with the date.
+7. **One next step.** One link to your offer or to the next page on the topic.
 
 :::figure
 id: edit
@@ -166,12 +183,16 @@ action: Claude can quote the failing sentences. You make the calls.
 source: Lesson 6, The seven-point expert edit
 :::
 
+Ask Claude to help. You make the calls.
+
 ```text
 Edit this draft as a strict editor. For each of these seven checks, quote the
 sentences that fail and suggest a fix: answer first, unsupported facts, filler,
 missing experience, vague adjectives, author and date, one next step.
 Don't rewrite the whole page.
 ```
+
+You should see a list of quoted sentences, each with a fix. Accept the ones you agree with.
 
 :::figure
 id: workflow
@@ -211,12 +232,19 @@ transcript: Here's the expert edit on the Rolling Ledger draft. Claude flags an 
 :::
 
 :::warning
-Never publish a page with a `[NEED]` marker or a claim you haven't checked. AI writing tools still invent numbers, quotes and sources that look real. If you publish one, it's your name on it.
+Never publish a page with a `[NEED]` marker or a claim you have not checked. AI writing tools still invent numbers, quotes and sources that look real. If you publish one, your name is on it.
 :::
 
 :::try-it
-Take any paragraph you've written with AI recently. Highlight every sentence that would still be true on a competitor's site. If it's more than half, that paragraph needs an experience insert.
+Take any paragraph you wrote with AI lately. Mark every sentence that would still be true on a competitor's site. If that is more than half, the paragraph needs an experience insert.
 :::
+
+## If it goes wrong
+
+- **The draft is full of `[NEED]` markers.** Your brief was thin. Add the facts to the brief and draft again.
+- **The draft sounds like a brochure.** Paste two paragraphs you wrote yourself and say: "Match this voice."
+- **Claude rewrote the whole page during the edit.** Say: "Quote and fix only. Do not rewrite."
+- **You cannot think of an experience.** Describe your last job to Claude and ask: "Which part of this would surprise a customer?"
 
 :::checkpoint
 Q: Which of these breaks Google's scaled content abuse policy?
@@ -235,14 +263,14 @@ Why: Every fact on the page must come from you or a source. Invented statistics 
 :::
 
 :::takeaways
-- AI-assisted content is fine. Mass-producing pages to game rankings is not.
-- Draft from a brief with your facts, and make the AI mark what it doesn't know.
-- Experience inserts are what make the page yours, and what gets quoted.
-- Run the seven-point expert edit and publish with your name and date.
+- Writing with AI is fine. Mass-producing pages to game rankings is not.
+- Draft from a brief with your facts. Make the AI mark what it does not know.
+- Experience inserts make the page yours. They are what gets quoted.
+- Run the seven-point edit. Publish with your name and the date.
 :::
 
 ## Go deeper
 
-- [Google: Guidance about AI-generated content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content) - Google's position on AI-assisted content
-- [Google: Spam policies, scaled content abuse](https://developers.google.com/search/docs/essentials/spam-policies#scaled-content) - what the policy covers
-- [Google: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) - the "who, how and why" of good content
+- [Google: Guidance about AI-generated content](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content) - Google's view of writing with AI
+- [Google: Spam policies, scaled content abuse](https://developers.google.com/search/docs/essentials/spam-policies#scaled-content) - what the rule covers
+- [Google: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) - the "who, how and why" of good writing

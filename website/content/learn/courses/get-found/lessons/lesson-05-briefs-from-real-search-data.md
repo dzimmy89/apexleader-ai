@@ -2,7 +2,9 @@
 module: 2
 lesson_number: 5
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+needs: get-found/2
 pairs: google-gemini/2
 ---
 
@@ -19,7 +21,7 @@ transcript: Most AI-written pages fail before the first word, because nobody loo
 :::
 
 :::key-concept
-A content brief is the plan for one page: the reader, the main question, what the top results already cover, the gap you'll fill, the outline, and the facts you need to supply. Built from real search data, it stops AI from writing the same generic page as everyone else. The gap is the point: Google's AI guidance asks for non-commodity content with first-hand experience, and assistants cite pages that add something the others don't.
+A content brief is the plan for one page. It names the reader, the main question, what the top results already cover, the gap you will fill, the outline and the facts you must supply. Built from real search results, it stops AI from writing the same bland page as everyone else. The gap is the point. Google asks for pages with first-hand experience, and AI assistants quote pages that add something the others lack.
 :::
 
 :::figure
@@ -48,16 +50,26 @@ note: Free to read
 
 ## What you'll be able to do
 
-- Collect the data a brief needs: the top results, the questions, and your own queries
-- Use Claude to analyse what ranks and find the gap
-- Connect an SEO data tool to Claude through MCP, if you choose to
-- Write a brief that a writer, human or AI, can follow
+- Collect what a brief needs: the top results, the questions and your own search numbers
+- Use Claude to read what ranks and find the gap
+- Write a brief that a writer can follow, human or AI
+- Know when a paid data tool is worth it
+
+## Before you start
+
+You need:
+
+- Your topic map from Lesson 2. Pick the topic that matters most.
+- Claude with web search or Research
+- About 30 minutes
 
 ## Why this matters
 
-If you ask an AI to "write a blog post about bookkeeping for food truck owners", you get the average of the internet. It won't rank, because the internet already has it, and no assistant will cite it, because it adds nothing. A brief turns your experience into instructions. It takes 20 minutes, and it's the difference between a page that works and one that sits on page five.
+Ask AI to "write a blog post about bookkeeping for food truck owners" and you get the average of the internet. It will not rank, since the internet already has it. No AI assistant will quote it, since it adds nothing.
 
-## Collect the data
+A brief turns your experience into orders. It takes 20 minutes. It is the difference between a page that works and one that sits on page five.
+
+## Step 1: Collect the facts
 
 | Data | Free way | Faster way |
 |---|---|---|
@@ -67,15 +79,20 @@ If you ask an AI to "write a blog post about bookkeeping for food truck owners",
 | Your own queries on this topic | Search Console Performance, filtered by a word in the topic | A Search Console connection in Claude |
 | Your questions | The topic's rows from your question bank (Exercise 2) | Same |
 
-### Optional: give Claude SEO data through MCP
+Use the free way today.
 
-MCP (Model Context Protocol) lets Claude, Claude Code or Cursor call another tool directly. Several SEO data services offer MCP servers. As of November 2026:
+1. Open a private browser window. Search your main question.
+2. Copy the titles and links of the top ten results into a note.
+3. Copy the "People Also Ask" questions.
+4. In Claude, paste the links and say: "Read each of these pages and list its headings."
 
-- **[DataForSEO MCP](https://dataforseo.com/)** is pay-as-you-go with no subscription, with a $50 minimum deposit. It returns results pages, keyword data and more. A brief's worth of data typically costs cents, but check your balance after each session.
-- **Search Console MCP servers** let Claude read your own Search Console data. Some, such as SEOMCP, have a small free tier.
-- **Ahrefs, Semrush and SE Ranking** include MCP access with their paid plans, if you already pay for one.
+You should see ten short lists of headings.
 
-Brief-writing tools such as **Frase**, **NeuronWriter** and **Surfer** do similar work inside their own editors, from about $15 to $69 a month. They're optional. Everything in this course works with the free route.
+### The faster way, if you want it later
+
+Some paid services can hand this data straight to Claude. DataForSEO charges as you go, with a $50 first deposit. A brief's worth of data costs cents. Ahrefs, Semrush and SE Ranking include the same kind of link in their paid plans. Tools such as Frase, NeuronWriter and Surfer write briefs inside their own editors, from about $15 to $69 a month.
+
+All of these are optional. Everything in this course works the free way.
 
 :::figure
 id: routes
@@ -114,9 +131,9 @@ poster: /learn/video/get-found/gf-l5-mcp-data.jpg
 transcript: Here are both routes for one Rolling Ledger topic. The free route: we search "best bookkeeping software for food truck owners" in a private window, copy the top ten links, and ask Claude Research to read them and list each page's headings. The faster route: Claude Code, connected to a data service through MCP, pulls the same results page and the People Also Ask questions as a table in a few seconds, for a few cents. Same data, less copying.
 :::
 
-## Find the gap
+## Step 2: Find the gap
 
-The gap is what the top pages don't do, and you can. Ask Claude to look for it:
+The gap is what the top pages do not do, and you can. In the same chat, paste:
 
 ```text
 Here are the top 10 results for "[main question]" with each page's headings
@@ -130,7 +147,14 @@ for this topic. Tell me:
 Don't invent facts about our business. Mark anything that's a guess.
 ```
 
-Gaps that usually win: a real comparison with specifics, a worked example with numbers, steps from someone who's done the job, and answers for a narrower reader the big sites ignore.
+You should see four numbered answers. The last one gives you three angles.
+
+These gaps usually win:
+
+- A real comparison with specifics
+- A worked example with numbers
+- Steps from someone who has done the job
+- Answers for a narrow reader the big sites ignore
 
 :::figure
 id: gaps
@@ -157,7 +181,9 @@ action: Search your priority 1 question, read the top three, and write one line 
 source: Lesson 5, Find the gap
 :::
 
-## Write the brief
+## Step 3: Write the brief
+
+Pick one or two angles. Then paste:
 
 ```text
 Write a content brief for one page on "[main question]", using your analysis.
@@ -171,6 +197,10 @@ Sections:
 - Internal links: which of our pages to link to and from
 - Not this page: related questions that belong on another page
 ```
+
+You should see a brief with eight sections.
+
+Now fill in every item under "Facts I must supply" yourself. Save the brief. Lesson 6 turns it into a page.
 
 :::figure
 id: brief
@@ -216,12 +246,19 @@ transcript: Claude reads the ten pages and finds the pattern. Every one lists fi
 :::
 
 :::warning
-A brief is only as good as its facts. If the "facts I must supply" list is empty, the brief has asked the AI to make things up. Fill every item yourself before anyone writes the page, and cut any section you can't support.
+A brief is only as good as its facts. If the "Facts I must supply" list is empty, the brief has asked the AI to make things up. Fill every item yourself before anyone writes the page. Cut any section you cannot support.
 :::
 
 :::try-it
-Search your priority 1 question in a private window. Open the top three results and write one line each on what they do well. Then write one line on what none of them do. That line is your gap.
+Search your top question in a private window. Open the top three results. Write one line on what each does well. Then write one line on what none of them do. That line is your gap.
 :::
+
+## If it goes wrong
+
+- **Claude cannot open some pages.** Skip those. Seven pages are enough to see the pattern.
+- **The gap list is vague.** Ask: "Give me one example sentence that none of these pages could write, and say why."
+- **The brief is three pages long.** Say: "Keep the eight sections. Cut it to one page."
+- **You have no facts to supply.** Pick a topic closer to work you have done.
 
 :::checkpoint
 Q: The top 10 results for your topic all list the same five tips. What should your brief aim for?
@@ -232,14 +269,14 @@ Why: Google asks for non-commodity content, and assistants cite pages that add s
 :::
 
 :::takeaways
-- A brief turns search data and your experience into instructions for one page.
-- The free route works: copy the top results and let Claude read them. MCP tools make it faster.
-- The gap is the reason the page should exist. Find it before writing.
+- A brief turns search results and your experience into orders for one page.
+- The free way works: copy the top results and let Claude read them.
+- The gap is the reason the page should exist. Find it before you write.
 - Every brief ends with a list of facts only you can supply.
 :::
 
 ## Go deeper
 
-- [Google: Optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) - non-commodity content in Google's words
-- [Model Context Protocol](https://modelcontextprotocol.io/) - how MCP connects tools to Claude
-- [Best MCP servers for SEO in 2026](https://storylab.ai/best-mcp-server-for-seo/) - DataForSEO, Ahrefs, Semrush, SE Ranking and others compared
+- [Google: Optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) - what Google asks of content, in its own words
+- [Model Context Protocol](https://modelcontextprotocol.io/) - how outside tools link to Claude
+- [Best MCP servers for SEO in 2026](https://storylab.ai/best-mcp-server-for-seo/) - the paid data tools compared
