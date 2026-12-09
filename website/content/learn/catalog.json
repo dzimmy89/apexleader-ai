@@ -6,25 +6,40 @@
   },
   "stages": [
     {
-      "id": "start-here",
+      "id": "first-steps",
       "number": 1,
+      "title": "First Steps",
+      "blurb": "Never used AI for work? Start here. No code, no jargon, and it works on your phone. One short course gets you from zero to three real jobs done.",
+      "level": "beginner",
+      "free": true,
+      "prereqs": [],
+      "courseIds": [
+        "ai-basics"
+      ]
+    },
+    {
+      "id": "start-here",
+      "number": 2,
       "title": "Start Here",
       "blurb": "What a one-person company with an AI team looks like, which tools to pay for, and the rules every agent works under.",
       "level": "beginner",
       "free": true,
-      "prereqs": [],
+      "prereqs": [
+        "first-steps"
+      ],
       "courseIds": [
         "one-person-company"
       ]
     },
     {
       "id": "tool-mastery",
-      "number": 2,
+      "number": 3,
       "title": "Tool Mastery",
       "blurb": "Learn each tool on its own: what it is for, how to set it up, and the workflows a solo founder uses every week.",
       "level": "intermediate",
       "free": false,
       "prereqs": [
+        "first-steps",
         "start-here"
       ],
       "courseIds": [
@@ -41,12 +56,13 @@
     },
     {
       "id": "build-the-business",
-      "number": 3,
+      "number": 4,
       "title": "Build the Business",
       "blurb": "Put the tools to work: validate the idea, build the product and site, and create a brand your agents can follow.",
       "level": "intermediate",
       "free": false,
       "prereqs": [
+        "first-steps",
         "start-here",
         "tool-mastery"
       ],
@@ -59,12 +75,13 @@
     },
     {
       "id": "run-the-business",
-      "number": 4,
+      "number": 5,
       "title": "Run the Business",
       "blurb": "Staff three departments with AI: marketing, sales and accounting, each with an agent that works under your approval.",
       "level": "advanced",
       "free": false,
       "prereqs": [
+        "first-steps",
         "start-here",
         "tool-mastery",
         "build-the-business"
@@ -78,12 +95,13 @@
     },
     {
       "id": "capstone",
-      "number": 5,
+      "number": 6,
       "title": "Capstone",
       "blurb": "Run the whole company for one week from your morning brief, with every department agent reporting in.",
       "level": "advanced",
       "free": false,
       "prereqs": [
+        "first-steps",
         "start-here",
         "tool-mastery",
         "build-the-business",
@@ -99,9 +117,11 @@
       "new": [],
       "beginner": [],
       "intermediate": [
+        "ai-basics",
         "one-person-company"
       ],
       "advanced": [
+        "ai-basics",
         "one-person-company",
         "claude-for-founders",
         "github-for-founders"
@@ -133,6 +153,90 @@
     }
   },
   "courses": {
+    "ai-basics": {
+      "id": "ai-basics",
+      "title": "AI Basics for Business Owners",
+      "description": "Start here if you have never used an AI tool for work. Set up Claude, ask for what you need in plain words, hand it your paperwork, check its work, and get three real jobs done this week.",
+      "icon": "",
+      "estimatedHours": 3.0,
+      "lessonCount": 8,
+      "stageId": "first-steps",
+      "stageNumber": 1,
+      "level": "starter",
+      "modules": [
+        {
+          "number": 1,
+          "title": "Your first week with AI",
+          "quiz": "quiz-module-01",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "What AI Can and Can't Do for Your Business",
+              "slug": "lesson-01-what-ai-can-and-cant-do-for-your-business",
+              "minutes": 8,
+              "exercise": "exercise-01-what-ai-can-and-cant-do-for-your-business",
+              "exerciseMinutes": 10
+            },
+            {
+              "number": 2,
+              "title": "Set Up Claude in 10 Minutes",
+              "slug": "lesson-02-set-up-claude-in-10-minutes",
+              "minutes": 10,
+              "exercise": "exercise-02-set-up-claude-in-10-minutes",
+              "exerciseMinutes": 10
+            },
+            {
+              "number": 3,
+              "title": "Ask Like You're Briefing a New Hire",
+              "slug": "lesson-03-ask-like-youre-briefing-a-new-hire",
+              "minutes": 9,
+              "exercise": "exercise-03-ask-like-youre-briefing-a-new-hire",
+              "exerciseMinutes": 15
+            },
+            {
+              "number": 4,
+              "title": "Give It Your Paperwork",
+              "slug": "lesson-04-give-it-your-paperwork",
+              "minutes": 9,
+              "exercise": "exercise-04-give-it-your-paperwork",
+              "exerciseMinutes": 15
+            },
+            {
+              "number": 5,
+              "title": "Check Its Work",
+              "slug": "lesson-05-check-its-work",
+              "minutes": 9,
+              "exercise": "exercise-05-check-its-work",
+              "exerciseMinutes": 10
+            },
+            {
+              "number": 6,
+              "title": "Three Wins This Week",
+              "slug": "lesson-06-three-wins-this-week",
+              "minutes": 8,
+              "exercise": "exercise-06-three-wins-this-week",
+              "exerciseMinutes": 30
+            },
+            {
+              "number": 7,
+              "title": "The Words You'll Hear, in Plain English",
+              "slug": "lesson-07-the-words-youll-hear-in-plain-english",
+              "minutes": 10,
+              "exercise": "exercise-07-the-words-youll-hear-in-plain-english",
+              "exerciseMinutes": 10
+            },
+            {
+              "number": 8,
+              "title": "Pick Your Path",
+              "slug": "lesson-08-pick-your-path",
+              "minutes": 8,
+              "exercise": "exercise-08-pick-your-path",
+              "exerciseMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
     "one-person-company": {
       "id": "one-person-company",
       "title": "The One-Person Company",
@@ -141,7 +245,7 @@
       "estimatedHours": 3.0,
       "lessonCount": 4,
       "stageId": "start-here",
-      "stageNumber": 1,
+      "stageNumber": 2,
       "level": "core",
       "modules": [
         {
@@ -193,7 +297,7 @@
       "estimatedHours": 3.6,
       "lessonCount": 5,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "core",
       "modules": [
         {
@@ -253,7 +357,7 @@
       "estimatedHours": 4.3,
       "lessonCount": 5,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "core",
       "modules": [
         {
@@ -314,7 +418,7 @@
       "estimatedHours": 3.0,
       "lessonCount": 4,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "advanced",
       "modules": [
         {
@@ -366,7 +470,7 @@
       "estimatedHours": 3.1,
       "lessonCount": 4,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "advanced",
       "modules": [
         {
@@ -418,7 +522,7 @@
       "estimatedHours": 3.5,
       "lessonCount": 4,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "advanced",
       "modules": [
         {
@@ -470,7 +574,7 @@
       "estimatedHours": 4.5,
       "lessonCount": 4,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "advanced",
       "modules": [
         {
@@ -522,7 +626,7 @@
       "estimatedHours": 3.0,
       "lessonCount": 4,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "core",
       "modules": [
         {
@@ -575,7 +679,7 @@
       "estimatedHours": 3.8,
       "lessonCount": 5,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "core",
       "modules": [
         {
@@ -635,7 +739,7 @@
       "estimatedHours": 3.8,
       "lessonCount": 5,
       "stageId": "tool-mastery",
-      "stageNumber": 2,
+      "stageNumber": 3,
       "level": "core",
       "modules": [
         {
@@ -695,7 +799,7 @@
       "estimatedHours": 3.6,
       "lessonCount": 4,
       "stageId": "build-the-business",
-      "stageNumber": 3,
+      "stageNumber": 4,
       "level": "core",
       "modules": [
         {
@@ -747,7 +851,7 @@
       "estimatedHours": 8.1,
       "lessonCount": 8,
       "stageId": "build-the-business",
-      "stageNumber": 3,
+      "stageNumber": 4,
       "level": "core",
       "modules": [
         {
@@ -838,7 +942,7 @@
       "estimatedHours": 7.8,
       "lessonCount": 6,
       "stageId": "build-the-business",
-      "stageNumber": 3,
+      "stageNumber": 4,
       "level": "advanced",
       "modules": [
         {
@@ -906,7 +1010,7 @@
       "estimatedHours": 2.6,
       "lessonCount": 3,
       "stageId": "build-the-business",
-      "stageNumber": 3,
+      "stageNumber": 4,
       "level": "core",
       "modules": [
         {
@@ -950,7 +1054,7 @@
       "estimatedHours": 5.1,
       "lessonCount": 6,
       "stageId": "run-the-business",
-      "stageNumber": 4,
+      "stageNumber": 5,
       "level": "core",
       "modules": [
         {
@@ -1018,7 +1122,7 @@
       "estimatedHours": 11.4,
       "lessonCount": 12,
       "stageId": "run-the-business",
-      "stageNumber": 4,
+      "stageNumber": 5,
       "level": "core",
       "modules": [
         {
@@ -1148,7 +1252,7 @@
       "estimatedHours": 7.8,
       "lessonCount": 9,
       "stageId": "run-the-business",
-      "stageNumber": 4,
+      "stageNumber": 5,
       "level": "core",
       "modules": [
         {
@@ -1247,7 +1351,7 @@
       "estimatedHours": 4.4,
       "lessonCount": 5,
       "stageId": "run-the-business",
-      "stageNumber": 4,
+      "stageNumber": 5,
       "level": "core",
       "modules": [
         {
@@ -1307,7 +1411,7 @@
       "estimatedHours": 3.2,
       "lessonCount": 3,
       "stageId": "capstone",
-      "stageNumber": 5,
+      "stageNumber": 6,
       "level": "core",
       "modules": [
         {

@@ -4,6 +4,7 @@ lesson_number: 1
 course: claude-for-founders
 template: v2
 checked: 2026-12
+needs: ai-basics/3
 ---
 
 # Lesson 1: Prompts, Files and Memory

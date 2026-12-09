@@ -228,7 +228,7 @@ export const LESSON_TRACKS: Record<LessonTrackId, LessonTrack> = {
   },
   default: {
     id: "default",
-    courses: ["one-person-company", "claude-for-founders", "google-gemini", "run-the-company"],
+    courses: ["ai-basics", "one-person-company", "claude-for-founders", "google-gemini", "run-the-company"],
     related: ["one-person-company", "ai-marketing", "claude-for-founders"],
     label: "running your business with AI",
     offer: "your AI stack chosen, set up and doing its first real job in your business",

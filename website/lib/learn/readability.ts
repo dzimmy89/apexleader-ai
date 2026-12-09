@@ -65,7 +65,9 @@ export function v3Problems(raw: string, level: "starter" | "core" | "advanced"):
   if (r.words > V3_LIMITS.words) out.push(`has ${r.words} words; the limit is ${V3_LIMITS.words}`);
   const terms = termsInLesson(raw, 100);
   const max = V3_LIMITS.glossaryTerms[level];
-  if (terms.length > max) out.push(`uses ${terms.length} glossary words (${terms.map((t) => t.term).join(", ")}); a ${level} lesson may use ${max}`);
+  // A lesson whose whole job is to teach the words says so with `teaches_words: true`.
+  const teachesWords = /^teaches_words:\s*true\s*$/m.test(raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "");
+  if (terms.length > max && !teachesWords) out.push(`uses ${terms.length} glossary words (${terms.map((t) => t.term).join(", ")}); a ${level} lesson may use ${max}`);
   if (!/^## Before you start\s*$/m.test(raw)) out.push('has no "## Before you start" section');
   if (!/^## If it goes wrong\s*$/m.test(raw)) out.push('has no "## If it goes wrong" section');
   if (!/^checked: 20\d\d-\d\d$/m.test(raw)) out.push("has no checked: date");
