@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 4
 course: codex
-template: v2
+template: v3
+checked: 2026-12
+needs: codex/1
+pairs: always-on-agents/1, claude-for-founders/5
 ---
 
 # Lesson 4: Computer Use and Automations
 
 :::key-concept
-Computer use lets Codex operate other apps on your computer by seeing the screen, clicking and typing with its own cursor. Automations let it come back on a schedule, do a task and leave the result for your review. Together they cover the repetitive admin around your business, as long as you decide which apps it may touch and what still needs your click.
+Computer use lets Codex work in other apps on your computer. It sees the screen, clicks and types. Automations let it come back on a schedule, do a job and leave the result for you. Together they cover the repeat admin around your business. You decide which apps it may touch and what still needs your click.
 :::
 
 :::figure
@@ -35,47 +38,61 @@ source: Codex, Lesson 4
 
 ## What you'll be able to do
 
-- Turn on computer use and grant only the permissions it needs
-- Write a computer use task scoped to one app and one flow
-- Set up a recurring automation that produces something you review
-- Apply an approval rule so nothing leaves the business, or touches money, without you
+- Turn on computer use and grant only what it needs
+- Write a computer use job for one app and one flow
+- Set up a repeating automation that makes something you review
+- Use an approval rule so nothing leaves the business, or touches money, without you
+
+## Before you start
+
+You need:
+
+- Codex set up with a project folder and an `AGENTS.md` file (Lesson 1)
+- A Mac or a Windows 11 computer
+- One repeat chore in mind, such as a weekly export you tidy by hand
 
 ## Why this matters
 
-A lot of small-business work happens in apps that have no connector: a desktop accounting app, a supplier portal, a spreadsheet you export every Monday. Computer use lets Codex work in those the way a temp would, by looking and clicking. Automations turn one good run into a weekly routine. The risk is the same as handing a temp your laptop: it can click anything you can. So the setup is all about limits.
+A lot of small-business work happens in apps that no AI plugs into. Think of a desktop accounting app, a supplier website or a spreadsheet you export every Monday.
 
-## Computer use: where it works
+Computer use lets Codex work in those the way a temp would, by looking and clicking. Automations turn one good run into a weekly routine.
 
-- **macOS:** since the April 16, 2026 update.
-- **Windows 11:** since late May 2026. You can point Codex at the whole computer or a specific app with an @-mention, for example `@Chrome`, and steer Windows tasks from the ChatGPT mobile app.
-- **Linux:** native computer use wasn't available when the Linux preview launched in August 2026.
-- **Regions:** at launch it wasn't available in the EEA, the UK or Switzerland. Check OpenAI's current docs for your country.
+The risk is the same as handing a temp your laptop. It can click anything you can. So the setup is all about limits.
+
+## Where computer use works
+
+- **macOS.** Since the April 16, 2026 update.
+- **Windows 11.** Since late May 2026. You can point Codex at the whole computer or at one app with an @-mention, such as `@Chrome`. You can steer Windows jobs from the ChatGPT phone app.
+- **Linux.** It was not included when the Linux preview launched in August 2026. Check OpenAI's help pages for the current state.
+- **Europe.** It was missing at launch. OpenAI opened it to the EEA, the UK and Switzerland in June 2026.
 
 :::figure
 id: where
 kind: table
 eyebrow: Where computer use works
-title: Computer use by platform, October 2026
-alt: Computer use works on macOS since the April 16, 2026 update, and on Windows 11 since late May 2026, where you can @-mention one app such as Chrome and steer from the ChatGPT mobile app. Native computer use was not available on Linux at the August preview. At launch it was not available in the EEA, the UK or Switzerland, so check OpenAI's docs for your country.
+title: Computer use by platform, December 2026
+alt: Computer use works on macOS since the April 16, 2026 update, and on Windows 11 since late May 2026, where you can @-mention one app such as Chrome and steer from the ChatGPT mobile app. Native computer use was not available on Linux at the August preview. It reached the EEA, the UK and Switzerland in June 2026.
 columns: Platform | Since | Note
 rows:
   - macOS | April 16, 2026 | Screen Recording and Accessibility
   - "Windows 11 | Late May 2026 | @-mention one app, steer from your phone"
   - Linux | Not at launch | August preview had none
-  - EEA, UK, Switzerland | Not at launch | Check OpenAI's docs
-source: Lesson 4, Computer use, where it works
+  - EEA, UK, Switzerland | June 2026 | Missing at launch, added later
+source: Lesson 4, Where computer use works
 :::
 
-## Turn it on safely (Mac)
+## Step 1: Turn it on safely (Mac)
 
-Per OpenAI's setup steps as summarized in independent guides:
-
-1. Update the app, open Codex settings and find **Computer Use**.
+1. Update the app. Open Codex settings and find **Computer Use**.
 2. Click **Install** to add the Computer Use plugin.
-3. Grant two macOS permissions when asked: **Screen Recording** (so it can see) and **Accessibility** (so it can click and type). You can review them later in System Settings, Privacy & Security.
-4. During tasks, Codex asks before using each app. You can allow once or choose **Always allow**. Use Always allow only for low-risk apps you use the same way every time.
+3. Grant two macOS permissions when asked. **Screen Recording** lets it see. **Accessibility** lets it click and type.
+4. During a job, Codex asks before it uses each app. Choose allow once, or **Always allow**.
 
-Built-in limits: computer use can't automate terminal apps or Codex itself, can't approve system security or privacy prompts, and can't authenticate as an administrator. Those are good boundaries. Don't try to work around them.
+You should see Computer Use listed as installed in settings.
+
+Use Always allow only for low-risk apps you use the same way every time. You can review both permissions later in System Settings, under Privacy & Security.
+
+Codex has built-in limits. It cannot drive command-line apps or itself. It cannot approve system security prompts. It cannot sign in as an administrator. Those are good limits. Do not try to work around them.
 
 :::figure
 id: setup
@@ -105,11 +122,11 @@ steps:
 source: Lesson 4, Turn it on safely
 :::
 
-For web apps you're building yourself, use the in-app browser instead. It's more contained than driving your whole desktop.
+For web pages you are building yourself, use the in-app browser. It is more contained than your whole desktop.
 
-## Write a scoped computer use task
+## Step 2: Write a narrow computer use job
 
-One app, one flow, a clear stopping point:
+One app, one flow and a clear stopping point:
 
 ```text
 @Numbers Open "Client fees Oct.numbers" in my Rolling Ledger folder.
@@ -118,7 +135,11 @@ sheet called "Unpaid - review". Don't change any existing cells, don't email
 anyone, and don't open any other app. Stop and show me the new sheet.
 ```
 
-Before you start a computer use task:
+You should see a new sheet with the unpaid rows, and nothing else changed.
+
+A patio builder could do the same with a jobs spreadsheet: list every job with no deposit recorded.
+
+Before you start a computer use job:
 
 :::figure
 id: scoped
@@ -145,15 +166,17 @@ takeaway: Close email, banking and messaging first. Its clicks count as yours.
 source: Lesson 4, Write a scoped computer use task
 :::
 
-- Close apps the task doesn't need, especially email, banking and messaging.
-- Treat any signed-in browser as privileged: Codex's clicks count as yours.
-- Stay present for anything involving accounts, payments, passwords or privacy settings, and cancel if it clicks into the wrong window.
+- Close apps the job does not need, above all email, banking and messaging.
+- Treat any signed-in browser with care. Codex's clicks count as yours.
+- Stay present for anything with accounts, payments, passwords or privacy settings. Cancel if it clicks into the wrong window.
 
-## Automations: the weekly routine
+## Step 3: Set up a weekly automation
 
-Automations let Codex return at a scheduled time, do the work, and present the result for review. OpenAI's guidance is to first get a task working in a normal chat, then turn it into an automation. Some automations return to the same thread and continue with its context, which suits ongoing work like a weekly status note.
+An automation makes Codex return at a set time, do the work and show you the result. First get the job working in a normal chat. Then turn it into an automation.
 
-Good founder automations are specific, repeatable and easy to review:
+Some automations return to the same chat and carry on from there. That suits ongoing work, like a weekly status note.
+
+Good automations are exact, repeatable and easy to review:
 
 ```text
 Every Monday at 8:00: read the newest CSV in /exports/bank, flag
@@ -162,7 +185,9 @@ summary to /reports/weekly-<date>.md with a table of flagged items.
 Don't change the CSV. Don't email anyone. End with "Ready for review."
 ```
 
-Other good ones: a Friday summary of what changed in your site repository, a morning brief of new files in a shared folder, or a check that your pricing page still matches your price list.
+You should see a new report in the `reports` folder after each run.
+
+Other good ones: a Friday summary of what changed on your site, a morning brief of new files in a shared folder, or a check that your pricing page still matches your price list.
 
 :::figure
 id: auto
@@ -188,11 +213,11 @@ takeaway: Local automations need the computer awake and the app running.
 source: Lesson 4, Automations
 :::
 
-Two practical notes. Local automations need your computer awake and the app running. And if you want scheduled work that runs in the cloud with the laptop closed, ChatGPT Work's Scheduled Tasks and OpenAI's always-on agents (dots) are built for that; the Always-On Agents course covers them.
+Two practical notes. Automations on your computer need it awake with the app running. For scheduled work that runs with the laptop closed, see the Always-On Agents course.
 
-## The approval rule
+## Step 4: Add the approval rule
 
-Write this into your `AGENTS.md` and repeat it in every automation prompt:
+Write this into your `AGENTS.md`. Repeat it in every automation:
 
 ```text
 Prepare, don't send. You may read files and draft documents, emails and
@@ -201,7 +226,7 @@ services, change prices, or make or approve any payment. Put drafts in
 /drafts and tell me they're ready.
 ```
 
-Codex works under your login, so it should get its own limited accounts wherever possible: a read-only export instead of your bank login, a separate spreadsheet copy instead of the live file.
+Codex works under your login. Where you can, give it less. Use a read-only export, not your bank login. Use a copy of the spreadsheet, not the live file.
 
 :::figure
 id: rule
@@ -228,8 +253,15 @@ takeaway: A read-only export instead of your bank login. A copy instead of the l
 source: Lesson 4, The approval rule
 :::
 
+## If it goes wrong
+
+- **Codex clicks into the wrong window.** Cancel the job. Close the other apps and start again with one app named.
+- **It cannot see the screen.** Check that Screen Recording and Accessibility are both on in System Settings.
+- **The automation did not run.** Your computer was asleep or the app was closed. Run it by hand, then keep the app open at that time.
+- **A job hits a login.** Take over and sign in yourself, or stop the job. Never type a password into the chat.
+
 :::warning
-Never let computer use or an automation move money, approve payments, send messages to clients or post publicly. Don't sign Codex into your bank, payment processor or main email. Never type passwords or one-time codes into the chat; if a task hits a login, take over and sign in yourself, or stop the task. Close sensitive apps before any computer use session.
+Never let computer use or an automation move money, approve payments, send messages to clients or post publicly. Don't sign Codex into your bank, payment processor or main email. Never type passwords or one-time codes into the chat. Close sensitive apps before any computer use session.
 :::
 
 :::try-it
@@ -245,9 +277,9 @@ Why: Anything that leaves the business or touches money needs a human click. The
 :::
 
 :::takeaways
-- Computer use works on Mac and Windows 11; grant Screen Recording and Accessibility, and approve apps one at a time.
-- Scope tasks to one app and one flow, close sensitive apps, and stay present for logins and payments.
-- Automations run a proven task on a schedule and leave results for review.
+- Computer use works on Mac and Windows 11. Grant Screen Recording and Accessibility, and approve apps one at a time.
+- Keep each job to one app and one flow. Close sensitive apps. Stay present for logins and payments.
+- Automations run a proven job on a schedule and leave results for review.
 - Prepare, don't send: no emails, posts or payments without your click.
 :::
 
@@ -257,3 +289,4 @@ Why: Anything that leaves the business or touches money needs a human click. The
 - [Codex automations](https://openai.com/academy/codex-automations) - OpenAI Academy guide with use cases and tips
 - [Codex computer use setup](https://anotherwrapper.com/blog/codex-computer-use) - independent walkthrough of permissions, limits and safety tips
 - [OpenAI's Codex can control Windows 11 PCs](https://www.pcworld.com/article/3154677/openai-codex-can-finally-control-windows-11-pcs-on-its-own.html) - Windows availability and @app mentions
+- [Codex features come to Europe](https://community.openai.com/t/now-in-europe-computer-use-the-codex-chrome-extension-personalized-memory-and-chronicle/1383925) - computer use in the EEA, the UK and Switzerland
