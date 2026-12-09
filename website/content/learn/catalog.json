@@ -355,7 +355,7 @@
       "description": "Have a coding agent build and change your site and tools from plain-English instructions, with every change saved in GitHub.",
       "icon": "🛠️",
       "estimatedHours": 4.3,
-      "lessonCount": 5,
+      "lessonCount": 6,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "core",
@@ -365,6 +365,15 @@
           "title": "Building with Claude Code",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Your First Web Page, With No Terminal",
+              "slug": "lesson-00-your-first-web-page-with-no-terminal",
+              "minutes": 12,
+              "exercise": "exercise-00-your-first-web-page-with-no-terminal",
+              "exerciseMinutes": 20,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Install Claude Code and Run Your First Session",
@@ -624,7 +633,7 @@
       "description": "The home for everything your agents build: repositories, pull requests as approval gates, Actions and Pages, and the Copilot coding agent.",
       "icon": "🐙",
       "estimatedHours": 3.0,
-      "lessonCount": 4,
+      "lessonCount": 5,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "core",
@@ -634,6 +643,15 @@
           "title": "GitHub in plain English",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "GitHub Is a Filing Cabinet With History",
+              "slug": "lesson-00-a-filing-cabinet-with-history",
+              "minutes": 10,
+              "exercise": "exercise-00-a-filing-cabinet-with-history",
+              "exerciseMinutes": 15,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Repos, Commits and Branches in Plain English",
@@ -849,7 +867,7 @@
       "description": "Write a plain-English spec, have a coding agent build it, keep it in GitHub and put it live on your own domain. Then design with agents: four versions of every screen in Paper, annotated references, and a design review before any code.",
       "icon": "🚀",
       "estimatedHours": 8.1,
-      "lessonCount": 8,
+      "lessonCount": 9,
       "stageId": "build-the-business",
       "stageNumber": 4,
       "level": "core",
@@ -859,6 +877,15 @@
           "title": "Ship the site",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "What a Website Is Made Of",
+              "slug": "lesson-00-what-a-website-is-made-of",
+              "minutes": 10,
+              "exercise": "exercise-00-what-a-website-is-made-of",
+              "exerciseMinutes": 20,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Specs a Coding Agent Can Follow",
@@ -1052,7 +1079,7 @@
       "description": "Hire a marketing department: a content calendar that fills itself, posts that publish with your approval and a weekly results brief.",
       "icon": "📣",
       "estimatedHours": 5.1,
-      "lessonCount": 6,
+      "lessonCount": 7,
       "stageId": "run-the-business",
       "stageNumber": 5,
       "level": "core",
@@ -1062,6 +1089,15 @@
           "title": "Your marketing department",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "A Week of Posts From Photos of Your Work",
+              "slug": "lesson-00-a-week-of-posts-from-photos-of-your-work",
+              "minutes": 9,
+              "exercise": "exercise-00-a-week-of-posts-from-photos-of-your-work",
+              "exerciseMinutes": 25,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "A 30-Day Content Calendar",
@@ -1120,7 +1156,7 @@
       "description": "Get found on Google and cited by ChatGPT, Gemini, Perplexity, Claude and Copilot: a free search stack, pages built from real questions, an SEO agent that reports every Monday, and a dashboard that shows what's working.",
       "icon": "🔎",
       "estimatedHours": 11.4,
-      "lessonCount": 12,
+      "lessonCount": 13,
       "stageId": "run-the-business",
       "stageNumber": 5,
       "level": "core",
@@ -1130,6 +1166,15 @@
           "title": "SEO foundations",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Can Customers Find You? A 20-Minute Google Check",
+              "slug": "lesson-00-can-customers-find-you",
+              "minutes": 10,
+              "exercise": "exercise-00-can-customers-find-you",
+              "exerciseMinutes": 20,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "How Search Works Now, and Your Free Stack",
@@ -1250,7 +1295,7 @@
       "description": "Hire a sales team: lead lists, outbound that waits for your OK, a CRM that updates itself, proposals that stay current, and outbound agents run with approval and caps.",
       "icon": "🤝",
       "estimatedHours": 7.8,
-      "lessonCount": 9,
+      "lessonCount": 10,
       "stageId": "run-the-business",
       "stageNumber": 5,
       "level": "core",
@@ -1260,6 +1305,15 @@
           "title": "Your sales team",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Never Lose a Lead: A Follow-Up List in a Spreadsheet",
+              "slug": "lesson-00-never-lose-a-lead",
+              "minutes": 9,
+              "exercise": "exercise-00-never-lose-a-lead",
+              "exerciseMinutes": 25,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Build a Lead List",
@@ -1349,7 +1403,7 @@
       "description": "Hire a back office: receipts to books, invoices out, money chased and a cash forecast you read every Monday.",
       "icon": "📒",
       "estimatedHours": 4.4,
-      "lessonCount": 5,
+      "lessonCount": 6,
       "stageId": "run-the-business",
       "stageNumber": 5,
       "level": "core",
@@ -1359,6 +1413,15 @@
           "title": "Your back office",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Shoebox to Spreadsheet: Receipts With Your Phone and Claude",
+              "slug": "lesson-00-shoebox-to-spreadsheet",
+              "minutes": 9,
+              "exercise": "exercise-00-shoebox-to-spreadsheet",
+              "exerciseMinutes": 20,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Set Up the Books",

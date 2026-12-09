@@ -75,16 +75,16 @@ columns:
 rows:
   - - 1. Too few customers
     - Get more customers
-    - Writing down how you talk to customers
+    - A 20-minute check of how you show up on Google
   - - 2. Paperwork piles up
     - Get paid and keep the books
-    - Setting up simple books once
+    - Receipts with your phone and Claude
   - - 3. Website trouble
     - Build my website
-    - Where a site's files live
+    - What a website is made of
   - - 4. Too much email
     - Start from zero
-    - Putting your business facts in one place
+    - The Claude lessons that come after this course
   - - 5. Still not sure
     - One more week of Lesson 6
     - The same three jobs, with new work

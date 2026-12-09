@@ -39,14 +39,14 @@ import { grantIsLive, readAccount } from "../lib/account/access";
 const PUBLIC = path.join(__dirname, "..", "public");
 
 describe("Learn catalog", () => {
-  it("has the full library: 6 stages, 20 courses, 108 lessons with exercises and 24 quizzes", () => {
+  it("has the full library: 6 stages, 20 courses, 115 lessons with exercises and 24 quizzes", () => {
     const stages = getStages();
     assert.equal(stages.length, 6);
     const courses = getCoursesInOrder();
     assert.equal(courses.length, 20);
     const lessons = courses.flatMap((c) => allLessons(c));
-    assert.equal(lessons.length, 108);
-    assert.equal(lessons.filter((l) => l.exercise).length, 108);
+    assert.equal(lessons.length, 115);
+    assert.equal(lessons.filter((l) => l.exercise).length, 115);
     assert.equal(courses.flatMap((c) => c.modules).filter((m) => m.quiz).length, 24);
   });
 
@@ -369,7 +369,7 @@ describe("Lesson viewer panels", () => {
         }
       }
     }
-    assert.equal(files, 216);
+    assert.equal(files, 230);
   });
 });
 

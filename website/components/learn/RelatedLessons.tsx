@@ -30,7 +30,7 @@ export function relatedLessons(course: LearnCourse, current: LearnLesson, count 
       const other = getCourse(id);
       const first = other ? allLessons(other)[0] : undefined;
       if (!other || !first) continue;
-      out.push({ href: `/university/${other.id}/lessons/${first.slug}`, label: `${other.title} · 1`, title: first.title, minutes: first.minutes });
+      out.push({ href: `/university/${other.id}/lessons/${first.slug}`, label: `${other.title} · ${first.number}`, title: first.title, minutes: first.minutes });
     }
   }
   return out.slice(0, count);
