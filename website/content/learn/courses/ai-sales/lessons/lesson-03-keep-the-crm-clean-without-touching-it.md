@@ -2,7 +2,9 @@
 module: 1
 lesson_number: 3
 course: ai-sales
-template: v2
+template: v3
+checked: 2026-12
+needs: ai-sales/0
 pairs: claude-for-founders/3, always-on-agents/2
 ---
 
@@ -19,7 +21,7 @@ transcript: A CRM is just a list of people and deals, each with a status and a n
 :::
 
 :::key-concept
-A CRM is just a list of people and deals with a status and a next step. The reason founders' CRMs go stale is that updating them is boring. Give that job to an agent on a schedule: it reads your email, calendar and outreach queue, proposes updates, and applies the safe ones. You read a short weekly report instead of typing into fields.
+A CRM is just a list of people and deals, each with a stage and a next step. It goes stale since updating it is boring. Give that job to an AI helper on a timer. It reads your email and calendar, proposes updates and makes the safe ones. You read a short report, and you stop typing into boxes.
 :::
 
 :::figure
@@ -47,16 +49,28 @@ source: AI Sales, Lesson 3
 
 ## What you'll be able to do
 
-- Pick a CRM that fits a one-person business (HubSpot's free CRM, a Google Sheet, or similar)
-- Define the six fields that actually matter and the rules for each
-- Set up a scheduled agent that keeps those fields current from your inbox and calendar
-- Decide which changes the agent applies and which it only proposes
+- Pick a CRM that fits a one-person business
+- Set the six fields that matter and the rules for each
+- Set up a helper that keeps those fields current from your inbox and calendar
+- Decide which changes the helper makes and which it only proposes
+
+## Before you start
+
+You need:
+
+- Your follow-up sheet from the starter lesson, or your lead list from Lesson 1
+- A paid Claude plan with Gmail and Google Calendar connected. Claude Lesson 3 shows you how.
+- About 40 minutes
 
 ## Why this matters
 
-You will forget who you emailed last Tuesday. Everyone does. A CRM that's current tells you, every morning, who is waiting on you and which deal is about to go cold. A CRM that's three weeks stale is worse than none, because you stop trusting it. The fix isn't discipline. It's taking yourself out of the data entry entirely.
+You will forget who you emailed last Tuesday. Everyone does.
 
-## Step 1: Pick a CRM you'll actually keep
+A CRM that is current tells you each morning who is waiting on you and which deal is about to go cold. One that is three weeks stale is worse than none, since you stop trusting it.
+
+The fix is not discipline. The fix is taking yourself out of the typing.
+
+## Step 1: Pick a CRM you will keep
 
 | Option | Good when | Watch out for |
 |---|---|---|
@@ -64,9 +78,9 @@ You will forget who you emailed last Tuesday. Everyone does. A CRM that's curren
 | HubSpot (free CRM) | You expect to grow, want a real pipeline view, and want official connectors | Free-plan limits and upgrade prompts; check current features |
 | Your accounting app's sales tools | You use QuickBooks and want leads, estimates and invoices in one place (QuickBooks' Customer AI ranks leads and drafts estimates on Plus and up) | Tied to that plan tier |
 
-HubSpot offers official connectors for Claude and for ChatGPT. As of October 2026, HubSpot's marketplace listing says the Claude connector works on all HubSpot tiers, including free, and needs a paid Claude plan. It reads contacts, companies and deals, and its write access (creating and updating records, logging notes and tasks) is in beta. Connector features change, so check the listing before you rely on it.
+Not sure? Start with the Google Sheet. You can move to a full CRM in an afternoon later.
 
-If you're unsure, start with the Google Sheet. Your Sales Bot from Lesson 2 already writes to Sheets, and you can move to a real CRM in an afternoon later. Add a tab called "Pipeline" to your lead list workbook.
+Add a tab called "Pipeline" to your lead list sheet.
 
 :::figure
 id: pick
@@ -94,9 +108,9 @@ source: Lesson 3, Step 1. HubSpot marketplace listing
 asof: October 2026
 :::
 
-## Step 2: Define six fields and their rules
+## Step 2: Set six fields and their rules
 
-Agents keep a CRM clean only if "clean" is written down. Use these six fields:
+AI keeps a CRM clean only if "clean" is written down. Give your Pipeline tab these six columns.
 
 | Field | Allowed values | Rule |
 |---|---|---|
@@ -107,9 +121,7 @@ Agents keep a CRM clean only if "clean" is written down. Use these six fields:
 | Value | Number | Your best estimate of first-year revenue |
 | Notes | Short text | One line, newest first, with date |
 
-When you add outbound tools in Module 2, you'll add a seventh field, Source, that records which tool or channel each lead came from.
-
-Paste this table into a "CRM rules" document. It becomes the agent's instructions.
+Paste this table into a document called "CRM rules". It becomes the helper's instructions.
 
 :::figure
 id: fields
@@ -133,13 +145,38 @@ source: Lesson 3, Step 2
 
 ## Step 3: Hire the CRM keeper
 
-You have three good options for the agent. Pick the one you already use.
+This lesson uses Claude's desktop app, which can run a job on a timer.
 
-- **Claude Cowork** (Claude desktop app, paid plans). It works on files and connected tools and can run scheduled tasks. Type `/schedule` or use the Scheduled sidebar item. Scheduled tasks run while your computer is awake and the app is open.
-- **Grok Bot**. Add the job as a saved routine on your Sales Bot, or create a separate "CRM Keeper" Bot.
-- **Claude Duet**. Duet checks connected apps every few hours and messages you when something needs attention (Lesson 4).
+1. Open the Claude desktop app.
+2. Type `/schedule`, or click **Scheduled** in the sidebar.
+3. Set the job for every weekday at 5pm.
+4. Paste this as the job:
 
-Here's the job description. It works in any of them:
+```text
+You are my CRM Keeper. Every weekday at 5pm:
+
+1. Read the "CRM rules" doc. Follow it exactly.
+2. Check my sent and received email and my calendar for today, but only for people who are in the Pipeline tab.
+3. For each person with activity today:
+   - Update Last touch.
+   - Move Stage forward only if the evidence matches the rules (for example a reply moves Contacted to Replied).
+   - Add a one-line dated note.
+4. Flag, but do not change:
+   - Any open deal with Next step date in the past
+   - Any open deal with no activity for 14 days
+   - Anyone who said "no thanks", "unsubscribe" or similar. Propose moving them to Do not contact.
+   - Any duplicate rows
+5. Never delete a row. Never email anyone. Never change Value.
+6. Write a short report at the top of the "CRM report" tab: changes made, flags, and three suggested next steps for tomorrow.
+```
+
+You should see the job in your Scheduled list with its next run time.
+
+5. Run it once now to test it.
+
+You should see a short report in a new "CRM report" tab.
+
+A scheduled job runs online, so your computer can be off. It reaches your email, calendar and Google Sheet through the links you set up in Claude Lesson 3. If you use Grok Bot or Claude Duet, the same job description works there.
 
 :::figure
 id: keeper
@@ -169,24 +206,6 @@ source: Lesson 3, Step 3
 note: Works in Cowork, Grok Bot or Duet
 :::
 
-```text
-You are my CRM Keeper. Every weekday at 5pm:
-
-1. Read the "CRM rules" doc. Follow it exactly.
-2. Check my sent and received email and my calendar for today, but only for people who are in the Pipeline tab.
-3. For each person with activity today:
-   - Update Last touch.
-   - Move Stage forward only if the evidence matches the rules (for example a reply moves Contacted to Replied).
-   - Add a one-line dated note.
-4. Flag, but do not change:
-   - Any open deal with Next step date in the past
-   - Any open deal with no activity for 14 days
-   - Anyone who said "no thanks", "unsubscribe" or similar. Propose moving them to Do not contact.
-   - Any duplicate rows
-5. Never delete a row. Never email anyone. Never change Value.
-6. Write a short report at the top of the "CRM report" tab: changes made, flags, and three suggested next steps for tomorrow.
-```
-
 :::video
 id: sales-l3-keeper
 kind: inline
@@ -197,18 +216,18 @@ poster: /learn/video/ai-sales/sales-l3-keeper.jpg
 transcript: Here's the CRM Keeper's job, in any agent you already use: Claude Cowork, a Grok Bot routine, or Claude Duet. Every weekday at five, it reads your CRM rules doc and follows it exactly. It checks today's sent and received email and your calendar, but only for people already in the Pipeline tab. That one rule keeps it out of everything else in your inbox. For each person with activity, it updates last touch, moves the stage forward only when the evidence matches the rules, like a reply moving contacted to replied, and adds a one-line dated note. Then it flags, without changing: any open deal with a next step date in the past, any deal quiet for fourteen days, anyone who said no thanks or unsubscribe, and duplicate rows. It never deletes a row, never emails anyone, and never changes value. And it writes a short report at the top of a CRM report tab. Next: what it applies, and what it only proposes.
 :::
 
-## Step 4: Split "apply" from "propose"
+## Step 4: Split "make" from "propose"
 
-The trick to trusting an agent with your CRM is deciding in advance which changes are safe.
+You can trust AI with your CRM once you decide ahead of time which changes are safe.
 
-**The agent applies:** Last touch, notes, and forward stage moves backed by an email or calendar event. These are low risk and easy to check.
+**The helper makes these changes:** Last touch, notes and forward moves in Stage that an email or a calendar event backs up. They are low risk and easy to check.
 
-**The agent proposes, you approve:** Moving anyone to Lost or Do not contact, merging duplicates, changing Value, and anything that deletes data. Cowork asks for permission before deleting files. In Grok Bot, add an **Ask first** rule for deleting or overwriting data.
+**The helper proposes, and you approve:** moving anyone to Lost or Do not contact, merging rows that repeat, changing Value and anything that deletes.
 
-The opt-out case is the important one. When someone replies "please stop emailing me," CAN-SPAM requires you to honor it within 10 business days. Your agent spots it and flags it the same day. You confirm, and your Sales Bot checks the Do not contact list before every draft.
+The opt-out case matters most. When someone replies "please stop emailing me", US law says you must honor it within 10 business days. Your helper spots it and flags it the same day. You confirm.
 
 :::warning
-Your inbox holds more than sales email: customer details, bank notices, personal messages. Give the CRM agent the narrowest access that works. The rule "only for people already in the Pipeline tab" keeps it from reading unrelated mail into your CRM. If you use a connector, review which scopes it requests before you click Allow.
+Your inbox holds more than sales email. It has customer details, bank notices and personal messages. Give the CRM helper the narrowest access that works. The rule "only for people who are in the Pipeline tab" keeps it from reading other mail into your CRM.
 :::
 
 :::figure
@@ -249,7 +268,7 @@ transcript: The trick to trusting an agent with your CRM is deciding in advance 
 
 ## Step 5: Read the report, not the CRM
 
-Your new weekly habit takes ten minutes:
+Your new weekly habit takes ten minutes.
 
 :::figure
 id: habit
@@ -276,13 +295,20 @@ source: Lesson 3, Step 5
 
 1. Read the CRM report tab. Approve or reject each proposal.
 2. Look at the flags. Anything overdue gets a next step today or moves to Lost.
-3. Spot-check three changed rows against the actual emails.
+3. Check three changed rows against the real emails.
 
-If the spot-check finds an error twice in a month, tighten the rules or reduce what the agent applies on its own. Then let it keep going.
+If you find an error twice in a month, tighten the rules, or cut back what the helper may change alone.
 
 :::try-it
-Open your email and find the last three people you talked to about buying something from you. Can you say each one's stage and next step without looking anything else up? If not, that's the gap this agent fills.
+Open your email. Find the last three people you talked to about buying from you. Can you say each one's stage and next step without looking anything up? If not, this helper fills that gap.
 :::
+
+## If it goes wrong
+
+- **The job did not run.** Open the Scheduled list and check that the job is turned on. Then run it by hand once.
+- **The helper cannot see your email.** Connect Gmail in Claude's settings, as in Claude Lesson 3.
+- **It moved a deal to the wrong stage.** Fix the row. Add a sharper rule to the "CRM rules" document.
+- **It added people who are not leads.** Repeat the rule: only people who are already in the Pipeline tab.
 
 :::checkpoint
 Q: Your CRM agent reads a reply that says "Not right now, maybe next spring." What should it do under the rules above?
@@ -293,15 +319,15 @@ Why: The agent applies notes and dates but only proposes judgment calls like Los
 :::
 
 :::takeaways
-- A CRM is six fields with written rules; the rules are the agent's instructions
-- Start with a Google Sheet unless you need HubSpot's pipeline and connectors
-- Let the agent apply low-risk updates and only propose deletes, Lost and opt-outs
-- Your habit is a ten-minute weekly report, not data entry
+- A CRM is six fields with written rules. The rules are the helper's instructions.
+- Start with a Google Sheet unless you need more.
+- Let the helper make low-risk updates. It only proposes deletes, Lost and opt-outs.
+- Your habit is a ten-minute weekly report, not typing.
 :::
 
 ## Go deeper
 
-- [Get started with Claude Cowork](https://support.claude.com/articles/13345190) - folders, scheduled tasks and safety notes
-- [Claude Cowork overview](https://claude.com/cowork) - plans, connectors and approvals
-- [HubSpot connector for Claude](https://ecosystem.hubspot.com/marketplace/listing/hubspot-connector-for-claude) - marketplace listing for the official connector
+- [Get started with Claude Cowork](https://support.claude.com/articles/13345190) - folders, timed jobs and safety notes
+- [Claude Cowork overview](https://claude.com/cowork) - plans and approvals
+- [HubSpot connector for Claude](https://ecosystem.hubspot.com/marketplace/listing/hubspot-connector-for-claude) - the official link between the two
 - [QuickBooks feature updates 2026](https://quickbooks.intuit.com/r/product-update/latest-quickbooks-feature-updates-since-summer-2025/) - Customer AI for leads and estimates
