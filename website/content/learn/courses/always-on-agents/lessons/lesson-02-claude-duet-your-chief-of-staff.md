@@ -3,6 +3,7 @@ module: 1
 lesson_number: 2
 course: always-on-agents
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 2: Claude Duet: Your Chief of Staff
@@ -46,25 +47,25 @@ Most solo founders do not lose time to big projects. They lose it to things slip
 
 ## Research preview: who can get it
 
-Duet is a **research preview**. As of late October 2026:
+Duet is still a **research preview**. Checked December 2026:
 
-- **Plans:** Claude Pro or Max. Team and Enterprise plans are not supported yet.
-- **Region:** US Claude accounts only during the preview.
-- **Access:** by waitlist, in waves. Joining does not guarantee a date.
-- **Cost:** included with Pro and Max at no extra charge during the preview. It uses your five-hour and weekly limits at the same rate as chat, and the morning brief and background checks count too. Anthropic gives admitted users one full reset of both limits, available until November 30, 2026.
+- **Plans:** Claude Pro, Max or Ultra. Enterprise is not supported yet.
+- **Region:** the US, India, Indonesia, Brazil and Japan. Not the UK or Europe yet.
+- **Access:** by waitlist, in waves, or by an invite from someone who already uses Duet. Everyone in the US who joined the waitlist by November 12 has been invited. New sign-ups still get no set date.
+- **Cost:** included at no extra charge during the preview. It uses your five-hour and weekly limits at the same rate as chat, and the morning brief and background checks count too. Preview users also get limit resets (three on Pro, one on Max or Ultra) that expire December 15, 2026.
 - **Model:** it runs on Claude Opus 5.5 and sets its own effort level. You cannot choose the model.
 
 :::figure
 id: access
 kind: table
 eyebrow: Research preview
-title: Who can get Claude Duet, late October 2026
-alt: Claude Duet is a research preview. It needs Claude Pro or Max, not Team or Enterprise. It is for US accounts only during the preview, and access comes by waitlist in waves. It is included at no extra charge, but the brief and background checks use your normal five-hour and weekly limits. It runs on Claude Opus 5.5 and you can't choose the model.
+title: Who can get Claude Duet, December 2026
+alt: Claude Duet is a research preview for Claude Pro, Max or Ultra in the US, India, Indonesia, Brazil and Japan. Access comes by waitlist or a current user's invite. It costs nothing extra, but the brief and background checks use your normal limits. It runs on Claude Opus 5.5 and you can't choose the model.
 columns: Question | Answer
 rows:
-  - Plans | Claude Pro or Max
-  - Region | US accounts only
-  - Access | Waitlist, in waves
+  - Plans | Claude Pro, Max or Ultra
+  - Region | US, India, Indonesia, Brazil, Japan
+  - Access | Waitlist or an invite
   - Cost | Included, uses your normal limits
   - Model | Set by Duet
 source: Lesson 2, Anthropic help center
@@ -77,7 +78,7 @@ From Anthropic's help center:
 1. Go to the Claude Duet product page and select **Join the waitlist**.
 2. Enter your name and email. Use the same email as your Claude account. A mismatch, including with the Apple or Google account on your phone, can block access.
 3. Choose your Claude plan and phone type. Optionally describe your work and what you'd hand off first.
-4. Select **Submit**. You'll get an email when it is your turn.
+4. Select **Submit**. You'll get an email when it is your turn. If a friend already uses Duet, they can invite you instead; a real invite comes from a claude.ai address.
 5. When invited, open the email on your phone and follow the setup steps for iPhone or Android.
 6. Open Claude Duet and sign in with your Claude account. It may take a few minutes to become available.
 
@@ -239,7 +240,7 @@ Why: Preparing is a good job for Duet. Submitting payroll moves money, so it sta
 :::
 
 :::takeaways
-- Duet is a research preview for US Claude Pro and Max users, by waitlist, using your normal usage limits
+- Duet is a research preview for Claude Pro, Max and Ultra users in five countries, by waitlist or invite, using your normal usage limits
 - Start with email and calendar connectors and a precise morning brief spec
 - It asks before send, pay, sign or delete; keep payments off entirely
 - Expect misreads and check-interval gaps, and review every draft

@@ -32,16 +32,16 @@ Which description best matches an always-on agent such as Claude Duet, OpenAI do
 ---
 
 ## Question 3
-You are in the US with a Claude Pro plan and want Claude Duet. What is true in October 2026?
+You are in the US with a Claude Pro plan and want Claude Duet. What is true in December 2026?
 
-- A) Duet is a research preview for Pro and Max, admitted from a waitlist, and its background checks count toward your Claude limits
+- A) Duet is a research preview for Pro, Max and Ultra, admitted from a waitlist or by invite, and its background checks count toward your Claude limits
 - B) Duet is generally available to every Claude plan worldwide
 - C) Duet is only for Team and Enterprise plans
 - D) Duet costs a separate fee on top of Pro
 
 **Answer:** A
 
-**Explanation:** Anthropic's help center lists Pro and Max, US accounts, waitlist access, and shared usage limits during the preview.
+**Explanation:** Anthropic's help center lists Pro, Max and Ultra, five countries including the US, waitlist or invite access, and shared usage limits during the preview.
 
 ---
 
@@ -51,7 +51,7 @@ You have about $100 a month, need a working website, and want one Bot that can l
 - A) Four entry chat plans from different vendors
 - B) ChatGPT Pro alone without checking price or region
 - C) No paid tools until revenue arrives
-- D) One main entry plan plus Cursor Premium, which includes Grok Bot
+- D) One main entry plan plus The X Subscription's Premium plan, which includes Cursor and Grok Bot
 
 **Answer:** D
 

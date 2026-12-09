@@ -3,6 +3,7 @@ module: 2
 lesson_number: 8
 course: ai-sales
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 8: Run an Autonomous Agent Safely

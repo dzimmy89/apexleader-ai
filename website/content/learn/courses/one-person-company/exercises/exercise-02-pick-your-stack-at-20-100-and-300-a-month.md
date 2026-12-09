@@ -29,7 +29,7 @@ transcript: One budget line, three jobs, and a stack that has to fit under it. H
 Q: You live in the UK and want an always-on agent this month. Which is the safer first check?
 - [ ] Buy ChatGPT Pro and assume dots will appear
 - [ ] Join the Claude Duet waitlist and assume you'll get in
-- [x] Check each product's region rules first: dots on Pro excludes the UK at launch and Duet's preview is US-only, while Grok Bot's plans should be checked on its docs
+- [x] Check each product's region and plan rules first: dots are still rolling out on ChatGPT Plus, Duet's preview is open in only five countries, and Grok Bot needs The X Subscription's Premium plan or higher
 Why: Regions and waitlists decide access more than price does. Read the eligibility page before paying.
 :::
 
@@ -168,7 +168,7 @@ items:
     value: 40
     note: Claude Pro, in a project
     tone: ok
-takeaway: 160 minutes a week, one plan, zero overlaps. The always-on agent is the Duet waitlist, after checking the account is in the US.
+takeaway: 160 minutes a week, one plan, zero overlaps. The always-on agent is the Duet waitlist, after checking the account is in a Duet country.
 source: Exercise 2, example result
 note: Example numbers. Check prices on vendor pages
 :::
@@ -186,7 +186,7 @@ STACK DECISION (example)
 Tier: $20
 Main office: Claude Pro (why: all three top jobs are writing and sorting)
 Specialist(s): none yet (job it covers: -)
-Always-on agent: Claude Duet waitlist (eligibility checked: yes, US account)
+Always-on agent: Claude Duet waitlist (eligibility checked: yes, US account on Claude Pro)
 Monthly total (verified on vendor pages): about $20, example only
 Review date (90 days): 90 days from today
 ```

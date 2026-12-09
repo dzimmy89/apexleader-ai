@@ -3,6 +3,7 @@ module: 1
 lesson_number: 2
 course: run-the-company
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 2: A Week From the Morning Brief
@@ -46,7 +47,7 @@ On Monday you set the week. The risk now is drift: a sales reply waits three day
 
 ## How Duet works, briefly
 
-- **Launched** on 21 October 2026 as a research preview: a standalone app on the web and mobile, for US Pro and Max subscribers through a waitlist. Team and Enterprise plans weren't included at launch.
+- **Launched** on 21 October 2026 as a research preview: a standalone app on the web and mobile, for US Pro and Max subscribers through a waitlist. Team and Enterprise plans weren't included at launch. By December 2026 it had added Ultra and four more countries (India, Indonesia, Brazil and Japan), and the US waitlist had been invited.
 - **Setup is light.** Duet uses the memory, skills and connected apps already in your Claude account. You talk to it in one ongoing thread, by text or voice.
 - **It works in the cloud** on its own computer with its own browser, so your laptop can be closed.
 - **It asks first** before actions like sending a message, making a payment, signing a document or deleting a file. Anthropic says Duet doesn't see your passwords when you give it account access.

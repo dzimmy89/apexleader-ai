@@ -11,7 +11,7 @@ template: v2
 You'll gather your launch assets in one folder, write the Offer Facts page they all follow, and run your first consistency sweep with a Dot (or ChatGPT as a fallback). At the end you'll have a clean launch kit and a change list you approved line by line.
 :::
 
-**Time:** 30 minutes · **You'll need:** ChatGPT with Dots (Pro or Business Premium at launch; plain ChatGPT or Claude works for the manual version), Google Drive or a ChatGPT Space, your website · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** ChatGPT with Dots (Plus, rolling out since December 2026, or Pro or Business; plain ChatGPT or Claude works for the manual version), Google Drive or a ChatGPT Space, your website · **Builds on:** Lesson 4
 
 :::video
 id: mkt-ex4-setup

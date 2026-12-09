@@ -11,7 +11,7 @@ template: v2
 You'll write the Marketing Bot's job description and access list, set up its scoped logins, and run its first draft-and-queue job and weekly brief. At the end you'll have a Bot (or a ready-to-paste spec if you don't have Grok Bot access yet) that works only from approved calendar rows.
 :::
 
-**Time:** 40 minutes · **You'll need:** Grok Bot access through a Cursor or SuperGrok plan (or Dots/Duet as a fallback), a scheduling tool with approval workflow, your content calendar from Exercise 1 · **Builds on:** Lesson 3
+**Time:** 40 minutes · **You'll need:** Grok Bot access through The X Subscription's Premium plan or higher, or an older Cursor or SuperGrok plan (or Dots/Duet as a fallback), a scheduling tool with approval workflow, your content calendar from Exercise 1 · **Builds on:** Lesson 3
 
 :::video
 id: mkt-ex3-setup

@@ -4,10 +4,10 @@ Checks that you can pick the right Google AI tool, plan and safety setup for rea
 ---
 
 ## Question 1
-You're on the free Gemini plan in October 2026 and want Gemini to help with a complex pricing analysis. What should you know first?
+You're on the free Gemini plan in December 2026 and want Gemini to help with a complex pricing analysis. What should you know first?
 
 - A) Free users get Gemini 4 Argon with lower limits
-- B) Free users get only Flash-Lite, so test the task on Pro or Argon with a paid plan before judging Gemini
+- B) Free users get only Flash-Lite, so test the task on Argon with a paid plan before judging Gemini
 - C) Free users can't use Gemini at all anymore
 - D) The model you pick doesn't change the answer
 

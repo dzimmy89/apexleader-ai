@@ -3,6 +3,7 @@ module: 1
 lesson_number: 1
 course: run-the-company
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 1: The Monday Operating Rhythm
@@ -54,7 +55,7 @@ By now you have staff: a Marketing Bot, a sales agent, an accounting setup with 
 | Tuesday to Thursday | Daily brief, approvals, short check-ins (Lesson 2) | You and Duet |
 | Friday afternoon | Review, fix and scale (Lesson 3) | You |
 
-Claude Duet launched as a research preview on 21 October 2026, for US Pro and Max subscribers through a waitlist. If you don't have access yet, the rhythm still works: a scheduled task in Claude, a Dot, or Gemini can compile the same summary from the same reports place. The rhythm matters more than the tool.
+Claude Duet launched as a research preview on 21 October 2026. As of December 2026 it is open to Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan, through a waitlist or an invite. If you don't have access yet, the rhythm still works: a scheduled task in Claude, a Dot, or Gemini can compile the same summary from the same reports place. The rhythm matters more than the tool.
 
 :::figure
 id: week

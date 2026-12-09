@@ -3,6 +3,7 @@ module: 1
 lesson_number: 1
 course: t3-code
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 1: One Desk for Claude Code, Codex and Cursor
@@ -61,7 +62,7 @@ T3 Code is made by Ping Labs, the company behind Theo Browne's t3.gg channel and
 - **Free and open source.** It uses the MIT license. Its FAQ says there's nothing to buy and no way to pay for it.
 - **Bring your own plans.** It works with your Claude Code, Codex, Cursor, Grok, OpenCode and Google Antigravity logins. You keep paying those providers exactly as before.
 - **Everywhere.** There's a desktop app for Mac, Windows and Linux, a command-line version, a web client and phone apps for iOS and Android.
-- **Very early.** Version 0.1.0 shipped on October 15, 2026, and 0.1.6 on October 31. The project's own page says "Expect bugs." This lesson was written against 0.1.6, so if a menu has moved, look for it under Settings.
+- **Very early.** Version 0.1.0 shipped on October 15, 2026, and 0.1.6 on October 31. The project's own page says "Expect bugs." This lesson was written against 0.1.6. By December 2026, builds had reached 0.1.15, with changes such as faster usage reports and automatic connections between your machines, so if a menu has moved, look for it under Settings.
 
 Don't confuse it with **T3 Chat**, Theo's separate paid chat app. T3 Chat is a chatbot. T3 Code is a desk for coding agents.
 

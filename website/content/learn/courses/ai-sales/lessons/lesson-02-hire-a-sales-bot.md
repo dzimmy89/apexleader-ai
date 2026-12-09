@@ -3,6 +3,7 @@ module: 1
 lesson_number: 2
 course: ai-sales
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 2: Hire a Sales Bot
@@ -57,9 +58,9 @@ Outreach is the job most founders put off, because writing 20 thoughtful first e
 
 ## Meet Grok Bot
 
-Grok Bot is SpaceXAI's agent product, in beta since August 11, 2026. Each Bot runs on a cloud computer, can sign in to websites and operate them like a person, keeps working when your laptop is closed, and can run saved routines. You can create several Bots, each with its own role. SpaceXAI's own examples include a "Sales Outbound" Bot and an "Expense Manager" Bot (you'll meet the second one in the AI Accounting course).
+Grok Bot is SpaceXAI's agent product. It started as a beta on August 11, 2026 and reached version 1.0 on November 11, 2026. Each Bot runs on a cloud computer, can sign in to websites and operate them like a person, keeps working when your laptop is closed, and can run saved routines. You can create several Bots, each with its own role. SpaceXAI's own examples include a "Sales Outbound" Bot and an "Expense Manager" Bot (you'll meet the second one in the AI Accounting course).
 
-As of October 2026, access comes with SuperGrok subscriptions and with Cursor plans from Premium up. Plan access has changed several times since launch, so check the [Grok Bot get-started page](https://cursor.com/docs/grok-bot/get-started) for current access before you buy. If you use a different agent (OpenAI Dots, Claude Duet or Cowork), the same job description and approval rules apply.
+As of December 2026, access comes with The X Subscription (which bundles Grok, Grok Bot, Cursor and X Premium) from the Premium plan, $30 a month, up. Older SuperGrok and Cursor plans that included it keep it until you switch. Check [grok.com/pricing](https://grok.com/pricing) for current access before you buy. If you use a different agent (OpenAI Dots, Claude Duet or Cowork), the same job description and approval rules apply.
 
 ## Step 1: Give the Bot one job, in writing
 

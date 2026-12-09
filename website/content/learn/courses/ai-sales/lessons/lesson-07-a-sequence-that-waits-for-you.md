@@ -3,6 +3,7 @@ module: 2
 lesson_number: 7
 course: ai-sales
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 7: A Sequence That Waits for You

@@ -3,6 +3,7 @@ module: 1
 lesson_number: 3
 course: claude-for-founders
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 3: Connectors Without the Risk
@@ -254,7 +255,7 @@ Never connect banking, payroll or payment tools to give Claude the ability to mo
 
 ## Where this is heading
 
-On October 21, 2026, Anthropic launched Claude Duet as a research preview for Pro and Max subscribers in the US (waitlist, web and iOS). Duet uses your connected apps to send a morning brief and flag what needs attention, and it asks for your approval before it sends a message, makes a payment, signs a document or deletes a file. The policy you write in this lesson is the same one you will apply to Duet and every other always-on agent.
+On October 21, 2026, Anthropic launched Claude Duet as a research preview. As of December 2026 it is open to Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan, by waitlist or invite, on iPhone, Android and claude.ai. Duet uses your connected apps to send a morning brief and flag what needs attention, and it asks for your approval before it sends a message, makes a payment, signs a document or deletes a file. The policy you write in this lesson is the same one you will apply to Duet and every other always-on agent.
 
 :::try-it
 Open **Customize > Connectors**, click into Gmail, and look at its tools. Find the send tool and confirm it is set to needs approval.

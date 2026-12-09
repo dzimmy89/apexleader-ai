@@ -11,7 +11,7 @@ template: v2
 You'll design a small Grok Bot department (up to three Bots) with a shared-login plan that is safe for every Bot, set Ask first rules, and teach one Bot a weekly routine. You'll end with a Department Sheet and either a live routine or a fully scripted one ready to teach.
 :::
 
-**Time:** 35 minutes · **You'll need:** A plan that includes Grok Bot (SuperGrok tiers or a paid Cursor plan) for the full path, or any AI chat for the planning path; one web app you use weekly · **Builds on:** Lesson 4
+**Time:** 35 minutes · **You'll need:** A plan that includes Grok Bot (The X Subscription from Premium up, or an older SuperGrok or Cursor plan) for the full path, or any AI chat for the planning path; one web app you use weekly · **Builds on:** Lesson 4
 
 :::figure
 id: start

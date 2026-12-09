@@ -3,6 +3,7 @@ module: 2
 lesson_number: 7
 course: build-product-and-site
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 7: "Make It Feel Like This"

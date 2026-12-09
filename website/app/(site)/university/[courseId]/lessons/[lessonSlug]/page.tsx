@@ -11,7 +11,7 @@ import { PaidStep } from "@/components/learn/PaidStep";
 import { PieceLayout } from "@/components/learn/PieceLayout";
 import { RelatedLessons, relatedLessons } from "@/components/learn/RelatedLessons";
 import { findLesson, getCourse, lessonByLegacySlug, lessonKey } from "@/lib/learn/catalog";
-import { lessonBody, lessonSections } from "@/lib/learn/blocks";
+import { factsChecked, lessonBody, lessonSections } from "@/lib/learn/blocks";
 import { cheatSheetFigureCount, cheatSheetHref } from "@/lib/learn/cheatsheet";
 import { readPiece } from "@/lib/learn/content";
 import { exerciseOffer, lessonDescription, lessonPromise, splitAfterFirstSection } from "@/lib/learn/landing";
@@ -59,6 +59,7 @@ export default async function LessonPage({ params }: PageProps) {
   const raw = readPiece(course.id, "lessons", lesson.slug);
   if (!raw) notFound();
   const { body } = lessonBody(raw);
+  const checked = factsChecked(raw);
   const figureCount = cheatSheetFigureCount(body);
 
   // Every lesson is open to read. The course lock decides quizzes, progress
@@ -140,6 +141,11 @@ export default async function LessonPage({ params }: PageProps) {
           <ExerciseGate variant="early" {...gateProps} />
           <LessonBody body={rest} />
         </>
+      ) : null}
+      {checked && !readLocked ? (
+        <p className="mt-10 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+          Tools, plans and prices in this lesson were checked in {checked}. They change often, so confirm on the maker&apos;s own page before you buy.
+        </p>
       ) : null}
       {figureCount && !readLocked ? (
         <CheatSheetLink

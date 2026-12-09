@@ -3,6 +3,7 @@ module: 1
 lesson_number: 1
 course: claude-for-founders
 template: v2
+checked: 2026-12
 ---
 
 # Lesson 1: Prompts, Files and Memory
@@ -46,9 +47,9 @@ As a solo founder you are the CEO, the marketer and the bookkeeper. Claude is th
 
 ## Which plan you need
 
-Claude has three individual plans: Free, Pro and Max. As of October 2026, every plan includes chat, web search, file creation, memory, connectors, skills and artifacts. Pro adds more usage, Claude Code, Research and full Projects (Free is capped at five projects). Max adds 5x or 20x Pro's usage and early access to new features. Check the [current plan comparison](https://claude.com/pricing) before you pay, because limits and prices change.
+Claude has four individual plans: Free, Pro ($20 a month), Max (from $100) and Ultra ($200). As of December 2026, every plan includes chat, web search, file creation, memory, connectors, skills and artifacts. Pro adds more usage, Claude Code, Research and full Projects (Free is capped at five projects). Max adds more of Pro's usage. Ultra, which replaced the old Max 20x in November 2026, adds 10x Pro's weekly usage, drops the five-hour limit once your account is verified, and gets new features first. Check the [current plan comparison](https://claude.com/pricing) before you pay, because limits and prices change.
 
-For this course, Free is enough for Lessons 1 to 4. Lesson 5 (Cowork) needs a paid plan.
+For this course, Free is enough for Lessons 1 to 4. Lesson 5 (file work, formerly called Cowork) needs a paid plan.
 
 ## Build a prompt like a brief
 
@@ -165,13 +166,13 @@ Don't paste secrets into a chat: no passwords, API keys, full card numbers or ba
 
 Memory lets Claude carry useful facts from one chat into the next. Since July 2026, memory is stored as individual, categorized entries that Claude updates as you talk, and since August 2026 those entries appear under **Topics** in Settings > Memory.
 
-What you should know, as of October 2026:
+What you should know, as of December 2026:
 
-- **It is on by default** for Free, Pro and Max. Team and Enterprise owners turn it on for their organization.
+- **It is on by default** for Free, Pro, Max and Ultra. Team and Enterprise owners turn it on for their organization.
 - **Turn it on or off** in Settings > Memory with "Generate memory from chats." When you turn it off you can **Pause memory** (keep what exists, stop using it) or **Reset memory** (delete everything, including project memories).
 - **See and edit it** in Settings > Memory under Topics. Open a topic, edit it, or delete it. You can also just say "Remember that our fee is flat monthly, never hourly" or "Forget what I said about the bakery idea."
 - **Sensitive topics** such as health or politics are not saved unless you turn on "Include sensitive topics in memory."
-- **Chat search** ("Search and reference chats" in the same settings page) lets Claude look up past conversations. It is available on Pro and Max, not Free.
+- **Chat search** ("Search and reference chats" in the same settings page) lets Claude look up past conversations. It is available on paid plans, not Free.
 
 :::figure
 id: memory

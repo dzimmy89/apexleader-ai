@@ -43,7 +43,7 @@ Q: Which model should you start with for a routine job like rewriting a customer
 - [ ] Gemini 4 Argon, always, because it's the best
 - [x] Flash, then move up only if the answer is weak
 - [ ] It doesn't matter; all models give the same answer
-Why: Flash handles everyday work well and uses less of your allowance. Save Pro and Argon for hard or high-stakes work.
+Why: Flash handles everyday work well and uses less of your allowance. Save Argon for hard or high-stakes work.
 :::
 
 ## Steps
@@ -61,7 +61,7 @@ After the last answer, write a profile under 200 words in second person ("You ar
 4. **Save it.** Copy the profile into a new Google Doc named "Business Profile." This is your source of truth.
 5. **Add it to Customize.** Open Customize in the left menu of the Gemini app and add the profile so Gemini uses it in every chat. If you don't see Customize yet, keep the Doc and attach it to chats for now.
 6. **Connect apps on purpose.** In the same area, connect Gmail and Drive only if you'll use them in this course. Write one line in your Doc listing what you connected and why.
-7. **Run a model test.** Paste the same prompt into a Flash chat and a Pro (or Argon) chat:
+7. **Run a model test.** Paste the same prompt into a Flash chat and an Argon chat:
 
 ```text
 Using my business profile, write the three questions a skeptical first-time customer would ask before buying, and a short, honest answer to each.
@@ -88,7 +88,7 @@ steps:
   - title: Connect apps on purpose
     time: 3 min
     who: you
-  - title: Flash vs Pro, same prompt
+  - title: Flash vs Argon, same prompt
     text: Compare in a table
     time: 7 min
 source: Exercise 1, steps 1 to 8
@@ -122,11 +122,11 @@ id: result
 kind: table
 eyebrow: What step 8 looks like
 title: A model comparison for Rolling Ledger
-alt: A sample comparison table for Rolling Ledger. Flash answered the three skeptical customer questions fast and plainly but gave a generic answer on pricing. Pro tied its answers to the profile, such as food truck receipts and seasonal cash flow, but ran longer. The pick for this job is Flash, with Pro for pricing or contract questions. Your own results will differ.
+alt: A sample comparison table for Rolling Ledger. Flash answered the three skeptical customer questions fast and plainly but gave a generic answer on pricing. Argon tied its answers to the profile, such as food truck receipts and seasonal cash flow, but ran longer. The pick for this job is Flash, with Pro for pricing or contract questions. Your own results will differ.
 columns: Model | Did well | Got wrong | Use for
 rows:
   - Flash | Fast, plain answers | Generic on pricing | Default
-  - Pro | Tied to food truck receipts | Ran long | Pricing, contracts
+  - Argon | Tied to food truck receipts | Ran long | Pricing, contracts
 takeaway: Start on Flash. Step up when the answer is thin.
 source: Exercise 1, sample result
 :::
