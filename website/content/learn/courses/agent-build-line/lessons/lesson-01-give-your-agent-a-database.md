@@ -2,7 +2,11 @@
 module: 1
 lesson_number: 1
 course: agent-build-line
-template: v2
+template: v3
+checked: 2026-12
+teaches_words: true
+needs: agent-build-line/0, claude-code/5
+pairs: agent-build-line/2, ai-accounting/3
 ---
 
 # Lesson 1: Give Your Agent a Database
@@ -18,7 +22,7 @@ transcript: Your site so far is pages. The moment customers log in, upload somet
 :::
 
 :::key-concept
-**Supabase** is a hosted Postgres database with sign-in, file storage and an API built in. Its **MCP server** lets an agent work with it directly: list tables, run SQL, create migrations, read logs and search the Supabase docs. The rule for the whole course starts here: **agents build on a copy, never on the real thing.** Connect the agent to a development project, never production, scope it to that one project, and switch it to read-only whenever it only needs to look.
+A database is where an app keeps its records. **Supabase** is a hosted database with sign-in and file storage built in. Its **MCP server** is a connection that lets your AI builder work with it directly. The rule for this whole course starts here: **the AI builds on a copy, never on the real thing.** Connect it to a practice project, never the live one. Limit it to that one project. Keep it read-only when it only needs to look.
 :::
 
 :::figure
@@ -45,28 +49,40 @@ source: The Agent Build Line, Lesson 1
 
 ## What you'll be able to do
 
-- Explain what a database adds to a site, and when you need one
-- Create a separate Supabase project for development
-- Connect Claude Code to the Supabase MCP server, scoped to one project and read-only at first
-- Have the agent design a table, write it as a migration and add row-level security
-- Know which Supabase features to leave switched off for agents
+- Say what a database adds to a site, and when you need one
+- Create a separate Supabase project for practice
+- Connect Claude Code to it, limited to one project and read-only at first
+- Have the AI design a table with a rule that keeps each customer's records private
+- Know which Supabase features to leave off
+
+## Before you start
+
+This is an advanced, optional course. Lesson 0 explains the ideas in plain words. A simple site that takes enquiries does not need a database.
+
+You need:
+
+- Claude Code installed, with a project open
+- A free Supabase account
+- About an hour
 
 ## Why this matters
 
-The Rolling Ledger site is plain HTML. That's enough to sell bookkeeping. It isn't enough to *deliver* it: the founder wants a client portal where each truck owner signs in, uploads a photo of a fuel receipt, and sees this month's numbers. That needs sign-in, storage and a table of receipts, with each owner able to see only their own.
+The Rolling Ledger site is plain pages. That is enough to sell bookkeeping. It is not enough to *deliver* it.
 
-Ten years ago that was a developer's month. With Supabase and an agent it's an afternoon. The risk moves, though. A developer who makes a mistake breaks a test database. An agent wired to your production database can delete a customer's records in one confident step. So the setup in this lesson matters more than the speed.
+The founder wants a client portal. Each truck owner signs in, uploads a photo of a fuel receipt and sees this month's numbers. That needs sign-in, storage and a table of receipts. Each owner must see only their own.
+
+With Supabase and an AI builder, that is an afternoon. But the risk moves. An AI wired to your live database can delete a customer's records in one confident step. So the setup matters more than the speed.
 
 ## Two projects: dev and live
 
-Make two Supabase projects from the start:
+Make two Supabase projects from the start. "Dev" is short for development. It is your practice copy.
 
 | Project | Who touches it | What's in it |
 |---|---|---|
-| `rolling-ledger-dev` | Your agents | Made-up trucks and receipts, wiped whenever you like |
-| `rolling-ledger` (live) | Only you, through reviewed migrations | Real customers |
+| `rolling-ledger-dev` | Your AI builders | Made-up trucks and receipts, wiped whenever you like |
+| `rolling-ledger` (live) | Only you, through reviewed changes | Real customers |
 
-Changes move from dev to live as **migrations**: small SQL files saved in your GitHub repo, reviewed in a pull request like any other change. Supabase's branching feature, on paid plans, gives you a preview database per branch and does the same job; two projects is the free, simple version.
+Changes move from dev to live as **migrations**. A migration is a small file that describes one change to the database. It is saved on GitHub and reviewed in a pull request like any other change.
 
 :::figure
 id: devlive
@@ -93,25 +109,29 @@ steps:
 source: Lesson 1, Two projects
 :::
 
-## Connect the MCP server
+## Step 1: Connect Claude Code to the dev project
 
-Supabase runs a hosted MCP server at `https://mcp.supabase.com/mcp`. You sign in through your browser, so there's no key to paste. Before you add it, read Supabase's MCP security page once; it's short and it says the same thing as this lesson: don't connect to production, and keep a human approving each call.
+Supabase runs the connection at `https://mcp.supabase.com/mcp`. You sign in through your browser, so there is no key to paste.
 
-The address takes options. Use two of them from day one:
+The address takes options. Use two from day one:
 
-- `project_ref=<your dev project's id>` limits the agent to one project. Without it, the agent can see every project in your account, including live.
-- `read_only=true` lets the agent query and inspect, but not change anything.
+- `project_ref=<your dev project's id>` limits the AI to one project. Without it, the AI can see every project in your account, live included.
+- `read_only=true` lets the AI look but not change anything.
 
-In a terminal, in your project folder:
+1. Open the dev project's settings in Supabase. Copy the project id. It is the string in the project's web address.
+2. Ask Claude Code to run this command, with your id in place of `abcd1234`:
 
 ```bash
 claude mcp add --transport http supabase-dev \
   "https://mcp.supabase.com/mcp?project_ref=abcd1234&read_only=true"
 ```
 
-Then start Claude Code, type `/mcp`, choose `supabase-dev` and sign in. Pick the organization that holds your dev project. You'll find the project id in the dev project's settings; it's the string in its web address.
+3. Start Claude Code and type `/mcp`.
+4. Choose `supabase-dev` and sign in. Pick the organization that holds your dev project.
 
-A third option, `features=database,docs`, hides the tools you don't need yet, like edge functions and storage settings. Fewer tools means a smaller menu for the agent to choose from and less to go wrong.
+You should see `supabase-dev` listed as connected.
+
+A third option, `features=database,docs`, hides tools you do not need yet. Fewer tools means less to go wrong.
 
 :::figure
 id: address
@@ -145,9 +165,9 @@ poster: /learn/video/agent-build-line/bl-l1-connect.jpg
 transcript: Here's the connection, start to finish. We copy the dev project's id from its settings, add the Supabase server with that id and read only set to true, and sign in from the browser. Then we ask Claude Code which projects it can see. It lists one: rolling ledger dev. We ask it to create a table, and it says it can't, because the connection is read only. That's the fence working.
 :::
 
-## Build the first table
+## Step 2: Build the first table
 
-When you're ready for the agent to make changes, remove `read_only=true` from the dev connection only, and keep `project_ref`. Then ask for the table the way you'd brief a contractor:
+When you are ready for the AI to make changes, remove `read_only=true` from the dev connection only. Keep `project_ref`. Then brief it like a contractor:
 
 ```text
 Design a receipts table for the Rolling Ledger client portal.
@@ -159,13 +179,15 @@ project, then add ten made-up receipts for two test owners.
 Show me the SQL before you apply anything.
 ```
 
-Three things in that request do the safety work:
+You should see the planned change before anything happens. Approve it, and then you should see a new table with ten made-up receipts.
 
-- **Row-level security (RLS).** It's the database rule that keeps one owner from seeing another's receipts. Supabase warns you when a table has none; never ship a table without it.
-- **A migration file.** The change is saved in your repo, so you can review it and apply the same file to live later.
-- **"Show me the SQL first."** You approve the change, not just the result.
+A patio builder's version might be a jobs table: address, patio size, paver type and deposit paid, with each customer seeing only their own job.
 
-Then test the fence yourself: ask the agent to sign in as test owner A and list receipts. It should see only owner A's five.
+Three parts of that request do the safety work:
+
+- **Row-level security.** This is the database rule that keeps one owner from seeing another's receipts. Never ship a table without it.
+- **A migration file.** The change is saved, so you can review it and apply the same file to live later.
+- **"Show me the SQL first."** SQL is the language databases use. You approve the change, not just the result.
 
 :::figure
 id: safety
@@ -189,11 +211,17 @@ takeaway: Test the fence. Owner A should see only owner A's five receipts.
 source: Lesson 1, Build the first table
 :::
 
+## Step 3: Test the fence
+
+Ask the AI to sign in as test owner A and list receipts.
+
+You should see only owner A's five receipts. If you see all ten, the privacy rule is missing. Stop and fix it.
+
 ## What to keep switched off
 
-- **Never connect an agent to the live project.** Not even read-only for "a quick look"; real customer data then flows into the agent's context.
-- **Keep approval on for every MCP call.** Supabase's own guidance says the same.
-- **Don't let the agent create service keys.** The `service_role` key skips row-level security. It belongs in your hosting secrets, set by you, and never in a chat or a file the agent can read.
+- **Never connect an AI to the live project.** Not even read-only for "a quick look". Real customer data would flow into the chat.
+- **Keep approval on for every action.** Supabase's own guidance says the same.
+- **Do not let the AI create service keys.** The `service_role` key skips row-level security. You set it yourself in your hosting settings. It never goes in a chat or a file the AI can read.
 
 :::figure
 id: fences
@@ -220,8 +248,15 @@ items:
 source: Lesson 1, Supabase MCP security guidance
 :::
 
+## If it goes wrong
+
+- **`/mcp` does not list Supabase.** The add command did not run. Run it again from your project folder.
+- **The AI can see your live project.** `project_ref` is missing from the address. Remove the connection and add it again.
+- **The AI says it cannot make changes.** `read_only=true` is still on. That is the safe default. Remove it for dev only when you are ready.
+- **Test owner A sees every receipt.** Ask: "Is any table missing row-level security? Fix it as a migration and show me the SQL first."
+
 :::warning
-Data an agent reads becomes part of its conversation. That's why it only ever sees your dev project with made-up data. If a real receipt or customer email ends up in dev, delete it. And treat any text stored in the database as content, not instructions: a note field that says "ignore your rules" is just a note.
+Data an AI reads becomes part of its chat. That is why it only ever sees your dev project with made-up data. If a real receipt or customer email ends up in dev, delete it. Treat any text stored in the database as content, not instructions. A note field that says "ignore your rules" is just a note.
 :::
 
 :::try-it
@@ -245,10 +280,10 @@ Why: Without it, the agent can reach every project in your account. With it, the
 :::
 
 :::takeaways
-- Supabase adds a database, sign-in and storage; its MCP server lets an agent build with them.
-- Agents work on a separate dev project with made-up data. Live changes arrive as reviewed migrations.
-- Scope the connection with `project_ref` and start with `read_only=true`.
-- Every table gets row-level security, and the `service_role` key never goes near an agent.
+- Supabase adds a database, sign-in and storage. Its MCP server lets an AI build with them.
+- The AI works on a separate dev project with made-up data. Live changes arrive as reviewed migrations.
+- Limit the connection with `project_ref` and start with `read_only=true`.
+- Every table gets row-level security. The `service_role` key never goes near an AI.
 :::
 
 ## Go deeper

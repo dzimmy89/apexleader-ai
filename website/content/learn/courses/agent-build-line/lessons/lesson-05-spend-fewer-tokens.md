@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 5
 course: agent-build-line
-template: v2
+template: v3
+checked: 2026-12
+needs: agent-build-line/4, t3-code/3
+pairs: t3-code/4, agent-skills/1
 ---
 
 # Lesson 5: Spend Fewer Tokens
@@ -18,7 +21,7 @@ transcript: Every time an agent starts a job, it reads. It opens files to find i
 :::
 
 :::key-concept
-A **token** is the unit your plan counts: roughly three-quarters of a word. Agents spend most of their tokens **reading**, not writing. **Graphify** turns your project into a knowledge graph, a map of what connects to what, that the agent can query instead of opening files one by one. **Headroom** compresses what the agent reads, like long logs and repeated JSON, before it's sent to the model. Both make claims; **your own before-and-after numbers** decide whether you keep them.
+A **token** is the unit your plan counts. One token is about three-quarters of a word. AI builders spend most of their tokens **reading**, not writing. **Graphify** turns your project into a map of what connects to what. The builder asks the map and skips opening files one by one. **Headroom** shrinks what the builder reads, such as long logs, before it is sent. Both make claims. **Your own before-and-after numbers** decide whether you keep them.
 :::
 
 :::figure
@@ -45,17 +48,29 @@ source: The Agent Build Line, Lesson 5
 
 ## What you'll be able to do
 
-- Explain where an agent's tokens go
-- Install Graphify, build a graph of your project and query it
+- Say where a builder's tokens go
+- Install Graphify, build a map of your project and ask it questions
 - Install Headroom and run Claude Code through it
 - Measure the same job with and without each tool
-- Decide, from your numbers, whether to keep each one
+- Decide from your numbers whether to keep each one
+
+## Before you start
+
+You need:
+
+- A project with more than a handful of files, such as the portal
+- Claude Code, and one job you do often
+- About an hour
+
+If you rarely hit your plan's limits, skip this lesson. These tools only pay off on bigger projects and heavy use.
 
 ## Why this matters
 
-In the T3 Code course you learned to stretch your plan limits by sending each job to the right plan. This is the other half: making each job cheaper. With three agents running in parallel from Lesson 4, reading costs three times as much. A 30% cut there is like getting an extra morning of agent work every week.
+In the T3 Code course you stretched your limits by sending each job to the right plan. This is the other half: making each job cheaper.
 
-The catch is that savings depend on your project. Both tools publish honest benchmarks, and both say clearly where they don't help much. So the lesson ends with a test, not a promise.
+With three builders running side by side, reading costs three times as much. A 30% cut there is like an extra morning of work every week.
+
+The catch is that savings depend on your project. Both tools publish honest tests. Both say where they do not help much. So this lesson ends with a test, not a promise.
 
 :::figure
 id: where
@@ -72,36 +87,36 @@ takeaway: Agents spend most tokens reading, not writing.
 source: Lesson 5, Where tokens go
 :::
 
-## Graphify: a map of your project
+## Step 1: Map your project with Graphify
 
-Graphify is a free, open-source Claude Code skill. It reads your code (and docs, and even screenshots), works out what connects to what, and saves a graph your agent can query for weeks after.
+Graphify is a free Claude Code skill. It reads your project, works out what connects to what and saves a map your builder can use for weeks.
 
-### Install
-
-It needs Python 3.10 or later:
+1. Ask Claude Code to run the install. It needs Python 3.10 or later:
 
 ```bash
 pip install graphifyy && graphify install
 ```
 
-The package name has two y's. On a Mac, if `pip` refuses with an "externally managed environment" error, use `pipx install graphifyy` and then `graphify install`.
+The package name has two y's.
 
-### Build and use the graph
-
-Open Claude Code in your project and type:
+2. Open Claude Code in your project and type:
 
 ```text
 /graphify .
 ```
 
-It writes a `graphify-out/` folder: `GRAPH_REPORT.md` (a plain summary of the main parts and how they connect), `graph.html` (a map you can open in a browser) and `graph.json` (what the agent queries). Then ask questions through it:
+You should see a new `graphify-out/` folder. Inside, `GRAPH_REPORT.md` is a plain summary of the main parts. `graph.html` is a map you can open in a browser.
+
+3. Ask questions through it:
 
 ```text
 /graphify query "what happens between a receipt upload and the monthly summary?"
 /graphify path "uploadReceipt" "monthlyTotals"
 ```
 
-Each connection in the graph is tagged **EXTRACTED** (found in the code), **INFERRED** (a reasonable guess) or **AMBIGUOUS**. Trust the first; check the other two.
+You should see an answer that names the files involved, without the builder opening them all.
+
+Each link in the map is tagged. **EXTRACTED** means found in the code. **INFERRED** means a fair guess. **AMBIGUOUS** means unsure. Trust the first. Check the other two.
 
 :::figure
 id: tags
@@ -126,17 +141,15 @@ items:
 source: Lesson 5, Build and use the graph
 :::
 
-### Keep it current
+To keep the map current, run `/graphify . --update` after a change. It reads only the files that changed.
 
-Run `/graphify . --update` after a change; it re-reads only the files that changed. Or run `graphify hook install` once, and it rebuilds after every commit. Add `graphify-out/` to `.gitignore` unless you want the map in your repo.
-
-### What it sends where
-
-Code is read on your computer. Docs and images are read by Claude, so they count against your plan once, when the graph is built. Don't point it at a folder of client files.
+Code is read on your computer. Docs and images are read by Claude, so they count against your plan once, when the map is built. Do not point it at a folder of client files.
 
 ### When Graphify helps
 
-Graphify's own numbers: about 71 times fewer tokens per question on a 52-file mix of code, papers and images, and roughly no saving on a 6-file project, because 6 files fit in the agent's view anyway. The saving grows with the size of the project. The Rolling Ledger site is small today; the portal is what makes it worth trying.
+Graphify's own numbers: about 71 times fewer tokens per question on a 52-file mix of code, papers and images. And roughly no saving on a 6-file project, because 6 files fit in view anyway.
+
+The saving grows with the size of the project. A small site will not gain much. A portal might.
 
 :::video
 id: bl-l5-graphify
@@ -148,24 +161,26 @@ poster: /learn/video/agent-build-line/bl-l5-graphify.jpg
 transcript: Here's Graphify on the Rolling Ledger portal. We type slash graphify dot, and two minutes later there's a report and a map. The map shows the receipts table in the middle, with the upload page, the summary page and the Stripe webhook all connected to it. We ask how a receipt reaches the monthly summary, and the agent answers from the graph without opening a single file.
 :::
 
-## Headroom: shrink what the agent reads
+## Step 2: Shrink what the builder reads with Headroom
 
-Headroom sits between your agent and the model, on your computer, and compresses what's sent: long logs, repeated JSON, big search results. It keeps the lines that matter (an error in the middle of a log survives exactly) and keeps the full original locally, so the model can ask for it if it needs to.
+Headroom sits between your builder and the AI, on your computer. It shrinks what is sent: long logs, repeated data, big search results. It keeps the lines that matter, such as an error in the middle of a log. It keeps the full original on your computer in case the AI needs it.
 
-### Install and run
+Ask Claude Code to run the install, then start a session through it:
 
 ```bash
 uv tool install --python 3.13 "headroom-ai[all]"
 headroom wrap claude
 ```
 
-`headroom wrap claude` starts Claude Code through Headroom for that session. It also registers a code-navigation helper called Serena for that project; add `--code-memory none` if you'd rather not. `headroom unwrap claude` undoes it all. `headroom doctor` checks it's working, and `headroom savings` shows what it saved.
+You should see Claude Code start as usual. Run `headroom savings` later to see what it saved.
 
-It works with Codex, Grok Build, OpenCode and others too: `headroom wrap codex`.
+`headroom unwrap claude` undoes it all. `headroom doctor` checks it is working. It also works with Codex and others, for example `headroom wrap codex`.
 
 ### When Headroom helps
 
-Headroom's measured results: 21% to 57% fewer input tokens across four agent jobs, and over 90% on repeated JSON and log lines. On plain prose it saves very little. Busy builds, test runs and database output are where it earns its place.
+Headroom's measured results: 21% to 57% fewer input tokens across four jobs, and over 90% on repeated data and log lines. On plain writing it saves very little.
+
+Busy builds, test runs and database output are where it earns its place.
 
 :::figure
 id: savings
@@ -218,17 +233,28 @@ steps:
 source: Lesson 5, Test it on your project
 :::
 
-## Test it on your project
+## Step 3: Test it on your project
 
-Pick one real job you do often, like "add a field to the receipts form and update its tests." Run it twice from the same starting point, on two throwaway branches:
+Pick one real job you do often, such as "add a field to the receipts form and update its tests". A patio builder might pick "add a new paver type to the quote form". Run it twice from the same starting point.
 
-1. Plain Claude Code. Note the usage from `/usage` before and after.
-2. With Graphify built and Headroom wrapped. Note the usage again.
+1. Run it with plain Claude Code. Note the usage from `/usage` before and after.
+2. Run it again with Graphify built and Headroom on. Note the usage again.
+3. Check the two results are equally good.
+4. Write both numbers in `notes/token-test.md`.
 
-Check the two results are equally good, then compare. Keep a tool only if it saves enough to notice, a fifth or more, without making the work worse. Write the numbers in `notes/token-test.md`; next quarter, when the project is bigger, run the test again.
+You should see two usage numbers side by side.
+
+Keep a tool only if it saves a fifth or more without making the work worse. Next quarter, when the project is bigger, run the test again.
+
+## If it goes wrong
+
+- **`pip` refuses with an "externally managed environment" error.** On a Mac, use `pipx install graphifyy`, then `graphify install`.
+- **Graphify shows no saving.** Your project is small. That is expected. Its value there is the map.
+- **The builder misses things with Headroom on.** Run `headroom unwrap claude`. A saving that hurts quality is not a saving.
+- **You have no baseline.** Run the job once with neither tool first. Without that number, nothing can prove it helped.
 
 :::warning
-Vendor numbers are measured on their test projects, not yours. Treat "up to 95% savings" as a ceiling, never a forecast. And a tool that saves tokens but makes the agent miss things isn't saving you anything: compare the quality of the two results, not just the usage.
+Vendor numbers are measured on their test projects, not yours. Treat "up to 95% savings" as a ceiling, never a forecast. A tool that saves tokens but makes the AI miss things saves you nothing. Compare the quality of the two results, not just the usage.
 :::
 
 :::try-it
@@ -252,10 +278,10 @@ Why: The 90% is measured on repeated JSON and logs. On mixed agent work Headroom
 :::
 
 :::takeaways
-- Agents spend most tokens reading: finding their way around and reading output.
-- Graphify builds a project map the agent queries instead of opening files; it pays off on bigger projects.
-- Headroom compresses logs, JSON and search results before they reach the model.
-- Run one real job with and without each tool, and keep it only if your numbers say so.
+- Builders spend most tokens reading: finding their way around and reading output.
+- Graphify builds a project map the builder asks. It pays off on bigger projects.
+- Headroom shrinks logs, repeated data and search results before they are sent.
+- Run one real job with and without each tool. Keep it only if your numbers say so.
 :::
 
 ## Go deeper

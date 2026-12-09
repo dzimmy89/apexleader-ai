@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 6
 course: agent-build-line
-template: v2
+template: v3
+checked: 2026-12
+needs: agent-build-line/3, agent-build-line/4
+pairs: always-on-agents/1, codex/2
 ---
 
 # Lesson 6: Overnight Loops and the Morning Review
@@ -18,7 +21,7 @@ transcript: The best hours for agent work are the ones you're asleep. Before bed
 :::
 
 :::key-concept
-An **agent loop** is an agent repeating one cycle until a goal is met: change, check, fix. It works overnight only if the agent can **check its own work** (tests, a build, a list of done-when checks it can run) and knows **when to stop**, both when it succeeds and when it's stuck. **Cloud agents**, like Claude Code on the web and Codex cloud, run on the provider's computers, so your laptop can sleep. The loop ends at a pull request. The **morning review** is where you, and only you, decide what goes live.
+A **loop** is an AI builder repeating one cycle until a goal is met: change, check, fix. It works overnight only if the builder can **check its own work** and knows **when to stop**, both when it succeeds and when it is stuck. **Cloud agents** run on the AI company's computers, so your laptop can sleep. The loop ends at a pull request. In the **morning review** you, and only you, decide what goes live.
 :::
 
 :::figure
@@ -45,26 +48,39 @@ source: The Agent Build Line, Lesson 6
 
 ## What you'll be able to do
 
-- Pick jobs that are safe to run while you sleep, and spot the ones that aren't
-- Write a job with checks the agent can run and a stop rule
+- Pick jobs that are safe to run while you sleep, and spot the ones that are not
+- Write a job with checks the builder can run and a stop rule
 - Start the jobs in a cloud agent before bed
 - Run a twenty-minute morning review from preview links
 - Turn what went wrong overnight into a rule for next time
 
+## Before you start
+
+You need:
+
+- The build line from Lesson 3: previews on, practice keys on previews, merge blocked
+- Two small jobs written down
+- A paid Claude or ChatGPT plan
+- About 45 minutes in the evening and 20 the next morning
+
 ## Why this matters
 
-Everything in this course has been building to this. Agents work on dev and sandbox copies (Lessons 1 and 2). Each change becomes a pull request with a preview, and agents can't merge (Lesson 3). Jobs run in parallel without colliding (Lesson 4), and cost less (Lesson 5). With those fences in place, you can let agents work without watching, and spend your own hours on the parts only you can do: talking to truck owners, selling, deciding.
+Everything in this course builds to this. Builders work on practice copies (Lessons 1 and 2). Each change becomes a pull request with a preview, and builders cannot merge (Lesson 3). Jobs run side by side without colliding (Lesson 4) and cost less (Lesson 5).
+
+With those fences in place, you can let builders work without watching. You spend your own hours on the parts only you can do: talking to customers, selling, deciding.
 
 ## Good overnight jobs
 
 | Good | Not overnight |
 |---|---|
 | Add tests for the receipts page | Anything that touches live data or live keys |
-| Fix the three accessibility issues from last week's review | Pricing, plan or copy changes on the sales page |
+| Fix the three accessibility issues from last week's review | Pricing, plan or wording changes on the sales page |
 | Make the monthly summary print on one page | A big redesign where "done" is a matter of taste |
-| Update a library and fix what breaks | Database migrations for the live project |
+| Update a building block and fix what breaks | Database changes for the live project |
 
-The pattern: a good overnight job is **small**, has a **done-when the agent can check**, and touches **only dev and sandbox**. If you'd need to look at it to know it's done, it's a daytime job.
+The pattern: a good overnight job is **small**, has a **done-when the builder can check** and touches **only practice copies**. If you would need to look at it to know it is done, it is a daytime job.
+
+A patio builder's good overnight job: "make the quote form work on small phones". A bad one: "rewrite the home page so it sells better".
 
 :::figure
 id: jobs
@@ -92,9 +108,9 @@ takeaway: If you'd need to look at it to know it's done, it's a daytime job.
 source: Lesson 6, Good overnight jobs
 :::
 
-## Write a job that knows when to stop
+## Step 1: Write a job that knows when to stop
 
-Put each job in a GitHub issue with the label `overnight`, in your `specs` format, with two extra sections:
+Put each job in a GitHub issue with the label `overnight`. An issue is a to-do note on GitHub. Add two extra sections:
 
 ```markdown
 ## Goal
@@ -112,7 +128,11 @@ request with what you tried and what's still failing. Never change the
 tests to make them pass.
 ```
 
-The stop rule is the most important part. Without it, a stuck agent keeps trying all night, uses your plan and leaves you a mess. With it, a stuck job costs three tries and leaves you a clear note.
+You should see an issue with a goal, checks and a stop rule.
+
+The stop rule is the most important part. Without it, a stuck builder keeps trying all night, uses your plan and leaves you a mess. With it, a stuck job costs three tries and leaves you a clear note.
+
+You do not need to know the test commands yourself. Ask your builder: "Which checks can you run on this project to prove this job is done?"
 
 :::figure
 id: issue
@@ -159,16 +179,28 @@ center: Stop rule
 source: Lesson 6, One overnight loop
 :::
 
-## Start the jobs before bed
+## Step 2: Start the jobs before bed
 
-Cloud agents run on the provider's computers and open pull requests on your GitHub repo when they're done.
+Cloud agents work on a fresh copy of your project and open a pull request on GitHub when they are done.
 
-- **Claude Code on the web** (claude.ai/code, or the Claude app on your phone): connect your GitHub repo, start a session per job, and paste the issue link: "Do the job in this issue. Follow its done-when and stop rule. Open a pull request when the checks pass."
-- **Codex cloud** (chatgpt.com/codex): connect the same repo and start a task per job the same way.
+**Claude Code on the web** (claude.ai/code, or the Claude app on your phone):
 
-Each one sets up a fresh copy of your repo in a sandbox, works on its own branch and opens a pull request. Vercel builds a preview for each, as in Lesson 3. Give cloud agents only your **dev and sandbox** settings: the same values your Vercel previews use. Live keys never go in a cloud agent's environment.
+1. Connect your GitHub project.
+2. Start one session per job.
+3. Paste the issue link with this request:
 
-Three jobs is a good start. One per plan you have is a sensible limit, so a bad night doesn't use up tomorrow's allowance.
+```text
+Do the job in this issue. Follow its done-when and stop rule. Open a pull
+request when the checks pass.
+```
+
+**Codex cloud** (chatgpt.com/codex): connect the same project and start one job per issue the same way. Codex, Lesson 2 covers the setup.
+
+You should see each job listed as running.
+
+Give cloud agents only your **dev and sandbox** settings, the same values your previews use. Live keys never go in a cloud agent's settings.
+
+Three jobs is a good start. One per plan you have is a sensible limit. Then a bad night does not use up tomorrow's allowance.
 
 :::figure
 id: cloud
@@ -202,18 +234,20 @@ poster: /learn/video/agent-build-line/bl-l6-evening-queue.jpg
 transcript: It's ten at night. The Rolling Ledger founder has three issues labeled overnight. She opens Claude Code on the web on her phone, starts two sessions, one per issue, and starts the third in Codex cloud. Each gets one line: do the job in this issue, follow the stop rule. Phone down. Next morning: two pull requests with preview links, and one draft that says the print fix failed twice on Safari and explains why.
 :::
 
-## The morning review
+## Step 3: Run the morning review
 
 Twenty minutes, with coffee. For each pull request, in order:
 
-1. **Read the summary.** What did the agent say it did? Did it change only the files the job allowed?
-2. **Check the checks.** Tests and build green on the pull request?
+1. **Read the summary.** What did the builder say it did? Did it change only the files the job allowed?
+2. **Check the checks.** Are the tests and build green on the pull request?
 3. **Click the preview.** On your phone, do the thing the job was for.
-4. **Decide.** Merge, send back with one comment, or close it.
+4. **Decide.** Approve it, send it back with one comment, or close it.
 
-Drafts from stuck jobs get a quick read: is the note telling you the job was too big, or the done-when was wrong? Rewrite the issue and try again tonight, or do it yourself today.
+You should end with every overnight pull request approved, sent back or closed.
 
-Then the last step: anything that went wrong overnight becomes one dated rule in your `mistakes` house skill, as in the Agent Skills course. That's how the line gets better every week.
+Drafts from stuck jobs get a quick read. Was the job too big? Was the done-when wrong? Rewrite the issue and try again tonight, or do it yourself today.
+
+Then the last step. Anything that went wrong overnight becomes one dated rule in your `mistakes` house skill. That is how the line gets better every week.
 
 :::figure
 id: morning
@@ -237,8 +271,15 @@ items:
 source: Lesson 6, The morning review
 :::
 
+## If it goes wrong
+
+- **A job ran all night.** It had no stop rule. Stop it, then add the rule before you try again.
+- **A builder changed the tests to pass.** Close that pull request. Add "never change the tests" to the stop rule and to your `mistakes` skill.
+- **No pull request appeared.** Open the session. Read where it stopped. The job was likely too big or the check could not run.
+- **A preview shows real data.** A live key reached the cloud agent or the preview. Remove it now and replace that key.
+
 :::warning
-An agent that runs unattended must not be able to do anything you couldn't undo over coffee. That means no live keys in its environment, no merge permission, approval kept on for anything outside its sandbox, and a stop rule on every job. And never let an agent "fix" failing tests by changing the tests; say so in every stop rule.
+A builder that runs unwatched must not be able to do anything you could not undo over coffee. That means no live keys in its settings, no merge permission, approval kept on for anything outside its own workspace and a stop rule on every job. Never let a builder "fix" failing tests by changing the tests. Say so in every stop rule.
 :::
 
 :::try-it
@@ -262,10 +303,10 @@ Why: Without a stop rule, a stuck agent keeps trying, uses your plan and may mak
 :::
 
 :::takeaways
-- An overnight loop works only with checks the agent can run and a rule for when to stop.
-- Good overnight jobs are small, checkable and touch only dev and sandbox.
+- An overnight loop works only with checks the builder can run and a rule for when to stop.
+- Good overnight jobs are small, checkable and touch only practice copies.
 - Cloud agents run while your laptop sleeps and end each job at a pull request with a preview.
-- The twenty-minute morning review decides what ships, and every overnight mistake becomes a rule.
+- The twenty-minute morning review decides what ships. Every overnight mistake becomes a rule.
 :::
 
 ## Go deeper
