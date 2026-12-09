@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 2
 course: github-for-founders
-template: v2
+template: v3
+checked: 2026-12
+needs: github-for-founders/1
+pairs: claude-code/4, build-product-and-site/1
 ---
 
 # Lesson 2: Pull Requests as Approval Gates
 
 :::key-concept
-A pull request is a change waiting for your yes. Agents do the work on a branch and open a pull request; you read the summary, check the changed files and the preview, then merge or send it back. Add a branch rule so `main` can only change through a pull request, and the gate holds even when an agent forgets.
+A pull request is a change waiting for your yes. An AI builder does the work on a branch and opens a pull request. You read the summary, check the changed files and the result, then merge it or send it back. Add a rule so `main` can only change through a pull request, and the gate holds even when a tool forgets.
 :::
 
 :::figure
@@ -35,17 +38,37 @@ source: GitHub for Founders, Lesson 2
 ## What you'll be able to do
 
 - Read any pull request in about two minutes without reading code
-- Approve, request changes, or close a pull request with a clear comment
+- Merge it, ask for changes or close it
 - Turn on a rule that blocks direct changes to `main`
 - Undo a merged change with one click
 
+## Before you start
+
+You need:
+
+- Your practice repo from Lesson 1, with the `add-contact-info` branch
+- About 20 minutes
+
 ## Why this matters
 
-The rule that runs through this whole program is simple: agents prepare, you approve anything that goes out into the world. For code, the pull request (PR) is where that approval happens. Your website, your booking form and your intake tool are all out in the world. Without a gate, an agent can push a broken page straight to customers at 2 a.m. With a gate, the worst case is a PR you close.
+One rule runs through this whole program. AI prepares. You approve anything that goes out into the world.
 
-## Anatomy of a pull request
+For a website, the pull request is where that approval happens. Without a gate, a tool can push a broken page straight to customers at 2 a.m. With a gate, the worst case is a pull request you close.
 
-Open any PR on GitHub and you'll see four tabs. Here's what each is for when you're the approver, not the coder.
+People shorten pull request to PR. You will see both.
+
+## Open your first pull request
+
+1. Open your practice repo on GitHub.
+2. Click the **Pull requests** tab, then **New pull request**.
+3. Set "compare" to your `add-contact-info` branch. Leave "base" as `main`.
+4. Click **Create pull request**. Type a title, such as "Add contact email". Click **Create pull request** again.
+
+You should see a page with your title, a green "Open" label and a **Merge pull request** button. Do not click it yet.
+
+## The parts of a pull request
+
+A pull request has four tabs. Here is what each is for when you are the approver.
 
 :::figure
 id: tabs
@@ -64,12 +87,12 @@ source: Lesson 2, Anatomy of a pull request
 
 | Tab | What you look at | Question to ask |
 |---|---|---|
-| Conversation | The summary, comments, and the status checks at the bottom | Does the summary match what I asked for, and only that? |
-| Commits | The list of snapshots on this branch | Are the messages sensible, or did the agent wander? |
-| Checks | Automated tests and builds (Lesson 3) | Is everything green? |
-| Files changed | Every added (green) and removed (red) line | Are there files I didn't expect? |
+| Conversation | The summary, the comments and the checks at the bottom | Does the summary match what I asked for, and only that? |
+| Commits | The list of snapshots on this branch | Do the notes make sense, or did the tool wander? |
+| Checks | Automatic tests (Lesson 3) | Is everything green? |
+| Files changed | Every added line in green and removed line in red | Are there files I did not expect? |
 
-Ask every agent to write PRs you can review fast. Use this as a standing instruction:
+Give every AI builder this standing order, so its pull requests are quick to review:
 
 ```text
 When you open a pull request, include:
@@ -110,19 +133,21 @@ items:
 source: Lesson 2, The two-minute review
 :::
 
-1. **Read the summary.** One request, one PR. If you asked for a typo fix and the summary mentions "refactored the layout," stop there and ask why.
-2. **Scan Files changed.** For a content change to a website, expect a page file and maybe a stylesheet. Be suspicious of new script files, changes to settings files, anything in a `.github` folder, and edits to `.gitignore` or files with "env," "secret" or "key" in the name.
-3. **Look for big red blocks.** Large deletions you didn't ask for are the most common agent mistake.
-4. **Check the result.** Open the screenshots or the preview link. Many hosts and GitHub Pages workflows (Lesson 3) can build a preview for each PR.
-5. **Check the checks.** Green means automated tests passed. Red means don't merge yet.
+1. **Read the summary.** One request, one pull request. Did you ask for a typo fix and the summary says "reworked the layout"? Stop and ask why.
+2. **Scan Files changed.** For a change to the words on a page, expect a page file and maybe a style file. Be wary of new script files, changes to settings files, anything in a `.github` folder, and files with "secret" or "key" in the name.
+3. **Look for big red blocks.** Large deletions you did not ask for are the most common AI mistake.
+4. **Check the result.** Open the screenshots or the preview link.
+5. **Check the checks.** Green means the automatic tests passed. Red means do not merge yet.
 
 Then act:
 
-- **Merge** when it's right. Use the green **Merge pull request** button. "Squash and merge" combines the branch's commits into one tidy commit on `main`, which keeps history readable.
-- **Comment** when it needs changes. Write it like you would to a contractor: "The new FAQ answer about pricing is wrong. Our fee is per month, not per client. Please fix on this branch."
-- **Close** when it's the wrong idea. Closing doesn't delete anything; the branch and discussion stay for reference.
+- **Merge** when it is right. Click the green **Merge pull request** button.
+- **Comment** when it needs changes. Write as you would to a contractor: "The new FAQ answer about pricing is wrong. Our fee is per month, not per client. Please fix on this branch."
+- **Close** when it is the wrong idea. Closing deletes nothing. The branch and the talk stay.
 
-You can also leave a formal review with **Review changes**, choosing Comment, Approve or Request changes. On your own repos, GitHub doesn't let you formally approve a PR you authored, so if an agent opens PRs under your account, you'll merge without the Approve step. That's fine. The merge click is the approval.
+Try it now. Review your own pull request with the five steps. Then click **Merge pull request** and **Confirm merge**.
+
+You should see a purple "Merged" label. Your contact line is now on `main`.
 
 :::figure
 id: act
@@ -147,20 +172,21 @@ options:
 source: Lesson 2, The two-minute review
 :::
 
-## Make the gate mandatory with a ruleset
+## Make the gate a hard rule
 
-A rule in a prompt is a request. A rule on the branch is enforced. GitHub calls these rulesets (the older version is called branch protection rules).
+A rule you type to a tool is a request. A rule on the branch is enforced. GitHub calls these rulesets.
 
-1. Open the repo, then **Settings**, then **Rules**, then **Rulesets**.
+1. Open the repo. Click **Settings**, then **Rules**, then **Rulesets**.
 2. Click **New ruleset**, then **New branch ruleset**.
-3. Name it `protect-main`, set Enforcement status to **Active**.
+3. Name it `protect-main`. Set Enforcement status to **Active**.
 4. Under Target branches, add the default branch.
-5. Tick **Restrict deletions**, **Block force pushes**, and **Require a pull request before merging**.
-6. If you work alone, leave required approvals at 0. You can't approve your own PRs, so requiring one approval would lock you out. The PR requirement is still the gate.
-7. Later, after Lesson 3, add **Require status checks to pass** so a red check blocks merging.
-8. Click **Create**.
+5. Tick **Restrict deletions**, **Block force pushes** and **Require a pull request before merging**.
+6. Leave required approvals at 0 if you work alone. You cannot approve your own pull request, so asking for one would lock you out.
+7. Click **Create**.
 
-Per GitHub's docs, rulesets work on public repos with GitHub Free, and on private repos with GitHub Pro, Team or Enterprise Cloud. On a free account with a private repo, you won't get enforcement, so keep the rule in every agent's instructions and never give an agent permission to merge. Upgrading to Pro is worth it once a private repo runs your live site.
+You should see `protect-main` in the list, marked Active.
+
+GitHub's docs say rulesets work on public repos with the Free plan, and on private repos with GitHub Pro, Team or Enterprise. On a free account with a private repo, the rule is not enforced. In that case, keep the rule in every tool's standing orders. Upgrading to Pro is worth it once a private repo runs your live site.
 
 :::figure
 id: ruleset
@@ -188,14 +214,18 @@ source: Lesson 2, Rulesets. GitHub docs
 :::
 
 :::warning
-Some agent tools can be granted permission to merge or push to `main`. Don't grant it. Agents open pull requests; the founder merges. Also never paste passwords, API keys or customer data into a PR description or comment. PRs on public repos are public, and even private ones are visible to everyone and every app with access to the repo.
+Some AI tools can be given permission to merge or to push to `main`. Do not give it. The tool opens pull requests. You merge. Also, never paste passwords, secret keys or customer details into a pull request. Everyone and every app with access to the repo can read it.
 :::
 
 ## Undo is one click
 
-Merged something wrong? Open the merged PR and click **Revert**. GitHub creates a new PR that reverses the change. Review it like any other PR and merge it. History keeps both the mistake and the fix, which is exactly what you want when you're trying to figure out later what happened.
+Merged something wrong?
 
-If the PR was never merged, there's nothing to undo. Close it and delete the branch.
+1. Open the merged pull request.
+2. Click **Revert**. GitHub makes a new pull request that reverses the change.
+3. Review it like any other, and merge it.
+
+You should see the old version back on `main`. The history keeps both the mistake and the fix. That is what you want when you later ask what happened.
 
 :::figure
 id: undo
@@ -219,39 +249,46 @@ steps:
 source: Lesson 2, Undo is one click
 :::
 
-## How this looks with each agent
+## How each tool reaches the gate
 
-| Agent | How it reaches the gate |
+| Tool | How it gets there |
 |---|---|
-| Cursor | Agents work on branches; cloud agents can open PRs for you to review |
-| Codex | Cloud tasks end with a diff you can turn into a PR |
-| GitHub Copilot | Assign it an issue and it opens a PR (Lesson 4) |
-| Claude Code | Asks to commit, push and open a PR with the `gh` tool |
+| Claude Code | Asks to commit, push and open a PR |
+| Cursor | Works on a branch and can open a PR for you to review |
+| Codex | Ends a job with changes you can turn into a PR |
+| GitHub Copilot | You assign it a task and it opens a PR (Lesson 4) |
 
-The tools differ. The gate doesn't.
+The tools differ. The gate does not.
 
 :::try-it
-Open any pull request in a popular public repository on github.com, click **Files changed**, and spend two minutes on the review steps above. Write down one question you'd ask the author. That's the habit.
+Open any pull request in a popular public repository on github.com. Click **Files changed** and spend two minutes on the review steps above. Write down one question you would ask the author.
 :::
+
+## If it goes wrong
+
+- **"There isn't anything to compare."** The branch has no changes that `main` lacks. Make a change on a new branch first, as in Lesson 1.
+- **The merge button is grey.** A check is red, or a rule is blocking. Read the message just above the button.
+- **You cannot find Rulesets.** It is in the repo's Settings, not your account's Settings.
+- **The rule locked you out.** Open the ruleset and set required approvals back to 0.
 
 :::checkpoint
 Q: An agent's PR for "fix typo on pricing page" also changes a file in the `.github/workflows` folder. What do you do?
 - [ ] Merge it, since workflow files are just settings
 - [ ] Approve it but tell the agent not to do that again
 - [x] Ask in a comment why the workflow changed and request it be removed from this PR
-Why: Workflow files control automation that runs with access to your repo. A typo fix should never touch them, so the unexpected change needs an explanation before anything merges.
+Why: Workflow files control automation that runs with access to your repo. A typo fix should never touch them, so the surprise needs an answer before anything is merged.
 :::
 
 :::takeaways
-- A pull request is your approval gate: agents propose, you merge.
-- Review for scope, surprises and results: summary, files changed, red lines, preview, checks.
-- A ruleset that requires pull requests on `main` enforces the gate; solo founders leave approvals at 0.
-- Revert is one click, so mistakes are cheap if everything goes through PRs.
+- A pull request is your approval gate. The tool proposes. You merge.
+- Review for scope, surprises and results: summary, files changed, red lines, the result, the checks.
+- A ruleset that requires pull requests on `main` enforces the gate. If you work alone, leave approvals at 0.
+- Revert is one click, so mistakes are cheap when everything goes through a pull request.
 :::
 
 ## Go deeper
 
-- [About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests) - what a PR contains and how merging works
-- [About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) - enforcing rules on branches, and which plans include them
+- [About pull requests](https://docs.github.com/en/pull-requests/get-started/about-pull-requests) - what a PR holds and how merging works
+- [About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) - rules on branches, and which plans include them
 - [Reverting a pull request](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request) - the one-click undo
-- [The Agent Build Line, Lesson 3](/university/agent-build-line) - let an agent open pull requests through the GitHub MCP server, without the merge button
+- [The Agent Build Line, Lesson 3](/university/agent-build-line) - let an agent open pull requests for you, without the merge button

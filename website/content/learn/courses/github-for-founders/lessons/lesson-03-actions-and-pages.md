@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 3
 course: github-for-founders
-template: v2
+template: v3
+checked: 2026-12
+needs: github-for-founders/2
+pairs: build-product-and-site/0, get-found/0
 ---
 
 # Lesson 3: Actions and Pages
 
 :::key-concept
-GitHub Actions is a robot that runs tasks whenever something happens in your repo: a pull request opens, a change merges, or a clock ticks. GitHub Pages turns a repo into a live website. Together they give you a site that checks itself on every pull request and publishes itself when you merge.
+GitHub Actions is a robot that runs jobs when something happens in your repo. A pull request opens. A change is merged. A clock ticks. GitHub Pages turns a repo into a live website. Together they give you a site that checks itself on every pull request and publishes itself when you say yes.
 :::
 
 :::figure
@@ -38,27 +41,46 @@ source: GitHub for Founders, Lesson 3
 - Publish a simple website from a repository with GitHub Pages
 - Read a workflow file well enough to know what it does and when it runs
 - Use checks on pull requests as a second reviewer that never gets tired
-- Store a secret safely for automation, instead of pasting it into a file
+- Store a secret key safely, and never paste it into a file
+
+## Before you start
+
+You need:
+
+- A **public** practice repo. Pages on the Free plan needs a public repo. Make a new one called `rolling-ledger-site`, as you did in Lesson 1, and choose Public.
+- About 25 minutes
 
 ## Why this matters
 
-In Lesson 2 you became the approver. But you can't see everything in two minutes: a broken link on page six, an image that's 8 MB, a form that no longer loads. Actions can check those things on every PR and show a green or red mark before you merge. Pages, meanwhile, means a landing page or help center costs nothing to host and publishes the moment you approve a change. Fewer tools, fewer logins, fewer things to break.
+In Lesson 2 you became the approver. But you cannot see everything in two minutes. A broken link on page six. A huge image. A form that stopped loading.
+
+Actions can check those things on every pull request. It shows a green or red mark before you merge.
+
+Pages means a simple site costs nothing to put online. It publishes the moment you approve a change. Fewer tools, fewer logins, fewer things to break.
 
 ## Pages: a website from a repo
 
-GitHub Pages hosts static websites: HTML, CSS, images and JavaScript that run in the visitor's browser. That covers landing pages, documentation, help centers and simple portfolios. It does not run server code or databases.
+GitHub Pages puts simple websites online: pages, pictures and styles. That covers a landing page, a help center or a portfolio. It cannot run a store, a login or anything that saves customer records.
 
-Your site gets an address like `yourname.github.io/rolling-ledger-site`, and you can connect your own domain.
+Your site gets an address like `yourname.github.io/rolling-ledger-site`. You can connect your own web address later.
 
-To turn it on:
+### Turn it on
 
-1. Put an `index.html` file at the top of the repo (or in a `/docs` folder). An agent can write one from your spec.
-2. Open **Settings**, then **Pages**.
-3. Under **Build and deployment**, pick a source. **Deploy from a branch** is simplest: choose `main` and the root folder. **GitHub Actions** is the more flexible option, and GitHub offers starter workflows for it.
-4. Save. After a minute or two, the page shows your live URL.
-5. Optional: under **Custom domain**, enter your domain, follow the DNS steps at your domain registrar, and tick **Enforce HTTPS** once it's available.
+1. In your public repo, click **Add file**, then **Create new file**. Name it `index.html`.
+2. Paste this and commit it to `main`:
 
-From now on, every merge to `main` republishes the site. Your PR gate from Lesson 2 is now the gate for your live website.
+```text
+<h1>Rolling Ledger</h1>
+<p>Monthly bookkeeping for food trucks. Site coming soon.</p>
+```
+
+3. Click **Settings**, then **Pages**.
+4. Under **Build and deployment**, set the source to **Deploy from a branch**. Choose `main` and the root folder. Click **Save**.
+5. Wait two minutes. Refresh the page.
+
+You should see "Your site is live at" and a link. Click it. You should see your heading.
+
+From now on, every merge to `main` publishes the site again. Your gate from Lesson 2 is now the gate for your live website.
 
 :::figure
 id: pages
@@ -85,7 +107,7 @@ takeaway: Your PR gate is now the gate for your live website.
 source: Lesson 3, Pages
 :::
 
-Two things to know before relying on it:
+### Know its limits
 
 :::figure
 id: fit
@@ -110,14 +132,14 @@ after:
 source: Lesson 3, GitHub Pages limits
 :::
 
-- **Plan limits.** Pages works with public repos on GitHub Free. Publishing from private repos needs a paid plan. A published Pages site is public on the internet even when the repo is private (except on some Enterprise setups).
-- **Usage rules.** GitHub's docs set usage limits and say Pages is not meant to run an online business, e-commerce site, or software as a service. A marketing page or docs site is a normal use. For a store or checkout, use a host built for it. Read "GitHub Pages limits" before you launch.
+- **Plans.** Pages works with public repos on GitHub Free. Publishing from a private repo needs a paid plan. A published site is public on the internet even when the repo is private.
+- **Rules of use.** GitHub's docs say Pages is not meant to run an online business, a store or paid software. A marketing page or a help site is normal use. For a store or checkout, use a service built for it.
 
 ## Actions: the robot in your repo
 
-A workflow is a plain text file in the `.github/workflows` folder. It says when to run (the trigger) and what to do (the jobs). You don't need to write these. You need to read them well enough to approve them.
+A workflow is a plain text file in the `.github/workflows` folder. It says when to run and what to do. You do not need to write one. You need to read one well enough to approve it.
 
-Here is a small workflow an agent might propose:
+Here is a small workflow an AI builder might propose:
 
 ```text
 name: Check links
@@ -134,7 +156,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
 ```
 
-How to read it in plain English:
+Read it like this:
 
 :::figure
 id: workflow
@@ -166,14 +188,16 @@ source: Lesson 3, Actions
 | Line | Meaning |
 |---|---|
 | `on: pull_request` | Run on every pull request |
-| `schedule: cron "0 9 * * 1"` | Also run every Monday at 09:00 UTC |
-| `runs-on: ubuntu-latest` | Use a fresh GitHub-hosted computer |
+| `schedule:` and the line under it | Also run every Monday at 9:00, on the UTC clock |
+| `runs-on: ubuntu-latest` | Use a fresh computer that GitHub lends you |
 | `uses: actions/checkout` | Copy the repo onto that computer |
-| `uses: lycheeverse/lychee-action` | Run a third-party link checker |
+| `uses: lycheeverse/lychee-action` | Run a link checker made by someone else |
 
-The last line is the one to think about. `uses:` pulls in code someone else wrote. Prefer actions from GitHub itself (`actions/...`) or well-known, widely used publishers, and ask your agent to explain any you don't recognize.
+Think hardest about the last line. `uses:` pulls in code that someone else wrote. Prefer ones from GitHub itself, which start with `actions/`, or from well-known makers. Ask your AI builder to explain any you do not know.
 
-When a workflow runs on a pull request, its result shows up in the PR's **Checks** tab and at the bottom of the Conversation tab. Add it to your `protect-main` ruleset under **Require status checks to pass** and a red check will block the merge button.
+When a workflow runs on a pull request, its result shows at the bottom of the Conversation tab and in the **Checks** tab.
+
+Now make the checks count. Open your `protect-main` ruleset from Lesson 2 and tick **Require status checks to pass**. A red check then blocks the merge button.
 
 :::figure
 id: gate
@@ -200,9 +224,9 @@ steps:
 source: Lesson 3, Actions
 :::
 
-## Good first workflows for a founder
+## Good first workflows
 
-Ask an agent to set these up one at a time, each in its own PR:
+Ask your AI builder for these, one at a time, each in its own pull request:
 
 ```text
 Create a GitHub Actions workflow that runs on every pull request and:
@@ -214,17 +238,21 @@ one with a one-line explanation of who maintains it. Open a pull request.
 Don't add any secrets. Don't merge.
 ```
 
-Other useful ones: a Monday morning check that your booking page still loads, a nightly build of your help center, or a workflow that deploys to Pages. Each run uses Actions minutes. Public repos get them free on standard GitHub-hosted runners; private repos get a monthly allowance by plan. Check the Actions billing page before adding heavy scheduled jobs.
+You should see a pull request that adds one file in `.github/workflows`. After you merge it, the next pull request shows a new check.
+
+Each run uses Actions minutes. Public repos get them free on GitHub's standard computers. Private repos get a monthly allowance that depends on the plan.
 
 ## Secrets: where keys go
 
-Some workflows need a key, for example to post a status message to your team chat. Never put a key in a file in the repo. Instead:
+Some workflows need a key. One example is a key that lets a workflow post a note to your team chat. Never put a key in a file in the repo.
 
-1. Open **Settings**, then **Secrets and variables**, then **Actions**.
-2. Click **New repository secret**, give it a name like `SLACK_WEBHOOK`, paste the value, save.
-3. The workflow refers to it as `${{ secrets.SLACK_WEBHOOK }}`. Nobody, including you, can read it back from the page later.
+1. Click **Settings**, then **Secrets and variables**, then **Actions**.
+2. Click **New repository secret**.
+3. Give it a name, such as `CHAT_KEY`. Paste the value. Save.
 
-Create a dedicated, limited key for each workflow, never one tied to your main account, and rotate it if it ever leaks.
+You should see the name in the list. Nobody can read the value back from that page, and that includes you. The workflow uses it by name.
+
+Make a separate, limited key for each workflow. Never use one tied to your main account. Replace it if it ever leaks.
 
 :::figure
 id: secrets
@@ -249,31 +277,38 @@ source: Lesson 3, Secrets
 :::
 
 :::warning
-A workflow runs with access to your repo and any secrets you give it. Treat a PR that adds or edits anything in `.github/workflows` as a high-risk change: read what it triggers on, what it uses, and which secrets it touches before merging. Workflows must never send email, post publicly or touch money without a human step. If someone outside your business opens a PR on a public repo, GitHub can require your approval before their workflows run; keep that setting on.
+A workflow runs with access to your repo and to any secrets you give it. Treat a pull request that adds or edits anything in `.github/workflows` as high risk. Before you merge, read when it runs, what it uses and which secrets it touches. A workflow must never send email, post in public or touch money without a human step.
 :::
 
 :::try-it
 Open the **Actions** tab of any popular public repository on GitHub. Click a recent run and look at the green and red steps. Then open its `.github/workflows` folder and find the `on:` line in one file. You just read a workflow.
 :::
 
+## If it goes wrong
+
+- **Pages shows a 404.** Wait two more minutes. Then check that the file is named `index.html`, all lower case, at the top of the repo.
+- **You cannot find Pages in Settings.** The repo is private on a Free plan. Make it public or use a public practice repo.
+- **A check is red.** Click **Details** next to it. Copy the error and give it to your AI builder: "This check failed. Fix the cause on this branch."
+- **A check never starts.** The workflow file may be on a branch that has not been merged yet. Merge the pull request that adds it.
+
 :::checkpoint
-Q: You want a weekly report that a script builds from your sales data, and an agent suggests putting your payment processor's API key directly into the workflow file. What's the right move?
+Q: You want a weekly report built from your sales numbers. Your AI builder suggests putting your payment provider's secret key straight into the workflow file. What is the right move?
 - [ ] Accept it if the repo is private
-- [ ] Put the key in the README instead so it's easy to find
-- [x] Store a restricted, read-only key as an Actions secret and reference it from the workflow
-Why: Keys in files live forever in history and spread to every clone. Secrets are encrypted, never shown again, and a restricted read-only key limits the damage if anything goes wrong.
+- [ ] Put the key in the README so it is easy to find
+- [x] Store a limited, read-only key as an Actions secret and use it by name in the workflow
+Why: A key in a file lives in the history for good and spreads to every copy. A secret is locked away and never shown again. A read-only key limits the harm if something goes wrong.
 :::
 
 :::takeaways
-- Pages publishes a static site from your repo; every merge to `main` updates it.
-- Actions runs workflows on triggers like pull requests, merges and schedules.
-- Checks on pull requests are a tireless second reviewer; require them in your ruleset.
-- Keys go in Actions secrets, scoped and rotated, never in files.
+- Pages publishes a simple site from your repo. Every merge to `main` updates it.
+- Actions runs workflows when a pull request opens, when a change is merged or on a timer.
+- Checks on pull requests are a second reviewer that never tires. Require them in your ruleset.
+- Keys go in Actions secrets, never in files.
 :::
 
 ## Go deeper
 
-- [What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) - what Pages hosts, plan availability and usage limits
-- [Configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) - deploy from a branch or with Actions
-- [Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions) - workflows, triggers, jobs and runners in plain terms
+- [What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) - what Pages can hold, which plans have it and its limits
+- [Configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) - publish from a branch or with Actions
+- [Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions) - workflows and when they run, in plain terms
 - [Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) - storing and using keys safely

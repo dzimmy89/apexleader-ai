@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 4
 course: github-for-founders
-template: v2
+template: v3
+checked: 2026-12
 needs: github-for-founders/2
+pairs: claude-code/5
 ---
 
 # Lesson 4: Copilot Coding Agent and Issues
 
 :::key-concept
-An issue is a written work order. Assign it to Copilot and GitHub's agent (now called Copilot cloud agent, formerly the coding agent) works on it in the background, then opens a pull request and asks you to review. Clear issues in, reviewable pull requests out, and you stay the one who merges.
+An issue is a written work order. Assign it to Copilot and GitHub's own agent works on it in the background. Then it opens a pull request and asks you to review. Clear issues go in. Pull requests you can check come out. You stay the one who merges.
 :::
 
 :::figure
@@ -36,22 +38,38 @@ source: GitHub for Founders, Lesson 4
 
 ## What you'll be able to do
 
-- Write an issue that works as a good prompt for an agent
-- Assign an issue to Copilot, or start a task from the Agents tab, and follow its progress
+- Write an issue that an agent can finish without guessing
+- Assign an issue to Copilot and follow its progress
 - Steer the work with `@copilot` comments on the pull request
-- Keep the agent safe: approve its workflow runs, give it standing instructions, and never let it merge
+- Keep the agent safe: approve its runs, give it house rules and never let it merge
+
+## Before you start
+
+This is an advanced lesson. It is optional. If Claude Code already does your building, you can skip it.
+
+You need:
+
+- A repo with your approval gate and checks, from Lessons 2 and 3
+- A paid GitHub Copilot plan, to assign work. You can write issues on any plan.
+- About 25 minutes
 
 ## Why this matters
 
-Lessons 1 to 3 gave you a repo, an approval gate and automated checks. This lesson adds a worker that lives inside GitHub itself. You don't need a laptop session open: write the issue on your phone between client calls, assign it, and review the pull request that evening. For a solo founder, issues also double as your to-do list for the product, so the backlog and the work live in the same place.
+Lessons 1 to 3 gave you a repo, a gate and automatic checks. This lesson adds a worker that lives inside GitHub.
 
-A note on names: GitHub renamed "Copilot coding agent" to **Copilot cloud agent** in 2026. Older articles and videos use the old name. Same feature.
+You do not need a laptop session open. Write the issue on your phone between client calls. Assign it. Review the pull request that evening.
+
+Issues also work as your to-do list for the site. The list and the work live in one place.
+
+A note on names. In 2026, GitHub renamed "Copilot coding agent" to **Copilot cloud agent**. Older articles use the old name. It is the same feature.
 
 ## Issues: work orders, not wishes
 
-An issue has a title, a description, labels and an assignee. When you assign it to Copilot, GitHub's docs say the agent receives the title, description, existing comments and any extra instructions you add, and treats the issue as its prompt. Comments added after you assign it are not seen; put follow-ups on the pull request instead.
+An issue has a title, a description and a person it is assigned to. When you assign it to Copilot, the agent reads the title, the description and the comments already there. It treats them as its orders.
 
-GitHub's own best-practice guide asks for three things in a good task: a clear description of the problem, acceptance criteria that say what "done" looks like, and directions about which files to change. Here is the pattern:
+It does not see comments you add later. Put follow-ups on the pull request.
+
+GitHub's guide asks for three things in a good task. Say what the problem is. Say what "done" looks like. Say which files to change.
 
 ```text
 Title: Add a "Pricing" section to the homepage
@@ -69,7 +87,7 @@ Files: index.html and styles.css only.
 Out of scope: checkout, payment links, any change to the booking form.
 ```
 
-Notice the "Out of scope" line. Agents expand scope when unsure. Fencing off payment and booking keeps the change small and keeps money-related pages under your direct control.
+Look at the "Out of scope" line. An agent does more than you asked when it is unsure. Fencing off payment and booking keeps the change small. It keeps money pages under your direct control.
 
 :::figure
 id: issue
@@ -100,13 +118,15 @@ source: Lesson 4, Issues. GitHub best-practice guide
 
 ## Good jobs and bad jobs for the agent
 
-GitHub's guide suggests starting with small, clear tasks: fixing bugs, small interface changes, documentation, accessibility fixes and tests. It recommends you keep these yourself (or with a human developer):
+GitHub's guide says to start with small, clear tasks: bug fixes, small changes to how a page looks, help pages and tests.
 
-- Broad, ambiguous work where the requirements aren't settled
-- Production-critical fixes and incident response
-- Anything touching security, personal data or logins
+Keep these for yourself or a human developer:
 
-For a founder, translate that into: let the agent handle the FAQ update, the broken link and the new testimonial block. Keep the checkout, the client portal login and anything with customer data for a careful session with a human developer or a closely supervised agent.
+- Big, vague work where you have not settled what you want
+- Urgent fixes to a live site that is down
+- Anything that touches security, personal details or logins
+
+For an owner, that means: let the agent do the FAQ update, the broken link and the new photo block. Keep the checkout and anything with customer details for a closely watched session.
 
 :::figure
 id: jobs
@@ -131,11 +151,9 @@ after:
 source: Lesson 4, Good jobs and bad jobs
 :::
 
-## Assigning work to Copilot
+## Assign work to Copilot
 
-The cloud agent is included in all paid Copilot plans (Pro, Pro+, Max, Business and Enterprise). Usage draws on the plan's monthly allowance of GitHub AI credits; check GitHub's Copilot plans page for current amounts.
-
-From an issue:
+The cloud agent comes with every paid Copilot plan. Each job uses some of the plan's monthly AI credits. Check GitHub's Copilot plans page for the current amounts.
 
 :::figure
 id: assign
@@ -161,28 +179,30 @@ takeaway: Comments after you assign aren't seen. Follow up on the pull request.
 source: Lesson 4, Assigning work to Copilot
 :::
 
-1. Open the issue.
+1. In your repo, click **Issues**, then **New issue**. Write the issue with the pattern above. Save it.
 2. In the right sidebar, click **Assignees** and choose **Copilot**.
-3. In the dialog, check the repository and starting branch, and add an optional prompt with extra guidance.
-4. Confirm. Copilot starts a session, works in a temporary cloud environment, pushes to its own branch, opens a pull request and requests your review when it's done.
+3. In the box that opens, check the repository and the starting branch.
+4. Confirm.
 
-Other ways in:
+You should see Copilot listed as the assignee. In a few minutes you should see a new pull request from Copilot, marked as a draft while it works. When it finishes, it asks for your review.
 
-- **Agents tab.** Open the repo's **Agents** tab (or github.com/copilot/agents) and type a task.
-- **Dashboard.** On your github.com home page, click **Task**, pick the repo and describe the work.
-- **New repository.** When creating a repo, you can enter a prompt and Copilot opens a draft pull request that builds a first version.
+There are other ways to start a job:
+
+- **Agents tab.** Open the repo's **Agents** tab and type a task.
 - **Failing check.** On a failed Actions run, click **Fix with Copilot**.
 
-## Steering and reviewing
+## Steer and review
 
-While it works, open the session to see its log: what it read, what it ran, what it changed. When the pull request arrives, review it exactly as in Lesson 2. If something needs to change, comment on the pull request:
+While it works, you can open the session and see its log: what it read, what it ran and what it changed.
+
+When the pull request is ready, review it just as in Lesson 2. If something needs to change, comment on the pull request:
 
 ```text
 @copilot The Pro plan price is wrong. Use the numbers in content/pricing.md
 exactly. Also remove the new font import you added; we only use system fonts.
 ```
 
-Copilot reacts with an eyes emoji, starts a new session and pushes fixes to the same branch. You can also delegate individual review comments with **Fix with Copilot** on the Files changed tab.
+You should see Copilot react with an eyes emoji. It starts a new session and pushes fixes to the same branch.
 
 :::figure
 id: steer
@@ -203,25 +223,28 @@ steps:
 source: Lesson 4, Steering and reviewing
 :::
 
-Two safety features matter here:
+Two safety features matter here.
 
-- **Workflow runs wait for you.** By default, your Actions workflows don't run automatically when Copilot pushes. You click **Approve and run workflows** in the pull request's merge box after a look at the changes. GitHub's docs warn that turning this off can let unreviewed code reach your secrets. Leave it on.
-- **Standing instructions.** Add a `.github/copilot-instructions.md` file with your house rules so you don't repeat them in every issue:
+**Workflow runs wait for you.** When Copilot pushes, your Actions workflows do not run by themselves. You look at the changes, then click **Approve and run workflows** on the pull request. GitHub's docs warn that turning this off can let code nobody has read reach your secrets. Leave it on.
+
+**House rules.** Add a file at `.github/copilot-instructions.md` with your rules. Then you do not repeat them in every issue:
 
 ```text
 # House rules for agents
 - Work on a branch and open a pull request. Never merge.
 - Keep changes to the files named in the issue.
 - No new third-party scripts, trackers or fonts without asking.
-- Never add API keys, passwords or customer data to any file.
+- Never add secret keys, passwords or customer data to any file.
 - Plain HTML and CSS. Must work at 375px wide.
 ```
 
-## Automations: recurring jobs
+## Automations: jobs that repeat
 
-GitHub also lets you set up automations that run the cloud agent on a schedule or when an issue or pull request is opened, from the **Agents** tab under **Automations**. You pick the trigger, the prompt and the exact tools it may use, such as adding labels or opening a pull request. Per GitHub's docs they work only in private repositories, on Pro, Pro+, Max, Business and Enterprise plans. Sessions they start are visible to anyone with read access to the repo, so keep secrets out of the prompt.
+GitHub can also run the cloud agent on a timer, or each time an issue or pull request opens. You set these up in the **Agents** tab under **Automations**. You pick when it runs, what it is told and the exact tools it may use.
 
-A founder-friendly first automation: "When an issue is created, label it as bug, content or idea, and explain why." Give it only the label tool. Nothing leaves the repo, nothing merges.
+GitHub's docs say automations work only in private repositories on paid Copilot plans. Anyone who can read the repo can see the sessions they start. Keep secrets out of the instructions.
+
+A safe first one: "When an issue is created, label it as bug, content or idea, and explain why." Give it only the label tool. Nothing leaves the repo. Nothing is merged.
 
 :::figure
 id: safety
@@ -246,32 +269,39 @@ source: Lesson 4, Steering and reviewing. Automations
 :::
 
 :::warning
-Give the agent only what the task needs. Don't turn off workflow approval, don't add bypass permissions for Copilot in your ruleset, and don't let any automation merge, deploy, email customers or touch payment settings. Issues and agent session logs are visible to everyone with repo access, and to the whole internet on public repos, so never paste customer details, passwords or keys into them.
+Give the agent only what the task needs. Do not turn off workflow approval. Do not let Copilot bypass your ruleset. Do not let any automation merge, publish, email customers or touch payment settings. Everyone with access to the repo can read issues and session logs. On a public repo, that is the whole internet. Never paste customer details, passwords or keys into them.
 :::
 
 :::try-it
-Open your practice repo, click **Issues**, then **New issue**, and write a work order using the What / Done when / Files / Out of scope pattern above for a tiny change, like adding your business hours to the README. Don't assign it yet. Just check: could a stranger do this without asking you a question?
+Open your practice repo. Click **Issues**, then **New issue**. Write a work order with the What, Done when, Files and Out of scope pattern for a tiny change, such as adding your business hours to the README. Do not assign it yet. Just check: could a stranger do this without asking you a question?
 :::
 
+## If it goes wrong
+
+- **Copilot is not in the Assignees list.** Your account has no paid Copilot plan, or the agent is turned off for this repo. Check your Copilot settings.
+- **The pull request does too much.** Comment with `@copilot` and name what to remove. Next time, add an "Out of scope" line.
+- **The checks did not run.** Click **Approve and run workflows** on the pull request.
+- **It ignored your later comment on the issue.** It only reads the issue once. Comment on the pull request.
+
 :::checkpoint
-Q: You assigned an issue to Copilot an hour ago, then remembered the button should say "Book a call," not "Contact us." Where do you tell it?
+Q: You assigned an issue to Copilot an hour ago. Then you remembered the button should say "Book a call", not "Contact us". Where do you tell it?
 - [ ] Add a comment on the original issue
 - [x] Comment on Copilot's pull request with @copilot and the change
 - [ ] Edit the live website directly so it's right
-Why: Copilot reads the issue when it's assigned and doesn't see later issue comments. An @copilot comment on its pull request starts a new session on the same branch.
+Why: Copilot reads the issue when it is assigned. It does not see later comments there. An @copilot comment on its pull request starts a new session on the same branch.
 :::
 
 :::takeaways
-- Issues are prompts: what, done when, files, out of scope.
-- Copilot cloud agent (formerly coding agent) is in all paid Copilot plans; it opens a pull request and asks for your review.
-- Steer with @copilot comments on the PR; keep workflow approval on.
-- Standing rules go in `.github/copilot-instructions.md`; automations get only the tools they need.
+- An issue is a work order: what, done when, files, out of scope.
+- Copilot cloud agent comes with paid Copilot plans. It opens a pull request and asks for your review.
+- Steer with @copilot comments on the pull request. Keep workflow approval on.
+- House rules go in `.github/copilot-instructions.md`. An automation gets only the tools it needs.
 :::
 
 ## Go deeper
 
-- [Using Copilot cloud agent on GitHub](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github) - assigning issues, the agents tab, @copilot comments and workflow approval
-- [Best practices for using Copilot to work on tasks](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results) - writing well-scoped issues and choosing the right tasks
-- [Creating automations with Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations) - triggers, tools and plan requirements
+- [Using Copilot cloud agent on GitHub](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github) - assigning issues, the Agents tab, @copilot comments and workflow approval
+- [Best practices for using Copilot to work on tasks](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results) - writing clear issues and picking the right tasks
+- [Creating automations with Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations) - when they run, tools and plan needs
 - [Adding repository custom instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) - the copilot-instructions.md file
 - [Plans for GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans) - which plans include agents and AI credits
