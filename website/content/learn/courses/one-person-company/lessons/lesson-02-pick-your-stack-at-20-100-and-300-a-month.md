@@ -2,9 +2,10 @@
 module: 1
 lesson_number: 2
 course: one-person-company
-template: v2
+template: v3
 checked: 2026-12
-pairs: t3-code/2
+needs: ai-basics/2
+pairs: t3-code/2, cursor/0
 ---
 
 # Lesson 2: Pick Your Stack at $20, $100 and $300 a Month
@@ -20,7 +21,7 @@ transcript: Four chatbots, four bills, and not one of them knows your business. 
 :::
 
 :::key-concept
-You do not need every AI subscription. You need one main "office" where most of your work and memory lives, plus one or two specialists for jobs your main tool does badly. Pick by the jobs you sorted in Lesson 1, then by budget, and add an always-on agent only when you have a recurring job for it.
+You do not need every AI subscription. You need one main tool where your business facts and files live. Add a second tool only for a job the first one does badly. Start at $20 a month and move up only when the tools are saving you real hours.
 :::
 
 :::figure
@@ -48,33 +49,56 @@ note: Free course
 
 ## What you'll be able to do
 
-- Describe what each major 2026 tool family is best at for a solo founder
-- Choose a starter stack that fits under $20, $100 or $300 a month
-- Know which plans include the always-on agents (Claude Duet, OpenAI dots, Grok Bot)
-- Avoid paying twice for the same job
+- Pick one main AI tool for your business
+- Choose a set of tools that fits $20, $100 or $300 a month
+- Know which plans come with an always-on agent
+- Stop paying twice for the same job
+
+## Before you start
+
+You need:
+
+- Your three piles of work from Lesson 1
+- A list of any AI plans you pay for now. Check your card statement.
+- About 12 minutes
+
+Nothing to buy during the lesson. Prices here were checked in December 2026. They change, so look at the maker's own pricing page before you pay.
 
 ## Why this matters
 
-Subscriptions creep. Many founders end up paying for four chatbots that all do the same thing, and none of them knows the business. One well-used main tool with your files, connectors and instructions beats five tools you open once a week. Budget tiers also force a useful question: which job is worth paying for first?
+Subscriptions creep. Many owners pay for four chat tools that all do the same thing, and none of them knows the business.
 
-## The tool families in December 2026
+One tool that holds your prices, your files and your instructions beats five you open once a week.
 
-Prices change often, so this lesson names plan tiers, not exact prices. Always confirm on the vendor's pricing page before you buy.
+## The main choices
 
-| Family | What you get | Strong at | Always-on agent |
+| Tool | From | Strong at | Entry plan |
 |---|---|---|---|
-| Claude (Anthropic) | Claude chat (which now also works on your files, formerly Cowork), Claude Code, connectors; plans Pro, Max and Ultra | Writing, analysis, long documents, file work in granted folders | Claude Duet (research preview, Pro, Max and Ultra, by waitlist in the US, India, Indonesia, Brazil and Japan) |
-| ChatGPT and Codex (OpenAI) | ChatGPT, Codex desktop agent, ChatGPT Space, plugins | Broad all-rounder, images, Codex for code and computer use on Mac | OpenAI dots (rolling out to ChatGPT Plus since December 2, 2026; included with Pro, Business and Enterprise) |
-| Cursor (owned by SpaceX since August 2026) | Cursor 3 with parallel coding agents, now sold inside The X Subscription | Building and fixing your website or app | Grok Bot comes in the same subscription from Premium up |
-| Grok (SpaceXAI) | Grok chat; The X Subscription bundles Grok, Grok Bot, Cursor and X Premium (Free, Plus $8, Premium $30, Super $100, Ultra $200) | Fast research, X and real-time topics | Grok Bot is included from Premium up |
-| Gemini (Google) | Gemini app, Google AI plans (Plus, Pro, Ultra) | Founders who live in Gmail, Docs and Drive | Gemini Spark, on AI Ultra in the US; not covered in this course |
-| GitHub | Free code hosting, Copilot | A safe home for your site's code and history | Not an always-on business agent |
+| Claude | Anthropic | Writing, paperwork, long documents, building with Claude Code | Pro, $20 |
+| ChatGPT | OpenAI | A good all-rounder. Images. Building with Codex | Plus, $20 |
+| Gemini | Google | Working inside Gmail, Docs and Maps | Google AI Pro |
+| The X Subscription | SpaceX | Grok for fast research, plus Cursor for building | Premium, $30 |
+| GitHub | Microsoft | A safe home for your website's files | Free |
 
-Two facts worth knowing:
+These courses use Claude as the main tool, so the steps look the same for everyone. If you already like one of the others, it can be your main tool. The habits carry over.
 
-- **Grok Bot comes cheap.** Since October 12, 2026, Grok, Grok Bot and Cursor are sold together as The X Subscription. Grok Bot comes with the Premium plan ($30 a month) and up; older SuperGrok and Cursor plans that included it keep it until you switch. Bot usage resets weekly and is shared with Grok and Cursor. Grok Bot left beta as version 1.0 on November 11, 2026.
-- **Claude Duet costs nothing extra but is gated.** It is included with Claude Pro, Max and Ultra during the research preview, but only in the US, India, Indonesia, Brazil and Japan, for accounts admitted from the waitlist or invited by a current user, and its background checks use your normal Claude limits.
-- **Dots now start at $20.** Since December 2, 2026, OpenAI has been adding dots to ChatGPT Plus, so the cheapest always-on agent may be a plan you already have. It is rolling out gradually, so check your account.
+:::video
+id: opc-l2-main-office
+kind: inline
+status: paused
+src: /learn/video/one-person-company/opc-l2-main-office.mp4
+captions: /learn/video/one-person-company/opc-l2-main-office.vtt
+poster: /learn/video/one-person-company/opc-l2-main-office.jpg
+transcript: Most founders don't need more AI tools. They need fewer, used well. Here's the shape that works. Pick one main office: Claude, ChatGPT or Gemini, whichever already fits how you work. Put your files, instructions and connectors there first, because that context is what makes an agent useful, and it doesn't transfer between vendors. Then add one or two specialists, each for a job your main tool does badly. Cursor builds and fixes your website. Codex handles code and computer use on a Mac. Grok is fast at real-time research. Always-on agents come with certain plans. Claude Duet is included with Claude Pro and Max, for US accounts admitted from the waitlist. The first dot comes with ChatGPT Pro and Business Premium. Grok Bot is included with SuperGrok plans, and with Cursor plans from Premium up. Next: three starter stacks, by budget.
+:::
+
+## Which plans come with an always-on agent
+
+You met always-on agents in Lesson 1. Each one comes inside a plan. You don't buy it on its own.
+
+- **A dot** comes with ChatGPT Plus ($20), Pro and Business. It is still being switched on for Plus accounts, so check yours.
+- **Grok Bot** comes with The X Subscription from Premium ($30) up.
+- **Claude Duet** comes with Claude Pro, Max and Ultra. It is a preview with a waiting list, in the US, India, Indonesia, Brazil and Japan.
 
 :::figure
 id: always-on
@@ -92,47 +116,37 @@ source: Lesson 2, The tool families
 asof: Dec 2026
 :::
 
-:::video
-id: opc-l2-main-office
-kind: inline
-status: paused
-src: /learn/video/one-person-company/opc-l2-main-office.mp4
-captions: /learn/video/one-person-company/opc-l2-main-office.vtt
-poster: /learn/video/one-person-company/opc-l2-main-office.jpg
-transcript: Most founders don't need more AI tools. They need fewer, used well. Here's the shape that works. Pick one main office: Claude, ChatGPT or Gemini, whichever already fits how you work. Put your files, instructions and connectors there first, because that context is what makes an agent useful, and it doesn't transfer between vendors. Then add one or two specialists, each for a job your main tool does badly. Cursor builds and fixes your website. Codex handles code and computer use on a Mac. Grok is fast at real-time research. Always-on agents come with certain plans. Claude Duet is included with Claude Pro and Max, for US accounts admitted from the waitlist. The first dot comes with ChatGPT Pro and Business Premium. Grok Bot is included with SuperGrok plans, and with Cursor plans from Premium up. Next: three starter stacks, by budget.
-:::
+Most owners do not need one yet. The starter lesson in the Always-On Agents course has a 5-question check.
 
-## Stack 1: Under $20 a month
+## Stack 1: About $20 a month
 
-One main office. Everything else free.
+One main tool. Everything else free.
 
-- **Pick one entry plan** (around the $20 line): Claude Pro, ChatGPT Plus, or Google's entry AI plan. Choose the one whose free version you already like.
-- **Add free tools:** a free GitHub account to store your website code, and free tiers of the other chat tools for second opinions.
-- **Always-on option:** ChatGPT Plus is adding a dot (an always-on agent) at no extra cost, rolling out since December 2, 2026. On Claude Pro, you can join the Claude Duet waitlist if you are in one of its five countries. A Bot that logs into web apps for you (Grok Bot) starts at the $30 X Subscription Premium plan, so it belongs in the next tier.
+- **One entry plan.** Claude Pro, ChatGPT Plus or Google's entry plan. Pick the one whose free version you already like.
+- **Free extras.** A free GitHub account for your website's files. The free versions of the other chat tools for a second opinion.
 
-Good for: a founder validating an idea, writing offers, doing research and building a simple site.
+Good for: writing, quotes, paperwork, research and a simple website. This is the right place to start, and many owners never leave it.
 
-## Stack 2: Around $100 a month
+## Stack 2: About $100 a month
 
-A stronger main office, plus one specialist.
+A stronger main tool, plus one specialist.
 
-- **Main office:** the entry Max tier of Claude, which gives more usage for Claude's file work, Claude Code and, once admitted, Duet's background checks. Or stay on an entry plan and spend the rest on specialists.
-- **One specialist:** The X Subscription's Premium plan ($30) if you are building a site or app (it includes Cursor and Grok Bot), or ChatGPT Plus if you want Codex, image generation and a dot alongside Claude.
-- **Free:** GitHub for code.
+- **Main tool.** Claude Max ($100) if you build a lot and keep running out on Pro. Or stay on a $20 plan and spend the rest on a specialist.
+- **One specialist.** The X Subscription Premium ($30) if you want Cursor and a Grok Bot. Or ChatGPT Plus ($20) if you want Codex, images and a dot next to Claude.
 
-Good for: a founder with first customers who needs daily drafting, a working website, and one always-on agent watching the inbox or a routine.
+Good for: an owner with steady customers who uses the tools every day and wants one always-on agent for a weekly routine.
 
-## Stack 3: Around $300 a month
+## Stack 3: About $300 a month
 
-Two offices and a department of agents. Only spend this when the agents replace real hours.
+Two main tools and several agents. Only spend this when the agents replace real hours every week.
 
-Pick one of these shapes:
+Pick one lead and add to it:
 
-- **Claude-led:** a Max plan as the main office (file work, Code, Duet), plus The X Subscription's Premium plan for Cursor and Grok Bots, plus ChatGPT Plus for Codex, images and a dot.
-- **OpenAI-led:** ChatGPT Pro (from $100), which includes your first dot with more usage than Plus, plus an entry Claude plan for writing, plus The X Subscription's Premium plan for Grok Bots. Check the current ChatGPT Pro price first; it is the biggest line in this stack.
-- **Grok-led:** The X Subscription's Super ($100) or Ultra ($200) plan for heavy Bot and coding usage, plus one entry plan from Claude or ChatGPT.
+- **Claude in the lead.** Claude Max, plus The X Subscription Premium, plus ChatGPT Plus.
+- **ChatGPT in the lead.** ChatGPT Pro (from $100), plus Claude Pro, plus The X Subscription Premium.
+- **Grok in the lead.** The X Subscription Super ($100) or Ultra ($200), plus one $20 plan from Claude or ChatGPT.
 
-Good for: a founder with steady revenue who wants three or four recurring jobs (inbox triage, bookkeeping prep, weekly reporting, site updates) running without them.
+Good for: an owner with three or four weekly jobs running without them, such as sorting the inbox, preparing the books and updating the site.
 
 :::figure
 id: stacks
@@ -167,17 +181,16 @@ transcript: Twenty, one hundred, or three hundred dollars a month. Each budget b
 :::
 
 :::try-it
-Write down your three most time-consuming recurring jobs from Lesson 1. Next to each, write which tool family from the table fits it best. If one family wins two or three jobs, that is your main office.
+Write down your three most time-consuming weekly jobs from Lesson 1. Next to each, write which tool from the table fits it best. If one tool wins two or three jobs, that is your main tool.
 :::
 
-## Rules for spending wisely
+## Five rules for spending
 
-1. **One main office.** Put your instructions, files and connectors in one place first. Memory and context are what make an agent useful, and they do not transfer between vendors.
-2. **Add a specialist only for a job you named.** "Cursor for the website" is a reason. "Everyone is talking about it" is not.
-3. **Watch usage, not just price.** Duet's morning brief and check-ins count against Claude limits. Grok Bot has weekly usage with optional pay-as-you-go top-ups. Dots had extended limits for the first month after launch. Heavy agent use can hit limits before the month ends.
-4. **Review every 90 days.** Cancel any plan you did not open in the last month.
-5. **Run your coding agents from one desk.** If you pay for two coding agents (say Claude Code and Codex), T3 Code is a free app that runs both from one window on the plans you already have, so you can send each job to the plan that covers it. The Tool Mastery course T3 Code: One Desk for All Your Agents shows how.
-6. **Regions and accounts matter.** Duet is open only in the US, India, Indonesia, Brazil and Japan during the preview. Dots on ChatGPT Plus are still rolling out. Check before you pay.
+1. **One main tool first.** Put your instructions, files and connected apps in one place. What a tool knows about your business does not move with you to another maker.
+2. **Add a specialist only for a job you can name.** "Cursor for the website" is a reason. "Everyone is talking about it" is not.
+3. **Watch how much you use, not only the price.** Every plan lets you do a set amount per week. An always-on agent uses some of that in the background, so you can run out before the week ends.
+4. **Review every 90 days.** Cancel any plan you did not open last month.
+5. **Check your country and your account.** Some features are only switched on in some places, or are still rolling out. Check before you pay.
 
 :::figure
 id: office
@@ -206,40 +219,47 @@ action: If you can't name the job a specialist covers, don't buy it yet. Review 
 source: Lesson 2, Rules for spending wisely
 :::
 
-Here is a prompt to pressure-test your choice:
+Here is a request to test your choice:
 
 ```text
 I run [business] alone. My budget for AI tools is [$20 / $100 / $300] a month.
-My top recurring jobs are: [job 1], [job 2], [job 3].
-I'm considering this stack: [list plans].
-For each job, tell me which tool in my stack does it and what is left uncovered.
-Flag any two plans that overlap. Do not quote prices; tell me which vendor
+My top weekly jobs are: [job 1], [job 2], [job 3].
+I'm thinking of these plans: [list plans].
+For each job, tell me which plan covers it and what is left uncovered.
+Flag any two plans that overlap. Do not quote prices. Tell me which
 pricing pages I should check.
 ```
 
 :::warning
-Business plans and personal plans have different data settings. If you handle client financial or health data, read each vendor's data controls before you connect client accounts, and prefer business plans where workspace content is not used for training by default.
+Business plans and personal plans treat your data differently. If you handle clients' money or health details, read each maker's data settings before you connect client accounts. Choose a business plan where your content is not used for training.
 :::
 
+## If it goes wrong
+
+- **You can't choose a main tool.** Use the one you opened most last week. If that is none, start with Claude Pro, since these courses use it.
+- **You already pay for three or four.** Look at when you last opened each. Keep the one you use most and one more. Cancel the rest before they renew.
+- **You keep running out mid-week.** First, start a new chat for each job. Long chats use more. If it still happens every week, that is the sign to move up a plan.
+- **A feature in this lesson isn't in your account.** It may not be switched on for your plan or country yet. Don't upgrade to chase it. Check the maker's help page.
+
 :::checkpoint
-Q: You have $100 a month, you need a working website, and you want one agent that can log into a web app and repeat a weekly routine. Which stack fits best?
+Q: You have $100 a month. You need a working website, and you want one agent that can sign in to a web app and repeat a weekly routine. Which fits best?
 - [ ] Four different $20 chat plans so you can compare answers
-- [x] One main entry plan plus The X Subscription's Premium plan, which includes Cursor and Grok Bot
-- [ ] ChatGPT Pro alone, without checking its price or your region
-Why: Cursor covers the website and includes Grok Bot for the routine, leaving room for one main plan. Duplicate chat plans pay twice for the same job.
+- [x] One main $20 plan, plus The X Subscription Premium, which includes Cursor and a Grok Bot
+- [ ] ChatGPT Pro alone, without checking its price or your country
+Why: The second option covers the website and the weekly routine and leaves room in the budget. Four chat plans pay four times for the same job.
 :::
 
 :::takeaways
-- Pick one main office and add specialists only for named jobs
-- Grok Bot comes with The X Subscription from Premium up; Duet with Claude Pro, Max and Ultra (waitlist, five countries); a dot with ChatGPT Plus, Pro and Business
-- Background agent work uses real usage limits, so check them, not only the price
-- Confirm prices and regions on vendor pricing pages before you buy
+- Pick one main tool and add a specialist only for a job you can name
+- Start at about $20 a month. Many owners never need more
+- An always-on agent comes inside a plan, and most owners don't need one yet
+- Check prices, your country and your account on the maker's own page before you pay
 :::
 
 ## Go deeper
 
-- [Grok Bot is now included with more plans](https://x.ai/news/grok-bot-more-plans) - the August 26, 2026 plan expansion
-- [T3 Code](https://t3.codes/) - a free app that runs Claude Code, Codex and Cursor from one window on your own plans
-- [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) - plans, region, waitlist and usage limits
-- [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) - eligibility by plan and region
-- [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) - weekly usage and on-demand usage
+- [Claude pricing](https://claude.com/pricing) - Free, Pro, Max and Ultra
+- [The X Subscription](https://grok.com/pricing) - plans that include Grok Bot and Cursor
+- [T3 Code](https://t3.codes/) - a free app that runs Claude Code, Codex and Cursor from one window
+- [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) - plans, countries and the waiting list
+- [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) - which plans and countries have it

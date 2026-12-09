@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 4
 course: one-person-company
-template: v2
+template: v3
+checked: 2026-12
+needs: one-person-company/3
+pairs: run-the-company/1, always-on-agents/5
 ---
 
 # Lesson 4: Your AI Org Chart
@@ -18,7 +21,7 @@ transcript: A dot, a Grok Bot and Claude Duet, all reading the same inbox, and t
 :::
 
 :::key-concept
-An AI org chart is a one-page map of your team: each role, the tool that fills it, its access, its approval rule, and who reviews it. You sit at the top. It turns a pile of subscriptions into a team you can manage, and it shows you gaps and overlaps at a glance.
+An AI org chart is a one-page map of your team. It shows each role, the tool that fills it, what it can access, what needs your yes, and when you check its work. You sit at the top. It turns a pile of subscriptions into a team you can manage.
 :::
 
 :::figure
@@ -46,30 +49,43 @@ note: Free course
 
 ## What you'll be able to do
 
-- Draw an org chart with you as founder and AI agents as roles
-- Write a one-line job, access list and approval rule for each role
-- Decide which roles need an always-on agent and which a desktop or chat tool
-- Set a weekly review rhythm for your AI team
+- Draw an org chart with you at the top and AI helpers in roles
+- Write a six-line card for each role
+- Decide which role to fill first
+- Run a 15-minute review every Friday
+
+## Before you start
+
+You need:
+
+- Your three piles of work from Lesson 1
+- Your approval rule from Lesson 3
+- A sheet of paper or a blank document
+- About 12 minutes
+
+Nothing to pay. You don't need any helper set up yet. The chart comes first.
 
 ## Why this matters
 
-Without a map, agents multiply. You end up with a dot, a Grok Bot and Claude Duet all reading the same inbox and drafting three different replies. An org chart forces one owner per job, which is how real teams avoid chaos. It also becomes the document you update when tools change, and in 2026 they change every month.
+Without a map, helpers multiply. You end up with two tools reading the same inbox and writing two different replies.
+
+A chart forces one owner for each job. It is also the page you update when tools change, and they change often.
 
 ## The shape of a one-person company
 
-Most solo businesses need the same five functions. Start with these as boxes.
+Most small businesses need the same five roles. Start with these as boxes.
 
 ```text
-                        FOUNDER (you)
+                        OWNER (you)
          approves anything external or about money
                               |
   -----------------------------------------------------------
   |              |               |              |           |
 Chief of      Sales &        Marketing     Finance       Product &
 Staff         Customers      & Content     Assistant     Website
-(inbox,       (leads,        (posts,       (receipts,    (site, app,
+(inbox,       (leads,        (posts,       (receipts,    (site,
 calendar,     follow-ups,    newsletter    invoice       fixes)
-brief)        proposals)     drafts)       drafts)
+brief)        quotes)        drafts)       drafts)
 ```
 
 :::figure
@@ -111,25 +127,23 @@ source: Lesson 4, The shape and the tools
 asof: Oct 2026
 :::
 
-You do not need all five on day one. Fill the box that costs you the most hours first.
+You do not need all five on day one. Fill the box that costs you the most hours first. The others can say "Me for now".
 
-## Match each role to the right kind of tool
+A food truck bookkeeper would fill Finance Assistant first. A contractor would likely fill Sales and Customers first, to stop quotes going unanswered.
+
+## Match each role to a kind of tool
 
 Use the three kinds from Lesson 1.
 
 | Role | Good fit | Why |
 |---|---|---|
-| Chief of staff | Always-on: Claude Duet or a dot | Needs to watch email and calendar and message you first; Duet sends a morning brief and checks apps every few hours |
-| Sales and customers | Always-on agent with drafts, or a Grok Bot that works in your CRM | Follow-ups happen on a schedule; sending stays behind approval |
-| Marketing and content | Chat or desktop agent, plus a Bot routine for scheduling drafts | Creative work benefits from you in the loop |
-| Finance assistant | Desktop agent (Claude Cowork on a receipts folder) or a read-only always-on agent | Organizing and drafting is safe; paying is yours |
-| Product and website | Cursor or Codex, code stored on GitHub | Coding agents work best with a repo and review |
+| Chief of staff | An always-on agent | It has to watch email and calendar and come to you |
+| Sales and customers | A chat with a leads list, or an always-on agent later | Follow-ups run on a schedule. You approve each send |
+| Marketing and content | A chat | Creative work is better with you in the loop |
+| Finance assistant | Claude working on a receipts folder | Sorting and drafting are safe. Paying is yours |
+| Product and website | Claude Code, with the files on GitHub | A builder works best with a history of every change |
 
-A few practical notes from the products:
-
-- **One agent, one owner.** If Claude Duet is your chief of staff, do not also give a dot your inbox. Overlap wastes usage limits and creates conflicting drafts.
-- **Grok Bots are a department.** You can run several Bots at once, each with a name and a job, and they can hand work to each other. They also share one cloud computer and its logins, so give the department only the logins all its Bots may use.
-- **Dots can live where your team talks.** You can message a dot in ChatGPT, Slack or Microsoft Teams, and context carries across. ChatGPT Space gives you and your dot shared pages to work on.
+One rule matters more than the rest: **one helper, one owner per job.** If one tool handles your inbox, do not give a second tool the inbox too. You get clashing drafts and you use up both plans.
 
 :::video
 id: opc-l4-five-boxes
@@ -143,16 +157,16 @@ transcript: Five boxes, one founder, and one tool in each box. Here's how to mat
 
 ## Write the role card
 
-Each box on the chart gets a role card. Keep it to six lines:
+Each filled box gets a card. Keep it to six lines.
 
 ```text
-ROLE: Chief of Staff
-TOOL: Claude Duet (research preview, Claude Pro)
-JOB: Daily morning brief; flag client emails waiting over 24 hours;
-     draft replies and calendar holds.
-ACCESS: Gmail and Google Calendar via Claude connectors. No payments.
-APPROVAL: Asks before sending, scheduling with outsiders, or deleting.
-REVIEW: I check its drafts daily, and do a 15-minute review Fridays.
+ROLE: Finance Assistant
+TOOL: Claude Pro, in a folder called Receipts
+JOB: Sort receipts weekly. Each Monday, draft reminders for invoices
+     more than 7 days late.
+ACCESS: The Receipts folder. Invoicing app as a viewer. No payments.
+APPROVAL: Asks before sending any email or changing an invoice.
+REVIEW: I check its drafts each Monday. 15-minute review on Fridays.
 ```
 
 :::figure
@@ -182,7 +196,7 @@ notes:
 source: Lesson 4, Write the role card
 :::
 
-Then ask an AI to check your chart for problems:
+Then ask Claude to check your chart:
 
 ```text
 Here is my AI org chart with role cards: [paste].
@@ -194,18 +208,20 @@ Check it like an operations manager:
 Give me a short fix list.
 ```
 
+You should see a short list of fixes. Apply the ones you agree with. Ignore any that would give a helper access to money.
+
 :::try-it
-On paper or in a doc, draw your box as founder, then the five function boxes. Shade the one box that cost you the most hours last week. That is your first hire.
+On paper, draw your box as owner, then the five role boxes. Shade the one that cost you the most hours last week. That is your first hire.
 :::
 
-## The weekly review
+## The Friday review
 
-Managers review staff. Fifteen minutes on Friday is enough for a solo founder:
+Managers review staff. Fifteen minutes on Friday is enough.
 
-1. **Look at the log.** Duet sends updates in one thread; dots show work in **Activity** (In progress, Scheduled, Completed); Grok Bots show proposals and approvals in the conversation.
-2. **Count misses.** Wrong drafts, missed urgent items, false alarms. Vendors admit their agents may misread threads or misjudge urgency.
-3. **Adjust one thing.** Tighten a rule, add an example to the brief, or remove an app it does not need.
-4. **Prune.** Pause routines that no longer match how you work. Cancel a plan nobody used.
+1. **Read the log.** Every helper keeps a record of what it did. Open it.
+2. **Count the misses.** Wrong drafts, things it missed, false alarms.
+3. **Change one thing.** Tighten a rule, add an example to its brief, or remove an app it does not need.
+4. **Prune.** Pause routines you no longer use. Cancel a plan nobody opened.
 
 :::figure
 id: friday
@@ -233,9 +249,11 @@ center:
 source: Lesson 4, The weekly review
 :::
 
-## Promote or fire
+## Promote slowly, fire fast
 
-Treat trust as earned. After four clean weeks, an agent can move from "drafts only" to a narrow action, such as filing receipts or adding internal calendar holds. If an agent keeps making the same mistake, change the brief once. If it still fails, remove the role or move it to a different tool. Customer-facing sends and anything with money stay behind your click no matter how good it gets.
+Trust is earned. After four clean weeks, a helper can move from "drafts only" to one small action, such as filing receipts.
+
+If it keeps making the same mistake, change the brief once. If it still fails, remove the role or try a different tool. Messages to customers and anything about money stay behind your yes, however good it gets.
 
 :::video
 id: opc-l4-weekly-review
@@ -248,27 +266,33 @@ transcript: Managers review their staff. For a solo founder, fifteen minutes on 
 :::
 
 :::warning
-An org chart can hide a single point of failure: your own account. If every agent connects through your one Google login, losing that account stops the whole company. Turn on two-factor authentication for your main accounts and keep your recovery codes offline.
+Your chart can hide one weak point: your own account. If every helper connects through your one Google sign-in, losing that account stops the whole business. Turn on two-step sign-in for your main accounts and keep the recovery codes on paper.
 :::
 
+## If it goes wrong
+
+- **You can't decide which box to fill first.** Look at last week. Which role's work did you do late at night? That one.
+- **Two tools are doing the same job.** Pick the one you open more. Take the job away from the other and write that on its card.
+- **You skip the Friday review.** Put it in your calendar with an alarm. If you miss two in a row, pause the helper until you have time to check it.
+- **A role card runs past six lines.** The job is too wide. Split it into two jobs and give the helper only the first.
+
 :::checkpoint
-Q: You have Claude Duet as chief of staff and you just got a dot with ChatGPT Pro. Both could read your inbox. What does a good org chart do?
+Q: One always-on agent already handles your inbox. You get a second one with a new plan. Both could read your email. What does a good chart do?
 - [ ] Connect both to the inbox so you get two opinions on every email
-- [x] Keep the inbox with one agent and give the dot a different job, such as weekly research or website pages in ChatGPT Space
-- [ ] Cancel your approval rules because two agents will check each other
-Why: One owner per job avoids duplicate drafts and wasted usage. Approval rules stay no matter how many agents you have.
+- [x] Keep the inbox with one, and give the other a different job
+- [ ] Drop your approval rules, since the two will check each other
+Why: One owner per job avoids clashing drafts and wasted use. Approval rules stay, however many helpers you have.
 :::
 
 :::takeaways
-- Draw five function boxes under you and fill the costliest one first
+- Draw five role boxes under you and fill the costliest one first
 - Each role gets a six-line card: role, tool, job, access, approval, review
-- One owner per job; Grok Bots share a computer, so plan their logins as a department
-- Review weekly, promote slowly, and keep sends and money with you
+- One helper, one owner per job
+- Review every Friday, promote slowly, keep sends and money with you
 :::
 
 ## Go deeper
 
 - [Introducing Claude Duet](https://claude.com/resources/articles/claude-duet) - examples of chief-of-staff work for small business owners
-- [Introducing dots](https://openai.com/index/introducing-dots/) - examples of dots by role, and specialist dots
-- [Grok Bot overview](https://docs.x.ai/grok-bot/overview) - multiple Bots, handoffs and the shared computer
-- [Work with agents in Space](https://learn.chatgpt.com/docs/space/agents) - how dots work on shared pages
+- [Introducing dots](https://openai.com/index/introducing-dots/) - examples of dots by role
+- [Grok Bot overview](https://docs.x.ai/grok-bot/overview) - several Bots, handoffs and the shared computer
