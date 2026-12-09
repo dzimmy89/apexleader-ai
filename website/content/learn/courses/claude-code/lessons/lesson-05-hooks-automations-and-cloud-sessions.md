@@ -2,15 +2,16 @@
 module: 1
 lesson_number: 5
 course: claude-code
-template: v2
+template: v3
 checked: 2026-12
-needs: claude-code/2
+needs: claude-code/4
+pairs: always-on-agents/0, github-for-founders/4
 ---
 
 # Lesson 5: Hooks, Automations and Cloud Sessions
 
 :::key-concept
-Hooks are rules that always run: a script Claude Code executes at a fixed moment, like after every edit or before every file write. Subagents are helpers that do research or review in their own context. Cloud sessions and scheduled tasks let Claude work on your code while your laptop is closed. Use them in that order: guardrails first, helpers second, autopilot last.
+A hook is a rule that always runs. Claude Code fires it at a fixed moment, such as before every file change. A subagent is a helper that does one job at its own desk and reports back. A cloud session lets Claude work while your laptop is closed. Use them in that order: guardrails first, helpers second, autopilot last.
 :::
 
 :::figure
@@ -37,18 +38,30 @@ source: Claude Code, Lesson 5
 
 ## What you'll be able to do
 
-- Add a hook that notifies you and a hook that blocks edits to sensitive files
-- Use built-in and custom subagents to keep research and review out of your main session
-- Run a cloud session from claude.ai/code that returns a branch and a pull request
-- Set up a scheduled task safely, knowing what it can reach and whose name it acts in
+- Add a hook that blocks edits to files you want protected
+- Use a subagent to keep research and review out of your main session
+- Run a cloud session that hands you back a pull request
+- Set up a scheduled task safely
+
+## Before you start
+
+This is an advanced lesson. It is optional. Come back to it when you are tired of watching Claude work.
+
+You need:
+
+- Your project on GitHub with the "nothing ships until" rule, from Lesson 4
+- A Pro plan or higher
+- About 40 minutes
 
 ## Why this matters
 
-So far Claude has worked while you watched. That doesn't scale. A one-person company needs work to happen while you're on a sales call or asleep. The catch: the less you watch, the more your rules must be enforced by the system, not by memory or good intentions. Hooks give you that enforcement. Cloud sessions and scheduled tasks give you the time back.
+So far, Claude has worked while you watched. A one-person company needs work to happen while you are on a sales call or asleep.
 
-## Hooks: rules that can't be skipped
+There is a catch. The less you watch, the more your rules must be enforced by the system and not by good intentions. Hooks do the enforcing. Cloud sessions and scheduled tasks give you the time back.
 
-CLAUDE.md is guidance Claude tries to follow. A hook is a shell command Claude Code runs automatically at a lifecycle event, every time, whatever Claude decides. Common events:
+## Hooks: rules that cannot be skipped
+
+CLAUDE.md is guidance that Claude tries to follow. A hook is a command that Claude Code runs every time, whatever Claude decides.
 
 :::figure
 id: events
@@ -73,42 +86,29 @@ takeaway: CLAUDE.md is guidance. A hook runs every time, whatever Claude decides
 source: Lesson 5, Hooks
 :::
 
-| Event | Fires when | Founder use |
+| Hook name | Runs when | What an owner uses it for |
 | --- | --- | --- |
-| Notification | Claude is waiting for your input or permission | Desktop alert so you can work elsewhere |
-| PostToolUse | Right after Claude uses a tool, such as editing a file | Auto-format files after each edit |
-| PreToolUse | Right before a tool runs | Block edits to secrets or protected files |
-| Stop | Claude is about to finish its turn | Run your tests and keep going until they pass |
+| Notification | Claude is waiting for you | An alert on your screen, so you can do other work |
+| PostToolUse | Right after Claude uses a tool, such as editing a file | Tidy each file after an edit |
+| PreToolUse | Right before a tool runs | Block edits to protected files |
+| Stop | Claude is about to finish | Run your tests and keep going until they pass |
 
-Hooks live in a settings file: `~/.claude/settings.json` for all your projects, or `.claude/settings.json` in a project. Type `/hooks` in a session to see what's configured. The easiest way to add one is to ask:
+### Add your first hook
 
-```text
-Write a hook for this project that blocks any edit to .env files, anything in
-.git/, and package-lock.json. Explain what it does, show me the settings change,
-and wait for my OK before saving it.
-```
-
-Anthropic's own example of a notification hook for macOS, added to `~/.claude/settings.json`:
+1. In your project, type:
 
 ```text
-{
-  "hooks": {
-    "Notification": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'"
-          }
-        ]
-      }
-    ]
-  }
-}
+Write a hook for this project that blocks any edit to secrets files, anything
+in the .git folder, and package-lock.json. Explain what it does, show me the
+settings change, and wait for my OK before saving it.
 ```
 
-Linux and Windows use different notification commands; the hooks guide has both. The protected-files version uses a small script that checks the file path and exits with code 2 to block the edit, and Claude is told why it was blocked so it can adjust.
+2. Read the explanation. Ask about any line you do not follow.
+3. Say OK.
+4. Type `/hooks`. You should see your new hook in the list.
+5. Test it. Ask Claude to change a protected file.
+
+You should see the edit blocked, with a note that says why. Claude reads the same note and changes its approach.
 
 :::figure
 id: block
@@ -134,21 +134,23 @@ source: Lesson 5, Hooks. Claude Code hooks guide
 :::
 
 :::warning
-Hooks run commands on your computer with your permissions. Only add hooks you understand or that Claude has explained line by line, and be careful with hooks in projects you download from others.
+A hook runs commands on your computer with your permissions. Only add a hook you understand, or one Claude has explained line by line. Be careful with hooks inside projects you download from other people.
 :::
 
 ## Subagents: helpers with their own desk
 
-A subagent is a separate Claude instance with its own context window and its own set of tools. It does a focused job and reports back a summary, so your main session stays clean. Claude Code has built-in ones, like **Explore** (searches and reads the codebase without changing it) and **Plan** (research for plan mode), and Claude uses them on its own when useful.
+A subagent is a second Claude that works apart from your main session, with its own tools. It does one focused job and sends back a summary. Your main session stays tidy.
 
-You can also ask for them directly:
+Claude Code has some built in. **Explore** searches and reads your project without changing it. Claude uses these by itself when they help. You can also ask:
 
 ```text
 Use subagents to investigate how the site handles forms and whether anything
 sends data to a third party. Report findings only; don't change anything.
 ```
 
-Or create your own. A custom subagent is a Markdown file in `.claude/agents/` (this project) or `~/.claude/agents/` (all projects). The easiest way is to ask Claude to write one:
+You should see Claude start a helper, wait, then show you a summary.
+
+You can make your own. Ask Claude to write it:
 
 ```text
 Create a project subagent called copy-checker in .claude/agents/. It reviews
@@ -156,7 +158,7 @@ page copy against CLAUDE.md voice rules, flags invented claims, numbers or
 testimonials, and checks reading level. It can read files but not edit them.
 ```
 
-Then: "Use the copy-checker subagent on the Pricing page."
+Then type: "Use the copy-checker subagent on the Pricing page."
 
 :::figure
 id: agents
@@ -183,16 +185,22 @@ source: Lesson 5, Subagents
 
 ## Cloud sessions: work while your laptop is closed
 
-A cloud session runs Claude Code on Anthropic's infrastructure instead of your computer. It keeps going after you close the laptop, and you can check on it from a browser or the Claude mobile app. As of December 2026, cloud sessions are on Pro, Max, Ultra and Team plans, and Enterprise seats that include Claude Code. They count against your normal plan usage.
+A cloud session runs Claude Code on Anthropic's computers. It keeps going after you close the laptop. You can check on it from a browser or the Claude phone app.
 
-How to start one:
+Cloud sessions come with Pro, Max, Ultra and Team plans, and with Enterprise seats that include Claude Code. They count against your normal plan use.
 
-1. Go to [claude.ai/code](https://claude.ai/code) and connect GitHub (authorize the Claude GitHub App on your repository).
-2. Accept the **Default** environment. It controls network access and setup for sessions.
-3. Pick your repository and branch, then a permission mode: **Auto**, **Accept edits** or **Plan**. Cloud sessions don't offer Manual.
-4. Describe the task specifically and submit.
+1. Go to [claude.ai/code](https://claude.ai/code). Connect GitHub and allow the Claude GitHub App on your repository.
+2. Accept the **Default** environment.
+3. Pick your repository and branch.
+4. Pick a mode: **Auto**, **Accept edits** or **Plan**. Cloud sessions have no Manual mode.
+5. Describe the job clearly and send it. For example: "Fix the broken link on the Pricing page."
 
-Claude clones the repo into a fresh cloud machine, does the work, runs checks and pushes a branch. You open the diff, leave comments on specific lines, and click **Create PR** when it's right. Your GitHub credentials stay on Anthropic's servers and don't enter the session machine.
+You should see Claude copy your project to a fresh machine and start work. When it is done, you see the changes.
+
+6. Read the changes. Leave a comment on any line you want fixed.
+7. Click **Create PR** when it is right. Then merge it yourself on GitHub, as in Lesson 4.
+
+Your GitHub sign-in stays on Anthropic's servers. It does not go into the session machine.
 
 :::figure
 id: cloud
@@ -225,23 +233,19 @@ source: Lesson 5, Cloud sessions
 
 Other ways in:
 
-- **Desktop app:** pick **Cloud** instead of **Local** in the environment selector.
-- **Terminal:** `claude --cloud "Fix the broken link on the Pricing page"` starts a cloud session for your current repo (push your commits first). `claude --teleport` pulls a cloud session back into your terminal.
-- **Phone:** the **Code** tab in the Claude mobile app.
-
-A good pattern: plan locally in plan mode, commit the plan, then send it to the cloud: "Execute the plan in PLAN-faq.md."
+- **Desktop app:** pick **Cloud** in place of **Local** in the environment selector.
+- **Terminal:** type `claude --cloud` and then your request in quotes.
+- **Phone:** the **Code** tab in the Claude app.
 
 ## Scheduled tasks: Claude on a calendar
 
-Cloud scheduled tasks (formerly called routines, and still a research preview in October 2026) save a prompt, one or more repositories and any connectors, then run them automatically. Triggers can be:
+A scheduled task saves a request and a repository, then runs by itself. It can run on a timer, such as every Monday. It can also run when something happens on GitHub, such as a new pull request.
 
-- **Schedule:** hourly, nightly, weekly, or once at a set time
-- **API:** an HTTP call from another tool
-- **GitHub:** an event such as a new pull request
+Scheduled tasks are still marked as a preview. They come with Pro, Max, Team and Enterprise.
 
-They're available on Pro, Max, Team and Enterprise. Create them at claude.ai/code/routines, from the desktop app's Code tab (**Scheduled**, then **New task**), or with `/schedule` in the terminal. For work that must use files on your machine, the desktop app also has local scheduled tasks, and `/loop` repeats a prompt inside an open session.
-
-A safe first scheduled task for a founder:
+1. In the desktop app's Code tab, click **Scheduled**, then **New task**.
+2. Pick your repository.
+3. Paste a safe first job:
 
 ```text
 Every Monday at 7am: check every page of this site for broken links, missing
@@ -250,7 +254,12 @@ a new branch and open a pull request describing each fix in plain English.
 Never merge. Never change prices or copy beyond the fix.
 ```
 
-Two things to know. First, a scheduled task acts as you: commits carry your GitHub name, and connector actions use your linked accounts. Second, it reaches only what you give it: the repositories you select, the environment's network access, and the connectors you include. Scope each one to the minimum.
+You should see the task in your list with its next run time.
+
+Know two things.
+
+- **It acts as you.** Each commit carries your GitHub name. Any connector it uses works through your accounts.
+- **It reaches only what you give it.** That means the repository you pick, the network access of the environment and the connectors you add. Give each task the least it needs.
 
 :::figure
 id: scope
@@ -269,34 +278,41 @@ source: Lesson 5, Scheduled tasks
 :::
 
 :::warning
-Automations must follow the same rules as you: give them least access, have them open pull requests instead of merging, draft instead of send, and never give them payment or banking tools. Review the first few runs of any scheduled task before you stop watching it.
+An automation follows the same rules you do. Give it the least access. Have it open a pull request, never merge. Have it draft, never send. Never give it payment or banking tools. Review the first few runs of any scheduled task before you stop watching.
 :::
 
 :::try-it
-Run `/hooks` in a session to see what's configured, then ask Claude: "Which one hook would protect this project most, and why?"
+Type `/hooks` in a session to see what is set up. Then ask Claude: "Which one hook would protect this project most, and why?"
 :::
 
+## If it goes wrong
+
+- **The hook does not block the edit.** Hooks load when a session starts. Start a new session and test again.
+- **The hook blocks too much.** Ask: "Show me the hook and loosen it so it only covers these files."
+- **claude.ai/code cannot see your repository.** Allow the Claude GitHub App on that repository in your GitHub settings.
+- **A cloud session went the wrong way.** Do not click Create PR. Start a new session with a clearer request.
+- **A scheduled task did something odd.** Pause it. Read the run. Tighten the request before you turn it back on.
+
 :::checkpoint
-Q: You wrote "Never edit .env files" in CLAUDE.md, but you need a guarantee for unattended runs. What should you add?
+Q: You wrote "Never edit secrets files" in CLAUDE.md. You need a guarantee for runs you do not watch. What should you add?
 - [ ] The same rule again in capital letters
 - [ ] A subagent that reminds Claude of the rule
-- [x] A PreToolUse hook that blocks edits to .env files
-Why: CLAUDE.md is guidance, while a hook runs every time at a fixed point and can block the action regardless of what Claude decides.
+- [x] A PreToolUse hook that blocks edits to those files
+Why: CLAUDE.md is guidance. A hook runs every time at a fixed point and blocks the action, whatever Claude decides.
 :::
 
 :::takeaways
-- Hooks enforce rules every time: notifications, formatting, blocking protected files, tests before stopping.
-- Subagents do research and review in their own context; create custom ones in `.claude/agents/`.
-- Cloud sessions run on Anthropic's machines from claude.ai/code, the desktop app, `--cloud` or your phone, and return a branch you review.
-- Scheduled tasks act as you, so scope repos, network and connectors tightly and have them open PRs, never merge.
+- Hooks enforce rules every time: alerts, tidy files, protected files, tests before stopping.
+- Subagents do research and review apart from your main session.
+- Cloud sessions run on Anthropic's machines and hand you changes to review.
+- A scheduled task acts as you. Give it the least access and have it open pull requests, never merge.
 :::
 
 ## Go deeper
 
-- [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) - notification, formatting and protected-file examples
+- [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) - alert, tidy-up and protected-file examples
 - [Create custom subagents](https://code.claude.com/docs/en/sub-agents) - built-in subagents and writing your own
-- [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) - cloud sessions, --cloud and --teleport
-- [Get started with cloud sessions](https://code.claude.com/docs/en/web-quickstart) - connect GitHub, start a task, review and create a PR
-- [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) - triggers, scope and who the task acts as
+- [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) - how cloud sessions work
+- [Get started with cloud sessions](https://code.claude.com/docs/en/web-quickstart) - connect GitHub, start a job, review and create a PR
+- [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) - timers, scope and who the task acts as
 - [T3 Code](https://t3.codes/) - run Claude Code beside Codex and Cursor from one window, covered in the T3 Code course
-- [security-guidance plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) - Anthropic's ready-made hooks that flag risky edits, covered with language server plugins in the Agent Skills and Plugins course

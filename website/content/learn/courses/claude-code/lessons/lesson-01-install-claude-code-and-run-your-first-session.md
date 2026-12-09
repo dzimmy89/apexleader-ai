@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 1
 course: claude-code
-template: v2
+template: v3
 checked: 2026-12
+needs: claude-code/0
+pairs: github-for-founders/1
 ---
 
 # Lesson 1: Install Claude Code and Run Your First Session
 
 :::key-concept
-Claude Code is a coding agent: you describe what you want in plain English, and it reads your files, writes code, runs commands and checks its work. You can use it in the Claude desktop app, in a terminal, or in a browser. You don't need to know how to code to start. You need a paid plan, a folder, and a clear request.
+Claude Code is a builder you talk to. You say what you want in plain English. It reads your files, writes the code, runs it and checks its own work. You do not need to know how to code. You need a paid plan, a folder and a clear request.
 :::
 
 :::figure
@@ -36,30 +38,39 @@ source: Claude Code, Lesson 1
 
 ## What you'll be able to do
 
-- Pick the right way to run Claude Code: desktop app, terminal or web
+- Pick the way to run Claude Code that suits you
 - Install it and sign in
 - Run a first session that builds a real web page in a folder on your computer
 - Approve, steer and stop Claude while it works
 
+## Before you start
+
+You need:
+
+- **A paid Claude plan.** Claude Code comes with Pro ($20 a month), Max ($100), Ultra ($200), Team and Enterprise. The Free plan does not include it. See [current plans](https://claude.com/pricing).
+- **A computer** with macOS 13 or later, Windows 10 or later, or a recent Ubuntu or Debian
+- **An internet connection**
+- About 20 minutes
+
+New to all of this? Do the starter lesson first. It builds a page in the desktop app with nothing to install.
+
 ## Why this matters
 
-Every business needs things built: a website, a pricing page, a small internal tool, a script that cleans up a spreadsheet. Hiring a developer for each one is slow and expensive. Claude Code is your builder. You stay the founder who decides what gets built and checks the result. It does the typing.
+Every business needs things built. A website. A pricing page. A small tool that cleans up a spreadsheet.
 
-## What you need
-
-- **A paid Claude plan.** Claude Code is included in Pro ($20 a month), Max (from $100), Ultra ($200, formerly Max 20x), Team and Enterprise, or with a Console (API) account. The Free plan does not include it. See [current plans](https://claude.com/pricing).
-- **A computer** running macOS 13 or later, Windows 10 (version 1809) or later, or a recent Ubuntu or Debian. 4 GB of RAM is the minimum.
-- **An internet connection.**
+Hiring a developer for each one is slow and costs a lot. Claude Code is your builder. You stay the owner who decides what gets built and checks the result. It does the typing.
 
 ## Three ways to run it
 
-| Option | Best for | What it needs |
+| Way | Best for | What it needs |
 | --- | --- | --- |
-| Desktop app, Code tab | Non-developers who want buttons, visual diffs and no terminal | The Claude desktop app (macOS, Windows; Linux in beta) |
-| Terminal (CLI) | The full feature set, scripting and automation | A one-line install |
-| Web, claude.ai/code | Running tasks in the cloud from any browser or your phone | A GitHub account with your code in it |
+| Desktop app, Code tab | Owners who want buttons and no typed commands | The Claude desktop app for Mac or Windows |
+| Terminal | Every feature, and jobs that run on their own later | One install command |
+| Web, claude.ai/code | Starting a job from any browser or your phone | A GitHub account with your project in it |
 
-All three run the same engine, so what you learn carries over. This course shows the terminal and desktop steps side by side. Start with the desktop app if a terminal makes you nervous.
+A terminal is the window where you type commands to your computer instead of clicking.
+
+All three run the same engine. What you learn in one carries over. **Start with the desktop app if a terminal makes you nervous.**
 
 :::figure
 id: surfaces
@@ -87,29 +98,29 @@ source: Lesson 1, Three ways to run it
 
 ## Option A: the desktop app
 
-1. Download the Claude desktop app for macOS or Windows from the [desktop quickstart](https://code.claude.com/docs/en/desktop-quickstart) and install it.
+1. Download the Claude desktop app from the [desktop quickstart](https://code.claude.com/docs/en/desktop-quickstart). Install it.
 2. Open it and sign in with your Claude account.
-3. Click the **Code** tab at the top of the sidebar. If you're asked to upgrade, your plan doesn't include Claude Code yet.
-4. Under the prompt box, open the environment selector and choose the top entry under **Local**. Then use the folder control, choose **Open folder…**, and pick a project folder.
-5. Pick a model from the model picker and type your request.
+3. Click the **Code** tab at the top of the sidebar.
+4. Under the typing box, open the environment selector. Choose the top entry under **Local**.
+5. Use the folder control and choose **Open folder…**. Make a new empty folder called `rolling-ledger-site` and pick it.
 
-The desktop app includes Claude Code, so you don't install anything else.
+You should see the folder name under the typing box. You are ready. Skip to "Your first session".
 
 ## Option B: the terminal
 
-Open a terminal. On a Mac press Cmd + Space, type Terminal and press Enter. On Windows press Win + X and choose Windows PowerShell or Terminal.
-
-Paste the install command for your system and press Enter:
+1. Open a terminal. On a Mac, press Cmd + Space, type Terminal and press Enter. On Windows, press Win + X and choose Terminal or Windows PowerShell.
+2. Paste the install line for your computer and press Enter.
 
 ```text
-# macOS, Linux, WSL
+# Mac or Linux
 curl -fsSL https://claude.ai/install.sh | bash
 
-# Windows PowerShell (prompt starts with PS)
+# Windows PowerShell (the line starts with PS)
 irm https://claude.ai/install.ps1 | iex
 ```
 
-The installer shows no progress while it downloads. Wait for "Claude Code successfully installed!" Then open a new terminal window and check:
+3. Wait. Nothing moves on screen while it downloads. You should see "Claude Code successfully installed!"
+4. Open a new terminal window. Type this and press Enter.
 
 :::figure
 id: install
@@ -141,13 +152,9 @@ source: Lesson 1, Option B. Claude Code terminal guide
 claude --version
 ```
 
-You should see a version number. If you see "command not found" or "not recognized," the install folder isn't on your PATH yet; the installer prints the fix under "Setup notes," and the [terminal guide](https://code.claude.com/docs/en/terminal-guide) walks through it. Run `claude doctor` for a full health check.
+You should see a version number.
 
-If you prefer a package manager, `brew install --cask claude-code` (Mac) and `winget install Anthropic.ClaudeCode` (Windows) also work, but they don't auto-update. The native installer above updates itself in the background.
-
-On Windows, installing [Git for Windows](https://git-scm.com/downloads/win) is optional but recommended so Claude can use the Bash tool. Accept the defaults in its installer.
-
-Now make a project folder, move into it and start Claude:
+5. Make a project folder, move into it and start Claude.
 
 ```text
 mkdir rolling-ledger-site
@@ -155,15 +162,19 @@ cd rolling-ledger-site
 claude
 ```
 
-The first time, a browser window opens so you can sign in with your Claude account.
+The first time, a browser window opens so you can sign in. You should then see a welcome message and a place to type.
 
 ## Option C: the web
 
-Go to [claude.ai/code](https://claude.ai/code), connect your GitHub account, pick a repository, and describe a task. The session runs on Anthropic's cloud and pushes a branch when it's done, so it keeps working if you close your laptop. You'll use this in Lesson 5. For your first session, use Option A or B so you can see files appear on your own computer.
+Go to [claude.ai/code](https://claude.ai/code) and connect your GitHub account. The work runs on Anthropic's computers, so it keeps going if you close your laptop.
+
+You will use this in Lesson 5. For today, use Option A or B, so you can watch files appear on your own computer.
 
 ## Your first session
 
-Use the sample business if you don't have one: Rolling Ledger, monthly bookkeeping for independent food trucks. Type:
+Use our sample business if you do not have one yet. Rolling Ledger does monthly bookkeeping for food trucks. A trade works just as well: swap in "patios and retaining walls for homeowners".
+
+Type this request:
 
 ```text
 I'm not a developer. Build a simple one-page website for my business in this
@@ -173,8 +184,6 @@ benefits, how it works in 3 steps, pricing "from $X per month" as a placeholder,
 and a contact email link. Mobile friendly. When you're done, tell me exactly
 how to open it in my browser.
 ```
-
-What happens next:
 
 :::figure
 id: first
@@ -198,22 +207,28 @@ steps:
 source: Lesson 1, Your first session
 :::
 
-1. Claude reads the folder (empty for now) and plans the files.
-2. It asks permission before creating files if you're in Manual mode, or shows the changes afterward in Auto or Accept edits mode.
-3. It writes `index.html` and a stylesheet, then tells you how to open the page.
+Here is what happens:
 
-Open the file in your browser (double-click `index.html`). Then iterate in plain English:
+1. Claude looks at the folder, which is empty, and plans the files.
+2. It may ask before it makes files. Say yes.
+3. It writes a file called `index.html` and a style file. Then it tells you how to open the page.
+
+Open the folder and double-click `index.html`. You should see your page in your browser.
+
+Now ask for changes in plain English:
 
 ```text
 Make the headline shorter and punchier. Use a warm green as the main color.
 Add a "Book a free 15-minute books check" button that opens an email to me.
 ```
 
+Refresh the browser. You should see the new headline, the green and the button.
+
 ## Steering and stopping
 
-- **Esc** stops Claude mid-action in the terminal. Your context is kept, so you can redirect. In the desktop app, click the stop button, or type a correction and press Enter.
-- **Permission modes** control how much Claude does without asking. In the terminal, press **Shift+Tab** to cycle modes. In the desktop app, use the mode selector under the prompt box. Current versions start in **Auto**, where a safety classifier reviews actions and blocks risky ones. **Manual** asks before edits and commands. You'll learn **Plan** mode in Lesson 2.
-- **/help** lists commands. Type **exit** to leave the terminal session.
+- **Stop.** In the terminal, press **Esc**. In the desktop app, click the stop button. Claude keeps what it has done so far, so you can give a new direction.
+- **Decide how much it asks.** Claude Code has modes. **Auto** lets it work while a safety check blocks risky actions. **Manual** asks you before each edit and each command. In the terminal, press **Shift+Tab** to switch. In the desktop app, use the mode selector under the typing box.
+- **Get help.** Type **/help** to list the commands. Type **exit** to leave the terminal session.
 
 :::figure
 id: steer
@@ -231,31 +246,39 @@ source: Lesson 1, Steering and stopping
 :::
 
 :::warning
-Run Claude Code in a project folder, not your whole home folder or Desktop. Never paste passwords, API keys or bank details into the prompt. If Claude asks to run a command you don't understand, ask "What will this command do and why do you need it?" before you approve.
+Run Claude Code inside one project folder. Do not run it in your whole home folder or on your Desktop. Never paste passwords, secret keys or bank details into the typing box. If Claude wants to run a command you do not understand, ask "What will this command do and why do you need it?" before you say yes.
 :::
 
 :::try-it
-In your session, ask: "Explain what each file in this folder does, in two sentences each, for a non-developer." Reading Claude's explanation is the fastest way to learn your own project.
+In your session, ask: "Explain what each file in this folder does, in two sentences each, for a non-developer." Reading the answer is the fastest way to learn your own project.
 :::
+
+## If it goes wrong
+
+- **The Code tab asks you to upgrade.** Your plan does not include Claude Code. You need Pro or higher.
+- **"command not found" or "not recognized".** Close the terminal and open a new one. If it still fails, the installer printed a fix under "Setup notes". The [terminal guide](https://code.claude.com/docs/en/terminal-guide) walks you through it.
+- **The install seems stuck.** It shows no progress while it downloads. Give it two minutes.
+- **The page looks plain or broken.** Tell Claude what you see: "The page has no colors. Find out why and fix it."
+- **Claude is doing the wrong thing.** Stop it. Say what you wanted instead.
 
 :::checkpoint
 Q: You're on the Free Claude plan and the Code tab asks you to upgrade. What's going on?
 - [ ] The desktop app is broken and needs reinstalling
-- [x] Claude Code requires a paid plan such as Pro or Max, or a Console account
+- [x] Claude Code needs a paid plan such as Pro or Max
 - [ ] You need to install the terminal version first
-Why: Claude Code is included with Pro, Max, Ultra, Team and Enterprise plans and Console accounts, not the Free plan, on every surface.
+Why: Claude Code comes with Pro, Max, Ultra, Team and Enterprise plans. The Free plan does not include it, whichever way you run it.
 :::
 
 :::takeaways
-- Claude Code is your builder: describe the outcome, review the result.
-- Desktop app (Code tab), terminal and web all run the same engine; start with whichever feels easiest.
-- Install with one command, check with `claude --version`, and sign in on first run.
-- Work inside one project folder, use Esc to steer, and ask before approving commands you don't understand.
+- Claude Code is your builder. You describe the result and check the work.
+- The desktop app, the terminal and the web all run the same engine. Start with the one that feels easiest.
+- Work inside one project folder.
+- Stop Claude any time, and ask before you approve a command you do not understand.
 :::
 
 ## Go deeper
 
-- [Claude Code overview](https://code.claude.com/docs/en/overview) - every surface and what it can do
-- [Terminal guide for new users](https://code.claude.com/docs/en/terminal-guide) - opening a terminal, installing and fixing PATH errors
+- [Claude Code overview](https://code.claude.com/docs/en/overview) - every way to run it and what it can do
+- [Terminal guide for new users](https://code.claude.com/docs/en/terminal-guide) - opening a terminal, installing and fixing errors
 - [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart) - the Code tab step by step
-- [Advanced setup](https://code.claude.com/docs/en/setup) - system requirements, package managers, updates and uninstall
+- [Advanced setup](https://code.claude.com/docs/en/setup) - system needs, updates and uninstall
