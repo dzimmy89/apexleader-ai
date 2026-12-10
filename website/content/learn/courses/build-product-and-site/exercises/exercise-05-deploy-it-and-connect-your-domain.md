@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 5
 course: build-product-and-site
-template: v2
+template: v3
 ---
 
 # Exercise 5: Put Your Landing Page Live on Your Own Domain
 
 :::key-concept
-You'll deploy your GitHub repository to a host, connect your own domain with the right DNS records, and confirm the site loads over HTTPS. At the end, your landing page is live at your domain and every merged pull request updates it.
+At the end your landing page is live at your own web address, with the padlock showing in the browser. Each change you approve on GitHub updates it.
 :::
 
-**Time:** 40 minutes · **You'll need:** your GitHub repository from Exercise 4, a domain you own (from Name It and Check It, or buy one now), login to your registrar with two-factor authentication on · **Builds on:** Lesson 5
+**Time:** 40 minutes · **You'll need:** your GitHub project from Exercise 4, a web address you own (or buy one now), the login for the company you bought it from, with two-factor authentication on · **Builds on:** Lesson 5
 
 :::figure
 id: start
@@ -48,29 +48,28 @@ Why: Hosts change their values and some give each project its own. The dashboard
 
 ## Steps
 
-1. **Snapshot your DNS.** Log in to your registrar, open DNS for your domain and copy every existing record (type, name, value) into `RUNBOOK.md` under "DNS before launch." Don't change anything yet.
+1. **Copy your current settings.** Log in where you bought your address. Open the DNS page. DNS is the set of records that say where your address points. Copy every record (type, name, value) into `RUNBOOK.md` under "DNS before launch". Change nothing yet.
 
-2. **Choose a host.** Default: GitHub Pages. Choose Netlify, Vercel or Cloudflare Pages if you want preview links on pull requests, or if your domain's DNS is already on Cloudflare. Check the host's current free-tier terms allow a business site.
+2. **Publish to the free address.** On GitHub, open your project's **Settings**, then **Pages**. Publish from the branch `main` and the root folder. Save.
 
-3. **Deploy to the free address.**
-    - GitHub Pages: repo **Settings**, **Pages**, publish from branch `main`, root folder, save. Wait for `https://<username>.github.io/<repo>/`.
-    - Netlify, Vercel or Cloudflare Pages: sign up with GitHub, import your repository (grant access to this repository only), no build command, publish the root folder.
+    You should see an address like `https://<username>.github.io/<repo>/` after a minute or two.
 
-    Open the free address on your phone. Click every link. Fix problems via a pull request.
+3. **Test it.** Open that address on your phone. Tap every link. Fix problems through a pull request.
 
-4. **Add the domain at the host first.**
-    - GitHub Pages: verify the domain on your profile (**Settings**, **Pages**, **Add a domain**) and add the TXT record GitHub shows. Then in the repo, **Settings**, **Pages**, enter your domain under Custom domain and save.
-    - Other hosts: open the project's domain settings and add both `yourdomain.com` and `www.yourdomain.com`.
+4. **Tell GitHub your address.** On your GitHub profile, open **Settings**, **Pages**, **Add a domain**. Add the TXT record GitHub shows at the company that holds your address. Then in the project, open **Settings**, **Pages**, enter your address under Custom domain and save.
 
-5. **Add the DNS records at your registrar.** Copy values exactly.
-    - GitHub Pages: four A records on `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME `www` to `<username>.github.io`. Remove default parking records on `@`.
-    - Other hosts: the exact records the dashboard shows. For Cloudflare Pages on the apex, follow its steps to move nameservers to Cloudflare.
+5. **Add the records.** At the company that holds your address, copy these exactly:
+    - four A records on `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+    - one CNAME record for `www` pointing to `<username>.github.io`
+    - remove any default "parking" records on `@`
 
-    Record each change in RUNBOOK.md under "DNS after launch."
+6. **Write down what you changed.** Add each change to RUNBOOK.md under "DNS after launch".
 
-6. **Turn on HTTPS.** Wait for the host's DNS check to pass (minutes to hours). Then on GitHub Pages tick **Enforce HTTPS**; other hosts issue the certificate automatically. If it stalls after a few hours, look for leftover records, remove and re-add the custom domain.
+7. **Turn on the padlock.** Wait for GitHub's check to pass. It takes minutes to hours. Then tick **Enforce HTTPS**.
 
-7. **Run the launch check.** Ask your coding agent, or do it yourself:
+    You should see your site at your own address with a padlock.
+
+8. **Run the launch check.** Ask your builder, or do it yourself:
 
     ```text
     Check https://[yourdomain.com] and https://www.[yourdomain.com].
@@ -80,7 +79,9 @@ Why: Hosts change their values and some give each project its own. The dashboard
     Does the social share preview show /images/og.png? Report pass or fail for each.
     ```
 
-8. **Prove the pipeline.** Have an agent make a one-word copy change by pull request. Merge it. Watch the live site update.
+9. **Prove the pipeline.** Have your builder change one word through a pull request. Merge it.
+
+    You should see the live site update within a few minutes.
 
 :::figure
 id: route
@@ -105,6 +106,12 @@ steps:
     who: you
 source: Exercise 5, steps 1 to 8
 :::
+
+## If you get stuck
+
+- **The padlock never appears.** Look for leftover old records on `@`. Remove them. Then remove and re-add the custom domain on GitHub.
+- **Your email stopped working.** You removed a mail record. Put back the MX records from "DNS before launch".
+- **You use another host.** Lesson 5 names the others. Use the exact records their dashboard shows, not these.
 
 ## Done when
 
@@ -144,3 +151,4 @@ takeaway: The before column is your undo button.
 source: Exercise 5, sample RUNBOOK.md
 :::
 
+A patio builder whose email is on the same address should take extra care in step 1. The mail records must stay as they are.

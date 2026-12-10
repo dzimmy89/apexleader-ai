@@ -82,7 +82,9 @@ export function v3ExerciseProblems(raw: string, level: "starter" | "core" | "adv
   const out: string[] = [];
   const r = readability(raw);
   if (r.grade > V3_LIMITS.grade) out.push(`reads at grade ${r.grade}; the limit is ${V3_LIMITS.grade}`);
-  const terms = termsInLesson(raw, 100);
+  // The warm-up question and the coaching box may use more words: one is a quiz, the other is extra.
+  const core = raw.replace(/^:::(checkpoint|coached)[\s\S]*?^:::\s*$/gm, " ");
+  const terms = termsInLesson(core, 100);
   const max = V3_LIMITS.glossaryTerms[level];
   const teachesWords = /^teaches_words:\s*true\s*$/m.test(raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "");
   if (terms.length > max && !teachesWords) out.push(`uses ${terms.length} glossary words (${terms.map((t) => t.term).join(", ")}); a ${level} exercise may use ${max}`);

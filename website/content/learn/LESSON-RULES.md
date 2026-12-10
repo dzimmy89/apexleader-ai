@@ -47,6 +47,7 @@ figure with id `result`). Also:
 - End the steps with `## If you get stuck`: the two or three usual snags.
 - The example shows the sample business and adds one line for a trades business.
 - Keep the `:::coached` box. It is for coaching clients and may ask for more.
+  The word cap does not count the coaching box or the warm-up question.
 
 ## Levels
 

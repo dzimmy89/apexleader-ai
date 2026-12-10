@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 1
 course: build-product-and-site
-template: v2
+template: v3
 ---
 
 # Exercise 1: Write the SPEC.md for Your Landing Page
 
 :::key-concept
-You'll set up your site's project folder and write a one-page SPEC.md, with your real copy in a /content folder, that a coding agent can build from without guessing. Every later exercise in this course builds from this file.
+At the end you have a project folder for your site and a one-page plan called SPEC.md. A spec is a written description of what to build. Your real words for the page sit in a /content folder. An AI builder can build from it without guessing, and every later exercise in this course uses it.
 :::
 
 **Time:** 30 minutes · **You'll need:** a Claude account (any plan), a text editor, your Validated Offer Doc from Find and Validate the Idea if you have it · **Builds on:** Lesson 1
@@ -48,11 +48,11 @@ Why: "Done when" items must be checks an agent can run and report pass or fail o
 
 ## Steps
 
-1. **Pick your business.** Use your own, or the sample: Rolling Ledger, monthly bookkeeping for independent food truck owners, $149 a month, goal is a booked 15-minute call. Write one sentence: who it's for, what they get, the one action you want.
+1. **Pick your business.** Use your own, or the sample: Rolling Ledger, monthly bookkeeping for food truck owners, $149 a month, with a booked 15-minute call as the goal. Write one sentence: who it is for, what they get and the one action you want.
 
-2. **Make the folder.** Create a folder named after your business plus `-site` (for example `rolling-ledger-site`) with a subfolder `content`. Keep it out of folders that hold personal or financial files.
+2. **Make the folder.** Name it after your business plus `-site`, such as `rolling-ledger-site`. Inside it, make a folder called `content`. Keep it away from folders that hold personal or money files.
 
-3. **Run the interview.** Open Claude (a Project for your business is ideal) and paste:
+3. **Get interviewed.** Open Claude and paste:
 
     ```text
     I'm a non-technical founder. I want a one-page landing page for my business:
@@ -67,9 +67,11 @@ Why: "Done when" items must be checks an agent can run and report pass or fail o
     Out of scope, Done when. Under one page.
     ```
 
-    Answer honestly. When you don't know, ask Claude for two options and pick one.
+    Answer honestly. When you do not know, ask Claude for two options and pick one.
 
-4. **Write the copy files.** Ask Claude to draft each copy file, then edit them yourself in your own words:
+    You should see a SPEC.md with six headings, under one page.
+
+4. **Draft the words.** Ask Claude:
 
     ```text
     Using SPEC.md and what I told you, draft these files as plain text:
@@ -81,18 +83,23 @@ Why: "Done when" items must be checks an agent can run and report pass or fail o
     Do not invent testimonials, client names, numbers or guarantees.
     ```
 
-    Save each file into `content/`. Replace anything that doesn't sound like you.
+5. **Make them yours.** Save each file into `content/`. Rewrite anything that does not sound like you.
 
-5. **Add the guardrail lines.** Make sure SPEC.md's Rules section includes: "Use the copy in /content exactly. If copy is missing, write [TODO] and list it." and "No testimonials, logos or numbers that aren't real." and "No analytics, cookies or third-party scripts in version 1."
+6. **Add three safety lines.** Check the Rules section of SPEC.md says:
+    - "Use the copy in /content exactly. If copy is missing, write [TODO] and list it."
+    - "No testimonials, logos or numbers that aren't real."
+    - "No analytics, cookies or third-party scripts in version 1."
 
-6. **Stress-test it.** In a fresh Claude chat, attach SPEC.md and paste:
+7. **Stress-test it.** In a new Claude chat, attach SPEC.md and paste:
 
     ```text
     You are a coding agent about to build this. Don't build. List every assumption
     you'd have to make, every ambiguous line, and anything missing to meet "Done when."
     ```
 
-    Fix SPEC.md for every item that matters. Repeat once.
+    You should see a list of gaps and guesses.
+
+8. **Fix what matters.** Change SPEC.md for each real gap. Run step 7 once more.
 
 :::figure
 id: route
@@ -118,6 +125,12 @@ steps:
 source: Exercise 1, steps 1 to 6
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The interview goes on too long.** Say "Two more questions, then write the spec."
+- **Claude invents a testimonial or a number.** Delete it. Check the safety lines in step 6 are in the spec.
+- **You have no price yet.** Leave [TODO] in price.md. Do not guess.
 
 ## Done when
 
@@ -167,3 +180,4 @@ nodes:
 source: Exercise 1, Rolling Ledger example
 :::
 
+A patio builder's one sentence might be: "Homeowners in our area get a paver patio built right, and the one action is to request a free estimate."
