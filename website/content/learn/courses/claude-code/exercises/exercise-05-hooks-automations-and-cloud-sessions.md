@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 5
 course: claude-code
-template: v2
+template: v3
 ---
 
 # Exercise 5: Add Guardrails and Put Your Site on Autopilot
 
 :::key-concept
-You'll add two hooks (a notification and a protected-files block), create a copy-checker subagent, run your first cloud session from claude.ai/code, and schedule a weekly site health check that opens pull requests. At the end your project has enforced guardrails and a safe automation working for you every week.
+At the end your project has two locks, called hooks. One blocks edits to secret files. One alerts you when Claude needs you. You also have a helper that checks your wording, a job run in the cloud and a weekly site check that opens pull requests for you to approve.
 :::
 
-**Time:** 35 minutes · **You'll need:** Claude Code, your website repo on GitHub from Exercise 4, a Pro or Max plan · **Builds on:** Lesson 5
+**Time:** 35 minutes · **You'll need:** Claude Code, your website project on GitHub from Exercise 4, a Pro or Max plan · **Builds on:** Lesson 5
 
 :::figure
 id: start
@@ -48,13 +48,13 @@ Why: Automations follow the same approval rule as everything else: they propose 
 
 ## Steps
 
-1. Open your project in Claude Code on a new branch:
+1. **Start a branch:**
 
 ```text
 Create a branch called guardrails.
 ```
 
-2. Add the protected-files hook:
+2. **Add the lock on secret files:**
 
 ```text
 Write a PreToolUse hook for this project that blocks edits to .env files,
@@ -63,9 +63,13 @@ anything in .git/, and any file with "secret" in its name. Put the script in
 plain English and wait for my OK before saving.
 ```
 
-3. Test it: ask Claude to "create a file called .env with TEST=1." Confirm the hook blocks it. Run `/hooks` and find your hook in the list.
-4. Add a notification hook to your personal settings (`~/.claude/settings.json`) so you get an alert when Claude needs you. Ask Claude for the version that matches your operating system, and approve it only after it explains the command.
-5. Create the subagent:
+3. **Test the lock.** Ask Claude to "create a file called .env with TEST=1."
+
+   You should see the hook block it. Type `/hooks` to find your hook in the list.
+
+4. **Add the alert.** Ask Claude for a notification hook for your computer, saved in your personal settings. Approve it only after Claude explains the command.
+
+5. **Make the wording checker:**
 
 ```text
 Create a project subagent called copy-checker in .claude/agents/. It reviews page
@@ -73,10 +77,11 @@ copy against the voice rules in CLAUDE.md, flags invented claims, numbers or
 testimonials, and checks for jargon. Read-only: it may read files but not edit.
 ```
 
-Then run it: "Use the copy-checker subagent on every page and give me a table of findings." Fix the findings you agree with.
+6. **Run it.** Ask: "Use the copy-checker subagent on every page and give me a table of findings." Fix the ones you agree with.
 
-6. Commit, push and open a PR for the guardrails branch. Review and merge it yourself.
-7. Run a cloud session. Go to claude.ai/code, connect GitHub if you haven't, choose your repo and the main branch, pick **Plan** mode, and submit:
+7. **Send the branch for approval.** Ask Claude to save the work, push it and open a pull request. Review and merge it yourself.
+
+8. **Run a job in the cloud.** Go to claude.ai/code. Connect GitHub if you have not. Choose your project and the main branch, pick **Plan** mode and send:
 
 ```text
 Add an FAQ page with 6 questions a customer would ask, written using the voice
@@ -84,10 +89,13 @@ rules in CLAUDE.md, and link it from the nav. Plan first, then build after I
 approve. Run the tests before you finish.
 ```
 
-Approve the plan, let it work (close your laptop if you like), then review the diff, comment on at least one line, and click **Create PR**. Merge it on GitHub after you check it.
+9. **Review the cloud job.** Approve the plan and let it work. Then read the changes, comment on one line and click **Create PR**. Merge it on GitHub after you check it.
 
-8. Schedule the weekly health check. Run `/schedule` in the terminal, or go to claude.ai/code/routines and click **New task**. Select only this repository and no extra connectors. Use the scheduled task prompt from Lesson 5.
-9. Run the scheduled task once on demand and review what it produced.
+10. **Schedule the weekly check.** Go to claude.ai/code/routines and click **New task**. Select only this project and no extra connectors. Use the scheduled request from Lesson 5.
+
+11. **Run it once now.** Start it by hand and read what it made.
+
+    You should see a report, and a pull request if it found something to fix.
 
 :::figure
 id: route
@@ -120,12 +128,18 @@ source: Exercise 5, steps 1 to 9
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The hook does not block the .env file.** Type `/hooks`. If yours is missing, ask Claude to check where it saved the settings.
+- **The cloud job cannot see your project.** GitHub access is too narrow. Add this one project in the Claude connection on GitHub.
+- **The weekly check wants more access.** Say no. One project and no connectors is enough.
+
 ## Done when
 
-- [ ] A PreToolUse hook blocks edits to .env and secrets files, and you saw it block one
-- [ ] A copy-checker subagent exists in `.claude/agents/` and produced findings
-- [ ] A cloud session produced a PR that you reviewed and merged
-- [ ] A weekly scheduled task is set up with access to one repository only and has run once
+- [ ] A hook blocks edits to .env and secret files, and you saw it block one
+- [ ] A copy-checker helper exists in `.claude/agents/` and gave findings
+- [ ] A cloud job made a pull request that you reviewed and merged
+- [ ] A weekly job is set up with access to one project only and has run once
 
 :::coached
 **For 1-on-1 coaching clients.** Design your automation layer on your real project:
@@ -157,3 +171,4 @@ rows:
 source: Exercise 5, Rolling Ledger example
 :::
 
+A patio builder's weekly check might test that the phone link and the quote form still work.

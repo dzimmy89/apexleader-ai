@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 2
 course: github-for-founders
-template: v2
+template: v3
 ---
 
 # Exercise 2: Build Your Approval Gate
 
 :::key-concept
-You'll create a website repo with a one-page site, open a pull request, review it with the two-minute method, merge it, revert a deliberate mistake, and lock `main` with a ruleset. At the end, nothing can reach your site's main branch without a pull request and your click.
+At the end nothing can reach your site's main copy without your click. You make a site project with one page. You review and approve a change, undo a mistake on purpose and lock the main copy with a rule.
 :::
 
-**Time:** 30 minutes · **You'll need:** Your GitHub account and playbook repo from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 30 minutes · **You'll need:** Your GitHub account and playbook from Exercise 1 · **Builds on:** Lesson 2
 
 :::figure
 id: start
@@ -48,11 +48,13 @@ Why: Authors can't approve their own pull requests. Solo founders require a pull
 
 ## Steps
 
-1. **Merge last exercise's branch.** In your playbook repo, GitHub likely shows a banner for `add-decisions-log`. Click **Compare & pull request**, read the summary, open **Files changed**, then **Merge pull request**. That was your first gate. Delete the branch when GitHub offers.
+1. **Approve last exercise's draft.** In your playbook, GitHub shows a banner for `add-decisions-log`. Click **Compare & pull request**. A pull request is a change set out for review. Read the summary, open **Files changed**, then click **Merge pull request**. Delete the branch when GitHub offers.
 
-2. **Create the site repo.** Make a new repository called `<yourbusiness>-site`, for example `rolling-ledger-site`. Choose **Public** (needed for free Pages and rulesets on GitHub Free in Exercise 3; a landing page has nothing secret in it). Tick **Add a README file**.
+   You should see the decisions file on `main` now.
 
-3. **Add a starter page on `main`.** Click **Add file**, then **Create new file**, name it `index.html`, paste this, and commit to `main` (the last time you'll do that):
+2. **Create the site project.** Make a new repository called `<yourbusiness>-site`. Choose **Public**. Free publishing in Exercise 3 needs that, and a landing page has nothing secret in it. Tick **Add a README file**.
+
+3. **Add a starter page.** Click **Add file**, then **Create new file**. Name it `index.html`, paste this and commit to `main`. It is the last time you will save straight to `main`:
 
 ```text
 <!doctype html>
@@ -72,21 +74,27 @@ Why: Authors can't approve their own pull requests. Solo founders require a pull
 </html>
 ```
 
-4. **Protect `main`.** Open **Settings**, then **Rules**, then **Rulesets**, then **New ruleset**, then **New branch ruleset**. Name it `protect-main`, set enforcement to **Active**, target the default branch, and tick **Restrict deletions**, **Block force pushes** and **Require a pull request before merging** with required approvals at 0. Create it.
+4. **Lock `main`.** Open **Settings**, then **Rules**, then **Rulesets**, then **New ruleset**, then **New branch ruleset**. Name it `protect-main`. Set enforcement to **Active** and target the default branch. Tick **Restrict deletions**, **Block force pushes** and **Require a pull request before merging**, with required approvals at 0. Create it.
 
-5. **Test the gate.** Edit `index.html` and try to commit to `main`. GitHub should block it or push you to create a branch. Create a branch called `add-pricing-line` and add this line after "How it works":
+5. **Test the lock.** Edit `index.html` and try to commit to `main`.
+
+   You should see GitHub block it or push you to make a branch.
+
+6. **Make the change on a branch.** Call the branch `add-pricing-line`. Add this line after "How it works":
 
 ```text
 <p>Plans from one simple monthly fee. No per-client charges.</p>
 ```
 
-6. **Open the pull request properly.** Title: `Add pricing line to homepage`. In the description, use the template from the lesson: summary, files changed, anything unsure, how to undo. Create it.
+7. **Open the pull request.** Title it `Add pricing line to homepage`. In the description, use the template from the lesson: summary, files changed, anything unsure, how to undo.
 
-7. **Do the two-minute review.** Check the summary, Files changed (one file, one green line), no red blocks. Merge with **Squash and merge**.
+8. **Do the two-minute review.** Check the summary. Open Files changed. Expect one file and one green line, with no red blocks. Then choose **Squash and merge**.
 
-8. **Practice undo.** Open the merged pull request and click **Revert**. GitHub opens a new pull request that removes the line. Read it, merge it, and confirm the line is gone from `main`. Then, if you want the line back, revert the revert the same way.
+9. **Practise undo.** Open the merged pull request and click **Revert**. GitHub opens a new pull request that removes the line. Read it and merge it.
 
-9. **Save your review template.** In your playbook repo, add `notes/pr-review-checklist.md` on a branch, via a pull request:
+   You should see the line gone from `main`.
+
+10. **Save your checklist.** In your playbook, add `notes/pr-review-checklist.md` on a branch, through a pull request:
 
 ```text
 # Two-minute PR review
@@ -127,12 +135,18 @@ source: Exercise 2, steps 1 to 9
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **Rulesets is missing.** The project must be Public on a free account. Check its visibility in Settings.
+- **GitHub let you save to `main`.** The ruleset is not Active, or it does not target the default branch. Open it and check both.
+- **There is no Revert button.** Open the merged pull request itself, not the file.
+
 ## Done when
 
-- [ ] A public site repo exists with `index.html` on `main`
-- [ ] The `protect-main` ruleset is active and blocked a direct commit
-- [ ] You merged one pull request and reverted it through a second one
-- [ ] Your review checklist is in the playbook repo, merged through a pull request
+- [ ] A public site project exists with `index.html` on `main`
+- [ ] The `protect-main` ruleset is active and blocked a direct save
+- [ ] You merged one pull request and undid it through a second one
+- [ ] Your review checklist is in the playbook, merged through a pull request
 
 :::coached
 **For 1-on-1 coaching clients.** Apply the gate to a real project and a real agent.
@@ -173,3 +187,4 @@ items:
 source: Exercise 2, Rolling Ledger example
 :::
 
+A patio builder's first pull request might add one line: "Free estimates within two days of the site visit."
