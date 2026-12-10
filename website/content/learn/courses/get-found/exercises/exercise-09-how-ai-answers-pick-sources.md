@@ -1,17 +1,18 @@
 ---
-module: 3
+module: 1
 lesson_number: 9
 course: get-found
-template: v2
+template: v3
+teaches_words: true
 ---
 
 # Exercise 9: Check Every AI Bot's Access to Your Site
 
 :::key-concept
-You'll check, for every major assistant, whether its search crawler is allowed in robots.txt, whether your firewall or CDN lets it through, and whether it actually visits, and you'll write down your training-crawler decision. At the end you'll know that nothing technical stands between your pages and an AI citation.
+At the end you know nothing technical stands between your pages and an AI answer. AI assistants send programs called crawlers to read websites. For each main assistant, you check that its crawler is allowed in, is not blocked on the way and really visits. You also decide whether AI companies may train on your pages.
 :::
 
-**Time:** 35 minutes · **You'll need:** your site's repository and builder agent, access to your hosting logs and CDN or firewall settings, Exercise 3's audit · **Builds on:** Lesson 9, and AI Marketing Lesson 2
+**Time:** 35 minutes · **You'll need:** your site's project and AI builder, access to your site's visitor logs and security settings, the audit from Exercise 3 · **Builds on:** Lesson 9, and AI Marketing Lesson 2
 
 :::video
 id: gf-ex9-setup
@@ -55,21 +56,23 @@ Why: Copilot's answers are grounded in Bing's index, so Bingbot access and Bing 
 
 ## Steps
 
-1. **Create the table.** Add a `Crawler Access` tab to your marketing sheet with the columns in the starting figure, and one row per crawler from Lesson 9.
+1. **Create the table.** Add a `Crawler Access` tab to your marketing sheet. Use the columns in the starting figure, with one row per crawler from Lesson 9.
 
-2. **Check robots.txt.** Ask your builder agent to report allowed or blocked for each crawler, using the prompt from AI Marketing Lesson 2. Fill the robots.txt column.
+2. **Check robots.txt.** This is the file that tells crawlers what they may read. Ask your builder to report allowed or blocked for each crawler, using the request from AI Marketing Lesson 2. Fill that column.
 
-3. **Check the firewall and CDN.** Open your host's or CDN's bot settings. Look for "AI bots", "AI crawlers", "bot fight" or "block AI scrapers" options. Note anything that would block a search crawler.
+3. **Check the security settings.** Open the bot settings at the company that runs your site. Look for options named "AI bots", "AI crawlers", "bot fight" or "block AI scrapers". Note anything that would block a search crawler.
 
-4. **Search the logs.** Paste the log prompt from Lesson 9 into your builder agent. Fill the visits and non-200 columns. If your host keeps no logs or you can't reach them, write "no logs" and skip to step 6.
+4. **Search the logs.** Paste the log request from Lesson 9 into your builder. Fill the visits and errors columns. No logs? Write "no logs" and go to step 6.
 
-5. **Find the blocks.** Mark any search crawler that's disallowed in robots.txt, blocked by a firewall setting, or getting 403 or 429 responses.
+   You should see how often each crawler came and whether it was turned away.
 
-6. **Decide on training.** For GPTBot, ClaudeBot and Google-Extended, choose allow or block. Write one sentence on why in the decision column.
+5. **Find the blocks.** Mark any search crawler that is blocked in robots.txt, blocked by a security setting or getting error codes 403 or 429.
 
-7. **Fix through a pull request.** Ask your builder agent to update robots.txt to match your decisions, and to list any firewall or CDN setting you need to change yourself. Review and merge. Change firewall settings yourself, through your host's dashboard.
+6. **Decide on training.** For GPTBot, ClaudeBot and Google-Extended, choose allow or block. Write one sentence on why.
 
-8. **Save the log search.** Save the agent's instructions for repeating the log search in `notes/ai-bot-log-check.md`, and add it to your monthly Search check.
+7. **Fix through a pull request.** Ask your builder to update robots.txt to match your decisions and to list any security setting you must change yourself. Review and merge. Change the security settings yourself.
+
+8. **Save the log search.** Save the builder's steps for repeating it in `notes/ai-bot-log-check.md`. Add it to your monthly Search check.
 
 :::figure
 id: route
@@ -105,6 +108,12 @@ steps:
 source: Exercise 9, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **You cannot find bot settings.** Search your provider's help for "AI crawlers". Some turn blocking on by default.
+- **robots.txt allows a crawler but the logs show 403.** Something else is blocking it. Look again at step 3.
+- **You are unsure about training.** Allow search crawlers either way. They decide if you can be quoted. Training is a separate choice.
 
 ## Done when
 
@@ -147,6 +156,8 @@ takeaway: "Why block training: the help articles are the product's edge. Unknown
 source: Exercise 9, example result
 note: Example numbers
 :::
+
+A patio builder on a site-builder plan may have no logs. Steps 2, 3 and 6 still take ten minutes and catch the common block.
 :::
 
 :::coached

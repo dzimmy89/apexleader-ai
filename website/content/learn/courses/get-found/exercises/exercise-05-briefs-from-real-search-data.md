@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 5
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 5: Brief Your Priority 1 Page
 
 :::key-concept
-You'll collect real search data for your priority 1 topic, have Claude find the gap, and write a full brief. At the end you'll have a brief with every fact filled in, ready for Exercise 6 to turn into a page.
+At the end you have a full brief for your most important page. A brief is the plan a page is written from. You gather what already ranks for your topic, have Claude find what those pages miss and fill in every fact yourself.
 :::
 
-**Time:** 40 minutes · **You'll need:** your topic map from Exercise 2, Claude (Research mode if you have it), Search Console, optionally an SEO data tool connected through MCP · **Builds on:** Lesson 5
+**Time:** 40 minutes · **You'll need:** your topic map from Exercise 2, Claude (Research mode if you have it), Search Console, optionally a paid search data tool · **Builds on:** Lesson 5
 
 :::video
 id: gf-ex5-setup
@@ -62,21 +62,23 @@ Why: The gap is the reason your page deserves to rank and be cited. It comes fro
 
 1. **Pick the question.** Take the main question from your priority 1 topic.
 
-2. **Get the top 10.** Search it in a private window, or have your MCP data tool return the results page. Save the titles and links.
+2. **Get the top 10.** Search it in a private browser window. Save the titles and links of the first ten results.
 
-3. **Read the top pages.** Ask Claude Research or your builder agent to open each page and list its H2 headings in a table. Check two pages yourself.
+3. **Read the top pages.** Ask Claude to open each page and list its main headings in a table. Check two pages yourself.
 
-4. **Add questions and queries.** Copy the People Also Ask questions, your Search Console queries containing a word from the topic, and your question bank rows for the topic.
+   You should see a table with one row per page.
 
-5. **Find the gap.** Paste everything into Claude with the gap prompt from Lesson 5.
+4. **Add questions.** Copy in the People Also Ask questions, your Search Console searches on the topic and your question bank rows for it.
 
-6. **Pick your angle.** Choose one or two of Claude's angles that you can really support. Write one sentence on why you, specifically, can.
+5. **Find the gap.** Paste everything into Claude with the gap request from Lesson 5. The gap is what buyers ask that the top pages do not answer.
 
-7. **Write the brief.** Paste the brief prompt from Lesson 5. Save the result as a doc called `Brief: [topic]`.
+6. **Pick your angle.** Choose one or two of Claude's angles that you can truly back up. Write one sentence on why you can.
 
-8. **Fill the facts.** Answer every item in "Facts I must supply". Use numbers you can prove and examples you lived. Delete any section whose facts you can't supply.
+7. **Write the brief.** Paste the brief request from Lesson 5. Save the result as a doc called `Brief: [topic]`.
 
-9. **Check the outline.** Make sure the H1 is the main question and the opening answer is 50 words or fewer. Move anything listed under "Not this page" to your topic map.
+8. **Fill the facts.** Answer every item under "Facts I must supply". Use numbers you can prove and jobs you really did. Delete any section whose facts you cannot supply.
+
+9. **Check the outline.** The main heading should be the main question. The opening answer should be 50 words or fewer. Move anything under "Not this page" to your topic map.
 
 :::figure
 id: route
@@ -112,6 +114,12 @@ steps:
 source: Exercise 5, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **Every top page says the same thing.** That is your gap. Your own numbers and jobs are what they lack.
+- **You cannot supply a fact.** Cut that section. A shorter true page beats a longer padded one.
+- **Claude cannot open a page.** Paste that page's headings in yourself.
 
 ## Done when
 
@@ -160,6 +168,10 @@ after:
 source: Exercise 5, example result
 note: Example brief
 :::
+
+A patio builder's gap might be local: real prices per square foot in their own county and how the clay soil there changes the base.
+
+A patio builder's gap might be local: real prices per square foot in their own county and how the clay soil there changes the base.
 :::
 
 :::coached

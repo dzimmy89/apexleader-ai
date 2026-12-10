@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 6
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 6: Draft, Edit and Publish Your Pillar Page
 
 :::key-concept
-You'll turn your Exercise 5 brief into a published page: an AI draft from your facts, three experience inserts in your own words, a seven-point expert edit, and Article structured data with your name and date. At the end your priority 1 topic has its main page live.
+At the end the main page for your top topic is live. Claude drafts it from your facts. You add three short stories from your own work. You run a strict edit. Then it is published with your name and the date on it.
 :::
 
-**Time:** 45 minutes · **You'll need:** your brief from Exercise 5, Claude, your site's repository and builder agent, your author page from Exercise 4 · **Builds on:** Lesson 6
+**Time:** 45 minutes · **You'll need:** your brief from Exercise 5, Claude, your site's project and AI builder, your author page from Exercise 4 · **Builds on:** Lesson 6
 
 :::video
 id: gf-ex6-setup
@@ -67,19 +67,21 @@ Why: The drafting rules make missing facts visible. You supply them or cut the s
 
 ## Steps
 
-1. **Draft.** Paste your brief and the drafting prompt from Lesson 6 into Claude.
+1. **Draft.** Paste your brief and the drafting request from Lesson 6 into Claude.
 
-2. **Fill the NEEDs.** Answer every `[NEED]` marker with a fact you can prove, or delete the sentence.
+   You should see a draft with `[NEED]` and `[EXPERIENCE]` markers where Claude lacked a fact.
 
-3. **Write the experience inserts.** Replace each `[EXPERIENCE]` marker with two to four sentences from your own work. Include a number where you can.
+2. **Fill the NEEDs.** Answer each `[NEED]` with a fact you can prove, or delete the sentence.
 
-4. **Run the edit.** Paste the draft into Claude with the strict-editor prompt from Lesson 6. Fix every sentence it quotes.
+3. **Write the experience parts.** Replace each `[EXPERIENCE]` with two to four sentences from your own work. Add a number where you can.
 
-5. **Read it aloud.** Read the whole page out loud once. Rewrite anything you wouldn't say to a customer.
+4. **Run the edit.** Paste the draft into Claude with the strict-editor request from Lesson 6. Fix every sentence it quotes.
 
-6. **Add name and date.** Add an author line linking to your author page and "Last updated: [today's date]".
+5. **Read it aloud.** Read the whole page out loud once. Rewrite anything you would not say to a customer.
 
-7. **Publish through a pull request.** Ask your builder agent:
+6. **Add name and date.** Add an author line that links to your author page, and "Last updated: [today's date]".
+
+7. **Publish through a pull request.** Ask your builder:
 
    ```text
    Add this page at /[slug]. Use our page template. Add Article structured data
@@ -88,9 +90,11 @@ Why: The drafting rules make missing facts visible. You supply them or cut the s
    to the sitemap and link to it from [two related pages]. Open a pull request.
    ```
 
-8. **Check and merge.** Open the preview. Run it through the Rich Results Test. Merge, then request indexing in Search Console.
+8. **Check and merge.** Open the preview. Run it through the Rich Results Test. Merge. Then click Request indexing in Search Console.
 
-9. **Log it.** Add the page to your content calendar from AI Marketing as `published`, with two repurposed social posts as `draft`.
+   You should see the page live at its address.
+
+9. **Log it.** Add the page to your content calendar as `published`, with two social posts made from it as `draft`.
 
 :::figure
 id: route
@@ -127,6 +131,12 @@ steps:
 source: Exercise 6, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The draft is too long.** Ask the editor request to cut a quarter and keep every fact.
+- **You have no story for an `[EXPERIENCE]` marker.** Delete that part. Do not invent one.
+- **The Rich Results Test shows an error.** Paste the error to your builder and ask it to fix the structured data in the same pull request.
 
 ## Done when
 
@@ -174,6 +184,10 @@ items:
 source: Exercise 6, example result
 note: Example numbers
 :::
+
+A patio builder's three stories could be a patio that drained badly until the base was redone, a job on a steep lot and a driveway that has held up for ten winters.
+
+A patio builder's three stories could be a patio that drained badly until the base was redone, a job on a steep lot and a driveway that has held up for ten winters.
 :::
 
 :::coached

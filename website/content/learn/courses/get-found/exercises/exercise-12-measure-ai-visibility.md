@@ -1,17 +1,17 @@
 ---
-module: 3
+module: 1
 lesson_number: 12
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 12: Build Your AI-Visibility Dashboard
 
 :::key-concept
-You'll turn your AI-visibility log into a fixed prompt panel, pull this month's numbers from Search Console, Bing and your analytics, and put all four on one dashboard. Then you'll decide whether to stay manual or try a paid tracker. At the end you'll have a monthly measurement routine and a clear record of what's working.
+At the end you have one page that shows how visible you are in AI answers, and a monthly routine to update it. You ask a fixed list of questions, pull this month's numbers from three places and decide whether to keep doing it by hand or try a paid tracker.
 :::
 
-**Time:** 45 minutes · **You'll need:** your AI Visibility tab from AI Marketing Exercise 2 (or your question bank), ChatGPT, Gemini, Perplexity, Claude and Copilot, Search Console, Bing Webmaster Tools, your analytics · **Builds on:** Lesson 12, and every exercise in this course
+**Time:** 45 minutes · **You'll need:** your AI Visibility tab from AI Marketing Exercise 2 (or your question bank), ChatGPT, Gemini, Perplexity, Claude and Copilot, Search Console, Bing Webmaster Tools, your site's visitor stats · **Builds on:** Lesson 12, and every exercise in this course
 
 :::video
 id: gf-ex12-setup
@@ -58,25 +58,27 @@ Why: Answers vary from run to run. One missed citation is noise until it repeats
 
 ## Steps
 
-1. **Fix the panel.** Add a `Prompt Panel` tab with 10 to 20 questions from your question bank, across problem, comparison and purchase stages. Write each question exactly as you'll ask it. Don't change the wording later.
+1. **Fix the list.** Add a `Prompt Panel` tab with 10 to 20 questions from your question bank. Write each one exactly as you will ask it. Do not change the wording later.
 
-2. **Run it.** Ask each question in ChatGPT (search on), Gemini, Perplexity, Claude (web search on) and Copilot, each in a fresh session. Use the buyer prompt from Lesson 11.
+2. **Run it.** Ask each question in ChatGPT, Gemini, Perplexity, Claude and Copilot, with web search on and a new chat each time.
 
 3. **Record each answer.** One row per question per assistant: Date | Assistant | Question | Mentioned | Linked | Position | Who else was cited.
 
-4. **Pull Google.** From Search Console's Generative AI performance report, note AI-feature impressions for the month and your top 5 pages. If your property doesn't have the report yet, note Performance clicks and impressions instead.
+4. **Pull Google.** In Search Console, open the Generative AI performance report. Note AI-feature impressions for the month and your top 5 pages. No such report yet? Note clicks and impressions from Performance.
 
-5. **Pull Bing.** From AI Performance, note total citations, the top cited pages and the top 5 grounding queries.
+5. **Pull Bing.** From AI Performance, note total citations, the top cited pages and the top 5 searches behind them.
 
-6. **Pull analytics.** Filter session source for `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com` and `claude.ai`. Note visits and any sign-ups or sales from each.
+6. **Pull visitor stats.** Filter visits by source for `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com` and `claude.ai`. Note visits and any sales or sign-ups from each.
 
-7. **Build the dashboard.** Add an `AI Visibility Dashboard` tab with the four blocks from Lesson 12. Ask Claude or Gemini in Sheets to build simple formulas that count mentions and links from the panel tab.
+7. **Build the dashboard.** Add an `AI Visibility Dashboard` tab with the four blocks from Lesson 12. Ask Claude or Gemini in Sheets to write simple formulas that count mentions and links.
 
-8. **Write what you changed.** In the notes box, list what you published, refreshed or earned this month, from Exercises 6 to 11.
+   You should see four blocks of numbers on one tab.
 
-9. **Decide on a tracker.** Time how long the panel took. If it fits in an hour, stay manual. If not, pick the cheapest tracker from Lesson 12 that covers the assistants your buyers use and start a trial. Keep five panel questions manual to check it.
+8. **Write what you changed.** In the notes box, list what you published, refreshed or earned this month.
 
-10. **Hand it to your agent.** Add the dashboard numbers to your weekly SEO agent's brief from Exercise 8, monthly, and put the panel run in your monthly Search check.
+9. **Decide on a tracker.** Time how long the list took. If it fits in an hour, stay manual. If not, try the cheapest tracker from Lesson 12 that covers the assistants your buyers use. Keep five questions manual to check it.
+
+10. **Hand it on.** Add the dashboard numbers to your Monday brief from Exercise 8, once a month.
 
 :::figure
 id: route
@@ -112,6 +114,12 @@ steps:
 source: Exercise 12, steps 1 to 10
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **You were cited last month and not this month.** Do nothing yet. Answers vary. Act on a three-month trend.
+- **Running the list takes too long.** Cut it to 10 questions. A short list you run every month beats a long one you skip.
+- **Your stats show no AI visits.** That is common early on. Mentions come before clicks.
 
 ## Done when
 
@@ -160,6 +168,8 @@ takeaway: "Tracker decision: the panel took 40 minutes, so stay manual. Revisit 
 source: Exercise 12, example result
 note: Example numbers
 :::
+
+A patio builder's list might hold 10 questions, each with the town name, such as "Who builds paver patios in [town]?"
 :::
 
 :::coached

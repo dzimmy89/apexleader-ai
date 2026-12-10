@@ -2,16 +2,17 @@
 module: 1
 lesson_number: 3
 course: get-found
-template: v2
+template: v3
+teaches_words: true
 ---
 
 # Exercise 3: Audit Your Site and Merge One Fix
 
 :::key-concept
-You'll have your builder agent audit your site against the eight technical checks, read-only, and then fix the most important problems in one pull request you review and merge. At the end your site's basics are clean and you have an audit report to repeat every month.
+At the end your site's basics are clean. Your AI builder checks the site against eight technical points without changing anything. Then it fixes the most important problems in one pull request, which you review and approve. You keep the report to repeat each month.
 :::
 
-**Time:** 40 minutes · **You'll need:** your site's repository in GitHub, Claude Code, Grok Build or Codex, Search Console from Exercise 1, the problem list from Exercise 1 · **Builds on:** Lesson 3, and GitHub for Non-Developers
+**Time:** 40 minutes · **You'll need:** your site's project on GitHub, your AI builder, Search Console from Exercise 1, the problem list from Exercise 1 · **Builds on:** Lesson 3, and GitHub for Non-Developers
 
 :::video
 id: gf-ex3-setup
@@ -72,21 +73,28 @@ Why: Fix the earliest broken step first. A page that can't be crawled or indexed
 
 ## Steps
 
-1. **Run the audit.** Open your site's repository in your builder agent and paste the read-only audit prompt from Lesson 3.
+1. **Run the audit.** Open your site's project in your builder. Paste the read-only audit request from Lesson 3.
 
-2. **Save the report.** Ask the agent to save it as `notes/seo-audit-YYYY-MM-DD.md` in a new branch, or paste it into a doc. Don't merge anything yet.
+   You should see a report that lists problems and changes nothing.
 
-3. **Check speed.** Run your home page and your most important page through PageSpeed Insights on mobile. Add LCP, INP and CLS to the report.
+2. **Save the report.** Ask the builder to save it as `notes/seo-audit-YYYY-MM-DD.md` on a new branch. Do not merge anything yet.
 
-4. **Rank the problems.** Mark each problem 1 (blocks crawling or indexing), 2 (canonical, titles, headings), 3 (speed, structured data, links).
+3. **Check speed.** Run your home page and your most important page through PageSpeed Insights on mobile. Add the three scores it calls LCP, INP and CLS to the report.
 
-5. **Fix the 1s and 2s.** Paste the fix prompt from Lesson 3 with your list of 1s and 2s. If you have no 1s or 2s, fix the biggest 3.
+4. **Rank the problems.** Mark each one:
+   - 1 if it stops search engines from reading or listing a page
+   - 2 if it is about page titles, headings or which address is the official one
+   - 3 for speed, structured data and links
 
-6. **Review the pull request.** Read the summary. Open the preview. View the source of one changed page and check the canonical and title. If structured data changed, paste the preview address into the Rich Results Test.
+5. **Fix the 1s and 2s.** Paste the fix request from Lesson 3 with your list. No 1s or 2s? Fix the biggest 3.
 
-7. **Merge and recrawl.** Merge the pull request. Once it's live, run URL Inspection on each changed page and click **Request indexing**.
+   You should see one pull request.
 
-8. **Make it monthly.** Add "Run the SEO audit prompt" to your monthly Search check reminder from Exercise 1.
+6. **Review it.** Read the summary. Open the preview. If structured data changed, paste the preview address into Google's Rich Results Test.
+
+7. **Merge and ask for a fresh look.** Merge the pull request. Once it is live, open URL Inspection in Search Console for each changed page and click **Request indexing**.
+
+8. **Make it monthly.** Add "Run the SEO audit" to your monthly Search check reminder.
 
 :::figure
 id: route
@@ -123,6 +131,12 @@ steps:
 source: Exercise 3, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The report is full of words you do not know.** Ask the builder: "Explain each problem in one plain sentence and say what a visitor would notice."
+- **The builder started fixing during the audit.** Stop it. Say "Read-only. List problems. Change nothing."
+- **PageSpeed scores are poor.** The usual cause is one huge image. Ask the builder to shrink the biggest images first.
 
 ## Done when
 
@@ -167,6 +181,10 @@ items:
 source: Exercise 3, example result
 note: Example numbers
 :::
+
+A patio builder's audit often finds the same thing: big job photos straight off a phone that slow the page down.
+
+A patio builder's audit often finds the same thing: big job photos straight off a phone that slow the page down.
 :::
 
 :::coached

@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 1
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 1: Set Up Your Free Search Stack and Take a Baseline
 
 :::key-concept
-You'll verify your site in Google Search Console and Bing Webmaster Tools, submit your sitemap, turn on IndexNow and save a baseline. At the end you'll have both consoles collecting data and a one-page snapshot to measure every later lesson against.
+At the end Google and Bing both know your site is yours and have started collecting numbers on it. You also have a one-page snapshot of where you stand today. Every later lesson is measured against it.
 :::
 
-**Time:** 35 minutes · **You'll need:** your live site or landing page on your own domain, access to its DNS or its GitHub repository, a Google account and a Microsoft account · **Builds on:** Lesson 1, and Build the Product and the Site
+**Time:** 35 minutes · **You'll need:** your live site on your own web address, access to its DNS settings or its GitHub project, a Google account and a Microsoft account · **Builds on:** Lesson 1, and Build the Product and the Site
 
 :::video
 id: gf-ex1-setup
@@ -58,15 +58,19 @@ Why: A domain property, verified with a DNS record, collects data for all versio
 
 ## Steps
 
-1. **Add a domain property in Search Console.** Go to Search Console, choose **Domain**, and enter your domain without `https://`. Google gives you a TXT record.
+1. **Add your site in Search Console.** Search Console is Google's free tool that shows how your site does in search. Open it, choose **Domain** and enter your address without `https://`. Google gives you a TXT record, which is a line of text.
 
-2. **Add the TXT record.** Add it at your DNS provider. If your DNS is managed in code, ask your builder agent to add it in a pull request and approve it yourself. Click **Verify**. DNS changes can take a few minutes to an hour.
+2. **Prove the site is yours.** Add that TXT record where your web address is managed. Then click **Verify**. It can take a few minutes to an hour.
 
-3. **Submit your sitemap.** In **Sitemaps**, enter `sitemap.xml` and submit. If you don't have one, ask your builder agent to generate one that lists every public page on your real domain.
+   You should see a green "Ownership verified" message.
 
-4. **Import into Bing.** Sign in to Bing Webmaster Tools and choose **Import from Google Search Console**. Pick your site. Bing verifies it and copies the sitemap.
+3. **Submit your sitemap.** A sitemap is a file that lists your pages. In **Sitemaps**, enter `sitemap.xml` and submit. No sitemap? Ask your AI builder to make one that lists every public page.
 
-5. **Turn on IndexNow.** Check whether your host or site builder supports IndexNow. If not, ask your builder agent:
+4. **Copy it all into Bing.** Sign in to Bing Webmaster Tools. Choose **Import from Google Search Console** and pick your site.
+
+   You should see your site listed in Bing with the sitemap already there.
+
+5. **Turn on IndexNow.** IndexNow tells search engines right away when a page changes. Ask the company that runs your site whether it supports this. If not, ask your builder:
 
    ```text
    Add IndexNow to our site: generate a key file, host it at the root, and
@@ -74,15 +78,15 @@ Why: A domain property, verified with a DNS record, collects data for all versio
    request and explain what it does. Don't merge it.
    ```
 
-6. **Run the agent check.** Paste the four-question check from Lesson 1 into your builder agent. Write down every problem it finds. Don't fix them yet; Lesson 3 does that.
+6. **Run the check from Lesson 1.** Paste the four-question check into your builder. Write down every problem it finds. Do not fix them yet. Lesson 3 does that.
 
-7. **Save a baseline.** In your marketing sheet from AI Marketing, add a tab called `Search Baseline` with today's date and:
-   - Indexed pages and not-indexed pages, from Search Console's Pages report
-   - Your top 10 queries by impressions, from Performance (it may be empty for a new site)
-   - AI-feature impressions, if the Generative AI performance report is available for your site
+7. **Save a baseline.** In your marketing sheet, add a tab called `Search Baseline` with today's date and:
+   - pages indexed and not indexed, from Search Console's Pages report
+   - your top 10 searches by impressions, from Performance. It may be empty for a new site
+   - AI-feature impressions, if that report shows for your site
    - Bing citations, if the AI Performance report shows any
 
-8. **Set a reminder.** Put a 15-minute recurring calendar event on the first Monday of each month called "Search check". Lesson 12 fills in what to do in it.
+8. **Set a reminder.** Add a 15-minute calendar event on the first Monday of each month called "Search check".
 
 :::figure
 id: route
@@ -117,6 +121,12 @@ steps:
 source: Exercise 1, steps 1 to 8
 note: DNS can take up to an hour
 :::
+
+## If you get stuck
+
+- **Verify fails.** Wait 30 minutes and click it again. Check the TXT record was pasted whole, with no extra spaces.
+- **You cannot find your DNS settings.** They are at the company where you bought your web address. Search its help for "add TXT record".
+- **The reports are empty.** That is normal for the first few days. Save the baseline anyway and note "no data yet".
 
 ## Done when
 
@@ -163,6 +173,10 @@ action: "First problem for Lesson 3: canonical links point at the hosting previe
 source: Exercise 1, example result
 note: Example numbers
 :::
+
+A patio builder's top search might be "paver patio" plus the town name. The baseline shows where that stands before any work.
+
+A patio builder's top search might be "paver patio" plus the town name. The baseline shows where that stands before any work.
 :::
 
 :::coached
