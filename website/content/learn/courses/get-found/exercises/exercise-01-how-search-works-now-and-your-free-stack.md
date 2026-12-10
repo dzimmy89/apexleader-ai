@@ -133,7 +133,7 @@ note: DNS can take up to an hour
 - [ ] Search Console shows your domain property as verified, with a sitemap submitted
 - [ ] Bing Webmaster Tools shows your site, imported from Search Console
 - [ ] IndexNow is on, or a pull request for it is open
-- [ ] You have the agent's list of basics problems
+- [ ] You have your builder's list of basics problems
 - [ ] Your `Search Baseline` tab has today's numbers, even if some are zero
 
 :::example
