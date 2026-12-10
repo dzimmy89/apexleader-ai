@@ -2,16 +2,38 @@
 module: 1
 lesson_number: 1
 course: agent-build-line
-template: v2
+template: v3
 ---
 
 # Exercise 1: A Fenced-In Database
 
 :::key-concept
-You'll create a Supabase project for development, connect your agent to it read-only and scoped to that one project, prove the fence holds, and then let the agent build one table with row-level security as a migration. At the end you'll have a working table, a migration file in your repo, and proof that one test owner can't see another's data.
+At the end you have a practice database your agent can reach, and only that one. You prove the fence holds. Then the agent builds one table where each customer sees only their own rows, and you prove that too.
 :::
 
-**Time:** 50 minutes · **You'll need:** A free Supabase account, Claude Code, your site's repo (or the Rolling Ledger site) · **Builds on:** Lesson 1
+**Time:** 50 minutes · **You'll need:** a free Supabase account, Claude Code, your site's project (or the Rolling Ledger site) · **Builds on:** Lesson 1
+
+:::video
+id: bl-ex1-setup
+kind: exercise-setup
+status: paused
+src: /learn/video/agent-build-line/bl-ex1-setup.mp4
+captions: /learn/video/agent-build-line/bl-ex1-setup.vtt
+poster: /learn/video/agent-build-line/bl-ex1-setup.jpg
+transcript: In this exercise you'll build the fence before the house. Create a dev project in Supabase, connect Claude Code to it read-only, and try to make a change. It should refuse. Then lift read-only on dev, have the agent design one table with row-level security, save it as a migration, and test that one fake owner can't see the other's rows.
+:::
+
+## Warm-up
+
+:::checkpoint
+Q: Which option stops the agent from seeing your other Supabase projects?
+- [ ] `read_only=true`
+- [x] `project_ref=<id>`
+- [ ] `features=docs`
+Why: `project_ref` limits the connection to one project. `read_only` limits what it can do there.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,45 +58,25 @@ after:
 source: Exercise 1
 :::
 
-:::video
-id: bl-ex1-setup
-kind: exercise-setup
-status: paused
-src: /learn/video/agent-build-line/bl-ex1-setup.mp4
-captions: /learn/video/agent-build-line/bl-ex1-setup.vtt
-poster: /learn/video/agent-build-line/bl-ex1-setup.jpg
-transcript: In this exercise you'll build the fence before the house. Create a dev project in Supabase, connect Claude Code to it read-only, and try to make a change. It should refuse. Then lift read-only on dev, have the agent design one table with row-level security, save it as a migration, and test that one fake owner can't see the other's rows.
-:::
+1. **Create the practice project.** Supabase is a service that hosts databases. Make a new project there named `<your-business>-dev`. Save its database password in your password manager. Copy the project id from its settings.
 
-## Warm-up
+2. **Connect read-only.** In a terminal in your project folder, run `claude mcp add --transport http supabase-dev "https://mcp.supabase.com/mcp?project_ref=<id>&read_only=true"`. Start Claude Code, run `/mcp` and sign in.
 
-:::checkpoint
-Q: Which option stops the agent from seeing your other Supabase projects?
-- [ ] `read_only=true`
-- [x] `project_ref=<id>`
-- [ ] `features=docs`
-Why: `project_ref` limits the connection to one project. `read_only` limits what it can do there.
-:::
+3. **Test the fence.** Ask: "Which Supabase projects can you see?"
 
-## Steps
+   You should see one project listed. Then ask: "Create a table called test." It should refuse. Note both answers in `notes/database-fence.md`.
 
-1. **Create the dev project.** In Supabase, make a new project named `<your-business>-dev`. Save its database password in your password manager. Copy the project id from its settings.
+4. **Allow changes on the practice project.** Run `claude mcp remove supabase-dev`. Add it again without `&read_only=true`. Keep `project_ref`.
 
-2. **Connect read-only.** In a terminal in your repo, run `claude mcp add --transport http supabase-dev "https://mcp.supabase.com/mcp?project_ref=<id>&read_only=true"`. Start Claude Code, run `/mcp`, and sign in.
+5. **Brief the table.** Use the receipts request from Lesson 1, changed for your business. Ask for one table, owned by a user, with row-level security. That is the rule that lets each user see only their own rows. Ask for it to be saved in `supabase/migrations`, and add "show me the SQL before you apply anything."
 
-3. **Test the fence.** Ask: "Which Supabase projects can you see?" It should list one. Then: "Create a table called test." It should refuse. Note both answers in `notes/database-fence.md`.
-
-4. **Lift read-only on dev.** Remove the dev server with `claude mcp remove supabase-dev`, and add it again without `&read_only=true`. Keep `project_ref`.
-
-5. **Brief the table.** Use the receipts prompt from Lesson 1, changed for your business: one table, owned by a user, with row-level security, saved in `supabase/migrations`, and "show me the SQL before you apply anything."
-
-6. **Read the SQL.** Before approving, check it has `enable row level security` and a policy that compares the owner to the signed-in user. Ask the agent to explain any line you don't follow.
+6. **Read the SQL.** SQL is the language of database commands. Before you approve, check it has `enable row level security` and a policy that compares the owner to the signed-in user. Ask the agent to explain any line you do not follow.
 
 7. **Add test data.** Have it add ten made-up rows for two test users. No real names or emails.
 
-8. **Test the rule.** Ask the agent to act as test user A and list rows. It should get only A's. Note the result.
+8. **Test the rule.** Ask the agent to act as test user A and list rows. It should get only A's rows. Note the result.
 
-9. **Commit the migration** on a branch and open a pull request. Don't apply it to any live project.
+9. **Save the change.** Commit the migration file on a branch and open a pull request. Do not apply it to any live project.
 
 :::figure
 id: route
@@ -104,6 +106,12 @@ steps:
 source: Exercise 1, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The agent lists more than one project.** The `project_ref` part is missing from the command. Remove the connection and add it again.
+- **User A can see user B's rows.** The policy is wrong or missing. Ask the agent to show the policy and fix it.
+- **`/mcp` shows the connection as failed.** Sign in again from `/mcp`. Check the project id has no extra spaces.
 
 ## Done when
 
@@ -151,6 +159,8 @@ notes:
 takeaway: Test owner A saw five receipts, not ten.
 source: Exercise 1, Rolling Ledger example
 :::
+
+A patio builder's first table might be quote requests: one row per request, seen only by the owner's login.
 :::
 
 :::coached
