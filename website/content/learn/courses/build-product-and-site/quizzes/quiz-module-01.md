@@ -32,7 +32,7 @@ Your agent's first draft includes three glowing customer testimonials, but you h
 ---
 
 ## Question 3
-In Claude Code or Cursor, what is the main purpose of plan mode before a build?
+In Claude Code or Grok Build, what is the main purpose of plan mode before a build?
 
 - A) The agent reads your spec and files and proposes a plan without editing anything, so you can fix the plan first
 - B) It makes the agent build faster by skipping checks

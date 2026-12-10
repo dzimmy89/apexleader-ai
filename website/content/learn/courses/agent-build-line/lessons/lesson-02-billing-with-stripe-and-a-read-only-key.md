@@ -2,7 +2,11 @@
 module: 1
 lesson_number: 2
 course: agent-build-line
-template: v2
+template: v3
+checked: 2026-12
+teaches_words: true
+needs: agent-build-line/1
+pairs: ai-accounting/3, ai-sales/8
 ---
 
 # Lesson 2: Billing With Stripe and a Read-Only Key
@@ -18,7 +22,7 @@ transcript: Money is where an agent mistake costs the most. A wrong price, a dup
 :::
 
 :::key-concept
-Stripe gives agents three safety tools. A **sandbox** is a copy of your account with fake money, where an agent can build and test anything. The **Stripe plugin and MCP server** let the agent create products, prices and checkout links, and search Stripe's docs. A **restricted key** is an API key with only the permissions you tick; a key with read-only permissions lets an agent answer "how many trucks paid this month?" and nothing else. The agent builds in the sandbox; a person switches it to live.
+Stripe takes card payments. It gives you three safety tools for AI. A **sandbox** is a copy of your account with fake money. The AI can build and test anything there. The **Stripe plugin** lets the AI create products, prices and checkout links. A **restricted key** is a key with only the permissions you tick. A read-only one lets an AI answer "how many trucks paid this month?" and nothing else. The AI builds in the sandbox. A person switches it to live.
 :::
 
 :::figure
@@ -45,23 +49,39 @@ source: The Agent Build Line, Lesson 2
 
 ## What you'll be able to do
 
-- Create a Stripe sandbox and know why the agent works there
-- Install the Stripe plugin in Claude Code, Codex or Cursor
-- Have the agent build a monthly subscription and a checkout page in the sandbox
-- Create a restricted, read-only key for questions about live billing
-- Keep the switch from sandbox to live in your own hands
+- Create a Stripe sandbox and know why the AI works there
+- Install the Stripe plugin in Claude Code
+- Have the AI build a monthly subscription and a checkout page with fake money
+- Create a read-only key for questions about live billing
+- Keep the switch to live in your own hands
+
+## Before you start
+
+You need:
+
+- A Stripe account
+- The portal project from Lesson 1
+- A password manager for keys
+- About an hour
+
+If you only send a payment link now and then, you do not need this lesson. Stripe's own dashboard does that.
 
 ## Why this matters
 
-Rolling Ledger sells one plan: $149 a month. Today the founder sends a payment link by hand after each sales call. The portal from Lesson 1 needs real billing: a checkout page, a monthly charge, and the portal unlocking when the charge succeeds. That's the code agents write well, and the money they shouldn't touch unsupervised.
+Rolling Ledger sells one plan: $149 a month. Today the founder sends a payment link by hand after each sales call.
 
-The AI Accounting course showed you how to read Stripe numbers with an assistant. This lesson goes further: an agent builds the billing, under rules that make a costly mistake hard.
+The portal needs real billing. A checkout page. A monthly charge. The portal unlocking when the charge succeeds.
 
-## Sandbox first
+That is code AI writes well. It is also money AI should not touch alone. So the AI builds under rules that make a costly mistake hard.
 
-In the Stripe dashboard, open the account menu and create a **sandbox**. It's a separate copy with its own keys, its own customers and test cards like `4242 4242 4242 4242`. Nothing in it charges anyone.
+## Step 1: Make a sandbox
 
-Everything the agent builds in this lesson happens in the sandbox. When it all works, you recreate the product in live mode yourself, or apply the same script with a live key you control.
+1. Open the Stripe dashboard.
+2. Open the account menu and create a **sandbox**.
+
+You should see a separate copy of your account with its own keys and no real customers.
+
+The sandbox takes test cards like `4242 4242 4242 4242`. Nothing in it charges anyone. Everything the AI builds in this lesson happens there.
 
 :::figure
 id: sandbox
@@ -85,9 +105,9 @@ after:
 source: Lesson 2, Sandbox first
 :::
 
-## Install the Stripe plugin
+## Step 2: Install the Stripe plugin
 
-Stripe publishes the same toolkit for each agent:
+Ask Claude Code to run this for you:
 
 ```bash
 # Claude Code
@@ -97,9 +117,13 @@ claude plugin install stripe@claude-plugins-official
 codex plugin add stripe@openai-curated
 ```
 
-In Cursor, type `/add-plugin stripe` in the agent panel. The plugin connects Stripe's hosted MCP server at `https://mcp.stripe.com`, which signs you in through the browser, and adds Stripe's skills, so the agent follows Stripe's current best practice and not last year's blog posts. When it asks which account, **pick the sandbox.**
+In Grok Build, type `/add-plugin stripe` in the agent panel.
 
-Then brief the agent:
+The plugin signs you in through the browser. It also adds Stripe's own skills, so the AI follows Stripe's current advice. When it asks which account, **pick the sandbox.**
+
+You should see Stripe listed when you type `/plugin`.
+
+## Step 3: Have the AI build billing in the sandbox
 
 ```text
 In the Stripe sandbox, create a product "Rolling Ledger Monthly" with a
@@ -109,6 +133,12 @@ owner's account active when the first payment succeeds.
 Use the Stripe skills for current best practice. Show me each Stripe
 object before you create it.
 ```
+
+A webhook is a message Stripe sends your site when something happens, such as a payment going through.
+
+You should see each product and price described before it is created. Then pay with the test card. The test owner's account should turn active.
+
+A patio builder could do the same for a deposit: one product, "Patio deposit", with a fixed price.
 
 :::video
 id: bl-l2-sandbox-checkout
@@ -120,20 +150,27 @@ poster: /learn/video/agent-build-line/bl-l2-sandbox-checkout.jpg
 transcript: Here the agent works in the Rolling Ledger sandbox. It shows the product and the 149 dollar monthly price before creating them, then writes the checkout button and the webhook handler. We pay with the test card 4242, and the dashboard shows a new subscription with fake money. The portal flips the test owner to active. Nothing here touched a real card.
 :::
 
-## A read-only key for everyday questions
+## Step 4: Make a read-only key for everyday questions
 
-Once billing is live, you'll want to ask questions about it: who paid, who failed, how many trucks joined this month. You don't want the agent that answers those to be able to issue refunds.
+Once billing is live, you will want to ask who paid, who failed and how many joined this month. The AI that answers should not be able to issue refunds.
 
-In the live dashboard, go to the API keys page and **create a restricted key**. Give it a clear name, like `agent-read-only`, and set the permissions you need to **Read**: Customers, Subscriptions, Invoices, Charges. Leave everything else at **None**. Stripe shows the key once; it starts with `rk_live_`.
+1. In the live dashboard, open the API keys page.
+2. Choose **create a restricted key**.
+3. Name it `agent-read-only`.
+4. Set **Read** on Customers, Subscriptions, Invoices and Charges. Leave everything else at **None**.
+5. Copy the key. Stripe shows it once. It starts with `rk_live_`.
+6. Save it in your password manager.
 
-Store it in your password manager, then give it to your reporting agent only as an environment variable on your own computer, not pasted into a chat. With it, the agent can answer:
+Give it to your reporting AI only as a setting on your own computer. Do not paste it into a chat. Ask Claude Code how to set it without showing the key in the chat.
+
+Then ask:
 
 ```text
 How many active Rolling Ledger subscriptions are there, how many
 invoices failed this month, and which owners do I need to email?
 ```
 
-If a prompt or a bad instruction asks it to refund or cancel, Stripe refuses: the key doesn't allow it.
+You should see counts and a short list. If anyone asks that AI to refund or cancel, Stripe refuses. The key does not allow it.
 
 :::figure
 id: restricted
@@ -175,15 +212,17 @@ items:
 source: Lesson 2, Stripe keys
 :::
 
-## Going live is a person's job
+## Step 5: Go live yourself
 
 When the sandbox version works end to end, you make the switch:
 
-1. Recreate the product and price in live mode, or run the agent's setup script yourself with your live key.
+1. Recreate the product and price in live mode.
 2. Put the live secret key and webhook secret into your hosting settings by hand.
-3. Make one real $149 payment with your own card, then refund it from the dashboard.
+3. Make one real $149 payment with your own card. Then refund it from the dashboard.
 
-The agent can write a checklist for this, and it can check your work with the read-only key. It doesn't hold the live secret key at any point.
+You should see the real payment and the refund in your live dashboard.
+
+The AI can write a checklist for this. It can check your work with the read-only key. It never holds the live secret key.
 
 :::figure
 id: golive
@@ -212,8 +251,15 @@ steps:
 source: Lesson 2, Going live
 :::
 
+## If it goes wrong
+
+- **The plugin connected to your live account.** Disconnect it. Connect again and pick the sandbox.
+- **The test payment works but the account stays locked.** The webhook is not set up. Ask the AI to check the webhook in the sandbox and show you what it finds.
+- **Stripe refuses a question.** The restricted key lacks Read on that item. Add Read for it. Never add Write.
+- **A live secret key landed in a chat.** Replace it in the Stripe dashboard right away. Stripe calls this rolling the key.
+
 :::warning
-Never paste a live secret key (`sk_live_`) into any agent chat, skill or project file. It can move all the money in your account. If one ever lands in a chat or a commit, roll it in the Stripe dashboard straight away. And keep every price change a human decision: the agent can draft a new price, but you create it.
+Never paste a live secret key (`sk_live_`) into any AI chat, skill or project file. It can move all the money in your account. If one ever lands in a chat or on GitHub, roll it in the Stripe dashboard straight away. Keep every price change a human decision. The AI can draft a new price, but you create it.
 :::
 
 :::try-it
@@ -237,9 +283,9 @@ Why: A restricted key can only do what you ticked. Read access answers the quest
 :::
 
 :::takeaways
-- The agent builds billing in a Stripe sandbox, with fake money and test cards.
-- Install Stripe's plugin for Claude Code, Codex or Cursor; it brings the MCP server and Stripe's own skills.
-- A restricted, read-only key answers live billing questions and can't change anything.
+- The AI builds billing in a Stripe sandbox, with fake money and test cards.
+- Stripe's plugin brings the connection and Stripe's own skills.
+- A restricted, read-only key answers live billing questions and cannot change anything.
 - Going live is yours: live keys in hosting, one real payment, one refund.
 :::
 

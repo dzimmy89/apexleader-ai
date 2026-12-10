@@ -51,11 +51,11 @@ You have about $100 a month, need a working website, and want one Bot that can l
 - A) Four entry chat plans from different vendors
 - B) ChatGPT Pro alone without checking price or region
 - C) No paid tools until revenue arrives
-- D) One main entry plan plus The X Subscription's Premium plan, which includes Cursor and Grok Bot
+- D) One main entry plan plus The X Subscription's Premium plan, which includes Grok Build and Grok Bot
 
 **Answer:** D
 
-**Explanation:** Cursor covers the website and includes Grok Bot for the routine, while duplicate chat plans pay twice for the same job.
+**Explanation:** Grok Build covers the website and includes Grok Bot for the routine, while duplicate chat plans pay twice for the same job.
 
 ---
 

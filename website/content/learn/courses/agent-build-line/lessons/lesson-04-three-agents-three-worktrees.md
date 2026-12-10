@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 4
 course: agent-build-line
-template: v2
+template: v3
+checked: 2026-12
+needs: agent-build-line/3, github-for-founders/1
+pairs: cursor/2, t3-code/1
 ---
 
 # Lesson 4: Three Agents, Three Worktrees
@@ -18,7 +21,7 @@ transcript: One agent at a time means you wait. Three agents in one folder means
 :::
 
 :::key-concept
-A **git worktree** is a second (or third) working copy of the same repository, each on its own branch. Agents in different worktrees can't overwrite each other's files, and each job ends as its own pull request. **Orca** is a desktop app that makes worktrees easy: one click creates a worktree and starts an agent in it, and one screen shows every agent's progress. Run jobs in parallel only when they touch **different parts of the code**, and you still review each one before it merges.
+A **worktree** is a second or third working copy of the same project. AI builders in different worktrees cannot overwrite each other's files. Each job ends as its own pull request. **Orca** is a desktop app that makes this easy. One click creates a worktree and starts a builder in it. One screen shows them all. Run jobs side by side only when they touch **different parts of the project**. You still review each one before it goes live.
 :::
 
 :::figure
@@ -45,17 +48,30 @@ source: The Agent Build Line, Lesson 4
 
 ## What you'll be able to do
 
-- Explain what a worktree is and why parallel agents need one each
+- Say what a worktree is and why each builder needs its own
 - Install Orca and open your project in it
-- Start three agents on three jobs, each in its own worktree
-- Comment on an agent's changes line by line and send them back
-- Follow your agents from your phone with Orca's companion app
+- Start three builders on three jobs, each in its own worktree
+- Comment on a builder's changes line by line and send them back
+- Follow your builders from your phone
+
+## Before you start
+
+You need:
+
+- The build line from Lesson 3: previews on, merge blocked
+- Claude Code or Codex installed and signed in
+- Two or three small jobs waiting on your list
+- About 45 minutes
+
+With only one job at a time, skip this lesson. One builder is enough.
 
 ## Why this matters
 
-You've already seen worktrees: T3 Code runs a job "in a new worktree," and Codex can work in one. Orca puts them at the centre. It runs Claude Code, Codex, OpenCode, Cursor's agent, Pi and others side by side, and it's free and open source under the MIT license.
+You have seen worktrees before. T3 Code runs a job "in a new worktree". Codex can work in one. Orca puts them at the centre.
 
-For a solo founder, parallel agents are how a morning of work becomes three finished pull requests. The skill isn't starting agents. It's picking jobs that won't collide, and keeping your review honest when three things finish at once.
+It runs Claude Code, Codex, OpenCode, Grok Build's agent and others side by side. It is free.
+
+This is how a morning of work becomes three finished pull requests. Starting builders is the easy part. The real work is picking jobs that will not collide, and keeping your review honest when three things finish at once.
 
 :::figure
 id: trees
@@ -81,35 +97,41 @@ takeaway: Each worktree ends as its own pull request.
 source: Lesson 4, Rolling Ledger portal jobs
 :::
 
-## Install Orca
+## Step 1: Install Orca
 
-Download it from onorca.dev for macOS, Windows or Linux. On a Mac with Homebrew:
+1. Download Orca from onorca.dev for macOS, Windows or Linux.
+2. Open Orca and add your project folder.
+3. Check that the builders you use are already installed and signed in.
 
-```bash
-brew install --cask stablyai/orca/orca
-```
+You should see your project in Orca with your builders listed.
 
-Use the full name. A cask called just `orca` is a different program.
+Orca runs the builders you already have. It does not replace their sign-in. Its privacy page explains the anonymous usage data it collects and how to switch that off. Read it and decide.
 
-Open Orca, add your project folder, and make sure the agents you use are installed and signed in on their own first: `claude` for Claude Code, `codex` for Codex. Orca runs the agents you already have; it doesn't replace their sign-in. Its privacy page explains the anonymous usage data it collects and how to switch it off; read it and decide.
+### One account with each company
 
-### One account per provider
+Orca shows how much of your Claude and Codex plans you have used and when limits reset. That is useful.
 
-Orca shows how much of your Claude and Codex plans you've used and when limits reset, which is useful. It also offers to swap between several accounts on the same provider. Don't. Use one account per provider and stay inside its limits; running several accounts to get around limits breaks most providers' terms. When you hit a limit, wait, or send the job to the other plan, as you learned in the T3 Code course.
+It also offers to swap between several accounts with one company. Do not. That breaks most companies' terms. When you hit a limit, wait, or send the job to your other plan.
 
-## Pick jobs that don't collide
+## Step 2: Pick jobs that do not collide
 
-Three good parallel jobs for the Rolling Ledger portal:
+Three good side-by-side jobs for the Rolling Ledger portal:
 
-| Worktree | Agent | Job | Touches |
+| Worktree | Builder | Job | Touches |
 |---|---|---|---|
-| `receipt-upload` | Codex | Photo upload for receipts, saved to storage | The upload page and its API route |
+| `receipt-upload` | Codex | Photo upload for receipts | The upload page |
 | `monthly-summary` | Claude Code | A page that totals the month by category | A new summary page |
-| `portal-tests` | Claude Code | Tests for sign-in and row-level security | The tests folder |
+| `portal-tests` | Claude Code | Tests for sign-in and the privacy rule | The tests folder |
 
-Three bad ones: "restyle the portal," "rename the database columns" and "add a receipts filter." All three touch the same files, so you'd spend the afternoon untangling them. A simple rule: if two jobs would edit the same file, run them one after the other.
+Three bad ones: "restyle the portal", "rename the database columns" and "add a receipts filter". All three touch the same files. You would spend the afternoon untangling them.
 
-Write each job as a short spec in your `specs` house skill format, so each agent gets the goal, the files it may touch and the done-when.
+A simple rule: if two jobs would edit the same file, run them one after the other.
+
+A patio builder could run "add the gallery page", "fix the quote form on phones" and "write the paver care page" side by side. Each is its own page.
+
+Write each job as a short spec with the goal, the files it may touch and what done looks like.
+
+You should have two or three specs, with no file named twice.
 
 :::figure
 id: collide
@@ -135,9 +157,14 @@ takeaway: If two jobs would edit the same file, run them one after the other.
 source: Lesson 4, Pick jobs that don't collide
 :::
 
-## Run them
+## Step 3: Run them
 
-In Orca, create a worktree for each job and start the agent for it. Each one gets its own terminal, its own branch and its own folder. Then leave them alone. Check in when one finishes.
+1. In Orca, create a worktree for the first job.
+2. Start the builder for it and paste the spec.
+3. Repeat for the other jobs.
+4. Leave them alone. Check in when one finishes.
+
+You should see each builder working in its own row, with its own folder.
 
 :::video
 id: bl-l4-three-at-once
@@ -149,15 +176,23 @@ poster: /learn/video/agent-build-line/bl-l4-three-at-once.jpg
 transcript: Here are three jobs starting in Orca. We create a worktree called receipt upload and start Codex with its spec. Then monthly summary with Claude Code, and portal tests with Claude Code. Three agents, three branches, one screen. Twenty minutes later the phone buzzes: the tests are done. We open the changes, comment on one line, and send it back. The other two keep working.
 :::
 
-## Review each one
+## Step 4: Review one at a time
 
-When an agent finishes, open its changes in Orca. You can leave a comment on any line ("this should round to the cent, not the dollar") and send the comments back to the agent, which fixes them in the same worktree. When it's right, have the agent open a pull request through the build line from Lesson 3, and review the Vercel preview as usual.
+1. When a builder finishes, open its changes in Orca.
+2. Comment on any line, such as "this should round to the cent, not the dollar".
+3. Send the comments back. The builder fixes them in the same worktree.
+4. When it is right, have the builder open a pull request.
+5. Review the Vercel preview, as in Lesson 3.
 
-Review one pull request at a time, even when three are waiting. Merge the first, then ask the other agents to update their branch from `main` before you look at them. That keeps each preview honest.
+You should see one pull request per job, each with its own preview link.
+
+Review one pull request at a time, even when three are waiting. Approve the first. Then ask the other builders to update from `main` before you look at them. That keeps each preview honest.
 
 ### From your phone
 
-Orca's companion app for iOS and Android pairs with the desktop app. It tells you when an agent finishes, shows what it did, and lets you send a short follow-up. It's for steering, not reviewing: approve plans and answer questions on the phone, and do the real review at your desk, or on the Vercel preview link.
+Orca has a phone app for iOS and Android that pairs with the desktop app. It tells you when a builder finishes and shows what it did. You can send a short follow-up.
+
+It is for steering, not reviewing. Answer questions on the phone. Do the real review at your desk or on the preview link.
 
 :::figure
 id: phone
@@ -204,8 +239,15 @@ items:
 source: Lesson 4, Review each one
 :::
 
+## If it goes wrong
+
+- **Two pull requests clash.** They touched the same file. Approve one, then ask the other builder to update from `main` and fix the clash.
+- **A builder is not listed in Orca.** It is not installed or signed in on this computer. Fix that in the builder's own app first.
+- **Your plan drains fast.** Three builders use three times as much. Run two, or split them across two plans.
+- **You lose track of what finished.** Stop starting new jobs. Review and close what is waiting first.
+
 :::warning
-Parallel agents use your plans in parallel too. Three agents for an hour can use as much as one agent for three hours. Watch Orca's usage view the first week. Keep approval on in every agent, and keep the merge button denied from Lesson 3: three agents is three times as many chances for one of them to try something you didn't ask for.
+Builders that run side by side use your plans side by side too. Three for an hour can use as much as one for three hours. Watch Orca's usage view the first week. Keep approval on in every builder, and keep the merge button blocked from Lesson 3. Three builders is three times as many chances for one to try something you did not ask for.
 :::
 
 :::try-it
@@ -229,10 +271,10 @@ Why: Running several accounts to get around limits breaks most providers' terms.
 :::
 
 :::takeaways
-- A worktree is a separate working copy on its own branch; each parallel agent gets one.
-- Orca starts agents in worktrees and shows them all on one screen and on your phone.
-- Run jobs in parallel only when they touch different files.
-- Review and merge one pull request at a time, and use one account per provider.
+- A worktree is a separate working copy. Each side-by-side builder gets one.
+- Orca starts builders in worktrees and shows them all on one screen and on your phone.
+- Run jobs side by side only when they touch different files.
+- Review and approve one pull request at a time. Use one account with each company.
 :::
 
 ## Go deeper

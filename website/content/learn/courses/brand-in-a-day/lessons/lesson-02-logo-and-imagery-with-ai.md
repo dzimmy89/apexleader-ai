@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 2
 course: brand-in-a-day
-template: v2
+template: v3
+checked: 2026-12
+needs: brand-in-a-day/1
+pairs: validate-the-idea/4, google-gemini/4
 ---
 
 # Lesson 2: Logo and Imagery With AI
 
 :::key-concept
-AI image tools are excellent for exploring logo ideas and producing on-brand imagery fast. They are a poor place to stop for your final logo: purely AI-generated images may not be protected by copyright, and a logo that looks like someone else's mark is a trademark problem. Explore with AI, then finish the logo with real human design choices and check it before you use it.
+AI image tools are very good for trying logo ideas and making on-brand pictures fast. They are a poor place to stop for your final logo. A picture made only by AI may not be protected by copyright. A logo that looks like someone else's is a trademark problem. Explore with AI. Then finish the logo with real human choices, and check it before you use it.
 :::
 
 :::figure
@@ -35,24 +38,37 @@ source: Brand in a Day, Lesson 2
 
 ## What you'll be able to do
 
-- Use ChatGPT Images, Codex or Gemini to explore logo directions and a consistent image style
-- Turn a chosen concept into a clean, simple logo set you can use everywhere
+- Use ChatGPT or Gemini to try logo directions and a steady image style
+- Turn one concept into a clean, simple logo set you can use anywhere
 - Run a basic trademark search and know when to call a lawyer
-- Write image style rules so every future image looks like the same business
+- Write image style rules so every later image looks like the same business
+
+## Before you start
+
+You need:
+
+- Your business name, checked as in Validate the Idea Lesson 4
+- Your voice guide from Lesson 1
+- A ChatGPT or Gemini account. Check each tool's plan page for image limits.
+- About two hours
 
 ## Why this matters
 
-Your logo goes on your site, your invoices, your social profiles and maybe the side of a truck. Changing it later costs money and recognition. AI makes it tempting to type "logo for a bookkeeping business" and ship the first result. That is how founders end up with a generic mark, a blurry file they can't resize, or a lookalike of a company they've never heard of. One focused day avoids all three.
+Your logo goes on your site, your invoices, your social pages and maybe the side of a truck. Changing it later costs money and recognition.
 
-## The tools, as of October 2026
+AI makes it tempting to type "logo for a bookkeeping business" and use the first result. That is how founders end up with a bland mark, a blurry file they cannot resize or a lookalike of a company they have never heard of.
+
+One focused day avoids all three.
+
+## The tools
 
 | Tool | What it's good at | Notes |
 |---|---|---|
-| ChatGPT Images (in ChatGPT) | Fast concepts, text in images, many variations | Runs on OpenAI's gpt-image-2 model, announced April 21, 2026, which handles text and small details better than earlier versions and supports formats from 3:1 to 1:3 |
-| Codex | Same image model, inside a project folder | Good when you want logo files saved straight into your site's repo; can request transparent backgrounds |
-| Gemini app (Nano Banana image models) | Editing, style consistency across many images, using several reference images | Google's Nano Banana 2 reached the Gemini app in February 2026; newer variants followed. Google marks its generated images with an invisible SynthID watermark |
+| ChatGPT Images (in ChatGPT) | Fast concepts, text in images, many variations | Runs on OpenAI's gpt-image-2, announced April 21, 2026, which handles text and small details better than earlier versions and supports formats from 3:1 to 1:3 |
+| Codex | The same image maker, inside a project folder | Good when you want logo files saved straight into your site's folder; can request transparent backgrounds |
+| Gemini app (Nano Banana) | Editing, style consistency across many images, using several reference images | Google's Nano Banana 2 reached the Gemini app in February 2026; newer variants followed. Google marks its generated images with an invisible SynthID watermark |
 
-Plans and limits change; check each tool's current plan page before you rely on it. Any of these is enough for this lesson.
+Any one of these is enough for this lesson. Pick the one you already use.
 
 :::figure
 id: tools
@@ -70,7 +86,10 @@ source: Lesson 2, as of October 2026
 
 ## Step 1: Brief the concept, not the logo
 
-Good logos for small businesses are simple: a wordmark (your name in a well-chosen font), sometimes with a small symbol. Give the AI the brief a designer would want.
+Good logos for small businesses are simple. Most are a wordmark, which is your name in a well-chosen font. Some add a small symbol.
+
+1. Open ChatGPT or Gemini.
+2. Paste this, changed to fit your business:
 
 ```text
 I'm creating a logo for Rolling Ledger, monthly bookkeeping for independent food truck owners.
@@ -83,7 +102,12 @@ Flat, two colors maximum, no gradients, no shadows, no tiny details.
 Must still read clearly at 32 pixels wide. Show them in a grid, numbered.
 ```
 
-Then narrow down. Pick two. Ask for each at small size (favicon), on a dark background, in one color, and next to the name of a competitor. A logo that falls apart at 32 pixels or in black and white isn't finished.
+You should see a numbered grid of eight concepts.
+
+3. Pick two.
+4. Ask to see each one four ways: tiny, on a dark background, in one color and next to a competitor's name.
+
+A logo that falls apart when tiny or in black and white is not finished.
 
 :::figure
 id: stress
@@ -108,7 +132,13 @@ source: Lesson 2, Step 1
 
 This step matters for quality and for ownership.
 
-**Quality.** Image models produce pixels (PNG or WebP files). A logo needs to be a vector (SVG) so it stays sharp on a phone and on a banner. The cleanest route for a wordmark is to rebuild it: choose a real font (a free Google Font avoids licensing questions), set your name in it, adjust spacing and color, and save as SVG. Your coding agent can do this:
+**Quality.** AI image tools make pictures out of dots. A logo needs to be an SVG file, which stays sharp at any size, on a phone or a banner.
+
+The cleanest route for a wordmark is to rebuild it.
+
+1. Choose a real font. A free Google Font avoids licence questions.
+2. Open your AI builder, such as Claude Code, in your site's folder.
+3. Paste this, with your own concept number, font and color:
 
 ```text
 Recreate concept #3 as an SVG wordmark. Use the Google Font "Fraunces" at semibold,
@@ -119,7 +149,10 @@ and a square mark using just the "R" in a rounded square, at 512x512 PNG.
 Save to /brand/logo.
 ```
 
-For a symbol, ask a designer or a vector tool to redraw it, making deliberate changes to shape, spacing and proportion. Keep the drafts and notes of the choices you made.
+You should see a folder of logo files: the main one, a black one, a white one and a square mark.
+
+4. For a symbol, ask a designer to redraw it, or redraw it yourself in a drawing tool. Change the shape, spacing and proportions on purpose.
+5. Keep your drafts and notes on the choices you made.
 
 :::figure
 id: finish
@@ -147,9 +180,11 @@ takeaway: Keep your drafts and notes. Human choices strengthen your claim to the
 source: Lesson 2, Step 2
 :::
 
-**Ownership.** The US Copyright Office's January 2025 report on AI and copyrightability concluded that prompts alone generally don't make you the author of what a model generates; protection depends on human-authored expression, such as your own modifications or creative arrangement. In practice, a logo that came straight out of a prompt may be hard to protect from copying. Redrawing and refining it yourself (or with a designer) puts real human authorship into the final mark.
+**Ownership.** In January 2025 the US Copyright Office reported on AI. It found that typing a request alone does not usually make you the author of what comes out. Protection depends on what a human added, such as your own changes or arrangement.
 
-Read the terms of whichever tool you use. OpenAI's terms (effective January 1, 2026), for example, say that to the extent the law allows you own the output, and also that other users may receive similar output. That's typical: the tool hands you whatever rights it has, but it can't promise your image is unique, and it doesn't clear trademarks for you.
+So a logo straight from a request may be hard to protect from copying. Redrawing and refining it puts real human work into the final mark.
+
+Read the terms of the tool you use. OpenAI's terms say that you own the output as far as the law allows. They also say other users may get similar output. The tool cannot promise your image is unique, and it does not check trademarks for you.
 
 :::figure
 id: own
@@ -175,20 +210,24 @@ source: Lesson 2, US Copyright Office, January 2025
 
 ## Step 3: Check it before you use it
 
-Copyright and trademark are different things. Copyright protects the artwork. Trademark protects you from customers being confused about who is selling what, and it's the one that bites small businesses.
+Copyright protects the artwork. Trademark stops customers being confused about who is selling what. Trademark is the one that bites small businesses.
 
-1. **Search the name and the look.** Use the USPTO's Trademark search system for word marks (your business name and close spellings) and, for a symbol, its design search codes. The USPTO points out that marks can conflict if they look or sound alike and the goods or services are related, even across different classes.
-2. **Search the real world.** Google your name plus your industry, check app stores, domain names and social handles, and do a reverse image search of your logo.
-3. **Avoid lookalikes.** If your symbol resembles a well-known brand, change it now, while it's cheap.
-4. **Know when to get help.** The USPTO itself suggests hiring a trademark attorney for clearance searches, because they can be complex. If you plan to register a trademark or invest real money in signage and packaging, book an hour with one. Outside the US, check your own country's trademark office.
+1. **Search the name and the look.** Use the USPTO's trademark search for your name and close spellings. For a symbol, use its design search codes. Marks can clash if they look or sound alike and the goods or services are related.
+2. **Search the real world.** Search for your name plus your field. Check app stores, web addresses and social handles. Run a reverse image search on your logo.
+3. **Avoid lookalikes.** If your symbol looks like a well-known brand, change it now while it is cheap.
+4. **Know when to get help.** The USPTO itself suggests a trademark lawyer for these searches. If you plan to register a trademark or spend real money on signs, book an hour with one.
+
+You should have found no close match for your name or your mark.
 
 :::warning
-This lesson is general information, not legal advice. Never prompt for a logo "in the style of" an existing brand, never include another company's logo or a celebrity's likeness, and don't assume an AI-made mark is yours to protect. For registration or a dispute, talk to a trademark lawyer in your country.
+This lesson is general information, not legal advice. Never ask for a logo "in the style of" an existing brand. Never include another company's logo or a famous person's face. Do not assume an AI-made mark is yours to protect. To register a mark or handle a dispute, talk to a trademark lawyer in your country.
 :::
 
 ## Step 4: Set an image style, not just images
 
-Beyond the logo, you'll need dozens of images over the next year: social posts, blog headers, email banners. Consistency is what makes them look like one business. Write style rules once and reuse them in every prompt.
+You will need dozens of images over the next year for posts, articles and emails. A steady style makes them look like one business.
+
+1. Write your style rules once. Start from this sample:
 
 ```text
 # Image style (paste into every image prompt)
@@ -200,7 +239,7 @@ Beyond the logo, you'll need dozens of images over the next year: social posts, 
 - Leave clear space on one side for a headline
 ```
 
-Gemini's image models are strong at keeping a style or a character consistent when you give them several reference images. Generate a "hero" image you love, then use it as a reference for the next ones:
+2. Make one "hero" image you love, using those rules.
 
 :::figure
 id: style
@@ -228,6 +267,8 @@ items:
 source: Lesson 2, Step 4
 :::
 
+3. In Gemini, attach the hero image and paste this:
+
 ```text
 Using the attached image as the style reference, create three more images in the same
 light, palette and mood: 1) a food truck parked at dawn, 2) a receipt box on a
@@ -235,11 +276,20 @@ truck counter, 3) a food truck owner checking a phone between services.
 Follow the style rules below. [paste rules]
 ```
 
-Save your best images and the style rules in your brand folder. Lesson 3 turns all of this into a kit your agents follow.
+You should see three new images that match the first.
+
+4. Save your best images and the style rules in your brand folder. Lesson 3 turns this into a kit.
 
 :::try-it
-Open ChatGPT or Gemini and ask for six wordmark concepts of your business name in different type styles, flat, one color, on white. Then ask to see your favorite at 32 pixels wide. Does it still read?
+Open ChatGPT or Gemini. Ask for six wordmark concepts of your business name in different type styles, flat, one color, on white. Then ask to see your favorite at 32 pixels wide. Does it still read?
 :::
+
+## If it goes wrong
+
+- **The name is misspelled in the image.** Ask again and spell the name letter by letter. The rebuilt SVG fixes it for good.
+- **Every concept looks the same.** Name four different type styles in your request.
+- **The logo is blurry when you enlarge it.** You are using the picture file. Use the SVG.
+- **New images drift from your style.** Attach the hero image every time and paste the rules again.
 
 :::checkpoint
 Q: You love a logo that ChatGPT generated in one shot. What's the best next step before printing it on business cards?
@@ -250,16 +300,16 @@ Why: Commercial-use terms don't make a mark unique or protectable. Human refinem
 :::
 
 :::takeaways
-- Use AI to explore logo concepts and image style; finish the logo as a clean vector with human choices.
-- Prompts alone generally don't create copyright; your edits and arrangement can.
-- Run a USPTO (or local) trademark search and a web and reverse image search; use a lawyer for registration.
-- Write image style rules once and reuse them so every image looks like one business.
+- Use AI to explore logo concepts and image style. Finish the logo as a clean SVG with human choices.
+- A typed request alone does not usually create copyright. Your edits and arrangement can.
+- Run a trademark search, a web search and a reverse image search. Use a lawyer to register.
+- Write image style rules once and reuse them, so every image looks like one business.
 :::
 
 ## Go deeper
 
-- [Copyright Office releases Part 2 of AI report](https://copyright.gov/newsnet/2025/1060.html) - January 29, 2025: prompts alone are insufficient; human selection, arrangement and modification can be protected
-- [Federal trademark searching (USPTO)](https://www.uspto.gov/trademarks/search/federal-trademark-searching) - how to search word marks and design codes, and likelihood of confusion
-- [OpenAI announces ChatGPT Images 2.0](https://thurrott.com/a-i/openai-a-i/335196/openai-announces-chatgpt-images-2-0) - gpt-image-2 across ChatGPT, Codex and the API
-- [Nano Banana 2 Lite and Gemini Omni Flash](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite/) - Google's June 2026 image model update and SynthID watermarking
-- [OpenAI terms of use](https://www.openai.com/policies/terms-of-use/) - ownership of output and the note that others may receive similar output
+- [Copyright Office releases Part 2 of AI report](https://copyright.gov/newsnet/2025/1060.html) - January 29, 2025: what a human must add for protection
+- [Federal trademark searching (USPTO)](https://www.uspto.gov/trademarks/search/federal-trademark-searching) - how to search names and design codes
+- [OpenAI announces ChatGPT Images 2.0](https://thurrott.com/a-i/openai-a-i/335196/openai-announces-chatgpt-images-2-0) - gpt-image-2 in ChatGPT and Codex
+- [Nano Banana 2 Lite and Gemini Omni Flash](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite/) - Google's June 2026 image update and SynthID watermarking
+- [OpenAI terms of use](https://www.openai.com/policies/terms-of-use/) - who owns output, and the note that others may get similar output

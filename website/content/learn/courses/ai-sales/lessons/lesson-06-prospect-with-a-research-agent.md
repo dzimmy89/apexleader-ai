@@ -2,9 +2,10 @@
 module: 2
 lesson_number: 6
 course: ai-sales
-template: v2
+template: v3
 checked: 2026-12
-pairs: ai-sales/1, get-found/2
+needs: ai-sales/1
+pairs: ai-sales/7, get-found/2
 ---
 
 # Lesson 6: Prospect With a Research Agent
@@ -20,7 +21,7 @@ transcript: In lesson one, a chat assistant found thirty businesses, slowly, wit
 :::
 
 :::key-concept
-A research agent such as Origami turns a plain-English description of your buyer into a table of real businesses, each with contact details and the reason it showed up. It does in minutes what Lesson 1 had you do by hand. Your job doesn't change: write a sharp profile, check the sources, and decide who makes the list.
+A research tool such as Origami turns a plain-English description of your buyer into a table of real businesses. Each row has contact details and the reason it showed up. It does in minutes what Lesson 1 had you do by hand. Your job does not change. Write a sharp profile, check the sources and decide who makes the list.
 :::
 
 :::figure
@@ -48,26 +49,40 @@ source: AI Sales, Lesson 6
 
 ## What you'll be able to do
 
-- Explain what Origami's research agents and "plays" do, and when they beat a chat assistant
-- Turn your Lesson 1 ICP into one prompt that returns a usable, sourced lead table
-- Spend credits on the leads you want, not on loose searches
-- Move the best rows into your Lead list sheet without losing the source trail
+- Explain what Origami does and when it beats a chat assistant
+- Turn your Lesson 1 profile into one request that returns a usable lead table
+- Spend money on the leads you want, not on loose searches
+- Move the best rows into your Lead list sheet and keep the source trail
+
+## Before you start
+
+This lesson uses a paid tool. Do it once Lesson 1's free method feels too slow, not before.
+
+You need:
+
+- Your customer profile and Lead list sheet from Lesson 1
+- An Origami account. Plans start at $99 a month with a 7-day free trial. Check the [current pricing](https://origami.chat/pricing).
+- About 40 minutes
 
 ## Why this matters
 
-In Lesson 1 you asked a chat assistant to find 30 businesses. It worked, but it was slow, and the assistant often wrote "unknown" for contact details. Dedicated prospecting tools close that gap: they search many sources at once, look up verified emails and phone numbers, and return the same columns every time. The risk is the same as with any agent. A fast tool with a vague brief fills your sheet with the wrong people quickly. This lesson keeps the speed and keeps your standards.
+In Lesson 1 a chat assistant found 30 businesses for you. It worked, but it was slow, and it often wrote "unknown" for contact details.
+
+A tool built for prospecting closes that gap. It searches many sources at once, looks up checked emails and returns the same columns every time.
+
+The risk is the same as with any AI. A fast tool with a vague order fills your sheet with the wrong people, quickly.
 
 ## Meet Origami
 
-Origami (origami.chat) is a Y Combinator startup founded in 2024. You describe who you sell to, and its research agents search live sources (Google Maps, Yelp, state license boards, LinkedIn, job boards and company websites), remove duplicates, and return a structured table: business name, owner or decision-maker, email, phone, and the signal that made each lead relevant. Origami says contacts are "researched across 50+ sources, verified with 10+ providers."
+You describe who you sell to. Origami searches live sources such as Google Maps, Yelp, state license boards, job boards and company websites. It removes repeats and returns a table: business name, owner, email, phone and the sign that made the lead relevant.
 
-Independent reviewers note that Origami is strongest on local and offline businesses (food trucks, salons, trades, home services) because it crawls maps, review sites and license boards rather than relying on one database. That makes it a good fit for the sample business in this course: bookkeeping for independent food truck owners.
+Reviewers say it is strongest on local businesses, such as food trucks, salons, trades and home services. That suits a one-person service business well.
 
-**Pricing, as of December 2026.** Origami's pricing page lists three plans, each with a 7-day free trial: Starter at $99 a month ($165 of usage, about 400 people reached a month), Pro at $299 and Max at $499. Verified emails cost about 7 cents each and verified phone numbers about 33 cents, and you aren't charged when no match is found. Older pages and third-party reviews list different tiers, so check the [current pricing](https://origami.chat/pricing) before you buy. A free plan has existed with tight limits (no export, no contact details), which is enough to see how searches work but not to build a real list.
+**What it costs.** As of December 2026, the plans are Starter at $99 a month, Pro at $299 and Max at $499. A checked email costs about 7 cents and a checked phone number about 33 cents. You pay nothing when no match is found.
 
-## Step 1: Understand plays
+## Step 1: Pick one play
 
-Origami organizes prospecting into **plays**. Its own definition: a play is "one way of getting customers." When you enter your website, it suggests plays for you, and you can describe your own. The play types it lists include:
+Origami sorts prospecting into **plays**. A play is one way of getting customers.
 
 | Play type | What it finds | Rolling Ledger example |
 |---|---|---|
@@ -77,7 +92,7 @@ Origami organizes prospecting into **plays**. Its own definition: a play is "one
 | Conversations | People publicly asking for what you sell | Food truck owners asking in forums how to handle bookkeeping |
 | Your network | People you're already connected to | Past clients and contacts who own food trucks |
 
-Start with one signal play. A list built around a "why now" event gives you a reason to write, which is the hardest part of a cold message.
+Start with one "buying signals" play. A list built around a "why now" event gives you a reason to write. That is the hardest part of a first message.
 
 :::figure
 id: plays
@@ -109,9 +124,12 @@ source: Origami, plays. Lesson 6, Step 1
 note: Rolling Ledger examples
 :::
 
-## Step 2: Write the prompt from your ICP
+## Step 2: Write the request from your profile
 
-Origami takes plain English, but it is literal, and reviewers report that similar prompts can return different results. So write the prompt once, save it, and reuse it. Build it straight from your Lesson 1 profile:
+Origami takes plain English, but it is literal. Write the request once, save it and reuse it.
+
+1. In Origami, start a new search.
+2. Paste this, with your own profile:
 
 ```text
 Find independent single-truck and multi-truck owners in the Austin, TX
@@ -127,7 +145,13 @@ For each business return: business name, city, website, owner or manager
 name, business email, the signal and its date, and a source link for each.
 ```
 
-Run it and read the first 10 rows before you let it fetch more. If three of the first ten are franchises or restaurant groups, tighten the Exclude line and run it again. This costs less than cleaning a list of 200.
+3. Ask for 30 rows, not 300.
+
+You should see a table of businesses, each with its sign and a source link.
+
+4. Read the first ten rows. If three of them are chains or groups, tighten the Exclude line and run it again.
+
+That costs less than cleaning a list of 200.
 
 :::figure
 id: prompt
@@ -160,7 +184,7 @@ source: Lesson 6, Step 2
 :::
 
 :::warning
-Origami pulls from sources that include LinkedIn. That's Origami's arrangement with its data sources, and it's covered by your agreement with Origami. It doesn't change the rule from Lesson 1: don't point your own bots or browser extensions at LinkedIn to scrape profiles.
+Origami draws on sources that include LinkedIn. That is Origami's own arrangement. It does not change the rule from Lesson 1. Do not point your own tools at LinkedIn to collect profiles.
 :::
 
 :::video
@@ -173,15 +197,15 @@ poster: /learn/video/ai-sales/sales-l6-prompt.jpg
 transcript: Origami takes plain English, but it's literal, and similar prompts can return different results. So write the prompt once, save it, and reuse it. Build it from your customer profile in four parts. Find: who and where, like independent food truck owners in Austin and Denver. Include: the size, one to ten staff, owner-operated. Signal: the why-now event, like a job post for a line cook in the last sixty days, or a new location in the last six months. And exclude: franchises, restaurant groups, catering companies and chains. Ask for each business's name, city, website, owner, business email, the signal and its date, with a source link for each. Then read the first ten rows before you fetch more. If three are wrong fits, tighten the exclude line and run it again. A saved prompt is how you get the same quality next month. Next: spending credits on purpose.
 :::
 
-## Step 3: Spend credits deliberately
+## Step 3: Spend with care
 
-Prospecting tools charge for contact lookups. Reviewers report that Origami charges for found emails and phones (phones cost several times more than emails) and nothing when no match is found. That makes three habits worth keeping:
+Origami charges for each contact it finds. Keep three habits.
 
-1. **Search first, enrich second.** Review the matched businesses, delete poor fits, then ask for contact details on the rows you kept.
-2. **Skip phones by default.** You won't cold call in this course. Add phones only for leads that have replied.
-3. **Cap the first run.** Ask for 30 rows, not 300. You're testing the prompt, not filling a quarter's pipeline.
+1. **Search first, pay second.** Review the matches. Delete poor fits. Then ask for contact details on the rows you kept.
+2. **Skip phone numbers.** You will not cold call in this course. Add a phone only for a lead who has replied.
+3. **Cap the first run.** You are testing the request, not filling three months of work.
 
-Write down what you spent on each run. In Lesson 9 you'll compare cost per reply across every channel, and you can't do that without the numbers.
+Write down what you spent on each run. Lesson 9 compares cost per reply across every channel.
 
 :::figure
 id: credits
@@ -213,14 +237,14 @@ source: Lesson 6, Step 3. Third-party reviews of Origami pricing
 
 ## Step 4: Check the sources
 
-A verified email is more likely to be real. It isn't necessarily one the business chose to publish. Keep the Lesson 1 standard:
+A checked email is more likely to be real. It may still not be one the business chose to publish. Keep the Lesson 1 standard.
 
-- Open five rows at random and click the source links. Does the signal (job post, new location) really exist, and is it recent?
-- Prefer emails the business published on its own website or listing. Mark the source of each email in a column.
-- Remove personal details you don't need: home addresses, personal cell numbers, family names.
-- If you sell into the EU or UK, collect only business contact details and check the privacy rules before you email anyone.
+1. Open five rows at random. Click the source links.
+2. Ask: does the sign really exist, and is it recent?
+3. Note where each email came from in a column.
+4. Remove personal details you do not need, such as home addresses and personal cell numbers.
 
-If two of the five spot-checks fail, the list isn't ready. Fix the prompt and rerun.
+If two of the five fail, the list is not ready. Fix the request and run it again.
 
 :::figure
 id: checks
@@ -258,8 +282,6 @@ transcript: Prospecting tools charge for contact lookups, and phones cost severa
 
 ## Step 5: Move the keepers into your Lead list
 
-Origami saves searches as workspaces you can export to CSV or push to a CRM (it names Salesforce, HubSpot and Attio). For this course, export to CSV and import into your existing Lead list sheet, so every tool feeds the same place:
-
 :::figure
 id: merge
 kind: flow
@@ -287,17 +309,26 @@ steps:
 source: Lesson 6, Step 5
 :::
 
-1. Export the kept rows.
-2. Paste them into a new tab, then copy the matching columns into "Lead list."
-3. Add a **Source tool** column and write "Origami" on each row, plus the play name.
-4. Score each row with the Lesson 1 formula (Fit 1 to 3, plus Signal 0 to 2).
-5. Check every new row against your Do not contact tab.
+1. In Origami, export the rows you kept as a CSV file.
+2. Open your Lead list sheet. Paste the rows into a new tab. Copy the matching columns into "Lead list".
+3. Add a column called **Source tool**. Write "Origami" and the play name on each row.
+4. Score each row as in Lesson 1: Fit from 1 to 3, plus Signal from 0 to 2.
+5. Check every new row against your "Do not contact" tab.
 
-Now your Sales Bot, your CRM keeper and the sequences in Lesson 7 all read from one list, and you can always answer "where did this lead come from?"
+You should have one Lead list that holds leads from both methods, each marked with where it came from.
+
+Now you can always answer "where did this lead come from?"
 
 :::try-it
-Write the Include, Signal and Exclude lines for your own business in three sentences. Then read them as if you were a literal-minded researcher. What would you wrongly include? Add that to Exclude.
+Write the Include, Signal and Exclude lines for your own business in three sentences. Then read them as a very literal researcher would. What would you wrongly include? Add that to Exclude.
 :::
+
+## If it goes wrong
+
+- **The same request gives different results each time.** Reviewers report this. Save the best run and work from it.
+- **The table is full of chains.** Name them in Exclude. Add "owner-operated".
+- **You burned through your allowance.** You paid for contacts before you trimmed. Next time, delete poor fits first.
+- **Few rows have an email.** Use the business's own contact form, or go back to Lesson 1's method for those rows.
 
 :::checkpoint
 Q: Origami returns 30 food trucks. Before paying for contact details, what should you do first?
@@ -308,14 +339,14 @@ Why: Contact lookups cost credits. Removing franchises and wrong-fit businesses 
 :::
 
 :::takeaways
-- A play is one way of getting customers. Start with one signal play.
-- Build the prompt from your Lesson 1 ICP, save it, and reuse it
-- Search first, enrich second, skip phones, and cap the first run
-- Spot-check five sources; record the source tool and play on every row
+- A play is one way of getting customers. Start with one "buying signals" play.
+- Build the request from your Lesson 1 profile. Save it and reuse it.
+- Search first and pay second. Skip phones. Cap the first run.
+- Check five sources. Record the tool and the play on every row.
 :::
 
 ## Go deeper
 
-- [Origami](https://origami.chat/) - plays, data sources and current plans
-- [What is Origami?](https://origami.chat/blog/what-is-origami-ai-prospecting-tool-review-2026) - Origami's own overview of sources, workspaces, exports and CRM options
-- [FTC: CAN-SPAM Act compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) - the rules your list will be emailed under
+- [Origami](https://origami.chat/) - plays, sources and current plans
+- [What is Origami?](https://origami.chat/blog/what-is-origami-ai-prospecting-tool-review-2026) - Origami's own overview of sources and exports
+- [FTC: CAN-SPAM Act compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) - the rules your emails must follow

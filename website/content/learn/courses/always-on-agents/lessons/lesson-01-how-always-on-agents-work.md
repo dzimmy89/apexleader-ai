@@ -2,14 +2,17 @@
 module: 1
 lesson_number: 1
 course: always-on-agents
-template: v2
+template: v3
 checked: 2026-12
+teaches_words: true
+needs: always-on-agents/0
+pairs: claude-for-founders/3, run-the-company/1
 ---
 
 # Lesson 1: How Always-On Agents Work
 
 :::key-concept
-An always-on agent is an AI worker with its own cloud computer, access to your apps, a memory of your work, and a schedule. It checks things, does work, and messages you when something needs a decision. Claude Duet, OpenAI dots and Grok Bot all share these parts, so if you understand the parts, you can manage any of them.
+An always-on agent is an AI worker that keeps going when you stop. It has its own computer online, access to your apps, a memory of your work and a schedule. It checks things, does work and messages you when something needs a decision. Claude Duet, OpenAI dots and Grok Bot all share these parts. Learn the parts and you can manage any of them.
 :::
 
 :::figure
@@ -37,13 +40,26 @@ source: Always-On Agents, Lesson 1
 ## What you'll be able to do
 
 - Name the six parts every always-on agent has
-- Explain how agents reach your apps: connectors versus computer use
-- Describe how approvals and handoffs work when you are not watching
-- Spot the limits: check intervals, usage, and mistakes
+- Explain the two ways an agent reaches your apps
+- Describe how approvals work when you are not watching
+- Spot the limits: gaps between checks, usage and mistakes
+
+## Before you start
+
+You need:
+
+- A pen and paper, or a blank note
+- About 20 minutes
+
+This lesson is for understanding. You do not set anything up yet.
 
 ## Why this matters
 
-A chat assistant stops when you stop typing. An always-on agent keeps going: it notices a client email at 6 a.m., drafts the reply, and has it waiting when you wake up. That is a real employee's worth of attention for the price of a subscription. It also means work happens when you are not looking, so you need to know how the machine works before you trust it with your business.
+A chat assistant stops when you stop typing. An always-on agent keeps going. It notices a client email at 6 a.m., drafts the reply and has it waiting when you wake up.
+
+That is a lot of attention for the price of a subscription.
+
+It also means work happens when you are not looking. So learn how the machine works before you trust it with your business.
 
 ## The six parts
 
@@ -58,7 +74,7 @@ A chat assistant stops when you stop typing. An always-on agent keeps going: it 
 
 Notice the pattern. The names differ, but every product has a computer, access, memory, triggers, approvals and a channel.
 
-You will also meet **Meta Muse**, which Meta opened to small businesses on September 29, 2026. It is free with usage limits, links to your Facebook Page, Instagram professional account and Meta ad accounts, and connects to tools such as QuickBooks, Shopify, Stripe and Slack. Check its parts against the table above before you hire it; the same rules in this course apply. This course teaches the three above because they reach the most business apps.
+You may also meet **Meta Muse**. Meta opened it to small businesses on September 29, 2026. It is free with usage limits and links to your Facebook Page, Instagram and Meta ad accounts. Check its parts against the table before you use it. The same rules apply.
 
 :::figure
 id: parts
@@ -91,13 +107,15 @@ source: Lesson 1, The six parts
 
 ## How agents reach your apps
 
-There are two routes, and the difference matters for safety.
+There are two routes. The difference matters for safety.
 
-**Connectors (or plugins).** The agent talks to the app through an official integration, like Gmail or QuickBooks. You approve access on the app's own sign-in screen. The agent never sees your password. This is faster and more reliable, and you can revoke it in the app's settings.
+**Connectors.** A connector is an official link between the agent and an app, such as Gmail or QuickBooks. Some products call it a plugin. You approve access on the app's own sign-in screen. The agent never sees your password. This route is faster and more reliable, and you can switch it off in the app's settings.
 
-**Computer use.** Where no connector exists, the agent opens a browser on its cloud computer and clicks through the website like a person. This works on almost any site, but sites can block automation, expire sessions or demand a CAPTCHA. When that happens, the agent hands the step back to you. Grok Bot calls this **Take over**; dots let you **Take over** and then **Return control**; Duet gives you a separate form so your password goes straight to its browser.
+**Computer use.** Where no connector exists, the agent opens a browser on its own computer and clicks through the website like a person. This works on almost any site. But sites can block it, sign it out or show a "prove you are human" test. Then the agent hands the step back to you.
 
-Rule of thumb: prefer connectors, and use computer use for the apps that have none.
+Grok Bot calls the handback **Take over**. Dots let you **Take over** and then **Return control**. Duet gives you a separate form, so your password goes straight to its browser.
+
+Rule of thumb: use connectors first. Use computer use only for apps that have none.
 
 :::figure
 id: routes
@@ -125,15 +143,15 @@ source: Lesson 1, How agents reach your apps
 
 ## How it works when you are away
 
-Here is a typical day for an always-on agent at a small bookkeeping business:
+Here is a normal day for an always-on agent at a small bookkeeping business.
 
-1. **Early morning:** the agent scans email and calendar and builds a brief. Claude Duet does this every morning by default.
-2. **Through the day:** it checks connected apps on an interval. Duet checks every few hours rather than continuously, partly to save usage, so an urgent email can arrive between checks.
-3. **A task arrives:** you text it "Draft reminders for invoices over 14 days late." It works on its cloud computer, then sends you the drafts.
-4. **It hits a gate:** sending an email needs approval. If you are busy, Duet finishes the rest of the task and brings the approval back later. Grok Bot approvals from unattended work (a routine, a trigger or another Bot) expire after about 10 minutes and the action does not run, so you ask the Bot to try again.
-5. **It reports:** you get a notification when work is done or needs a decision.
+1. **Early morning.** The agent scans email and calendar and builds a brief. Claude Duet does this every morning.
+2. **Through the day.** It checks your apps every so often. Duet checks every few hours, not all the time. An urgent email can arrive between checks.
+3. **A job arrives.** You text it: "Draft reminders for invoices over 14 days late." It works on its own computer, then sends you the drafts.
+4. **It reaches a gate.** Sending an email needs your approval. If you are busy, Duet finishes the rest of the job and brings the approval back later. A Grok Bot approval from unattended work runs out after about 10 minutes, and the action does not run. You ask the Bot to try again.
+5. **It reports.** You get a notice when work is done or needs a decision.
 
-This is why the approval rule matters most. The agent will do everything up to the gate. The gate is where you protect the business.
+This is why the approval rule matters most. The agent does everything up to the gate. The gate is where you protect the business.
 
 :::figure
 id: day
@@ -162,10 +180,10 @@ source: Lesson 1, How it works when you are away
 
 ## The limits to plan around
 
-- **Mistakes.** Every vendor says so. Anthropic: Duet "might misread a thread or miscalibrate what's urgent." OpenAI: dots "can still make mistakes." SpaceXAI: ask a Bot to check the current source rather than trusting memory for important decisions.
-- **Usage.** Background work costs usage. Duet's brief and check-ins count toward your Claude limits. Grok Bot has weekly usage. Dots on ChatGPT Plus have a raised daily limit for now, which OpenAI says may go down.
-- **Stopping is not undoing.** Pausing or deleting an agent does not reverse emails sent or records changed.
-- **Still early.** Claude Duet is a research preview. Grok Bot left beta as version 1.0 on November 11, 2026, but it is only three months old. Dots reached ChatGPT Plus on December 2, 2026, and are still rolling out. Features change quickly on all three.
+- **Mistakes.** Every maker says so. Anthropic says Duet "might misread a thread or miscalibrate what's urgent." OpenAI says dots "can still make mistakes."
+- **Usage.** Background work uses your allowance. Duet's brief and checks count toward your Claude limits. Grok Bot has a weekly allowance. Dots on ChatGPT Plus have a raised daily limit for now, which OpenAI says may go down.
+- **Stopping is not undoing.** Pausing or deleting an agent does not take back emails sent or records changed.
+- **Still early.** Claude Duet is a preview. Grok Bot became version 1.0 on November 11, 2026. Dots reached ChatGPT Plus on December 2, 2026. Features change fast on all three.
 
 :::figure
 id: limits
@@ -189,13 +207,19 @@ items:
 source: Lesson 1, The limits to plan around
 :::
 
-:::try-it
-Write the six parts as headings on a page: computer, access, memory, triggers, approvals, channel. Under "triggers", list three moments in your week when you wish someone had noticed something before you did. Those are jobs for an always-on agent.
-:::
+## Step 1: Find your always-on jobs
 
-## Writing a job for an always-on agent
+1. Write the six parts as headings on a page: computer, access, memory, triggers, approvals, channel.
+2. Under "triggers", list three moments in your week when you wish someone had noticed something before you did.
 
-A good always-on job has a trigger, an action, a gate and a report:
+You should have three moments. Those are jobs for an always-on agent.
+
+## Step 2: Write one job
+
+A good always-on job has four parts: a trigger, an action, a gate and a report.
+
+1. Pick one of your three moments.
+2. Write it in this pattern:
 
 ```text
 TRIGGER: Every weekday morning, and when a new email arrives from a client.
@@ -206,7 +230,11 @@ REPORT: In the morning brief, list: invoices overdue, drafts waiting,
 anything you could not match to an invoice.
 ```
 
-If you cannot name the trigger, it is not an always-on job yet. Use a chat or desktop tool instead.
+You should have one job with all four parts filled in.
+
+If you cannot name the trigger, it is not an always-on job yet. Use a normal chat.
+
+Keep this job. You will give it to a real agent in the next lessons.
 
 :::figure
 id: job
@@ -232,9 +260,20 @@ notes:
 source: Lesson 1, Writing a job
 :::
 
-:::warning
-Always-on agents can read everything in the apps you connect, all day. Connect only what the job needs, and keep anything that moves money (bank, payroll, payment wallets) disconnected. Agents never move money.
+:::try-it
+Read your job aloud and ask: "What is the worst thing that happens if the agent gets this wrong?" If the answer involves money or a customer, check that your GATE line stops it first.
 :::
+
+:::warning
+An always-on agent can read everything in the apps you link to it, all day. Link only what the job needs. Keep anything that moves money, such as your bank, payroll and payment wallets, unlinked. Agents never move money.
+:::
+
+## If it goes wrong
+
+- **You cannot think of a trigger.** Look at last week's late replies and missed follow-ups. Each one is a trigger.
+- **Your job has no gate.** Add "Do not send" and "Never touch payments".
+- **The table feels like too much.** Read only the first two columns. The six parts are what matter.
+- **You are not sure which product to pick.** Wait for Lesson 5. It compares them by job.
 
 :::checkpoint
 Q: A client emails at 9 a.m. about an urgent problem, and your agent only flags it at noon. What is the most likely reason?
@@ -245,15 +284,15 @@ Why: Duet, for example, checks every few hours rather than continuously. Plan ur
 :::
 
 :::takeaways
-- Every always-on agent has a cloud computer, app access, memory, triggers, approvals and a channel
-- Prefer connectors over computer use; agents hand logins and CAPTCHAs back to you
-- Agents work up to the approval gate; the gate is where you protect the business
-- Plan for check intervals, usage limits, mistakes and preview status
+- Every always-on agent has a computer online, app access, memory, triggers, approvals and a channel.
+- Use connectors first. Agents hand logins back to you.
+- Agents work up to the approval gate. The gate is where you protect the business.
+- Plan for gaps between checks, usage limits, mistakes and preview status.
 :::
 
 ## Go deeper
 
-- [Introducing Claude Duet](https://claude.com/resources/articles/claude-duet) - how Duet's morning brief, checks and VM work
-- [Introducing dots](https://openai.com/index/introducing-dots/) - dots' cloud computer, plugins and auto-review
-- [Grok Bot overview](https://docs.x.ai/grok-bot/overview) - Bots, the shared computer, routines and handoffs
-- [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - approval expiry and Take over
+- [Introducing Claude Duet](https://claude.com/resources/articles/claude-duet) - how Duet's morning brief and checks work
+- [Introducing dots](https://openai.com/index/introducing-dots/) - how dots work and how actions are reviewed
+- [Grok Bot overview](https://docs.x.ai/grok-bot/overview) - Bots, the shared computer and handoffs
+- [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - approvals that run out, and Take over

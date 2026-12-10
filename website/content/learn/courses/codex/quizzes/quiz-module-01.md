@@ -9,7 +9,7 @@ A friend says they can't find the Codex app anymore. Where does Codex live in Oc
 - A) It was shut down in July 2026
 - B) Inside the ChatGPT desktop app, alongside ChatGPT Work
 - C) Only in the terminal
-- D) Only inside Cursor
+- D) Only inside Grok Build
 
 **Answer:** B
 

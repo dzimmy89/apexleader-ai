@@ -11,7 +11,7 @@ template: v2
 You'll publish your site folder to a GitHub repository with a safe .gitignore, add "agents never merge" to your rules, and run one full change through a branch and pull request that you review and merge yourself.
 :::
 
-**Time:** 30 minutes · **You'll need:** a GitHub account with two-factor authentication on, your coding agent (Claude Code, Cursor or Codex), your project folder from Exercise 3 · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** a GitHub account with two-factor authentication on, your coding agent (Claude Code, Grok Build or Codex), your project folder from Exercise 3 · **Builds on:** Lesson 4
 
 :::figure
 id: start

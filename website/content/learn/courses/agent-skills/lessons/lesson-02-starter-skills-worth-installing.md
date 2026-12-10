@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 2
 course: agent-skills
-template: v2
+template: v3
+checked: 2026-12
+needs: agent-skills/1
+pairs: build-product-and-site/1, brand-in-a-day/2
 ---
 
 # Lesson 2: Starter Skills Worth Installing
@@ -18,7 +21,7 @@ transcript: Most bad agent work starts before the agent writes a single line. Yo
 :::
 
 :::key-concept
-Install skills that fix the failures you actually hit. For most solo founders that's three: the agent built the wrong thing (fix: **`/grill-me`**, which interviews you first), the page looks like every other AI page (fix: **`frontend-design`**), and you keep explaining the same process (fix: **`skill-creator`**, which writes the skill for you). Each one is free and open, and each one is a short file you can read in five minutes.
+Install skills that fix the failures you really hit. For most solo founders there are three. The AI built the wrong thing. Fix: **`/grill-me`**, which interviews you first. The page looks like every other AI page. Fix: **`frontend-design`**. You keep explaining the same process. Fix: **`skill-creator`**, which writes the skill for you. Each one is free, and each is a short file you can read in five minutes.
 :::
 
 :::figure
@@ -45,27 +48,39 @@ source: Agent Skills, Lesson 2
 
 ## What you'll be able to do
 
-- Install Matt Pocock's skills and run `/grill-me` on an idea before anything gets built
-- Install Anthropic's `frontend-design` skill and know what "generic AI design" looks like
-- Install `skill-creator` and have it draft, test and improve a skill
-- Run the three in order: grill, design, then capture the process as a skill
+- Run `/grill-me` on an idea before anything gets built
+- Install Anthropic's `frontend-design` skill and spot "generic AI design"
+- Install `skill-creator` and have it draft and test a skill
+- Run the three in order: grill, design, then capture the process
+
+## Before you start
+
+You need:
+
+- Claude Code with plugins working (Lesson 1)
+- One change you have been putting off on your site
+- About 40 minutes
 
 ## Why this matters
 
-In the Build the Product course you learned that a clear spec beats a clever prompt. The hard part is that you don't always know what you want until someone asks the right questions. A good contractor asks. An agent, left alone, guesses. These three skills turn the agent into the contractor who asks, designs with a point of view, and writes down how you work so you don't have to repeat it.
+A clear spec beats a clever request. The hard part is that you do not always know what you want until someone asks the right questions.
 
-## 1. `/grill-me`: get interrogated before you build
+A good contractor asks. An AI builder, left alone, guesses.
 
-Matt Pocock is a TypeScript teacher whose skills collection is one of the most installed in 2026. Its most popular skill is a **grilling session**: the agent asks you detailed questions about what you're building until you both agree on it.
+These three skills turn it into the contractor who asks, designs with a point of view and writes down how you work.
 
-### How a grilling round works
+## Step 1: Get grilled before you build
 
-- The agent maps your idea as a tree of decisions. It only asks questions you can answer now, not ones that depend on answers you haven't given yet.
-- Each round is a numbered list of questions, and **each question comes with the agent's recommended answer**. Reply "yes" to accept it, or give your own.
-- It looks up facts itself (what's in your files, what tools you have). Decisions are yours.
-- It's done when every branch has an answer. It won't start building until you confirm.
+Matt Pocock is a programming teacher. His skills collection is one of the most installed in 2026. Its best-known skill is a **grilling session**. The builder asks you detailed questions about what you want until you both agree.
 
-There are two versions: `/grill-me` for any idea, and `/grill-with-docs` for code, which also checks your project's docs and records the decisions.
+How a round works:
+
+- You get a numbered list of questions you can answer now.
+- **Each question comes with a recommended answer.** Reply "yes" to accept it, or give your own.
+- The builder looks up facts itself, such as what is in your files. Decisions are yours.
+- It will not start building until you confirm.
+
+There are two versions. `/grill-me` works for any idea. `/grill-with-docs` is for code and also records the decisions.
 
 :::figure
 id: grill
@@ -88,24 +103,29 @@ takeaway: It won't start building until you confirm.
 source: Lesson 2, /grill-me. Matt Pocock's skills
 :::
 
-### Install
-
-In Claude Code, from a terminal:
+Install it for Claude Code. This is a command-line step, so you can ask your builder to run it:
 
 ```bash
 claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
-In Codex:
+For Codex:
 
 ```bash
 codex plugin marketplace add mattpocock/skills
 codex plugin add mattpocock-skills@mattpocock
 ```
 
-For Cursor, OpenCode and others: `npx skills@latest add mattpocock/skills`. Install it one way per agent, not two, or you'll get every skill twice.
+For Grok Build, OpenCode and others, use `npx skills@latest add mattpocock/skills`. Install it one way per builder, not two, or you get every skill twice.
 
-Then run `/setup-matt-pocock-skills` once in each project. It asks where you track work (GitHub issues, local files or something else), what labels you use, and where to save docs.
+Then:
+
+1. Run `/setup-matt-pocock-skills` once in each project. It asks where you track work and where to save docs.
+2. Type `/grill-me` and one sentence about your idea.
+
+You should see a numbered list of questions, each with a recommended answer.
+
+A patio builder could type: "/grill-me I want a page where homeowners request a paver patio quote."
 
 :::video
 id: sk-l2-grill-me
@@ -117,16 +137,17 @@ poster: /learn/video/agent-skills/sk-l2-grill-me.jpg
 transcript: Here's grill me on a real idea: an online booking page for Rolling Ledger. The founder types grill me and one sentence. The agent comes back with four numbered questions, each with a recommended answer. Who books, the truck owner or a customer? Recommended: the truck owner. Does it take payment? Recommended: no, not yet. The founder says yes to three and changes one. The next round goes deeper. After three rounds, the idea that started as one sentence is a clear one-page plan.
 :::
 
-## 2. `frontend-design`: stop the generic AI look
+## Step 2: Stop the generic AI look
 
-Ask any agent for a landing page with no direction and you'll get a familiar result. Anthropic's `frontend-design` skill names those tells and steers away from them. As of November 2026 it lists, among others:
+Ask any AI for a landing page with no direction and you get a familiar result. Anthropic's `frontend-design` skill names those tells and steers away from them. In late 2026 it listed, among others:
 
-- A warm cream background with a big serif headline and a terracotta accent, or a near-black page with one acid-green accent
-- One word in a headline picked out in italic, bold or a different colour
-- All-caps labels above every section, and numbered markers (01, 02, 03) on things that aren't steps
+- A warm cream background with a big serif headline and a terracotta accent
+- A near-black page with one acid-green accent
+- One word in a headline picked out in italic, bold or another colour
+- All-caps labels above every section, and numbers (01, 02, 03) on things that are not steps
 - A fade-and-slide-up entrance on every section
 
-What it asks for instead: start from the subject's own world (for Rolling Ledger, that's service windows, chalkboard menus and fuel receipts, not a generic SaaS hero), use one or two typefaces chosen on purpose, keep lines under 80 characters, and use motion once, deliberately.
+What it asks for in their place: start from the subject's own world. For Rolling Ledger, that is service windows, chalkboard menus and fuel receipts. Use one or two typefaces chosen on purpose. Use motion once.
 
 Install it in Claude Code:
 
@@ -134,7 +155,9 @@ Install it in Claude Code:
 /plugin install frontend-design@claude-plugins-official
 ```
 
-It's also in the anthropics/skills repository, so `npx skills add anthropics/skills --skill frontend-design` puts it in other agents.
+You should see it in your `/plugin` list.
+
+For other builders, `npx skills add anthropics/skills --skill frontend-design` does the same.
 
 :::figure
 id: generic
@@ -162,11 +185,11 @@ takeaway: A starting point, not your brand. Lesson 3 adds your own design system
 source: Lesson 2, frontend-design. anthropics/skills
 :::
 
-The skill is a starting point, not your brand. In Lesson 3 you'll write a design system skill from your Brand in a Day kit, so the agent uses your colours and fonts, not just "something distinctive."
+This skill is a starting point, not your brand. In Lesson 3 you write a design skill from your own brand kit.
 
-## 3. `skill-creator`: the agent writes the skill
+## Step 3: Let the AI write the skill
 
-Anthropic's `skill-creator` skill turns "here's how I do this" into a working skill. It works in a loop:
+Anthropic's `skill-creator` turns "here is how I do this" into a working skill. It works in a loop.
 
 :::figure
 id: creator
@@ -190,9 +213,9 @@ source: Lesson 2, skill-creator
 
 1. You describe the job, or point it at a chat where you did the job well.
 2. It drafts the `SKILL.md`.
-3. It writes a few test prompts, runs them with the skill, and shows you the results side by side.
-4. You say what's wrong. It rewrites and tests again.
-5. It tunes the description so the skill triggers when it should, and stays quiet when it shouldn't.
+3. It writes a few test requests, runs them with the skill and shows you the results.
+4. You say what is wrong. It rewrites and tests again.
+5. It tunes the description, so the skill triggers when it should and stays quiet when it should not.
 
 Install it in Claude Code:
 
@@ -200,7 +223,9 @@ Install it in Claude Code:
 /plugin install skill-creator@claude-plugins-official
 ```
 
-You can say "skip the evals, just draft it" for a quick skill. For a skill you'll use every week, let it run the tests.
+You should see a draft `SKILL.md` the first time you describe a job to it.
+
+For a quick skill, say "skip the tests, just draft it". For a skill you will use every week, let it run the tests.
 
 :::figure
 id: order
@@ -223,8 +248,15 @@ takeaway: Grilling costs more messages up front, and less than rebuilding the wr
 source: Lesson 2, The three starters
 :::
 
+## If it goes wrong
+
+- **You see every skill twice.** You installed it two ways. Remove one.
+- **`/grill-me` asks too many questions.** Say "last round, then summarise what we agreed".
+- **The design still looks generic.** Tell it the subject's world in one line, such as "food trucks, chalkboard menus, fuel receipts".
+- **`skill-creator` drafts a vague skill.** Give it a real example of the job done well, not a description.
+
 :::warning
-All three skills come from sources you can read: Anthropic's official directory and Matt Pocock's public repository. Read each `SKILL.md` before installing anyway, as you learned in Lesson 1. Grilling sessions use more messages up front; that's the point, and it costs less than rebuilding the wrong thing.
+All three skills come from sources you can read: Anthropic's official list and Matt Pocock's public collection. Read each `SKILL.md` before installing anyway, as you learned in Lesson 1. Grilling sessions use more messages up front. That is the point, and it costs less than rebuilding the wrong thing.
 :::
 
 :::try-it
@@ -248,10 +280,10 @@ Why: The skill lists exactly these as clichés of AI-generated design and asks f
 :::
 
 :::takeaways
-- `/grill-me` makes the agent interview you in rounds, with a recommended answer you can accept with "yes."
-- `frontend-design` names the generic AI look and steers toward choices from your subject's world.
+- `/grill-me` makes the builder interview you in rounds. "Yes" accepts its recommended answer.
+- `frontend-design` names the generic AI look and steers toward your subject's world.
 - `skill-creator` drafts, tests and tunes a skill from a description or a good past chat.
-- Use them in order: grill the idea, design it, then capture the process as a skill.
+- Use them in order: grill the idea, design it, then capture the process.
 :::
 
 ## Go deeper

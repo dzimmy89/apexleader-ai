@@ -8,17 +8,17 @@ template: v2
 # Exercise 4: Delegate From Your Phone, Review With Bugbot
 
 :::key-concept
-You'll connect your site repo to Cursor, add review rules for Bugbot, send a cloud agent a task from your phone or browser, and run its pull request through Bugbot and your own two-minute review before merging. At the end you'll have a delegate, review, merge loop that works when you're away from your desk.
+You'll connect your site repo to Grok Build, add review rules for Bugbot, send a cloud agent a task from your phone or browser, and run its pull request through Bugbot and your own two-minute review before merging. At the end you'll have a delegate, review, merge loop that works when you're away from your desk.
 :::
 
-**Time:** 30 minutes · **You'll need:** Your site project on GitHub (see the GitHub for Non-Developers course), a Cursor Premium tier or higher for cloud agents and Bugbot, a phone or browser · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** Your site project on GitHub (see the GitHub for Non-Developers course), a Grok Build Premium tier or higher for cloud agents and Bugbot, a phone or browser · **Builds on:** Lesson 4
 
 :::figure
 id: start
 kind: compare
 eyebrow: Exercise 4 · 30 minutes
 title: Where you start, and what you'll have in 30 minutes
-alt: You start with a site project that may not be on GitHub yet and no reviewer but you. You finish with Cursor connected to one repository only, Bugbot on with your BUGBOT.md rules merged, a pull request opened by a cloud agent you started from your phone, each Bugbot comment handled before you merged, and a low spend limit set.
+alt: You start with a site project that may not be on GitHub yet and no reviewer but you. You finish with Grok Build connected to one repository only, Bugbot on with your BUGBOT.md rules merged, a pull request opened by a cloud agent you started from your phone, each Bugbot comment handled before you merged, and a low spend limit set.
 before:
   label: Where you start
   title: Work waits for your desk
@@ -29,7 +29,7 @@ after:
   label: What you'll have
   title: Delegate, review, merge, from anywhere
   items:
-    - Cursor on one repo only
+    - Grok Build on one repo only
     - Bugbot with your rules
     - A cloud-agent PR, reviewed and merged
     - A low spend limit
@@ -50,7 +50,7 @@ Why: Cloud agents run commands freely inside their machine, so keep live sending
 
 1. **Push your project to GitHub** if it isn't there yet. Ask Agent: "Publish this project to a new public GitHub repository called rolling-ledger-site using the gh tool. Show me the file list before the first push." Log in to `gh` yourself in the browser when asked.
 
-2. **Connect GitHub to Cursor with minimum access.** In the Cursor dashboard, connect GitHub and choose only `rolling-ledger-site`.
+2. **Connect GitHub to Grok Build with minimum access.** In the Grok Build dashboard, connect GitHub and choose only `rolling-ledger-site`.
 
 3. **Turn on Bugbot.** In the dashboard, open **Bugbot** under Automations and enable it for this repository.
 
@@ -93,7 +93,7 @@ id: route
 kind: flow
 eyebrow: Exercise 4 · route map
 title: Your 30 minutes, step by step
-alt: Push the project to GitHub. Connect Cursor to that one repository and turn on Bugbot. Add .cursor/BUGBOT.md through a pull request you merge. Send a cloud agent the placeholder Testimonials task from your phone and set a low spend limit. Let Bugbot review and handle each comment, teach it one rule with @cursor remember, then do your two-minute review and merge.
+alt: Push the project to GitHub. Connect Grok Build to that one repository and turn on Bugbot. Add .cursor/BUGBOT.md through a pull request you merge. Send a cloud agent the placeholder Testimonials task from your phone and set a low spend limit. Let Bugbot review and handle each comment, teach it one rule with @cursor remember, then do your two-minute review and merge.
 steps:
   - title: Push to GitHub
     text: You log in to gh
@@ -120,7 +120,7 @@ note: Times are estimates
 
 ## Done when
 
-- [ ] Cursor has GitHub access to this one repository only
+- [ ] Grok Build has GitHub access to this one repository only
 - [ ] Bugbot is enabled and `.cursor/BUGBOT.md` is merged on `main`
 - [ ] A cloud agent started from your phone or browser opened a pull request
 - [ ] Bugbot reviewed it, and you handled each comment before you merged

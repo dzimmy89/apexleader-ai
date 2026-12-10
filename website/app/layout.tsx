@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND.name}`,
   },
   description:
-    "Learn to build and run a one-person business with an AI team: Claude, Claude Duet, OpenAI Dots, Grok Bot, Gemini, Cursor, Codex and GitHub, with full tracks on AI marketing, sales and accounting.",
+    "Learn to build and run a one-person business with an AI team: Claude, Claude Duet, OpenAI Dots, Grok Bot, Gemini, Grok Build, Codex and GitHub, with full tracks on AI marketing, sales and accounting.",
   metadataBase: new URL(SITE_URL),
   icons: {
     icon: "/favicon.svg",

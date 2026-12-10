@@ -55,12 +55,20 @@
       "result": "People nearby can find you, you post every week without it eating your evenings, and no lead goes unanswered.",
       "steps": [
         {
-          "ref": "brand-in-a-day/1",
-          "why": "Write down how you talk to customers so every post sounds like you."
+          "ref": "get-found/0",
+          "why": "See what a stranger sees when they look for you. Twenty minutes, free."
         },
         {
-          "ref": "get-found/1",
-          "why": "Check how you show up on Google today. It takes one sitting."
+          "ref": "ai-marketing/0",
+          "why": "Turn five photos of your work into a week of posts."
+        },
+        {
+          "ref": "ai-sales/0",
+          "why": "Put every lead in one list so none gets forgotten."
+        },
+        {
+          "ref": "brand-in-a-day/1",
+          "why": "Write down how you talk to customers so every post sounds like you."
         },
         {
           "ref": "get-found/4",
@@ -75,12 +83,8 @@
           "why": "Make your pages answer the questions buyers type in."
         },
         {
-          "ref": "ai-sales/1",
-          "why": "Build a list of the people most likely to buy."
-        },
-        {
           "ref": "ai-sales/3",
-          "why": "Keep every lead and its next step in one list."
+          "why": "Keep that list clean without doing it by hand."
         },
         {
           "ref": "ai-sales/7",
@@ -98,6 +102,10 @@
       "for": "Receipts live in the truck, invoices go out late and tax season is a scramble.",
       "result": "Receipts are filed the day you get them, invoices go out on time, and you know how much cash you will have in 90 days.",
       "steps": [
+        {
+          "ref": "ai-accounting/0",
+          "why": "Get this week's receipts out of the truck and into a list."
+        },
         {
           "ref": "ai-accounting/1",
           "why": "Set up simple books once, the right way."
@@ -135,12 +143,20 @@
       "result": "A site you own, that you can change by asking in plain words, live on your own domain.",
       "steps": [
         {
-          "ref": "github-for-founders/1",
-          "why": "Learn where your site's files live and how every change is saved."
+          "ref": "build-product-and-site/0",
+          "why": "Learn the four parts of a website and find out who holds yours."
         },
         {
-          "ref": "claude-code/1",
-          "why": "Install the tool that does the building."
+          "ref": "github-for-founders/0",
+          "why": "Open the free account where your site's files will live."
+        },
+        {
+          "ref": "claude-code/0",
+          "why": "Build a first page by asking, with no typed commands."
+        },
+        {
+          "ref": "github-for-founders/1",
+          "why": "Learn where your site's files live and how every change is saved."
         },
         {
           "ref": "claude-code/2",
@@ -157,10 +173,6 @@
         {
           "ref": "github-for-founders/2",
           "why": "Approve each change before it goes live."
-        },
-        {
-          "ref": "build-product-and-site/4",
-          "why": "Settle into a simple routine for every change after that."
         },
         {
           "ref": "build-product-and-site/5",

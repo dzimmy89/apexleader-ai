@@ -99,7 +99,7 @@ export default async function CoursePage({ params }: PageProps) {
           <div className="flex shrink-0 flex-wrap gap-3">
             {/* When the course is locked the notice below carries the primary action. */}
             <ButtonLink href={`/university/${course.id}/lessons/${firstOpen.slug}`} tone={lock === "open" ? "primary" : "secondary"}>
-              {done > 0 ? "Continue" : "Start lesson 1"}
+              {done > 0 ? "Continue" : "Start the first lesson"}
             </ButtonLink>
           </div>
         </SectionReveal>

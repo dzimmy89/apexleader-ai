@@ -23,7 +23,8 @@ function everyLesson() {
 describe("needs: and pairs: links", () => {
   it("resolves a ref by course id and lesson number", () => {
     const link = resolveLessonRef("github-for-founders/1");
-    assert.equal(link?.href, `/university/github-for-founders/lessons/${allLessons(getCourse("github-for-founders")!)[0]!.slug}`);
+    assert.equal(link?.href, `/university/github-for-founders/lessons/${allLessons(getCourse("github-for-founders")!).find((l) => l.number === 1)!.slug}`);
+    assert.equal(resolveLessonRef("github-for-founders/0")?.lesson.slug, "lesson-00-a-filing-cabinet-with-history");
     assert.equal(resolveLessonRef("github-for-founders/99"), null);
     assert.equal(resolveLessonRef("no-such-course/1"), null);
     assert.equal(resolveLessonRef("github-for-founders"), null);

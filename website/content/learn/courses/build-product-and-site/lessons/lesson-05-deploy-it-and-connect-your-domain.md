@@ -2,15 +2,16 @@
 module: 1
 lesson_number: 5
 course: build-product-and-site
-template: v2
-needs: github-for-founders/1
+template: v3
+checked: 2026-12
+needs: build-product-and-site/4
 pairs: github-for-founders/3, get-found/3
 ---
 
 # Lesson 5: Deploy It and Connect Your Domain
 
 :::key-concept
-A host takes the `main` branch of your GitHub repo and serves it to the world, rebuilding every time you merge. DNS records at your domain registrar point your domain at that host, and the host issues a free HTTPS certificate. Set it up once and publishing becomes "merge the pull request."
+To deploy a site is to put it online. A host is a company whose computers show your site to the world. It takes the `main` branch of your GitHub repo and publishes it again each time you merge. A few records at the company where you bought your domain point your web address at that host. Set it up once, and publishing becomes "merge the pull request".
 :::
 
 :::figure
@@ -37,29 +38,39 @@ source: Build the Product and the Site, Lesson 5
 
 ## What you'll be able to do
 
-- Choose a beginner-friendly host: GitHub Pages, Netlify, Vercel or Cloudflare Pages
-- Publish your landing page from GitHub so every merge goes live
-- Read and add the DNS records that connect your own domain
-- Get HTTPS working and check that the site is really live
+- Pick a host that suits a beginner
+- Publish your landing page from GitHub, so every merge goes live
+- Read and add the records that connect your own domain
+- Get the padlock working and check the site is really live
+
+## Before you start
+
+You need:
+
+- Your site in a GitHub repo, from Lesson 4
+- A domain you own, and the login for the company you bought it from
+- About 40 minutes of work. Then you may wait up to a day for the web to catch up.
 
 ## Why this matters
 
-A page on your laptop is a draft. A page on `yourbusiness.com` with the padlock in the browser is a business: you can put it on a card, in an email signature and in your social profiles. This is also the step where founders most often get stuck, because DNS looks like a foreign language. It isn't hard. There are four record types you need to recognize, and the host tells you exactly what to enter.
+A page on your laptop is a draft. A page at `yourbusiness.com` with the padlock in the browser is a business. You can put it on a card, in your email sign-off and on your truck.
+
+This is the step where owners most often get stuck. The records look like a foreign language. They are not hard. There are four kinds, and the host tells you just what to type.
 
 ## Pick a host
 
-For a static landing page (HTML, CSS, images), all four of these are good, have a free starting tier and give you HTTPS at no extra cost. They differ in setup and extras.
+All four of these are good for a simple landing page. Each has a free starting plan and gives you the padlock at no extra cost.
 
-| Host | Best when | How it deploys | Pull request previews |
+| Host | Best when | How it publishes | Shows each change before it goes live |
 |---|---|---|---|
-| GitHub Pages | You want the fewest accounts. Everything stays in GitHub | Publishes from a branch (for example `main`, root folder) or a GitHub Actions workflow | Not built in |
-| Netlify | You want simple drag-and-connect and built-in extras like forms | Connect the GitHub repo; every push to `main` deploys | Yes, a preview link per pull request |
-| Vercel | You may move to a framework like Next.js later | Connect the GitHub repo; every push to `main` deploys | Yes |
-| Cloudflare Pages | Your domain is (or will be) on Cloudflare DNS | Connect the GitHub repo in Workers & Pages | Yes |
+| GitHub Pages | You want the fewest accounts | From the `main` branch | Not built in |
+| Netlify | You want simple setup and extras such as forms | Connect the repo; every merge publishes | Yes |
+| Vercel | You may build something bigger later | Connect the repo; every merge publishes | Yes |
+| Cloudflare Pages | Your domain is with Cloudflare | Connect the repo | Yes |
 
-Two things to check before you choose, because they change: each host's current plan limits, and its terms for commercial use on the free tier. Some free tiers are meant for personal projects only. Read the pricing and fair-use pages linked from each host's site; if the free tier doesn't fit a business, the paid entry plan usually does.
+Check two things before you choose, since they change: the limits of the free plan, and whether the free plan allows business use.
 
-If you're unsure, start with **GitHub Pages** for the fewest moving parts, or **Netlify** if you want a preview link on every pull request. You can move hosts later in an afternoon, because your code lives in GitHub, not at the host.
+This lesson uses **GitHub Pages**. It has the fewest moving parts. You can move later in an afternoon, since your files live on GitHub and not at the host.
 
 :::figure
 id: hosts
@@ -77,26 +88,31 @@ takeaway: You can move hosts in an afternoon. The code lives in GitHub.
 source: Lesson 5, Pick a host
 :::
 
-## Deploy from GitHub
+## Step 1: Publish from GitHub
 
-**GitHub Pages.** In your repo on github.com, go to **Settings**, then **Pages**. Under the build and deployment source, publish from the `main` branch and the root folder, and save. In a minute or two your site appears at `https://<your-username>.github.io/<repo-name>/`. On a free account, Pages publishes from public repositories; paid plans add private ones.
+1. Open your repo on github.com. On the Free plan, Pages needs a public repo. To change it, go to **Settings**, scroll to the Danger Zone and change the visibility.
+2. Click **Settings**, then **Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**. Pick `main` and the root folder. Click **Save**.
+4. Wait two minutes. Refresh.
 
-**Netlify, Vercel or Cloudflare Pages.** Sign up with your GitHub account, choose "import" or "add new project," pick your repository and accept the defaults for a plain HTML site (no build command, publish the root folder). You get a free address like `something.netlify.app`, `something.vercel.app` or `something.pages.dev`. When the host asks for access to GitHub, grant it to **only this repository**, not all of them. That's least access, applied to a host.
+You should see "Your site is live at" and a link that ends in `github.io`.
 
-Before you touch DNS, open the free address on your phone and click every link. Fix anything broken through a pull request, merge, and watch the site update.
+5. Open that link on your phone. Tap every link and button.
 
-## DNS in plain English
+Fix anything broken through a pull request. Merge it. You should see the live site update in a minute or two.
 
-Your registrar (where you bought the domain, such as Cloudflare, Namecheap, Porkbun, Squarespace Domains or GoDaddy) runs a phone book for your domain. Each line is a record.
+## Step 2: Learn the four records
 
-| Record | What it does | Typical use here |
+The company where you bought your domain is called a registrar. It keeps a phone book for your domain. The phone book is called DNS. Each line is a record.
+
+| Record | What it does | How you use it here |
 |---|---|---|
-| A / AAAA | Points a name at a server's IP address (A for IPv4, AAAA for IPv6) | The bare domain, `rollingledger.com` |
-| CNAME | Points a name at another name | `www.rollingledger.com` points to your host's address |
-| TXT | Holds a text value that proves you own the domain | Domain verification for GitHub, email services |
-| NS (nameservers) | Says which company runs the phone book at all | Only if a host asks you to move DNS to them |
+| A | Points a name at a computer's number | Your bare domain, `rollingledger.com` |
+| CNAME | Points a name at another name | `www.rollingledger.com` points to your host |
+| TXT | Holds a line of text that proves you own the domain | GitHub's ownership check |
+| NS | Says which company keeps the phone book | Only if a host asks you to move it |
 
-Two more terms: the **apex** (or root) is the bare domain, `rollingledger.com`, and the `@` symbol in DNS forms means the apex. **TTL** is how long the internet caches a record; changes can take from minutes to 24 hours or more to spread.
+In the forms, the `@` sign means the bare domain. Changes can take minutes or a full day to spread.
 
 :::figure
 id: dns
@@ -125,21 +141,29 @@ takeaway: The @ symbol means the bare domain. Changes can take up to 24 hours.
 source: Lesson 5, DNS in plain English
 :::
 
-## Connect your domain
+## Step 3: Connect your domain
 
-The safe order is: **add the domain at the host first, then change DNS.** GitHub warns that pointing DNS at Pages before adding the domain in your repo settings can let someone else claim your domain on their site. Cloudflare Pages likewise says to add the domain in its dashboard first, or you may see an error.
+The safe order is: **add the domain at the host first, then change the records.** GitHub warns that doing it the other way round can let someone else claim your domain.
 
-**GitHub Pages, step by step:**
+1. On GitHub, click your picture, then **Settings**, then **Pages**, then **Add a domain**. GitHub shows you a TXT record.
+2. In a second tab, sign in to your registrar. Open the DNS page for your domain. Add that TXT record. Leave it there for good.
+3. Back in your repo, click **Settings**, then **Pages**. Type your domain under **Custom domain**. Click **Save**.
+4. At your registrar, add four A records for `@`, one for each of these numbers:
 
-1. Verify the domain on your GitHub account first: profile picture, **Settings**, **Pages**, **Add a domain**. GitHub shows a TXT record to add at your registrar. Keep that TXT record in place afterward.
-2. In the repo, **Settings**, **Pages**, enter `rollingledger.com` under Custom domain and save.
-3. At your registrar, add four A records for the apex (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. Remove any default "parked" records for `@`.
-4. Add a CNAME record: name `www`, value `<your-username>.github.io` (no repo name). GitHub redirects between `www` and the apex automatically.
-5. Wait, then tick **Enforce HTTPS** in Settings, Pages. It can take a while (up to 24 hours) to become available.
+```text
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
 
-**Netlify, Vercel or Cloudflare Pages:** open your project's domain settings, add the domain, and copy the exact records the dashboard shows you. Don't copy values from a blog post, because hosts change them and some give each project its own. Two specifics worth knowing: Cloudflare Pages needs your domain's nameservers on Cloudflare to use the apex (a `www` or other subdomain only needs a CNAME to `<project>.pages.dev`), and every host will offer to redirect `www` to the apex or the other way. Pick one and stick with it.
+5. Delete any old "parked" record for `@` that the registrar put there.
+6. Add one CNAME record. The name is `www`. The value is your GitHub user name followed by `.github.io`.
+7. Wait. Then go back to **Settings**, **Pages** and tick **Enforce HTTPS**. The box can take up to a day to become clickable.
 
-Do not use wildcard records like `*.rollingledger.com`. GitHub strongly recommends against them.
+You should see your site at your own domain, with a padlock.
+
+Using another host? Add the domain in its settings and copy the records it shows you. Do not copy numbers from a blog post.
 
 :::figure
 id: order
@@ -168,11 +192,11 @@ takeaway: DNS first can let someone else claim your domain.
 source: Lesson 5, GitHub Pages docs
 :::
 
-## HTTPS and the "is it live" check
+## Step 4: Check it is live
 
-All four hosts issue a free certificate (GitHub Pages uses Let's Encrypt) once DNS checks pass. You don't buy or install anything. If the certificate stalls, the usual cause is an extra or leftover DNS record; delete the stray record, then remove and re-add the custom domain to restart.
+The padlock is free. GitHub sets it up once your records are right. You do not buy or install anything.
 
-When it's live, run this check:
+Ask your AI builder to check:
 
 ```text
 Check https://rollingledger.com and https://www.rollingledger.com.
@@ -182,7 +206,7 @@ Load every link on the page and report any that fail.
 Check for mixed content (any image, CSS or script loaded over http://).
 ```
 
-You can paste this into your coding agent, or do it by hand in a private browser window and on your phone with Wi-Fi off.
+You should see a pass on each line. Then check by hand on your phone with Wi-Fi off.
 
 :::figure
 id: live
@@ -205,36 +229,43 @@ items:
 source: Lesson 5, HTTPS and the live check
 :::
 
-Once the site is live on your domain, make it findable: check that your sitemap and canonical links use the real domain, not the host's preview address, and verify the site in Google Search Console and Bing Webmaster Tools. The Get Found course walks through both in its first three lessons.
+Next, help people find the site. The Get Found course shows you how to tell Google it exists.
 
 :::warning
-Your registrar account controls your domain, and with it your website and any email on that domain. Turn on two-factor authentication, use a unique password, turn on auto-renew and registrar lock, and don't hand that login to any agent. Agents can prepare DNS changes as a list; you make them, one record at a time, and keep a note of the old values.
+Your registrar account controls your domain. That means your website and any email on that domain. Turn on two-factor sign-in, use a password you use nowhere else and turn on auto-renew. Do not give that login to any AI tool. AI can prepare the record changes as a list. You make them, one at a time, and you keep a note of the old values.
 :::
 
 :::try-it
-Log in to your registrar and find the DNS page for your domain. Don't change anything. Write down every record that's there now (type, name, value). That snapshot is your undo button.
+Sign in to your registrar and find the DNS page for your domain. Change nothing. Write down every record that is there now: its type, name and value. That note is your undo button.
 :::
+
+## If it goes wrong
+
+- **The site does not show at your domain yet.** Wait. Records can take a day to spread.
+- **Enforce HTTPS stays grey.** A stray old record is the usual cause. Delete it. Then remove your custom domain in Pages and add it again.
+- **Your email stopped working.** You deleted a record called MX. Put it back from your note.
+- **The page loads but looks unstyled.** Ask your builder: "The live site has no styles. Check the file paths and fix them in a pull request."
+- **You are not sure which record to delete.** Do not guess. Paste your list to Claude and ask which ones point `@` somewhere else.
 
 :::checkpoint
 Q: You're moving your domain to GitHub Pages. In which order should you work?
 - [ ] Add the A records at the registrar, wait a day, then add the domain in GitHub
 - [x] Verify the domain in GitHub, add it under Settings, Pages, then add the DNS records, then enforce HTTPS
 - [ ] Enforce HTTPS first, then add DNS records
-Why: Adding the domain at the host before pointing DNS prevents someone else from claiming it, and HTTPS can only be issued once DNS points at the host.
+Why: Adding the domain at the host first stops someone else from claiming it. The padlock can only be set up once the records point at the host.
 :::
 
 :::takeaways
-- A host publishes `main` from GitHub; publishing becomes "merge the pull request."
-- GitHub Pages is the simplest start; Netlify, Vercel and Cloudflare Pages add preview links per pull request.
-- Learn A, CNAME, TXT and NS; add the domain at the host first, then change DNS.
-- HTTPS is free and automatic once DNS is right; lock down your registrar account.
+- A host publishes `main` from GitHub. Publishing becomes "merge the pull request".
+- GitHub Pages is the simplest start. The others also show each change before it goes live.
+- Learn A, CNAME, TXT and NS. Add the domain at the host first, then change the records.
+- The padlock is free once the records are right. Lock down your registrar account.
 :::
 
 ## Go deeper
 
-- [About GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) - which plans publish from public versus private repositories
-- [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) - the A, AAAA and CNAME records and the takeover warning
+- [About GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) - which plans publish from public and private repositories
+- [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) - the records and the takeover warning
 - [Verifying your custom domain for GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) - the TXT record that protects your domain
-- [Securing your GitHub Pages site with HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) - Enforce HTTPS, certificate troubleshooting, mixed content
-- [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/platform/custom-domains/) - apex versus subdomain setup on Cloudflare
-- [The Agent Build Line, Lesson 3](/university/agent-build-line) - a Vercel preview for every pull request, with sandbox keys
+- [Securing your GitHub Pages site with HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https) - Enforce HTTPS and fixing padlock problems
+- [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/platform/custom-domains/) - setup if your domain is with Cloudflare

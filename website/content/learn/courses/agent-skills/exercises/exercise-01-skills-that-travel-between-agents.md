@@ -11,7 +11,7 @@ template: v2
 You'll check one shared skill before installing it, install it in two agents, and give both the same job. At the end you'll have a trust check you can reuse for every skill, and proof that one skill makes two different agents work the same way.
 :::
 
-**Time:** 40 minutes · **You'll need:** Claude Code, plus Codex or Cursor, installed and signed in; your site's folder (or the Rolling Ledger site from Build the Product and Site) · **Builds on:** Lesson 1
+**Time:** 40 minutes · **You'll need:** Claude Code, plus Codex or Grok Build, installed and signed in; your site's folder (or the Rolling Ledger site from Build the Product and Site) · **Builds on:** Lesson 1
 
 :::figure
 id: start
@@ -23,7 +23,7 @@ before:
   label: Where you start
   title: Two agents, unknown skills
   items:
-    - Claude Code, plus Codex or Cursor
+    - Claude Code, plus Codex or Grok Build
     - Your site's folder
 after:
   label: What you'll have
@@ -80,7 +80,7 @@ For the scripts and files lines, ask your agent: "Read this SKILL.md and list ev
 
 5. **Install in Claude Code.** Run `/plugin marketplace add wshobson/agents`, then `/plugin install developer-essentials@claude-code-workflows`.
 
-6. **Install in your second agent.** For Codex: `codex plugin marketplace add wshobson/agents`, then `codex plugin add developer-essentials@claude-code-workflows`. For Cursor or another agent, install only the one skill with `npx skills add wshobson/agents --skill <skill-name>` and pick your agent.
+6. **Install in your second agent.** For Codex: `codex plugin marketplace add wshobson/agents`, then `codex plugin add developer-essentials@claude-code-workflows`. For Grok Build or another agent, install only the one skill with `npx skills add wshobson/agents --skill <skill-name>` and pick your agent.
 
 7. **Same job, both agents.** Keep approval on. In each agent, send:
 

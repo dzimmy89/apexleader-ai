@@ -125,7 +125,7 @@ note: Times are estimates
 :::example
 title: See an example result
 
-For a week of Rolling Ledger work, the founder paired their iPhone over Tailscale, approved the footer change from the phone, and filled the report. Claude Pro hit its limit twice and showed about four times its price in API-equivalent value, so keep. ChatGPT Plus hit its limit three times, and the founder waited half a day for a reset, so upgrade to Pro at $100 next month if it happens again. Cursor Plus at $8 had almost no jobs on the routing card, so drop it. These are example numbers, and your report will differ.
+For a week of Rolling Ledger work, the founder paired their iPhone over Tailscale, approved the footer change from the phone, and filled the report. Claude Pro hit its limit twice and showed about four times its price in API-equivalent value, so keep. ChatGPT Plus hit its limit three times, and the founder waited half a day for a reset, so upgrade to Pro at $100 next month if it happens again. Grok Build Plus at $8 had almost no jobs on the routing card, so drop it. These are example numbers, and your report will differ.
 
 :::video
 id: t3-ex4-reveal
@@ -142,12 +142,12 @@ id: result
 kind: table
 eyebrow: Finished example
 title: Rolling Ledger's first Friday report
-alt: For a week of Rolling Ledger work, Claude Pro hit its limit twice and showed about four times its price in API-equivalent value, so keep. ChatGPT Plus hit its limit three times and cost half a day waiting for a reset, so upgrade to Pro at 100 dollars if it happens again. Cursor Plus at 8 dollars had almost no jobs on the routing card, so drop it.
+alt: For a week of Rolling Ledger work, Claude Pro hit its limit twice and showed about four times its price in API-equivalent value, so keep. ChatGPT Plus hit its limit three times and cost half a day waiting for a reset, so upgrade to Pro at 100 dollars if it happens again. Grok Build Plus at 8 dollars had almost no jobs on the routing card, so drop it.
 columns: Plan | Week | Decision
 rows:
   - Claude Pro, $20 | 2 hits, about 4x value | Keep
   - ChatGPT Plus, $20 | 3 hits, half a day lost | Upgrade if it repeats
-  - Cursor Plus, $8 | Almost no jobs | Drop
+  - Grok Build Plus, $8 | Almost no jobs | Drop
 note: Example numbers. Your report will differ.
 source: Exercise 4, Rolling Ledger example
 :::

@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 1
 course: brand-in-a-day
-template: v2
+template: v3
+checked: 2026-12
+needs: claude-for-founders/1
+pairs: ai-marketing/1, claude-for-founders/2
 ---
 
 # Lesson 1: Find Your Voice
 
 :::key-concept
-Your brand voice is a short set of rules for how your business sounds: who you are, who you are not, the words you use and the words you never use. Claude can help you find it from your own writing and your customers' words, but you choose it. Once it's written down, every agent you hire can write like you.
+Your brand voice is a short set of rules for how your business sounds. It says who you are, who you are not, the words you use and the words you never use. Claude can help you find it in your own writing and your customers' words. You choose it. Once it is written down, every AI tool you use can write like you.
 :::
 
 :::figure
@@ -35,20 +38,35 @@ source: Brand in a Day, Lesson 1
 
 ## What you'll be able to do
 
-- Collect the raw material that reveals your natural voice: your writing and your customers' words
-- Use Claude to turn that material into three or four voice traits, each with a "this, not that"
-- Write a one-page voice guide with a word list and before and after examples
-- Test the guide by having Claude rewrite real copy and judging the result
+- Collect the raw material that shows your natural voice
+- Use Claude to turn it into three or four voice traits, each with a "this, not that"
+- Write a one-page voice guide with a word list and a before and after
+- Test the guide by having Claude rewrite real copy
+
+## Before you start
+
+You need:
+
+- A Claude account. The free plan works.
+- A few emails or messages you have written about your business
+- A few things customers have said, if you have them
+- About an hour
+
+No business yet? Use the course sample: Rolling Ledger, monthly bookkeeping for independent food truck owners.
 
 ## Why this matters
 
-You're about to have several agents writing for you: landing page copy, emails, social posts, proposals, follow-ups. Without a voice guide, each one defaults to the same polished, slightly generic AI tone, and your business sounds like everyone else's. Customers notice. A one-page guide fixes that, and it's the cheapest piece of brand work you'll ever do.
+Soon AI will draft your web page, emails, social posts and proposals.
 
-If you don't have a business yet, use the sample from this program: Rolling Ledger, monthly bookkeeping for independent food truck owners.
+Without a voice guide, each draft comes out in the same polished, bland AI style. Your business sounds like everyone else's, and customers notice.
 
-## Voice versus tone
+A one-page guide fixes that. It is the cheapest brand work you will ever do.
 
-**Voice** is your personality. It doesn't change. **Tone** is how that personality adjusts to the moment. A friendly, plain-spoken bookkeeper stays friendly and plain-spoken, but sounds lighter on Instagram and more careful in an overdue-invoice email.
+## Voice and tone
+
+**Voice** is your personality. It does not change. **Tone** is how that personality adjusts to the moment.
+
+A friendly, plain-spoken bookkeeper stays friendly and plain-spoken. She sounds lighter on Instagram and more careful in an email about a late invoice.
 
 | | Voice (constant) | Tone (shifts by moment) |
 |---|---|---|
@@ -80,13 +98,17 @@ source: Lesson 1, Voice versus tone
 
 ## Step 1: Gather your raw material
 
-Your voice already exists. It's in how you talk about your business and how your customers talk about their problem. Collect, in one document:
+Your voice already exists. It is in how you talk about your business and how your customers talk about their problem.
 
-- **Your own words:** three to five emails or messages you're proud of, a voice memo transcript where you explain your business to a friend, your LinkedIn about section.
-- **Your customers' words:** quotes from interviews or calls (the Find and Validate the Idea course produces these), reviews of competitors, posts in communities where your customers hang out.
-- **Anti-examples:** two or three pieces of writing in your market that make you cringe.
+1. Open a blank document.
+2. Paste in **your own words**: three to five emails or messages you are proud of, and how you would explain your business to a friend.
+3. Paste in **your customers' words**: things they said on calls, reviews of competitors and posts from groups where your customers talk.
+4. Paste in two or three **examples you dislike** from your market.
+5. Remove names, emails and phone numbers.
 
-Customer words are the most valuable part. "I do my books at 11pm after I hose down the truck" tells you more about how to sound than any adjective.
+You should have one document with three piles.
+
+Customer words are the most useful part. "I do my books at 11pm after I hose down the truck" tells you more about how to sound than any adjective.
 
 :::figure
 id: raw
@@ -111,12 +133,14 @@ source: Lesson 1, Step 1
 :::
 
 :::warning
-Remove names, emails, phone numbers and anything private before pasting customer messages or call notes into any AI tool. Keep the quote, drop the identity. If a customer told you something in confidence, leave it out.
+Remove names, emails, phone numbers and anything private before you paste customer messages into any AI tool. Keep the quote. Drop the person. If a customer told you something in confidence, leave it out.
 :::
 
 ## Step 2: Have Claude find the pattern
 
-Put the material in a Claude Project for your business (Projects let you keep files and standing instructions in one place) or attach it to a chat. Then ask Claude to analyze, not invent.
+1. Open Claude and start a new chat.
+2. Attach your document.
+3. Paste this:
 
 ```text
 Attached: samples of my own writing, customer quotes, and writing I dislike.
@@ -131,7 +155,10 @@ My business: [one sentence].
 Base everything on the material. Quote it. Don't flatter me.
 ```
 
-You'll get a draft. Now do the founder's job: push back. Cut any trait that every business claims ("professional," "innovative"). Keep traits that would make a competitor's copywriter say "we couldn't say it that way."
+You should see three or four traits, each with a "this, not that" and an example sentence.
+
+4. Push back. Cut any trait that every business claims, such as "professional" or "innovative".
+5. Keep the traits a competitor could not copy without sounding odd.
 
 :::figure
 id: traits
@@ -159,7 +186,10 @@ source: Lesson 1, Step 2
 
 ## Step 3: Write the one-page voice guide
 
-A voice guide that agents actually follow is short and concrete. Use this structure:
+A guide that gets followed is short and concrete.
+
+1. Open a new document called "Voice guide".
+2. Copy this structure and replace the sample with your own traits and words:
 
 ```text
 # Rolling Ledger voice guide
@@ -193,7 +223,9 @@ After: "Send us your receipts. We'll send you your numbers by the 5th."
 - When unsure about a claim, write [CHECK] and flag it.
 ```
 
-Keep it to one page. If it grows past that, agents (and you) stop reading it closely.
+You should have a guide that fits on one page.
+
+If it grows past a page, you and the AI will both stop reading it closely.
 
 :::figure
 id: guide
@@ -224,7 +256,11 @@ source: Lesson 1, Step 3
 
 ## Step 4: Test it on real copy
 
-A guide is only good if it changes the output. Run a quick test in a fresh chat:
+A guide is only good if it changes what gets written.
+
+1. Start a fresh chat in Claude.
+2. Attach your voice guide and two pieces of your own copy.
+3. Paste this:
 
 ```text
 Here is my voice guide [attach]. Rewrite each of these three pieces in this voice:
@@ -234,7 +270,12 @@ Here is my voice guide [attach]. Rewrite each of these three pieces in this voic
 After each, list which rules in the guide you applied and any you weren't sure how to apply.
 ```
 
-Read the results aloud. Do they sound like you on a good day? Where Claude was unsure, the guide is vague: tighten that line. Two rounds is usually enough.
+You should see three rewrites, each with the rules Claude used.
+
+4. Read the results aloud. Do they sound like you on a good day?
+5. Where Claude was unsure, the guide is vague. Tighten that line and run it again.
+
+Two rounds is usually enough.
 
 :::figure
 id: test
@@ -255,17 +296,24 @@ center: Two rounds
 source: Lesson 1, Step 4
 :::
 
-## Make it a team habit
+## Keep it steady
 
-Voice drifts when you're busy. Three habits keep it steady:
+Voice drifts when you are busy. Three habits help.
 
-- **One home for the guide.** One file, versioned, that every agent reads. Lesson 3 shows how to wire it into a Claude Project, a skill and a CLAUDE.md.
-- **Collect fresh customer words monthly.** New phrases from calls and emails go into the guide's word list.
-- **You approve what goes out.** Agents draft in your voice; you click send or publish. A good voice guide makes your approval faster, not optional.
+- **One home for the guide.** Keep one file. Lesson 3 shows how to make every AI tool read it.
+- **Add fresh customer words each month.** New phrases from calls and emails go into the word list.
+- **You approve what goes out.** AI drafts in your voice. You click send. A good guide makes your review faster. It does not replace it.
 
 :::try-it
-Open Claude and paste two emails you've written. Ask: "Describe my writing voice in three traits, each as 'this, not that', using quotes from these emails as evidence." Notice which trait surprises you.
+Open Claude and paste two emails you have written. Ask: "Describe my writing voice in three traits, each as 'this, not that', using quotes from these emails as evidence." Notice which trait surprises you.
 :::
+
+## If it goes wrong
+
+- **The traits sound like any business.** Ask Claude to quote the exact line each trait came from. Cut traits with no quote.
+- **The rewrites still sound like AI.** Add more words to your avoid list, and one more before and after.
+- **You have no customer quotes yet.** Use competitor reviews for now. Add real quotes after your first calls.
+- **The guide runs to two pages.** Cut the traits to three. Keep the word lists.
 
 :::checkpoint
 Q: Claude proposes the trait "Professional and innovative." What should you do with it?
@@ -276,14 +324,14 @@ Why: Generic traits don't change what an agent writes. A specific contrast like 
 :::
 
 :::takeaways
-- Voice is constant; tone shifts by situation. Write both down.
-- Find your voice in your own writing and your customers' words, with Claude analyzing, not inventing.
-- Keep the guide to one page: traits as "this, not that," words to use and avoid, before and after examples, rules for AI writers.
-- Test it by rewriting real copy, then tighten anything the agent was unsure about.
+- Voice stays the same. Tone shifts with the moment. Write both down.
+- Find your voice in your own writing and your customers' words. Claude sorts it. It does not invent it.
+- Keep the guide to one page: traits, words to use and avoid, a before and after, and rules for AI.
+- Test it on real copy. Tighten anything Claude was unsure about.
 :::
 
 ## Go deeper
 
-- [What are Projects? (Claude Help Center)](https://support.claude.com/en/articles/9519177) - project knowledge and instructions; available on free accounts, with a project limit
-- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - why short, specific instructions get followed and long ones get ignored, which applies to voice guides too
-- [Using skills in Claude](https://support.claude.com/en/articles/12512180) - how to package instructions like a voice guide so Claude applies them automatically
+- [What are Projects? (Claude Help Center)](https://support.claude.com/en/articles/9519177) - keep files and standing instructions in one place
+- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - why short, specific instructions get followed, which applies to voice guides too
+- [Using skills in Claude](https://support.claude.com/en/articles/12512180) - how to package a voice guide so Claude applies it without being asked

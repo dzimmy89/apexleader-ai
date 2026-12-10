@@ -137,7 +137,7 @@ note: Times are estimates
 :::coached
 **For 1-on-1 coaching clients.** Apply the gate to a real project and a real agent.
 
-1. Ask a coding agent you use (Cursor, Codex, Claude Code or Copilot) to make one small change to your real site repo on a branch and open a pull request with the description template.
+1. Ask a coding agent you use (Grok Build, Codex, Claude Code or Copilot) to make one small change to your real site repo on a branch and open a pull request with the description template.
 2. Review it using your checklist and leave at least one change request as a comment before merging.
 3. Decide your plan: if your live site's repo is private, decide whether to upgrade to GitHub Pro for enforced rulesets, or to make the site repo public.
 

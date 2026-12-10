@@ -11,7 +11,7 @@ template: v2
 You'll set up T3 Code, connect two agents you already pay for, and ask both the same read-only question about your site in separate threads. At the end you'll have a working desk, a feel for how each agent thinks, and your first token numbers to compare.
 :::
 
-**Time:** 40 minutes · **You'll need:** A Mac, Windows or Linux computer, at least two of Claude Code, Codex or Cursor installed and signed in, your site's folder (or the Rolling Ledger site from Build the Product and Site) · **Builds on:** Lesson 1
+**Time:** 40 minutes · **You'll need:** A Mac, Windows or Linux computer, at least two of Claude Code, Codex or Grok Build installed and signed in, your site's folder (or the Rolling Ledger site from Build the Product and Site) · **Builds on:** Lesson 1
 
 :::figure
 id: start
@@ -23,7 +23,7 @@ before:
   label: Where you start
   title: Two agents, two apps
   items:
-    - Claude Code, Codex or Cursor, signed in
+    - Claude Code, Codex or Grok Build, signed in
     - Your site's folder
 after:
   label: What you'll have
@@ -57,11 +57,11 @@ Why: A worktree gives each thread its own copy and branch of the project. Today'
 
 ## Steps
 
-1. **Check your agents.** In a terminal, confirm each agent you'll use is signed in on this computer: `claude auth login` for Claude Code and `codex login` for Codex. If you use Cursor, you'll sign in from T3 Code in step 3.
+1. **Check your agents.** In a terminal, confirm each agent you'll use is signed in on this computer: `claude auth login` for Claude Code and `codex login` for Codex. If you use Grok Build, you'll sign in from T3 Code in step 3.
 
 2. **Install T3 Code.** Download the desktop app from t3.codes, or run `npx t3@latest` if you have Node 22.16 or newer. Write down the version number shown in Settings.
 
-3. **Connect providers.** Open **Settings → Providers**. Make sure at least two agents show as ready. Switch on Cursor if you want it and sign in. Take a screenshot.
+3. **Connect providers.** Open **Settings → Providers**. Make sure at least two agents show as ready. Switch on Grok Build if you want it and sign in. Take a screenshot.
 
 4. **Set Supervised mode.** Change the permission mode from Full access to **Supervised**. Take a screenshot of this too.
 

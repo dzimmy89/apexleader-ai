@@ -11,7 +11,7 @@ template: v2
 You'll explore logo concepts with an AI image tool, rebuild the winner as a clean SVG logo set with your own design choices, run a basic trademark check, and write image style rules with three on-brand images. Everything lands in your brand/ folder.
 :::
 
-**Time:** 40 minutes · **You'll need:** ChatGPT, Codex or the Gemini app (any plan with image generation), your coding agent (Claude Code, Cursor or Codex) for the SVG step, your voice guide from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 40 minutes · **You'll need:** ChatGPT, Codex or the Gemini app (any plan with image generation), your coding agent (Claude Code, Grok Build or Codex) for the SVG step, your voice guide from Exercise 1 · **Builds on:** Lesson 2
 
 :::figure
 id: start

@@ -2,8 +2,11 @@
 module: 1
 lesson_number: 3
 course: agent-build-line
-template: v2
-needs: github-for-founders/2
+template: v3
+checked: 2026-12
+teaches_words: true
+needs: github-for-founders/2, agent-build-line/2
+pairs: build-product-and-site/5, cursor/4
 ---
 
 # Lesson 3: From Pull Request to Preview
@@ -19,7 +22,7 @@ transcript: Reading code isn't how a founder should review an agent's work. Clic
 :::
 
 :::key-concept
-A **preview deployment** is a private, working copy of your site built from one pull request, at its own web address. Vercel makes one automatically for every pull request. The **GitHub MCP server** lets an agent create branches, open pull requests, read review comments and check whether tests passed. Put them together and you get a build line: the agent ships a change as a pull request, Vercel turns it into a link, and you review the link, not the code. **The agent can open a pull request; only you merge it.**
+A **preview** is a private, working copy of your site built from one pull request. It has its own web address. Vercel is a host that makes one for every pull request. The **GitHub MCP server** is a connection that lets your AI builder open pull requests and read review comments. Put them together and you get a build line. The AI ships a change as a pull request. Vercel turns it into a link. You review the link, not the code. **The AI can open a pull request. Only you approve it.**
 :::
 
 :::figure
@@ -46,32 +49,53 @@ source: The Agent Build Line, Lesson 3
 
 ## What you'll be able to do
 
-- Move a site with server code to Vercel and get a preview per pull request
-- Keep sandbox keys on previews and live keys on production
-- Connect the GitHub MCP server with a token limited to one repository
-- Block the agent from merging, so the last click is always yours
-- Use the Vercel MCP server to read a failed build's logs
+- Move a site to Vercel and get a preview for every pull request
+- Keep practice keys on previews and live keys on the live site
+- Connect GitHub to Claude Code with a token limited to one project
+- Block the AI from approving its own work
+- Let the AI read why a preview failed to build
+
+## Before you start
+
+You need:
+
+- Your project on GitHub, and one pull request under your belt (GitHub course, Lesson 2)
+- The portal from Lessons 1 and 2, with its dev and sandbox keys
+- A free Vercel account
+- About an hour
 
 ## Why this matters
 
-In Build the Product and the Site you put a plain HTML site on GitHub Pages and reviewed pull requests by reading the change. That worked for pages. The portal from Lessons 1 and 2 has sign-in, a database and a Stripe webhook, which is server code, and the only real test of a checkout is to click it. Vercel runs server code and builds a preview of every pull request, which is why the Build the Product course said it suits a site that grows.
+In Build the Product and the Site you reviewed pull requests by reading the change. That worked for plain pages.
 
-## Previews on Vercel
+The portal has sign-in, a database and payments. The only real test of a checkout is to click it.
 
-Sign in to Vercel with GitHub, choose **Add New Project**, and import your repository. Grant Vercel access to **only this repository**, as you did with your first host. From now on:
+Vercel builds a working preview of every pull request, so you can click before anything goes live.
 
-- Every push to `main` deploys to your live domain (Vercel calls it **Production**).
-- Every pull request gets its own **Preview** address, and Vercel's bot posts the link as a comment on the pull request.
+## Step 1: Get previews on Vercel
 
-### Keys per environment
+1. Sign in to Vercel with GitHub.
+2. Choose **Add New Project** and pick your project.
+3. Grant Vercel access to **only this one project**.
 
-This is the part to get right. In the project's environment variables, set each value separately for Preview and Production:
+You should see your site build and get a web address.
+
+From now on:
+
+- Every change approved into `main` goes to your live site. Vercel calls it **Production**.
+- Every pull request gets its own **Preview** address. Vercel posts the link as a comment on the pull request.
+
+## Step 2: Set keys for each environment
+
+This is the part to get right. In the Vercel project's environment variables, set each value twice: once for Preview and once for Production.
 
 | Variable | Preview | Production |
 |---|---|---|
 | Supabase URL and key | `rolling-ledger-dev` | `rolling-ledger` (live) |
 | Stripe secret key | Sandbox key | Live key |
 | Stripe webhook secret | Sandbox webhook | Live webhook |
+
+You should see two values for each setting, one marked Preview and one marked Production.
 
 Now a preview can never charge a real card or read a real customer, however broken the change is. You set these values yourself in the Vercel dashboard.
 
@@ -117,16 +141,14 @@ steps:
 source: Lesson 3, Previews on Vercel
 :::
 
-## Connect the GitHub MCP server
+## Step 3: Connect GitHub with a narrow token
 
-GitHub runs a hosted MCP server at `https://api.githubcopilot.com/mcp/`. You connect it with a **fine-grained personal access token**, which you can limit to one repository.
+GitHub runs the connection at `https://api.githubcopilot.com/mcp/`. You connect with a **fine-grained personal access token**. A token is a key you can limit to one project.
 
-1. On GitHub, go to Settings, Developer settings, Fine-grained tokens, and generate a new token.
-2. Repository access: **Only select repositories**, and pick `rolling-ledger-site`.
-3. Permissions: Contents, Pull requests and Issues set to **Read and write**; Actions and Commit statuses set to **Read**. Nothing else.
-4. Set an expiry, 90 days is fine, and save the token in your password manager.
-
-Then, in a terminal (not inside Claude Code), with the token in an environment variable:
+1. On GitHub, open Settings, then Developer settings, then Fine-grained tokens. Generate a new token.
+2. Under Repository access, choose **Only select repositories** and pick `rolling-ledger-site`.
+3. Set Contents, Pull requests and Issues to **Read and write**. Set Actions and Commit statuses to **Read**. Nothing else.
+4. Set an expiry. 90 days is fine. Save the token in your password manager.
 
 :::figure
 id: token
@@ -152,15 +174,23 @@ items:
 source: Lesson 3, GitHub MCP server
 :::
 
+5. Run this in your computer's command line, not inside Claude Code, with the token saved as `GITHUB_PAT`:
+
 ```bash
 claude mcp add-json github '{"type":"http","url":"https://api.githubcopilot.com/mcp/","headers":{"Authorization":"Bearer '"$GITHUB_PAT"'"}}'
 ```
 
-Add `readonly` to the end of the address (`.../mcp/readonly`) for an agent that should only read, like one that summarizes open pull requests each morning.
+You should see `github` in the list when you type `/mcp` in Claude Code.
 
-### Take away the merge button
+This step is the fiddliest in the course. It is a fair thing to ask a coach or a developer friend to sit with you for.
 
-A token that can write pull requests can usually merge them too. So block merging in Claude Code itself. In your project's `.claude/settings.json`:
+For an AI that should only read, add `readonly` to the end of the address.
+
+## Step 4: Take away the merge button
+
+To merge is to approve a pull request into the live site. A token that can write pull requests can usually merge them too. So block merging in Claude Code itself.
+
+1. Ask Claude Code to put this in your project's `.claude/settings.json`:
 
 ```json
 {
@@ -170,7 +200,12 @@ A token that can write pull requests can usually merge them too. So block mergin
 }
 ```
 
-Commit the file. Now the agent can open, update and comment on pull requests, and it's refused if it tries to merge. Add the same rule as a line in your `mistakes` house skill from the Agent Skills course, so other agents know it too. And on GitHub, turn on a branch rule for `main` that requires a pull request before merging, so nobody, agent or human, pushes straight to live.
+2. Save the file to GitHub.
+3. On GitHub, turn on a branch rule for `main` that requires a pull request.
+
+You should see the AI refused if it ever tries to merge. Test it: ask it to merge a pull request and watch it fail.
+
+Add the same rule to your `mistakes` house skill, so other builders know it too.
 
 :::figure
 id: deny
@@ -202,15 +237,24 @@ poster: /learn/video/agent-build-line/bl-l3-pr-to-preview.jpg
 transcript: Here's one change going down the line. We ask Claude Code to add a "next payment date" line to the Rolling Ledger portal and open a pull request. It creates the branch, pushes and opens the pull request through the GitHub MCP server. A minute later Vercel's bot comments a preview link. We open it on a phone, sign in as a test owner and see the new line. Then we ask the agent to merge, and it's refused. We merge it ourselves.
 :::
 
-## When a preview fails to build
+## Step 5: Let the AI read a failed build
 
-Sometimes Vercel can't build the preview. You can paste the error into the chat, or let the agent read it. Vercel's MCP server is at `https://mcp.vercel.com`:
+Sometimes Vercel cannot build the preview. You can paste the error into the chat. Or you can let the AI read it:
 
 ```bash
 claude mcp add --transport http vercel https://mcp.vercel.com
 ```
 
-Sign in through `/mcp`. Then: "The preview for my latest pull request failed. Read the build logs and fix it on the same branch." Two cautions: the Vercel connection has the same access as your Vercel account, including changing environment variables and domains, so keep approval on and deny the tools you'd never want it to use, the same way you denied merging. Changing environment variables is your job.
+Sign in through `/mcp`. Then ask:
+
+```text
+The preview for my latest pull request failed. Read the build logs and
+fix it on the same branch.
+```
+
+You should see a new preview link on the pull request once the fix lands.
+
+One caution. This connection has the same access as your Vercel account. Keep approval on. Changing environment variables stays your job.
 
 :::figure
 id: can
@@ -235,8 +279,15 @@ after:
 source: Lesson 3, What the agent can and can't do
 :::
 
+## If it goes wrong
+
+- **No preview link appears on the pull request.** Vercel is not linked to this project. Check Step 1.
+- **The preview shows real customer data.** Preview is using live keys. Fix the Preview values in Step 2 now.
+- **GitHub does not show in `/mcp`.** The token was not set when you ran the command. Set it and run the command again.
+- **The AI merged a pull request.** The deny rule is missing or misspelled. Check `.claude/settings.json` and the branch rule.
+
 :::warning
-A preview link is hard to guess but it's still on the internet. Vercel can protect previews so only people signed in to your Vercel team see them; turn that on in the project's deployment protection settings. And never put live keys in the Preview environment "just to test one thing." That's how a preview charges a real card.
+A preview link is hard to guess, but it is still on the internet. Vercel can protect previews so only people signed in to your Vercel team see them. Turn that on in the project's deployment protection settings. Never put live keys in the Preview environment "just to test one thing". That is how a preview charges a real card.
 :::
 
 :::try-it
@@ -261,9 +312,9 @@ Why: A prompt is a request; a deny rule is a lock. The branch rule makes sure ev
 
 :::takeaways
 - Vercel builds a private preview of every pull request and posts the link on it.
-- Previews use dev and sandbox keys; production uses live keys, set by you.
-- The GitHub MCP server, with a one-repository token, lets the agent open and update pull requests.
-- Deny the merge tool and protect `main`: the agent ships to a preview, you ship to live.
+- Previews use dev and sandbox keys. Production uses live keys, set by you.
+- A one-project token lets the AI open and update pull requests.
+- Deny the merge tool and protect `main`. The AI ships to a preview. You ship to live.
 :::
 
 ## Go deeper

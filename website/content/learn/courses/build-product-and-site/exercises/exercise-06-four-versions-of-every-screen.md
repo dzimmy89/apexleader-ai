@@ -11,7 +11,7 @@ template: v2
 You'll connect Paper to your agent, have it draw four genuinely different versions of one screen on your site, all on brand, then merge the best parts of two into a fifth and check it at phone width. At the end you'll have a chosen frame ready for review in Lesson 8.
 :::
 
-**Time:** 50 minutes · **You'll need:** Paper Desktop, Claude Code, Codex or Cursor, your design system skill from the Agent Skills course · **Builds on:** Lesson 6
+**Time:** 50 minutes · **You'll need:** Paper Desktop, Claude Code, Codex or Grok Build, your design system skill from the Agent Skills course · **Builds on:** Lesson 6
 
 :::figure
 id: start

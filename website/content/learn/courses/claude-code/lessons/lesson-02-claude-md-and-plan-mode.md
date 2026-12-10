@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 2
 course: claude-code
-template: v2
+template: v3
+checked: 2026-12
+needs: claude-code/1
 pairs: cursor/3, brand-in-a-day/3
 ---
 
 # Lesson 2: CLAUDE.md and Plan Mode
 
 :::key-concept
-CLAUDE.md is a short instruction file in your project that Claude Code reads at the start of every session: your rules, your commands, your conventions. Plan mode makes Claude research and write a plan before it touches any file. Together they turn "build me something" into "build it my way, after I've approved the approach."
+CLAUDE.md is a short file of rules in your project. Claude Code reads it at the start of every session. Plan mode makes Claude write a plan before it touches any file. Together they turn "build me something" into "build it my way, after I have approved the plan".
 :::
 
 :::figure
@@ -36,28 +38,39 @@ source: Claude Code, Lesson 2
 
 ## What you'll be able to do
 
-- Create a CLAUDE.md with `/init` and edit it into a sharp, short rule set
-- Know which CLAUDE.md file does what: project, personal and local
-- Use plan mode to get a reviewable plan before any code changes
-- Approve, edit or reject a plan with confidence
+- Make a CLAUDE.md with one command and trim it into a short, sharp set of rules
+- Know which CLAUDE.md file does what
+- Get a plan you can read before any file changes
+- Approve, change or reject a plan
+
+## Before you start
+
+You need:
+
+- Claude Code working, and the `rolling-ledger-site` folder from Lesson 1
+- About 20 minutes
 
 ## Why this matters
 
-Each Claude Code session starts with a fresh context. Without CLAUDE.md, you re-explain your business, your style and your "never do this" rules every time, and you will forget one. Without plan mode, Claude may build the wrong thing quickly. As the founder, your leverage is in setting the rules and approving the plan, not in writing code.
+Each Claude Code session starts fresh. It does not recall your last one.
+
+Without CLAUDE.md, you explain your business, your style and your "never do this" rules every time. One day you will forget one. Without plan mode, Claude may build the wrong thing fast.
+
+Your power as the owner is in two places: setting the rules and approving the plan.
 
 ## CLAUDE.md: the handbook for your builder
 
-CLAUDE.md is a plain Markdown file. Claude reads it at the start of every session. You write it; Claude follows it.
+CLAUDE.md is a plain text file. You write it. Claude follows it.
 
 ### Where it lives
 
-| File | Scope | Use it for |
+| File | Who it covers | Use it for |
 | --- | --- | --- |
-| `./CLAUDE.md` (project root) | This project, shared through git | Business context, commands, conventions, rules |
-| `~/.claude/CLAUDE.md` | All your projects, just you | Personal preferences, like "explain changes in plain English" |
-| `./CLAUDE.local.md` | This project, just you (add to `.gitignore`) | Private notes, like your local test data |
+| `CLAUDE.md` in the project folder | This project, and anyone who works on it | Your business, how the project works, your rules |
+| `CLAUDE.md` in the `.claude` folder in your home folder | All your projects, only you | Personal likes, such as "explain changes in plain English" |
+| `CLAUDE.local.md` in the project folder | This project, only you | Private notes |
 
-Claude Code also keeps **auto memory**: notes it writes for itself from your corrections, stored per project on your machine. Run `/memory` to see your CLAUDE.md files and auto memory, open them, or turn auto memory off.
+Claude Code also keeps its own notes from your corrections. It calls this auto memory. Type `/memory` to see your CLAUDE.md files and those notes.
 
 :::figure
 id: files
@@ -82,19 +95,26 @@ takeaway: Run /memory to open them and see auto memory. Run /context to check th
 source: Lesson 2, Where it lives
 :::
 
-### Create one in a minute
+### Make one in a minute
 
-In your project folder, start Claude Code and run:
+1. Open your project folder in Claude Code.
+2. Type this and press Enter.
 
 ```text
 /init
 ```
 
-Claude scans the project and writes a starting CLAUDE.md with what it found. If a CLAUDE.md already exists, `/init` suggests improvements instead of overwriting it. Then make it yours.
+3. Wait while Claude looks through the project.
+
+You should see a new file called CLAUDE.md in the folder, with what Claude found. If you already had one, Claude suggests changes and does not write over it.
+
+4. Open the file and make it yours. Use the example below.
 
 ### What good looks like
 
-Anthropic's guidance is clear: keep it under about 200 lines, make each rule specific enough to check, and cut anything Claude would do anyway. For each line, ask: "Would removing this cause Claude to make mistakes?" Here's a founder-sized example:
+Anthropic's advice is clear. Keep it under about 200 lines. Make each rule specific enough to check. Cut anything Claude would do anyway.
+
+For each line, ask: "If I took this out, would Claude make mistakes?"
 
 :::figure
 id: good
@@ -141,20 +161,20 @@ Voice: plain, warm, practical. Short sentences. No accounting jargon.
 - Explain every change in plain English for a non-developer.
 - Never invent testimonials, client names, statistics or prices.
 - Never add tracking scripts, analytics or third-party embeds without asking.
-- Never put API keys, passwords or personal data in any file.
+- Never put secret keys, passwords or personal data in any file.
 - Mobile first. Check every page at phone width.
-- IMPORTANT: Do not commit or push unless I ask.
+- IMPORTANT: Do not save or publish my work unless I ask.
 ```
 
 Tips that matter:
 
-- **Specific beats vague.** "Use 16px minimum body text" works better than "make it readable."
+- **Specific beats vague.** "Use 16px or larger body text" works better than "make it readable".
 - **One loud rule at most.** Marking one line IMPORTANT helps. Marking ten makes none stand out.
-- **Add rules when Claude repeats a mistake.** CLAUDE.md is where you write down what you'd otherwise re-explain.
-- **Check it loaded.** Run `/context` and look under Memory files.
+- **Add a rule when Claude repeats a mistake.** Write down what you would have to explain again.
+- **Check it loaded.** Type `/context` and look for CLAUDE.md under Memory files.
 - **Ask Claude to update it.** "Add a rule to CLAUDE.md: buttons always use our green, #2F7D5B."
 
-CLAUDE.md is guidance, not a lock. Claude reads it and tries to follow it. For anything that must happen every time, like blocking edits to a secrets file, you'll use a hook in Lesson 5.
+CLAUDE.md is guidance. It is not a lock. Claude reads it and tries to follow it. For a rule that must hold every single time, you will use a hook in Lesson 5. A hook is a check that runs by itself.
 
 :::figure
 id: rules
@@ -181,11 +201,11 @@ items:
 source: Lesson 2, Tips that matter
 :::
 
-If your project already has an `AGENTS.md` file for other coding tools, put `@AGENTS.md` at the top of CLAUDE.md so both read the same rules.
-
 ## Plan mode: think first, build second
 
-In plan mode, Claude reads files, explores and writes a plan, but cannot edit your source files until you approve. Anthropic recommends a four-step rhythm: explore, plan, implement, commit.
+In plan mode, Claude reads your files and writes a plan. It cannot change your files until you approve.
+
+Anthropic suggests four steps: explore, plan, build, save.
 
 :::figure
 id: rhythm
@@ -213,13 +233,17 @@ steps:
 source: Lesson 2, Plan mode. Claude Code best practices
 :::
 
-### How to enter it
+### Turn it on
 
-- **Terminal:** press **Shift+Tab** until the status bar shows plan mode, or start with `claude --permission-mode plan`, or put `/plan` in front of a single prompt.
-- **Desktop app:** choose **Plan** in the mode selector under the prompt box.
+- **Desktop app:** choose **Plan** in the mode selector under the typing box.
+- **Terminal:** press **Shift+Tab** until the bar at the bottom shows plan mode.
 - **Web:** choose **Plan** in the permission mode control.
 
-### A planning prompt that works
+You should see the word "plan" near the typing box.
+
+### Ask for a plan
+
+Type this:
 
 ```text
 I want to add a Pricing page with three plans (Starter, Standard, Plus) and a
@@ -228,28 +252,36 @@ which files you'll create or change, the page sections, how it links from the
 home page, and anything you need me to decide. Don't write code yet.
 ```
 
-For bigger features, let Claude interview you first:
+You should see a written plan and no changed files.
+
+For a bigger job, let Claude ask you questions first:
 
 ```text
 I want to build [feature]. Interview me one question at a time about what it
 should do, who uses it, and edge cases. When we're done, write the spec to SPEC.md.
 ```
 
-### Approving the plan
+### Approve the plan
 
-When the plan is ready, you'll see choices like:
+When the plan is ready, you get choices like these:
 
-- **Yes, and use auto mode**: approve and let Claude build with background safety checks
-- **Yes, manually approve edits**: approve and review each edit as it happens
-- **No, keep planning**: stay in plan mode and say what to change
+- **Yes, and use auto mode.** Claude builds, with safety checks running behind it.
+- **Yes, manually approve edits.** Claude builds, and you review each edit.
+- **No, keep planning.** You stay in plan mode and say what to change.
 
-In the terminal you can press **Ctrl+G** to open the plan in a text editor and change it before Claude proceeds.
+Read the plan like a contractor's quote. Look for three things:
 
-Read the plan like a contractor's quote. Look for files you didn't expect it to touch, features you didn't ask for, and decisions it made for you (colors, prices, wording). Push back in plain English: "Don't touch index.html styles. Leave prices as placeholders. Skip the newsletter signup."
+1. Files you did not expect it to touch
+2. Features you did not ask for
+3. Choices it made for you, such as colors, prices or wording
 
-### When to skip planning
+Push back in plain English: "Don't touch the styles on the home page. Leave prices as placeholders. Skip the newsletter signup."
 
-Planning adds a step. If you can describe the change in one sentence, like fixing a typo or changing a color, just ask for it. Plan when the change touches several files, when you're unsure of the approach, or when you don't know the code.
+### When to skip the plan
+
+Planning adds a step. If you can say the change in one sentence, such as fixing a typo, just ask for it.
+
+Plan when the change touches several files, when you are not sure how to do it, or when you do not know the project well.
 
 :::figure
 id: when
@@ -275,26 +307,34 @@ source: Lesson 2, When to skip planning
 :::
 
 :::try-it
-In your project from Lesson 1, run `/init`, then open CLAUDE.md and delete any line that doesn't change how Claude behaves. Add two rules of your own from the example above.
+In your project from Lesson 1, type `/init`. Open CLAUDE.md and delete any line that would not change how Claude acts. Then add two rules of your own from the example above.
 :::
+
+## If it goes wrong
+
+- **Claude ignores a rule.** Make the rule more specific. Then start a new session, since the file is read at the start.
+- **`/init` wrote a very long file.** That is normal. Cut it down. Short files get followed.
+- **Claude started building while you wanted a plan.** Stop it. Switch to Plan and ask again.
+- **The plan is vague.** Ask: "List every file you will change and what changes in each."
+- **You cannot find the file.** Ask Claude: "Where is CLAUDE.md? Show me what is in it."
 
 :::checkpoint
 Q: Claude keeps adding made-up customer testimonials to your pages. What's the best fix?
 - [ ] Correct it in chat each time it happens
 - [x] Add "Never invent testimonials, client names, statistics or prices" to the project CLAUDE.md
-- [ ] Switch to a different model
-Why: CLAUDE.md is read at the start of every session, so a specific rule there stops the repeat mistake without you having to remember.
+- [ ] Switch to a different plan
+Why: Claude reads CLAUDE.md at the start of every session. A specific rule there stops the repeat mistake, and you do not have to remember it.
 :::
 
 :::takeaways
-- CLAUDE.md holds your project rules; `/init` creates it, `/memory` and `/context` help you manage and check it.
-- Keep it short, specific and current; add a rule whenever Claude repeats a mistake.
-- Plan mode lets Claude research and propose before editing; approve, edit with Ctrl+G, or keep planning.
-- Plan for multi-file or unclear changes; skip planning for one-sentence fixes.
+- CLAUDE.md holds your project rules. `/init` makes it and `/memory` shows it.
+- Keep it short and specific. Add a rule each time Claude repeats a mistake.
+- Plan mode lets Claude propose before it edits. You approve, change or keep planning.
+- Plan for big or unclear changes. Skip the plan for one-sentence fixes.
 :::
 
 ## Go deeper
 
-- [How Claude remembers your project](https://code.claude.com/docs/en/memory) - CLAUDE.md locations, /init, imports and auto memory
+- [How Claude remembers your project](https://code.claude.com/docs/en/memory) - where CLAUDE.md lives, /init and auto memory
 - [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) - plan mode, auto mode and how to switch
-- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - explore, plan, implement, commit and writing a good CLAUDE.md
+- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - explore, plan, build, save, and writing a good CLAUDE.md

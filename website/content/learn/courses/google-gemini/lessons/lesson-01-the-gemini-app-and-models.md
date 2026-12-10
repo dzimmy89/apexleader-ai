@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 1
 course: google-gemini
-template: v2
+template: v3
 checked: 2026-12
+needs: google-gemini/0
+pairs: claude-for-founders/1, ai-basics/2
 ---
 
 # Lesson 1: The Gemini App and Models
 
 :::key-concept
-Gemini is Google's AI assistant, and the plan you pay for decides which models you can pick. Use the fast model for everyday work and the stronger model for hard thinking. Give it your business context once, and it becomes a useful junior teammate who already knows your Google account.
+Gemini is Google's AI assistant. The plan you pay for decides which versions of it you can pick. Use the fast one for everyday work and the stronger one for hard thinking. Tell it about your business once. Then it works like a junior teammate who already knows your Google account.
 :::
 
 :::figure
@@ -39,15 +41,28 @@ source: Google Gemini, Lesson 1
 - Choose the right Gemini plan for a one-person business without overpaying
 - Pick the right model for a job: Flash-Lite, Flash, Gemini 4 Argon or Gemini 4 Carbon
 - Set up the app so it knows your business and connects to the apps you use
-- Write prompts that get a usable first draft instead of a generic one
+- Write requests that get a usable first draft
+
+## Before you start
+
+You need:
+
+- A Google account
+- About 30 minutes
+
+A **model** is one version of the AI. Bigger ones think harder and use more of your allowance.
 
 ## Why this matters
 
-If you already run your business on Gmail, Drive and Google Calendar, Gemini is the AI that sits closest to your work. It can read the email thread you're stuck on, the proposal in your Drive, and the meeting on your calendar. That makes it a strong "staff member" for a solo founder. But in October 2026 Google changed which models each plan gets, so the free version you tried last spring may not be what you get today. Knowing the lineup keeps you from judging the tool on the wrong model, or paying for a tier you don't need.
+If you already run your business on Gmail, Drive and Google Calendar, Gemini sits closest to your work. It can read the email you are stuck on, the proposal in your Drive and the meeting on your calendar.
+
+In October 2026 Google changed which models each plan gets. The free version you tried last spring may not be what you get today.
+
+Knowing the lineup stops you judging the tool on the wrong model, or paying for a plan you do not need.
 
 ## The plans in plain terms
 
-Google sells Gemini on two tracks: personal plans tied to a regular Google account, and business plans tied to a Google Workspace or Gemini Enterprise account.
+Google sells Gemini two ways. Personal plans go with a normal Google account. Business plans go with a Google Workspace account.
 
 | Plan | What it's good for | Models in the Gemini app (Dec 2026) |
 |---|---|---|
@@ -57,7 +72,9 @@ Google sells Gemini on two tracks: personal plans tied to a regular Google accou
 | Google AI Ultra ($100 or $200 a month) | Heavy agent and video use | Everything, including Gemini 4 Carbon and the Gemini Spark agent (US), with the highest limits |
 | Google Workspace business plans | Your business email and files | Gemini built into Gmail, Docs, Sheets and the Gemini app, with business data protections |
 
-Prices change often, so check the current [Google AI plans page](https://gemini.google/subscriptions/) before you buy. A good default for a founder: Google AI Pro on your personal account while you're exploring, then a Workspace business plan once you have a business domain and customer data. Lesson 5 covers the business plans and Gemini Enterprise in more detail.
+Prices change often. Check the [Google AI plans page](https://gemini.google/subscriptions/) before you buy.
+
+A good default: Google AI Pro on your personal account while you explore. Move to a Workspace business plan once you have a business email address and customer data.
 
 :::figure
 id: plans
@@ -76,20 +93,23 @@ takeaway: AI Pro while you explore, a Workspace plan once you hold customer data
 source: Lesson 1, Google AI plans page, December 2026
 :::
 
-Usage is compute-based. Heavier models and longer tasks use more of your allowance, and higher plans have higher limits.
+Heavier models and longer jobs use more of your allowance. Higher plans have higher limits.
 
-## Pick the right model for the job
+## Step 1: Pick the right model for the job
 
-Open [gemini.google.com](https://gemini.google.com) or the Gemini app on your phone, Windows PC or Mac. The model menu sits by the prompt box. Here is how to think about each option:
+1. Open [gemini.google.com](https://gemini.google.com), or the Gemini app on your phone or computer.
+2. Find the model menu by the typing box.
 
-- **Flash-Lite**: quick answers, rewording, simple lookups. Cheap on your allowance.
-- **Flash** (currently 3.6 Flash, released July 21, 2026): your everyday workhorse. Summaries, drafts, analyzing a few documents, quick prototypes in Canvas.
-- **Gemini 4 Argon** (labelled "Code & analysis", for AI Pro and Ultra since October 13, 2026): harder reasoning and long, multi-step work. Pricing decisions, contract comparisons, analyzing a financial report end to end. It replaced 3.1 Pro, which left the app on November 10, 2026.
-- **Gemini 4 Carbon** (labelled "Most complex work", AI Ultra only, since November 10, 2026): Google's strongest model, for the hardest multi-step jobs. Most solo founders won't need it.
+You should see the models your plan includes.
 
-Google has also said it is adding low, medium and high effort settings for each model. Higher effort means more careful answers and more of your usage limit. If you see the setting, start at medium and go up only when the answer feels thin.
+- **Flash-Lite.** Quick answers, rewording and simple lookups. Light on your allowance.
+- **Flash.** Your everyday workhorse. Summaries, drafts and reading a few documents.
+- **Gemini 4 Argon.** Labelled "Code & analysis". On AI Pro and Ultra. For harder thinking and long jobs, such as pricing decisions or comparing contracts.
+- **Gemini 4 Carbon.** Labelled "Most complex work". On AI Ultra only. Most one-person businesses will not need it.
 
-A simple rule: start on Flash. If the answer is shallow or wrong, rerun the same prompt on Argon and compare. You'll quickly learn which jobs need the bigger model.
+Google has said it is adding low, medium and high effort settings. If you see them, start at medium.
+
+Here is a simple rule. Start on Flash. If the answer is thin or wrong, run the same request on Argon and compare. You will soon learn which jobs need the bigger model.
 
 :::figure
 id: models
@@ -116,9 +136,9 @@ note: Heavier models use more of your allowance
 source: Lesson 1, Pick the right model
 :::
 
-## Teach Gemini your business
+## Step 2: Teach Gemini your business
 
-A generic assistant gives generic answers. Fix that in three places.
+A general assistant gives general answers. Fix that in three places.
 
 :::figure
 id: teach
@@ -142,7 +162,7 @@ items:
 source: Lesson 1, Teach Gemini your business
 :::
 
-**1. Customize.** In October 2026 Google added a Customize option in the left menu of the Gemini app. This is where you set how Gemini responds, add skills (reusable instructions, covered in Lesson 5), and connect apps. Write a short business profile there so every chat starts with it:
+1. **Customize.** In the left menu of the Gemini app, open **Customize**. Write a short business profile there, so every chat starts with it. Use this as a pattern:
 
 ```text
 I run a one-person business: bookkeeping for independent food truck owners in the US.
@@ -152,13 +172,16 @@ Write in plain American English, short sentences, no hype.
 When you're not sure about a fact, say so and tell me what to check.
 ```
 
-**2. Connect apps.** Gemini can connect to Gmail, Drive, Calendar and, as of October 2026, more than 40 outside apps such as Instacart, OpenTable and Adobe (most are in English in the US). Connect only what you'll use. Every connection is more data Gemini can read.
+A patio builder might write: "I build paver patios and walls for homeowners in one county."
 
-**3. Attach the real thing.** When you ask about a proposal, attach the proposal. Use the plus button to add a file from your computer or Drive. Gemini answers better from your document than from its memory.
+2. **Connect apps.** Gemini can connect to Gmail, Drive, Calendar and many outside apps. Connect only what you will use. Each one is more data Gemini can read.
+3. **Attach the real thing.** When you ask about a proposal, attach the proposal. Use the plus button to add a file from your computer or Drive.
 
-## Prompts that produce usable work
+You should see your profile saved in Customize.
 
-A good prompt names the role, the goal, the input, and the output format. Compare these.
+## Step 3: Write a request that gets usable work
+
+A good request names four things: the role, the goal, the background and the shape of the answer.
 
 Weak:
 
@@ -176,7 +199,13 @@ Output: a subject line and an email under 120 words, with one clear ask and a de
 Give me two versions: one warm, one more direct.
 ```
 
-Then refine in the same chat: "Shorter." "Less formal." "Add a line offering a 10-minute call." Gemini keeps the context, so you don't start over.
+1. Paste the strong version into Gemini, changed to fit your business.
+
+You should get two short emails you could almost send.
+
+2. Refine in the same chat: "Shorter." "Less formal." "Add a line offering a 10-minute call."
+
+Gemini remembers the chat, so you do not start over.
 
 :::figure
 id: prompt
@@ -203,27 +232,34 @@ takeaway: Then refine in the same chat, "Shorter." "Less formal."
 source: Lesson 1, Prompts that produce usable work
 :::
 
-Two other habits help:
+Two more habits help.
 
-- **Ask for options, then choose.** "Give me three headlines" beats "give me a headline."
+- **Ask for options, then choose.** "Give me three headlines" beats "give me a headline".
 - **Ask it to check itself.** "List any claims in this draft I should verify before sending."
 
 :::try-it
-Open Gemini, pick Flash, and paste: "Ask me five questions about my business, one at a time, then write a 100-word business profile I can paste into Customize." Answer the questions and save the profile.
+Open Gemini, pick Flash and paste: "Ask me five questions about my business, one at a time, then write a 100-word business profile I can paste into Customize." Answer the questions and save the profile.
 :::
 
 ## Where Gemini lives
 
-You'll meet Gemini in several places in this course:
+You will meet Gemini in several places in this course.
 
-- **The Gemini app** (web, phone, Windows with Alt + Space, and Mac): chat, Canvas, image generation, Deep Research and Tasks.
-- **Gmail, Docs, Sheets, Drive** (Lesson 4): help inside the file you're working on.
-- **Gemini Notebook, formerly NotebookLM** (Lesson 3): answers grounded only in sources you upload.
-- **Skills and Tasks** (Lesson 5): reusable instructions and background agents.
+- **The Gemini app.** Chat, images, Deep Research and Tasks.
+- **Gmail, Docs, Sheets and Drive.** Help inside the file you are working on. See Lesson 4.
+- **Gemini Notebook, once called NotebookLM.** Answers only from files you upload. See Lesson 3.
+- **Skills and Tasks.** Saved instructions and background jobs. See Lesson 5.
 
 :::warning
-Treat any AI chat as a semi-public space. Don't paste passwords, full card numbers, bank logins or customer social security numbers. On a personal Google account, review your activity settings in the Gemini privacy hub before you upload customer files. For client data, a Workspace business account is the safer home.
+Treat any AI chat as a half-public space. Do not paste passwords, full card numbers, bank logins or customers' Social Security numbers. On a personal Google account, review your activity settings before you upload customer files. For client data, a Workspace business account is the safer home.
 :::
+
+## If it goes wrong
+
+- **You only see Flash-Lite.** You are on the free plan. That is all it includes now.
+- **Answers feel generic.** Your profile is missing. Check Customize, and attach the real file.
+- **You cannot find Customize.** Update the app. Menus move, so check the release notes in Go deeper.
+- **You ran out of allowance.** Use Flash for everyday jobs and save Argon for hard ones.
 
 :::checkpoint
 Q: You're on the free plan and Gemini gives you a shallow answer on a pricing question. What's the best next step?
@@ -234,16 +270,16 @@ Why: Since October 2026 free users get only Flash-Lite. Judge Gemini on the mode
 :::
 
 :::takeaways
-- Your plan decides your models: free is Flash-Lite only, AI Pro adds Pro and Gemini 4 Argon.
-- Start on Flash, move up to Argon when the work is hard or high stakes.
-- Put a business profile in Customize and attach real files so answers fit your business.
-- Keep secrets and sensitive customer data out of chats.
+- Your plan decides your models. Free is Flash-Lite only. AI Pro adds Flash and Gemini 4 Argon.
+- Start on Flash. Move up to Argon when the work is hard or the stakes are high.
+- Put a business profile in Customize and attach real files.
+- Keep secrets and private customer data out of chats.
 :::
 
 ## Go deeper
 
 - [Google AI plans](https://gemini.google/subscriptions/) - current plans, limits and what each includes
-- [Gemini Apps release notes](https://gemini.google/release-notes/) - dated list of new models and features, including 3.6 Flash and the Customize menu
+- [Gemini Apps release notes](https://gemini.google/release-notes/) - dated list of new models and features
 - [Gemini 4 Argon is now available in the Gemini app](https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/) - Google's October 13, 2026 announcement
-- [Gemini 4 Carbon comes to the Gemini app](https://9to5google.com/2026/11/10/gemini-app-4-carbon/) - 9to5Google on Carbon and the removal of 3.1 Pro, November 10, 2026
-- [Gemini app limiting what models free and AI Plus users can access](https://9to5google.com/2026/10/03/gemini-model-limits-oct-26/) - 9to5Google on the October 2026 model changes
+- [Gemini 4 Carbon comes to the Gemini app](https://9to5google.com/2026/11/10/gemini-app-4-carbon/) - 9to5Google, November 10, 2026
+- [Gemini app limiting what models free and AI Plus users can access](https://9to5google.com/2026/10/03/gemini-model-limits-oct-26/) - 9to5Google on the October 2026 changes

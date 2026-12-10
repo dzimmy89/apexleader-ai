@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 4
 course: always-on-agents
-template: v2
+template: v3
 checked: 2026-12
+needs: always-on-agents/1
+pairs: ai-marketing/3, ai-accounting/2
 ---
 
 # Lesson 4: Grok Bots: Department Staff
 
 :::key-concept
-Grok Bot from SpaceXAI gives you persistent agents, each with a name, a job and growing context, working on a cloud computer with a browser, files and a terminal. You can run several Bots in parallel, have them hand work to each other, and teach each one a routine that repeats on a schedule. Think of them as a small department, with one catch: all your Bots share one computer and its logins.
+Grok Bot from SpaceXAI gives you lasting helpers. Each Bot has a name and a job, and it learns your work over time. It works on a computer online, with a browser and files. You can run several Bots at once and teach each one a routine that repeats on a schedule. Think of them as a small department. There is one catch: all your Bots share one computer and its logins.
 :::
 
 :::figure
@@ -36,33 +38,42 @@ source: Always-On Agents, Lesson 4
 
 ## What you'll be able to do
 
-- Know which plans include Grok Bot and what changed in version 1.0
-- Create a Bot, give it a job, and teach it a routine
-- Set Auto-review rules and handle approvals and logins safely
-- Organize several Bots as a department without over-sharing access
+- Know which plans include Grok Bot
+- Create a Bot, give it a job and teach it a routine
+- Set approval rules and handle logins safely
+- Organize several Bots as a department without sharing too much access
+
+## Before you start
+
+You need:
+
+- The X Subscription at Premium, $30 a month, or higher. Check [grok.com/pricing](https://grok.com/pricing) before you buy.
+- One dull web chore you repeat every week, on a site whose login is safe to share with a Bot
+- About 45 minutes
 
 ## Why this matters
 
-Many small-business tools have no good connector: a niche booking system, a supplier portal, an old invoicing site. Grok Bots work in those through computer use, logging in and clicking like a person, then repeat the routine every week. For a solo founder, that covers the dull, repetitive web work that other agents cannot reach.
+Many small business tools have no official link to AI. Think of a niche booking system, a supplier's website or an old invoicing site.
+
+Grok Bots work in those by signing in and clicking like a person. Then they repeat the routine every week.
+
+That covers the dull, repeat web work other AI helpers cannot reach.
 
 ## Plans and status
 
-- **Status:** Grok Bot started as a beta on August 11, 2026 and left beta as **Grok Bot 1.0** on November 11, 2026.
-- **What 1.0 added:** shared **Team Bots** (drafts until you publish them, with Collaborator, Manager and Owner roles), Slack and Microsoft Teams, meeting notes from Google Meet, Zoom and Teams calls, per-app choices about whose login a shared Bot uses, and a review step before a teammate's suggested learning is saved. Team Bots, Slack and Teams are for Team and Enterprise plans; an individual plan gets one Primary Bot.
-- **Plans, checked December 2026:** Grok Bot is sold as part of **The X Subscription**, which since October 12, 2026 bundles Grok, Grok Bot, Cursor and X Premium. The pricing page lists Free, Plus ($8), Premium ($30), Super ($100) and Ultra ($200) a month, with Grok Bot from Premium up. Older SuperGrok and Cursor plans that already included Grok Bot keep it until you switch. Check grok.com/pricing before you buy.
-- **Usage:** plans include weekly usage, shared across Grok, Grok Bot and Cursor. Eligible accounts can add on-demand usage billed by model and token cost.
-- **Platforms:** desktop apps for macOS, Windows and Linux; mobile on iPhone, iPad and Android. The same Bot is reachable from all of them.
+- **Status.** Grok Bot started as a test version on August 11, 2026. It became **Grok Bot 1.0** on November 11, 2026.
+- **Plans.** Grok Bot is part of **The X Subscription**, which bundles Grok, Grok Bot, Grok Build and X Premium. The pricing page lists Free, Plus at $8, Premium at $30, Super at $100 and Ultra at $200 a month. Grok Bot comes with Premium and up.
+- **One Bot or many.** A single-person plan gets one Primary Bot. Shared Team Bots, Slack and Microsoft Teams are for Team and Enterprise plans.
+- **Usage.** Plans include a weekly allowance, shared across Grok, Grok Bot and Grok Build.
+- **Where it runs.** Apps for Mac, Windows and Linux computers, and for iPhone, iPad and Android. You reach the same Bot from all of them.
 
-## Create a Bot and give it a job
+## Step 1: Create a Bot and give it a job
 
-The flow is short: create a Bot, describe the job, and grant access when it asks. Check the current Get started page for exact screens, since the app changes quickly.
+The app changes quickly. Check the Get started page for the exact screens.
 
-1. Install the Grok Bot app and sign in with the account that holds your X Subscription (or your older Cursor or SuperGrok plan).
-2. Create a Bot and name it after its role, such as "Ops-Billing".
-3. Describe its job in one message. Be explicit about where it must stop.
-4. When it needs an app, it asks. Use a connector where one exists. Otherwise, it opens the app in its browser and hands you the login.
-
-A job message:
+1. Install the Grok Bot app. Sign in with the account that holds your X Subscription.
+2. Create a Bot. Name it after its role, such as "Ops-Billing".
+3. Describe its job in one message. Say clearly where it must stop. Use this as a pattern:
 
 :::figure
 id: create
@@ -97,11 +108,97 @@ email clients, change records or touch payment settings. If a login,
 2FA code or CAPTCHA appears, hand it to me.
 ```
 
-## Teach a routine
+4. When the Bot needs an app, it asks. Where there is no official link, it opens the site in its browser and hands you the login.
 
-Grok Bot's most useful feature for a founder is the routine: you walk a Bot through a multi-step workflow once, it saves the steps as a skill, and you rerun it on a schedule. Background work and routines continue when your app, laptop or phone is closed.
+You should see the Bot confirm its job and ask for the access it needs.
 
-How to teach well:
+## Step 2: Set your approval rules
+
+Grok Bot checks actions before they run. This is called **Auto-review**.
+
+1. Open **Settings → General → Auto-review**.
+2. Add these **Ask first** rules:
+
+```text
+Ask first: sending any email or message outside the business.
+Ask first: publishing or posting anything.
+Ask first: deleting files, records or emails.
+Ask first: changing permissions, settings or account details.
+Ask first: accepting terms or anything that looks like a purchase.
+```
+
+You should see five Ask first rules saved.
+
+How the rules work:
+
+- **Ask first** rules always stop a matching action for your approval.
+- **Allow automatically** rules let a matching action go ahead only if the review finds no other reason to stop.
+- If both match, Ask first wins.
+
+When a Bot asks, you choose **Allow once**, **Always allow** or **Deny**. Choose Allow once for anything that matters.
+
+If the work started without you, such as a scheduled routine, the request runs out after about 10 minutes and the action does not run. Ask the Bot to try again when you are back.
+
+:::figure
+id: review
+kind: compare
+eyebrow: Auto-review
+title: Ask first versus Allow automatically
+alt: Grok Bot's auto-review has two kinds of rule. Allow automatically lets matching actions proceed only if the review finds no other reason to stop. Ask first always stops matching actions for your approval, and wins if both match. When asked, choose Allow once for anything sensitive. Approvals from unattended work expire after about 10 minutes and the action doesn't run.
+before:
+  label: Allow automatically
+  title: Proceeds if review agrees
+  items:
+    - Narrow, low-risk actions only
+    - Review can still stop it
+after:
+  label: Ask first
+  title: Always stops for you
+  items:
+    - Wins when both rules match
+    - Choose Allow once for anything sensitive
+    - Unattended approvals expire in ~10 min
+source: Lesson 4, Approvals
+:::
+
+## Step 3: Handle a login
+
+Bots hand passwords, sign-in codes, "prove you are human" tests and payment confirmations back to you.
+
+1. When the Bot stops at a login, select **Take over** in the chat.
+2. Type the password or code yourself.
+3. Select **I'm done**.
+4. Tell the Bot to continue.
+
+You should see the Bot carry on from the signed-in page.
+
+Never send a password or code in chat.
+
+:::figure
+id: takeover
+kind: flow
+eyebrow: Logins
+title: How a login gets handed back to you
+alt: When a Bot hits a password, passkey, two-factor code, CAPTCHA or payment confirmation, it hands the step to you. Select Take over in the conversation or open the computer and Take control. Complete the step yourself, select I'm done, and tell the Bot to continue. Never send passwords or codes in chat.
+steps:
+  - title: Bot hits a login
+    text: Password, 2FA, CAPTCHA
+    icon: lock
+  - title: Take over
+    icon: hand
+    who: you
+  - title: You complete it
+    icon: key-round
+    who: you
+  - title: I'm done, continue
+    icon: play
+takeaway: Never send passwords or codes in chat.
+source: Lesson 4, Logins
+:::
+
+## Step 4: Teach a routine
+
+A routine is a set of steps the Bot saves and repeats on a schedule. It keeps running when your app, laptop or phone is closed.
 
 :::figure
 id: routine
@@ -126,79 +223,21 @@ items:
 source: Lesson 4, Teach a routine
 :::
 
-1. Do the task once together, narrating each step and the "why".
-2. Ask the Bot to write back the steps as a checklist and fix anything wrong.
-3. Save it as a skill and set the schedule.
-4. Watch the first two scheduled runs closely before trusting it.
+1. Do the chore once together. Explain each step and why it matters.
+2. Ask the Bot to write the steps back as a checklist. Fix anything wrong.
+3. Ask it to save the routine and set the schedule.
+4. Watch the first two scheduled runs closely.
 5. Pause the routine whenever the website or your process changes.
 
-## Approvals, logins and the shared computer
+You should see the routine listed with its day and time.
 
-**Auto-review.** An independent model checks tool calls and computer actions before they run. Set your rules in **Settings → General → Auto-review**:
+## The shared computer
 
-- **Ask first** rules always stop matching actions for your approval.
-- **Allow automatically** rules let matching actions proceed only if the review finds no other reason to stop.
-- If both match, Ask first wins. Write narrow rules tied to a specific action.
+This is the most important thing to understand.
 
-When a Bot asks, you choose **Allow once**, **Always allow** (which can save a rule) or **Deny**. Prefer Allow once for anything sensitive. Approvals from work that started without you (a routine, a trigger, or another Bot) expire after about 10 minutes, and the action does not run. Ask the Bot to try again when you are back.
+All your Bots share one computer online. They share its files, its signed-in browser and its app logins. Each Bot has its own screen and its own chat. But a login one Bot uses is open to every Bot.
 
-:::figure
-id: review
-kind: compare
-eyebrow: Auto-review
-title: Ask first versus Allow automatically
-alt: Grok Bot's auto-review has two kinds of rule. Allow automatically lets matching actions proceed only if the review finds no other reason to stop. Ask first always stops matching actions for your approval, and wins if both match. When asked, choose Allow once for anything sensitive. Approvals from unattended work expire after about 10 minutes and the action doesn't run.
-before:
-  label: Allow automatically
-  title: Proceeds if review agrees
-  items:
-    - Narrow, low-risk actions only
-    - Review can still stop it
-after:
-  label: Ask first
-  title: Always stops for you
-  items:
-    - Wins when both rules match
-    - Choose Allow once for anything sensitive
-    - Unattended approvals expire in ~10 min
-source: Lesson 4, Approvals
-:::
-
-Starter Ask first rules:
-
-```text
-Ask first: sending any email or message outside the business.
-Ask first: publishing or posting anything.
-Ask first: deleting files, records or emails.
-Ask first: changing permissions, settings or account details.
-Ask first: accepting terms or anything that looks like a purchase.
-```
-
-**Logins.** Bots hand passwords, passkeys, two-factor codes, CAPTCHAs and payment confirmations back to you. Select **Take over** in the conversation (or open the computer and **Take control**), complete the step, select **I'm done**, then tell the Bot to continue. Never send passwords or codes in chat.
-
-:::figure
-id: takeover
-kind: flow
-eyebrow: Logins
-title: How a login gets handed back to you
-alt: When a Bot hits a password, passkey, two-factor code, CAPTCHA or payment confirmation, it hands the step to you. Select Take over in the conversation or open the computer and Take control. Complete the step yourself, select I'm done, and tell the Bot to continue. Never send passwords or codes in chat.
-steps:
-  - title: Bot hits a login
-    text: Password, 2FA, CAPTCHA
-    icon: lock
-  - title: Take over
-    icon: hand
-    who: you
-  - title: You complete it
-    icon: key-round
-    who: you
-  - title: I'm done, continue
-    icon: play
-takeaway: Never send passwords or codes in chat.
-source: Lesson 4, Logins
-:::
-
-**The shared computer.** This is the most important thing to understand. All your Bots share one cloud computer: files, browser sessions and app logins. Each Bot gets its own screen and its own conversation, but a login one Bot uses is available to every Bot. SpaceXAI's docs say plainly: do not treat separate Bots as a security boundary.
+SpaceXAI's own guide says it plainly: do not treat separate Bots as a security wall.
 
 :::figure
 id: shared
@@ -224,11 +263,11 @@ takeaway: Separate Bots are not a security boundary.
 source: Lesson 4, SpaceXAI docs
 :::
 
-**Your laptop.** Running on your local computer is a separate setting, **Execution on Local Computer**, with Ask every time, Always allow or Never allow. Unless a job needs your machine, choose Never allow or Ask every time.
+**Your own computer.** Running on your own machine is a separate setting, **Execution on Local Computer**. The choices are Ask every time, Always allow or Never allow. Unless a job needs your machine, choose Never allow or Ask every time.
 
 ## Organize Bots as a department
 
-Bots can run in parallel, message each other, share context in group chats and pass task ownership. A three-Bot department for a small service business might be:
+On plans with several Bots, they can work at the same time, message each other and pass jobs along. A three-Bot department might look like this.
 
 | Bot | Job | Logins it needs |
 |---|---|---|
@@ -236,15 +275,26 @@ Bots can run in parallel, message each other, share context in group chats and p
 | Ops-Leads | Daily check of the booking form inbox, draft replies | Booking tool, draft-only email |
 | Ops-Research | Weekly competitor and pricing scan | None (public web) |
 
-Because they share one computer, the department's logins are only as narrow as the widest one. Give the shared computer only accounts that every Bot may safely use, use limited-role users for each app, and sign out of anything you no longer need. If one job truly needs a sensitive login, consider whether a Bot should do it at all.
+Because they share one computer, the department's access is as wide as its widest login.
+
+Put only accounts on the shared computer that every Bot may safely use. Use limited users for each app. Sign out of anything you no longer need.
+
+If a job truly needs a sensitive login, ask whether a Bot should do it at all.
 
 :::try-it
-List three web chores you repeat every week in sites that have no AI connector. For each, write the login it would need and whether that login is safe for every Bot to share. Cross off any that fail the test.
+List three web chores you repeat each week on sites with no AI link. For each, write the login it needs and whether that login is safe for every Bot to share. Cross off any that fail.
 :::
 
 :::warning
-Never sign the Bots' shared computer into your bank, payroll, payment processor or tax portal. Every Bot could use that session. Payments and money stay with you.
+Never sign the Bots' shared computer in to your bank, payroll, payment processor or tax account. Every Bot could use that session. Payments and money stay with you.
 :::
+
+## If it goes wrong
+
+- **The routine pulled the wrong report.** The website changed. Pause the routine, teach the new steps and watch the next run.
+- **An approval shows as Expired.** It waited more than about 10 minutes. Ask the Bot to try again.
+- **The Bot is stuck at a login.** Select **Take over** and sign in yourself.
+- **You ran out of weekly allowance.** Run fewer routines, or run them less often.
 
 :::checkpoint
 Q: Your Ops-Research Bot only browses public sites. Ops-Billing is logged into your invoicing site. What can Ops-Research reach?
@@ -255,16 +305,16 @@ Why: Bots share files, browser sessions and logins on one computer, so separate 
 :::
 
 :::takeaways
-- Grok Bot reached version 1.0 on November 11, 2026 and comes with The X Subscription from Premium ($30) up; check current pages for terms
-- Teach a routine once, save it as a skill, schedule it, and watch the first runs
-- Use Ask first rules and Allow once; unattended approvals expire in about 10 minutes
-- All Bots share one computer and its logins, so plan access for the whole department
+- Grok Bot 1.0 arrived on November 11, 2026. It comes with The X Subscription from Premium, $30, and up.
+- Teach a routine once, save it, schedule it and watch the first runs.
+- Use Ask first rules and Allow once. Unattended requests run out in about 10 minutes.
+- All Bots share one computer and its logins. Plan access for the whole department.
 :::
 
 ## Go deeper
 
-- [Grok Bot overview](https://docs.x.ai/grok-bot/overview) - Bots, the shared computer, routines and platforms
+- [Grok Bot overview](https://docs.x.ai/grok-bot/overview) - Bots, the shared computer and routines
 - [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - Auto-review, Take over and removing access
-- [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) - plans, weekly usage and what Bots cannot do
-- [Grok Bot is now included with more plans](https://x.ai/news/grok-bot-more-plans) - the August 26, 2026 plan expansion
-- [SpaceXAI Grok Bot is live](https://memeburn.com/spacexai-grok-bot-ai-agent/) - launch coverage and early beta-tester limits
+- [Grok Bot FAQ](https://docs.x.ai/grok-bot/faq) - plans, weekly allowance and what Bots cannot do
+- [Grok Bot is now included with more plans](https://x.ai/news/grok-bot-more-plans) - the August 26, 2026 plan change
+- [SpaceXAI Grok Bot is live](https://memeburn.com/spacexai-grok-bot-ai-agent/) - launch coverage and early limits

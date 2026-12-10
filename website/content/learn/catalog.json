@@ -355,7 +355,7 @@
       "description": "Have a coding agent build and change your site and tools from plain-English instructions, with every change saved in GitHub.",
       "icon": "🛠️",
       "estimatedHours": 4.3,
-      "lessonCount": 5,
+      "lessonCount": 6,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "core",
@@ -365,6 +365,15 @@
           "title": "Building with Claude Code",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Your First Web Page, With No Terminal",
+              "slug": "lesson-00-your-first-web-page-with-no-terminal",
+              "minutes": 12,
+              "exercise": "exercise-00-your-first-web-page-with-no-terminal",
+              "exerciseMinutes": 20,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Install Claude Code and Run Your First Session",
@@ -412,23 +421,32 @@
     },
     "cursor": {
       "id": "cursor",
-      "title": "Cursor: The AI Code Editor",
-      "description": "Work in an editor where agents write and fix code beside you: agent mode, parallel agents, rules and AI code review.",
+      "title": "Grok Build: The AI Code Editor",
+      "description": "Work in an editor where agents write and fix code beside you: agent mode, parallel agents, rules and AI code review. Grok Build is the new name for Cursor.",
       "icon": "🖱️",
       "estimatedHours": 3.0,
-      "lessonCount": 4,
+      "lessonCount": 5,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "advanced",
       "modules": [
         {
           "number": 1,
-          "title": "Building with Cursor",
+          "title": "Building in Grok Build",
           "quiz": "quiz-module-01",
           "lessons": [
             {
+              "number": 0,
+              "title": "Do You Need a Second Builder?",
+              "slug": "lesson-00-do-you-need-a-second-builder",
+              "minutes": 8,
+              "exercise": "exercise-00-do-you-need-a-second-builder",
+              "exerciseMinutes": 10,
+              "level": "starter"
+            },
+            {
               "number": 1,
-              "title": "A Tour of Cursor",
+              "title": "A Tour of Grok Build",
               "slug": "lesson-01-a-tour-of-cursor",
               "minutes": 12,
               "exercise": "exercise-01-a-tour-of-cursor",
@@ -517,7 +535,7 @@
     "t3-code": {
       "id": "t3-code",
       "title": "T3 Code: One Desk for All Your Agents",
-      "description": "Run Claude Code, Codex and Cursor from one free app on the plans you already pay for: send each job to the right plan, keep threads lean, work from your phone and read your usage every week.",
+      "description": "Run Claude Code, Codex and Grok Build from one free app on the plans you already pay for: send each job to the right plan, keep threads lean, work from your phone and read your usage every week.",
       "icon": "🗂️",
       "estimatedHours": 3.5,
       "lessonCount": 4,
@@ -532,7 +550,7 @@
           "lessons": [
             {
               "number": 1,
-              "title": "One Desk for Claude Code, Codex and Cursor",
+              "title": "One Desk for Claude Code, Codex and Grok Build",
               "slug": "lesson-01-one-desk-for-claude-code-codex-and-cursor",
               "minutes": 13,
               "exercise": "exercise-01-one-desk-for-claude-code-codex-and-cursor",
@@ -569,7 +587,7 @@
     "agent-skills": {
       "id": "agent-skills",
       "title": "Agent Skills and Plugins: Teach Your Agents Once",
-      "description": "Install shared skills that work across Claude Code, Codex and Cursor, interview your ideas with /grill-me, write house skills for your voice, brand and specs, and give your agent a language server, security reviews and current docs.",
+      "description": "Install shared skills that work across Claude Code, Codex and Grok Build, interview your ideas with /grill-me, write house skills for your voice, brand and specs, and give your agent a language server, security reviews and current docs.",
       "icon": "🧰",
       "estimatedHours": 4.5,
       "lessonCount": 4,
@@ -624,7 +642,7 @@
       "description": "The home for everything your agents build: repositories, pull requests as approval gates, Actions and Pages, and the Copilot coding agent.",
       "icon": "🐙",
       "estimatedHours": 3.0,
-      "lessonCount": 4,
+      "lessonCount": 5,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "core",
@@ -634,6 +652,15 @@
           "title": "GitHub in plain English",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "GitHub Is a Filing Cabinet With History",
+              "slug": "lesson-00-a-filing-cabinet-with-history",
+              "minutes": 10,
+              "exercise": "exercise-00-a-filing-cabinet-with-history",
+              "exerciseMinutes": 15,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Repos, Commits and Branches in Plain English",
@@ -677,7 +704,7 @@
       "description": "Use Google's AI for cited research, a notebook that knows your documents, and help inside Gmail, Docs and Sheets.",
       "icon": "🔎",
       "estimatedHours": 3.8,
-      "lessonCount": 5,
+      "lessonCount": 6,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "core",
@@ -687,6 +714,15 @@
           "title": "Working with Google AI",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Gemini on Your Phone: Five Everyday Uses",
+              "slug": "lesson-00-gemini-on-your-phone",
+              "minutes": 9,
+              "exercise": "exercise-00-gemini-on-your-phone",
+              "exerciseMinutes": 15,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "The Gemini App and Models",
@@ -737,7 +773,7 @@
       "description": "Hire agents that keep working when you are away: Claude Duet as chief of staff, OpenAI Dots, and Grok Bots that operate your apps, each with a job, scoped access and an approval rule.",
       "icon": "🤖",
       "estimatedHours": 3.8,
-      "lessonCount": 5,
+      "lessonCount": 6,
       "stageId": "tool-mastery",
       "stageNumber": 3,
       "level": "core",
@@ -747,6 +783,15 @@
           "title": "Agents that work while you don't",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Do You Need an Always-On Agent Yet? A 5-Question Check",
+              "slug": "lesson-00-do-you-need-an-always-on-agent-yet",
+              "minutes": 8,
+              "exercise": "exercise-00-do-you-need-an-always-on-agent-yet",
+              "exerciseMinutes": 15,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "How Always-On Agents Work",
@@ -849,7 +894,7 @@
       "description": "Write a plain-English spec, have a coding agent build it, keep it in GitHub and put it live on your own domain. Then design with agents: four versions of every screen in Paper, annotated references, and a design review before any code.",
       "icon": "🚀",
       "estimatedHours": 8.1,
-      "lessonCount": 8,
+      "lessonCount": 9,
       "stageId": "build-the-business",
       "stageNumber": 4,
       "level": "core",
@@ -860,6 +905,15 @@
           "quiz": "quiz-module-01",
           "lessons": [
             {
+              "number": 0,
+              "title": "What a Website Is Made Of",
+              "slug": "lesson-00-what-a-website-is-made-of",
+              "minutes": 10,
+              "exercise": "exercise-00-what-a-website-is-made-of",
+              "exerciseMinutes": 20,
+              "level": "starter"
+            },
+            {
               "number": 1,
               "title": "Specs a Coding Agent Can Follow",
               "slug": "lesson-01-specs-a-coding-agent-can-follow",
@@ -869,7 +923,7 @@
             },
             {
               "number": 2,
-              "title": "Build the Site With Claude Code or Cursor",
+              "title": "Build the Site With Claude Code or Grok Build",
               "slug": "lesson-02-build-the-site-with-claude-code-or-cursor",
               "minutes": 15,
               "exercise": "exercise-02-build-the-site-with-claude-code-or-cursor",
@@ -940,7 +994,7 @@
       "description": "Give agents a database and billing on safe copies, ship every change as a pull request with a preview link, run three agents at once in worktrees, cut your token use and let agents work overnight while you keep the merge button.",
       "icon": "🏭",
       "estimatedHours": 7.8,
-      "lessonCount": 6,
+      "lessonCount": 7,
       "stageId": "build-the-business",
       "stageNumber": 4,
       "level": "advanced",
@@ -950,6 +1004,15 @@
           "title": "Build with a crew of agents",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Databases, Payments and Preview Links, Explained",
+              "slug": "lesson-00-databases-payments-and-preview-links-explained",
+              "minutes": 10,
+              "exercise": "exercise-00-databases-payments-and-preview-links-explained",
+              "exerciseMinutes": 15,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Give Your Agent a Database",
@@ -1052,7 +1115,7 @@
       "description": "Hire a marketing department: a content calendar that fills itself, posts that publish with your approval and a weekly results brief.",
       "icon": "📣",
       "estimatedHours": 5.1,
-      "lessonCount": 6,
+      "lessonCount": 7,
       "stageId": "run-the-business",
       "stageNumber": 5,
       "level": "core",
@@ -1062,6 +1125,15 @@
           "title": "Your marketing department",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "A Week of Posts From Photos of Your Work",
+              "slug": "lesson-00-a-week-of-posts-from-photos-of-your-work",
+              "minutes": 9,
+              "exercise": "exercise-00-a-week-of-posts-from-photos-of-your-work",
+              "exerciseMinutes": 25,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "A 30-Day Content Calendar",
@@ -1120,7 +1192,7 @@
       "description": "Get found on Google and cited by ChatGPT, Gemini, Perplexity, Claude and Copilot: a free search stack, pages built from real questions, an SEO agent that reports every Monday, and a dashboard that shows what's working.",
       "icon": "🔎",
       "estimatedHours": 11.4,
-      "lessonCount": 12,
+      "lessonCount": 13,
       "stageId": "run-the-business",
       "stageNumber": 5,
       "level": "core",
@@ -1130,6 +1202,15 @@
           "title": "SEO foundations",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Can Customers Find You? A 20-Minute Google Check",
+              "slug": "lesson-00-can-customers-find-you",
+              "minutes": 10,
+              "exercise": "exercise-00-can-customers-find-you",
+              "exerciseMinutes": 20,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "How Search Works Now, and Your Free Stack",
@@ -1250,7 +1331,7 @@
       "description": "Hire a sales team: lead lists, outbound that waits for your OK, a CRM that updates itself, proposals that stay current, and outbound agents run with approval and caps.",
       "icon": "🤝",
       "estimatedHours": 7.8,
-      "lessonCount": 9,
+      "lessonCount": 10,
       "stageId": "run-the-business",
       "stageNumber": 5,
       "level": "core",
@@ -1260,6 +1341,15 @@
           "title": "Your sales team",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Never Lose a Lead: A Follow-Up List in a Spreadsheet",
+              "slug": "lesson-00-never-lose-a-lead",
+              "minutes": 9,
+              "exercise": "exercise-00-never-lose-a-lead",
+              "exerciseMinutes": 25,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Build a Lead List",
@@ -1349,7 +1439,7 @@
       "description": "Hire a back office: receipts to books, invoices out, money chased and a cash forecast you read every Monday.",
       "icon": "📒",
       "estimatedHours": 4.4,
-      "lessonCount": 5,
+      "lessonCount": 6,
       "stageId": "run-the-business",
       "stageNumber": 5,
       "level": "core",
@@ -1359,6 +1449,15 @@
           "title": "Your back office",
           "quiz": "quiz-module-01",
           "lessons": [
+            {
+              "number": 0,
+              "title": "Shoebox to Spreadsheet: Receipts With Your Phone and Claude",
+              "slug": "lesson-00-shoebox-to-spreadsheet",
+              "minutes": 9,
+              "exercise": "exercise-00-shoebox-to-spreadsheet",
+              "exerciseMinutes": 20,
+              "level": "starter"
+            },
             {
               "number": 1,
               "title": "Set Up the Books",

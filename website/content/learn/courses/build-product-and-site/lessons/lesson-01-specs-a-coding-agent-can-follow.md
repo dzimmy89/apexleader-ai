@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 1
 course: build-product-and-site
-template: v2
+template: v3
+checked: 2026-12
+needs: build-product-and-site/0
+pairs: claude-code/2, claude-for-founders/2
 ---
 
 # Lesson 1: Specs a Coding Agent Can Follow
 
 :::key-concept
-A coding agent builds what you write down, not what you meant. A one-page spec in plain English, with a clear "done" test at the end, is the single biggest lever you have on the quality of what comes back. You write the spec; the agent writes the code.
+An AI builder builds what you write down, not what you meant. A spec is a one-page written order in plain English, with a clear "done" test at the end. It is the biggest lever you have on what comes back. You write the spec. The AI writes the code.
 :::
 
 :::figure
@@ -35,30 +38,42 @@ source: Build the Product and the Site, Lesson 1
 
 ## What you'll be able to do
 
-- Write a one-page spec (SPEC.md) for a landing page that a coding agent can build without guessing
-- Have Claude interview you so the spec covers the decisions you would otherwise forget
-- Separate "must have" from "out of scope" so the agent stops gold-plating
-- End every spec with checks the agent can run to prove the work is done
+- Write a one-page spec for a landing page that an AI builder can follow without guessing
+- Have Claude interview you, so the spec covers what you would forget
+- Split "must have" from "out of scope", so the builder does not add extras
+- End every spec with checks that prove the work is done
+
+## Before you start
+
+You need:
+
+- The Claude app. Any plan works for this lesson.
+- One sentence on what you sell and to whom
+- About 25 minutes
 
 ## Why this matters
 
-You are not going to read every line of code your agent writes. That is fine. What you can do is control the brief. Anthropic's own Claude Code guidance says the most useful specs are self-contained: they name what is involved, state what is out of scope, and end with a verification step that proves the work. Founders who skip this step get a site that looks plausible and is wrong in ten small ways. Founders who write the spec get a first draft that is close, and they spend their time on taste, not repairs.
+You are not going to read every line of code. That is fine. What you control is the order you give.
 
-This course builds one real asset: a landing page for your business, live on your own domain. If you don't have a business idea locked yet, use the sample business that runs through every exercise: **Rolling Ledger**, a monthly bookkeeping service for independent food truck owners.
+Owners who skip the spec get a site that looks right and is wrong in ten small ways. Owners who write one get a first draft that is close. They spend their time on taste, not repairs.
 
-## What a coding agent needs from you
+This course builds one real thing: a landing page for your business, live on your own web address. No business yet? Use our sample, **Rolling Ledger**, a monthly bookkeeping service for food truck owners.
 
-A coding agent like Claude Code or Cursor can read files, run commands and check its own work in a browser. It cannot read your mind about your customer, your offer or your taste. A good spec answers five questions.
+## What the builder needs from you
 
-| Question | What to write | Example (Rolling Ledger) |
+A builder such as Claude Code can read files, run commands and check its own work. It cannot read your mind about your customer, your offer or your taste.
+
+A good spec answers five questions.
+
+| Question | What to write | Rolling Ledger example |
 |---|---|---|
-| Who is it for? | One sentence on the visitor | Independent food truck owners, 1 to 3 trucks, who do their own books at night |
+| Who is it for? | One sentence on the visitor | Food truck owners with 1 to 3 trucks, who do their own books at night |
 | What must they do? | The one action that counts | Book a free 15-minute call |
-| What goes on the page? | Sections, in order, with the real copy or a placeholder | Hero, problem, how it works, price, FAQ, call to action, footer |
-| What are the rules? | Tech, style and limits | Plain HTML and CSS, no framework, loads fast on a phone, no tracking scripts |
-| How do we know it's done? | Checks the agent can run | Page passes an HTML validator, works at 375px wide, every link works |
+| What goes on the page? | The sections, in order, with real words or a placeholder | Top banner, the problem, how it works, price, FAQ, button, footer |
+| What are the rules? | Style and limits | Simple page, loads fast on a phone, no tracking |
+| How do we know it is done? | Checks the builder can run | Works at phone width, every link works |
 
-Notice the last row. Without it, the agent stops when the page "looks done." With it, the agent can test, read the result and fix what failed before it reports back.
+Look at the last row. Without it, the builder stops when the page "looks done". With it, the builder can test, read the result and fix what failed before it reports back.
 
 :::figure
 id: five
@@ -77,9 +92,9 @@ takeaway: Without the last row, the agent stops when it "looks done."
 source: Lesson 1, What a coding agent needs
 :::
 
-## The shape of a good SPEC.md
+## The shape of a good spec
 
-Keep it to one page. Plain headings. Short bullets. Here is a skeleton you can reuse.
+Keep it to one page, with plain headings and short bullets. Save it as a file called SPEC.md. Here is one you can reuse.
 
 ```text
 # SPEC: Rolling Ledger landing page
@@ -118,7 +133,7 @@ They hate jargon and have been burned by software that promised to "automate" th
 - You list every [TODO] and every assumption you made
 ```
 
-Two details do most of the work. "Out of scope" stops the agent from adding a newsletter popup and a dark mode you didn't ask for. "Done when" turns a vague goal into a pass or fail.
+Two parts do most of the work. "Out of scope" stops the builder from adding a newsletter popup you did not ask for. "Done when" turns a vague goal into pass or fail.
 
 :::figure
 id: spec
@@ -146,7 +161,10 @@ source: Lesson 1, SPEC.md skeleton
 
 ## Let Claude interview you first
 
-You will forget things. That is normal. The fix is to have Claude ask you the questions before it writes anything. Claude Code's best-practices guide recommends exactly this for larger features: start with a short description and ask Claude to interview you, then write the spec to a file. You can do the same in the Claude app, in a Project you set up for your business.
+You will forget things. That is normal. The fix is to have Claude ask you questions before it writes anything.
+
+1. Open Claude. If you made a Project for your business, open a chat inside it.
+2. Paste this, with your own sentence in the brackets:
 
 ```text
 I'm a non-technical founder. I want a one-page landing page for my business:
@@ -163,7 +181,12 @@ Goal, Audience, Sections, Rules, Out of scope, Done when.
 Keep it under one page.
 ```
 
-Answer in plain words. If you don't know, say "I don't know yet, suggest two options." Then pick one. The interview usually takes 15 minutes and saves hours of rework.
+You should see one question, not a list.
+
+3. Answer in plain words. If you do not know, say "I don't know yet. Suggest two options." Then pick one.
+4. Keep going until Claude writes the spec. This takes about 15 minutes.
+
+You should see a one-page spec with the six headings. Save it. You will hand it to your builder in Lesson 2.
 
 :::figure
 id: interview
@@ -190,11 +213,13 @@ steps:
 source: Lesson 1, Let Claude interview you first
 :::
 
-## Write copy before code
+## Write your words before the code
 
-Agents are good at layout and decent at copy. They are bad at knowing your customer. Put your real words in a folder the agent can read, for example `/content/hero.md`, `/content/faq.md`. If you ran customer interviews in the Find and Validate the Idea course, lift phrases from those notes. "I do my books at 11pm after I hose down the truck" is better copy than anything an agent will invent.
+AI is good at layout and fair at wording. It is bad at knowing your customer.
 
-A useful rule in your spec: "Use the copy in /content exactly. If copy is missing, write [TODO]." That one line prevents made-up testimonials, fake customer counts and invented prices, which is the most common way an AI-built page embarrasses a founder.
+Put your real words where the builder can read them. Use the phrases your customers use. "I do my books at 11pm after I hose down the truck" beats anything an AI will invent.
+
+Keep this line in your spec: "Use the copy in /content exactly. If copy is missing, write [TODO]." It stops made-up reviews, fake customer counts and invented prices. Those are the most common ways an AI-built page embarrasses an owner.
 
 :::figure
 id: proof
@@ -218,28 +243,30 @@ source: Lesson 1, Write copy before code
 :::
 
 :::warning
-Never let an agent invent social proof. No made-up testimonials, logos, star ratings or "trusted by 500 food truck owners." Beyond being embarrassing, fake reviews and endorsements can break consumer protection rules. Put "No testimonials until we have real ones" in your spec.
+Never let AI invent proof. No made-up reviews, logos, star ratings or "trusted by 500 food truck owners". It is embarrassing, and fake reviews can break consumer protection rules. Put "No testimonials until we have real ones" in your spec.
 :::
 
-## Plan first, then build
+## Ask for a plan before the build
 
-Both Claude Code and Cursor have a Plan mode (press Shift+Tab in either to switch). In Plan mode the agent reads your spec and files, asks questions and proposes a plan without editing anything. You read the plan, fix it, and only then let it build. If the plan is wrong, the spec was unclear. Fix the spec, not the code. Cursor's own docs make the same point: if the result is off, revert and tighten the plan rather than patching with follow-up prompts.
+When you hand the spec to a builder in Lesson 2, you will ask for a plan first. The builder reads the spec and says what it will do, and changes nothing yet.
 
-A good habit: after the agent writes its plan, ask it one more question.
+If the plan is wrong, the spec was unclear. Fix the spec, not the code.
+
+One more question gets you a better spec today. Ask Claude:
 
 ```text
 Before you build: list every assumption you are making that is not in SPEC.md,
 and every place where the spec is ambiguous. Don't build yet.
 ```
 
-Each item on that list is either a sentence you add to the spec or a decision you make on the spot.
+You should see a short list. Each item is either a sentence you add to the spec or a choice you make on the spot.
 
 :::figure
 id: plan
 kind: loop
 eyebrow: Plan first, then build
 title: If the plan is wrong, the spec was unclear
-alt: In Plan mode, Shift+Tab in Claude Code or Cursor, the agent reads the spec and proposes a plan without editing anything. Ask it to list every assumption and ambiguity. Each item becomes a sentence you add to the spec or a decision you make. Then it re-plans from the better spec. Only build once the plan is right.
+alt: In Plan mode, Shift+Tab in Claude Code or Grok Build, the agent reads the spec and proposes a plan without editing anything. Ask it to list every assumption and ambiguity. Each item becomes a sentence you add to the spec or a decision you make. Then it re-plans from the better spec. Only build once the plan is right.
 steps:
   - title: Agent plans, edits nothing
     icon: map
@@ -257,24 +284,30 @@ source: Lesson 1, Plan first
 Open Claude and paste: "Here is my business in one sentence: [your sentence]. List the six sections a landing page for it needs, in order, with a one-line purpose for each. Then list three things that should be explicitly out of scope for version 1." Keep the answer. It is the start of your spec.
 :::
 
+## If it goes wrong
+
+- **Claude asks ten questions at once.** Say: "One question at a time, please."
+- **The spec runs to three pages.** Say: "Cut this to one page. Keep all six headings."
+- **Claude wrote wording you would never say.** Give it two real sentences from a customer and say: "Use this voice."
+- **You do not know what to put out of scope.** Start with: no login, no payments, no blog.
+
 :::checkpoint
 Q: Your agent built your landing page and added a pricing table with three tiers you never mentioned. What is the best fix?
 - [ ] Ask the agent to delete the extra tiers and move on
 - [x] Add the real price and "one plan only, no tiers" to SPEC.md, then have the agent rebuild that section from the spec
 - [ ] Switch to a different coding agent that guesses better
-Why: The agent filled a gap in the spec. Fixing the spec makes the rule stick for every future change; a one-off correction gets lost the next time you ask for edits.
+Why: The agent filled a gap in the spec. Fixing the spec makes the rule stick for every later change. A one-off correction gets lost the next time you ask for edits.
 :::
 
 :::takeaways
 - A spec is one page: goal, audience, sections, rules, out of scope, done when.
-- Have Claude interview you first, then write SPEC.md to a file the agent can read.
-- Give the agent your real copy and forbid invented testimonials, prices and numbers.
-- Plan before build; if the plan is wrong, fix the spec, not the code.
+- Have Claude interview you first, then save the spec as SPEC.md.
+- Give the builder your real words. Forbid invented reviews, prices and numbers.
+- Plan before you build. If the plan is wrong, fix the spec, not the code.
 :::
 
 ## Go deeper
 
-- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - explore, plan, code; letting Claude interview you; giving the agent a way to verify its work
-- [mattpocock/skills](https://github.com/mattpocock/skills) - its `/grill-me` skill runs this interview for you every time, covered in the Agent Skills and Plugins course
-- [Cursor Plan Mode](https://cursor.com/docs/agent/plan-mode) - how Cursor researches, asks questions and drafts a plan before building
+- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - plan first, let Claude interview you, and give the builder a way to check its work
+- [mattpocock/skills](https://github.com/mattpocock/skills) - its `/grill-me` command runs this interview for you every time
 - [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) - install and first session, if you want to run the interview inside Claude Code

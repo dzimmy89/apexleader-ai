@@ -2,8 +2,10 @@
 module: 2
 lesson_number: 7
 course: ai-sales
-template: v2
+template: v3
 checked: 2026-12
+needs: ai-sales/2, ai-sales/6
+pairs: ai-marketing/5
 ---
 
 # Lesson 7: A Sequence That Waits for You
@@ -19,7 +21,7 @@ transcript: Following up on day three and day seven for twenty leads means sixty
 :::
 
 :::key-concept
-A sequence is a short series of touches (emails, LinkedIn steps, or both) that a tool sends on a schedule and stops when someone replies. Origami's Sequencer can run one for you. You set it up so every message waits for your approval, it sends from a domain that can't hurt your main inbox, and it moves slowly enough to protect your reputation and your LinkedIn account.
+A sequence is a short series of messages that a tool sends on a timer. It stops when someone replies. Origami's Sequencer can run one for you. You set it up so every message waits for your approval. It sends from an address that cannot hurt your main inbox. It moves slowly enough to protect your good name.
 :::
 
 :::figure
@@ -47,28 +49,36 @@ source: AI Sales, Lesson 7
 
 ## What you'll be able to do
 
-- Turn on approval in Origami so nothing goes out unseen
-- Choose between your own inbox and a separate sending domain, and set daily caps
-- Build a three-touch email sequence that meets CAN-SPAM
-- Add LinkedIn steps knowing exactly what LinkedIn's rules say and what you are risking
+- Turn on approval, so nothing goes out unseen
+- Choose where your emails send from, and set daily caps
+- Build a three-email sequence that follows the US email law
+- Decide about LinkedIn steps, knowing what LinkedIn's rules say and what you risk
 - Read the results without fooling yourself
+
+## Before you start
+
+You need:
+
+- Leads from Lesson 6 in your Origami account, on a paid plan
+- Your email footer from Lesson 2: your name, business, postal address and opt-out line
+- About an hour
 
 ## Why this matters
 
-In Lesson 2 you sent every approved email by hand. That's safe, and it's slow: following up on day 3 and day 7 for 20 leads means 60 manual sends a week. A sequencer handles the timing and the follow-ups and stops the moment someone answers. That's real time saved. It also means a mistake can repeat across every lead before you notice. The settings in this lesson are what keep the time savings without the damage.
+In Lesson 2 you sent every approved email by hand. That is safe and slow. Following up on day 3 and day 7 for 20 leads means 60 sends a week.
 
-## How Origami's Sequencer works
+A sequencer handles the timing and stops the moment someone answers. That saves real time. It also means one mistake can repeat across every lead before you notice.
 
-Origami's Sequencer is included on its paid plans (as of November 2026). It runs from the same workspace as your lead tables:
+The settings in this lesson keep the time saved and avoid the harm.
 
-- Up to 10 email steps and 10 LinkedIn steps per sequence, in any order
-- Emails send from inboxes you connect (Gmail, Outlook or SMTP), or from separate sending inboxes Origami sets up for you
-- LinkedIn steps (connection requests and messages) send from LinkedIn profiles you connect
-- Sends are spread across connected accounts, paced per account, and timed to each lead's time zone
-- **Any reply, including "not interested," removes that lead from the sequence**, and replies collect in one activity feed
-- The dashboard shows acceptance, reply and click rates per step
+## How the Sequencer works
 
-Origami's homepage says: "Turn on approval and every message waits for you." Otherwise it sends automatically. In this course, approval is always on.
+- A sequence can hold up to 10 email steps and 10 LinkedIn steps.
+- Emails send from an inbox you connect, or from separate sending inboxes that Origami sets up.
+- **Any reply removes that lead from the sequence.** That includes "not interested".
+- A results page shows replies and clicks for each step.
+
+Origami says: "Turn on approval and every message waits for you." Without it, messages send by themselves. In this course, approval is always on.
 
 :::figure
 id: sequencer
@@ -93,27 +103,36 @@ asof: November 2026
 :::
 
 :::warning
-Menus in these tools change often. If a setting isn't where this lesson says, search the tool's help for "approval," "daily limit" or "sending inbox." Don't launch until you've found it.
+Menus in these tools change often. If a setting is not where this lesson says, search the tool's help for "approval", "daily limit" or "sending inbox". Do not launch until you have found it.
 :::
 
 ## Step 1: Turn on approval first
 
-Before you build anything, find Origami's approval setting and turn it on. Take a screenshot. With approval on, each drafted message appears in a queue for you to edit, approve or reject, exactly like the Outreach queue in Lesson 2.
+1. Before you build anything, find Origami's approval setting.
+2. Turn it on.
+3. Take a screenshot.
 
-Approve the first two weeks of messages one by one. You'll catch things the AI gets wrong about your business, and your edits tell you what to fix in the prompt. Only consider batch-approving once a full week passes with no edits needed, and even then read every message's first line.
+You should see approval marked as on. From now on, each drafted message waits in a queue for you to edit, approve or reject.
 
-## Step 2: Protect your main email domain
+Approve the first two weeks of messages one by one. Your edits show you what to fix in your rules.
 
-You have two choices for where emails send from:
+## Step 2: Protect your main email address
 
 | Option | Good | Watch out |
 |---|---|---|
 | Your own business inbox | Replies come straight to you; your real name and domain | A spam complaint or bounce hurts the domain you use for clients and invoices |
 | A separate sending domain (for example getrollingledger.com) | Problems stay away from your main domain | Needs its own SPF, DKIM and DMARC, warmup, and a real reply path to you |
 
-For cold outreach, use a separate sending domain. Origami can set up sending inboxes for you, which it says "keep your main address safe." Whichever you pick, check SPF, DKIM and DMARC on that sending domain the way you did in Exercise 2, and confirm replies reach an inbox you read daily.
+For messages to strangers, use a separate sending address. Origami can set this up for you.
 
-**Daily caps.** Start at 10 new emails a day per inbox and keep warmup on. Raise the cap only after two weeks with bounces under 2% and no spam complaints.
+1. In Origami, set up or connect your sending inbox.
+2. Send a test to your own Gmail. Check for PASS three times, as in Lesson 2.
+3. Reply to the test. Check the reply reaches an inbox you read every day.
+4. Set the daily cap to 10 new emails.
+
+You should see a cap of 10 and three passes.
+
+Raise the cap only after two clean weeks: fewer than 2 in 100 emails bounce, and nobody marks you as spam.
 
 :::figure
 id: domain
@@ -141,9 +160,9 @@ takeaway: Raise the cap only after two weeks with bounces under 2% and no spam c
 source: Lesson 7, Step 2
 :::
 
-## Step 3: Write three touches
+## Step 3: Write three messages
 
-Short sequences work better for a one-person business: fewer messages to approve and less chance of annoying anyone. Use three email steps:
+Short sequences suit a one-person business. There are fewer messages to approve and less chance of annoying anyone.
 
 | Step | Day | Purpose | Length |
 |---|---|---|---|
@@ -151,9 +170,9 @@ Short sequences work better for a one-person business: fewer messages to approve
 | 2 | 3 | A useful tip or example related to their signal (new location, new hire) | Under 80 words |
 | 3 | 7 | A polite close: "Should I stop emailing?" plus one easy yes | Under 50 words |
 
-Every email carries the footer you wrote in Exercise 2: your real name, your business, a valid postal address, and "Not interested? Reply 'no thanks' and I won't email again." CAN-SPAM applies to business-to-business email, and you stay responsible even when a tool sends for you.
+Every email carries your footer. The US email law covers business email, and you stay responsible when a tool sends for you.
 
-You can paste your own templates or let Origami write a personalized version for each lead. If you let it write, give it rules first:
+If you let Origami write a version for each lead, give it these rules first:
 
 ```text
 Voice: short sentences, plain words, no exclamation marks.
@@ -161,6 +180,8 @@ Never claim results, percentages or revenue figures.
 Mention only facts from the lead's own website or listing.
 Never say we've worked together or that someone referred us.
 ```
+
+Build the three steps now. You should see three steps in your sequence, on days 0, 3 and 7.
 
 :::figure
 id: touches
@@ -199,11 +220,11 @@ transcript: A spam complaint on your main domain can follow your invoices into t
 
 ## Step 4: LinkedIn steps, with eyes open
 
-Origami's Sequencer can send LinkedIn connection requests and messages from your real LinkedIn profile. Many founders use tools like this. Before you do, know exactly what you're agreeing to.
+The Sequencer can also send LinkedIn connection requests and messages from your real profile. The simplest safe choice is to skip this and do LinkedIn by hand.
 
-**What LinkedIn's rules say.** LinkedIn's User Agreement and its help page on prohibited software ban bots and automated tools that send messages, send connection requests or otherwise act on the site for you. LinkedIn detects and restricts accounts for it. A restriction can mean a warning, a temporary lock that requires ID verification, or a permanent ban. If your LinkedIn profile is a big part of how clients find you, a ban costs far more than the time saved.
+**What LinkedIn's rules say.** LinkedIn bans tools that send messages or connection requests for you. It finds and restricts accounts for it. That can mean a warning, a lock until you prove who you are or a ban for good. If clients find you through LinkedIn, a ban costs far more than the time saved.
 
-**If you decide to use LinkedIn steps, use these limits:**
+**If you still choose to use LinkedIn steps, keep these limits.**
 
 :::figure
 id: linkedin
@@ -234,14 +255,13 @@ takeaway: If clients find you through LinkedIn, a ban costs far more than the ti
 source: LinkedIn User Agreement and prohibited software help page
 :::
 
-1. **One real profile: your own.** Origami can rotate sends across several connected profiles. Don't create extra profiles to do this. LinkedIn allows one account per person, and fake profiles are banned outright.
-2. **Start at 10 connection requests a weekday.** Some guides call 25 to 40 "safe." No number is safe under LinkedIn's terms, and lower volume means lower risk. Stay at or under 20 even after a clean month.
-3. **Plain connection requests.** Send the request with no note, or a one-line note with no pitch. Pitch only after someone accepts and you've looked at their profile.
-4. **Approval on for every LinkedIn message,** same as email.
-5. **Watch for warnings.** If LinkedIn shows a warning, asks you to verify your identity, or acceptance drops sharply, pause LinkedIn steps for two weeks and go back to doing LinkedIn by hand.
-6. **Keep your other bots off LinkedIn.** Your Grok Bot Sales Bot still never touches LinkedIn. Origami is the one tool you've chosen to accept this risk for, and you set its limits.
+1. **One real profile: your own.** Never make extra profiles.
+2. **Start at 10 connection requests a weekday.** No number is safe under LinkedIn's terms. Lower is less risky. Never go over 20.
+3. **Plain requests.** Send no note, or one line with no pitch.
+4. **Approval on** for every LinkedIn message.
+5. **Stop on any warning.** If LinkedIn warns you or asks you to prove who you are, pause for two weeks and go back to doing it by hand.
 
-A sample mixed sequence for Rolling Ledger:
+Here is a sample mix.
 
 | Day | Channel | Step |
 |---|---|---|
@@ -261,9 +281,9 @@ poster: /learn/video/ai-sales/sales-l7-linkedin.jpg
 transcript: Origami can send LinkedIn connection requests and messages from your real profile. Know exactly what that risks. LinkedIn's user agreement bans bots and automated tools that send messages or connection requests. No volume is safe under those terms. If you decide the risk is worth it, use these limits. One real profile: your own. No extra profiles. Start at ten connection requests a weekday, with no note, or a one-line note with no pitch. Pitch only after someone accepts. Keep approval on for every LinkedIn message. If LinkedIn shows a warning, asks you to verify your identity, or acceptance drops sharply, pause LinkedIn steps for two weeks. And keep your other bots off LinkedIn entirely. Then after two weeks, read four numbers for each step: sent, replied, opted out, and bounced. Rising opt-outs mean stop and fix. Compare against your own last two weeks, not vendor marketing. In the exercise, you'll build your sequence.
 :::
 
-## Step 5: Read results honestly
+## Step 5: Read the results honestly
 
-After two weeks, look at four numbers for each step: sent, replied, opted out, and bounced (plus accepted, for LinkedIn). Then ask:
+After two weeks, look at four numbers for each step: sent, replied, opted out and bounced.
 
 :::figure
 id: read
@@ -282,15 +302,22 @@ takeaway: Compare against your own last two weeks, never "first positive reply i
 source: Lesson 7, Step 5
 :::
 
-- **Opt-outs or complaints rising?** The list or the message is wrong. Stop and fix it before sending more.
-- **Bounces over 2%?** Contact data is stale. Pause and recheck sources.
-- **Replies but no calls?** The first message works but the ask is unclear. Rewrite step 1's question.
+- **More opt-outs or complaints?** The list or the message is wrong. Stop and fix it before you send more.
+- **More than 2 in 100 bounce?** Your contact details are stale. Pause and recheck the sources.
+- **Replies but no calls?** The ask is unclear. Rewrite the question in step 1.
 
-Don't compare your numbers with figures in vendor marketing ("first positive reply in 8 days" and similar). They come from other businesses and other markets. Compare against your own last two weeks.
+Do not compare your numbers with figures in a seller's marketing. Compare with your own last two weeks.
 
 :::try-it
-Write step 1 of your sequence in under 120 words, with the footer. Then cross out every sentence that would be true of any business. What's left should only be true of this lead.
+Write step 1 of your sequence in under 120 words, with the footer. Then cross out every sentence that would be true of any business. What is left should be true only of this lead.
 :::
+
+## If it goes wrong
+
+- **A message went out that you did not approve.** Pause the sequence now. Check the approval setting against your screenshot.
+- **Replies are not reaching you.** Fix the reply address before you send anything more.
+- **A lead replied and still got the next email.** Remove them by hand. Report it to the tool's support.
+- **LinkedIn showed a warning.** Stop all LinkedIn steps for two weeks.
 
 :::checkpoint
 Q: You want to add LinkedIn steps to your Origami sequence. Which setup follows this lesson?
@@ -301,17 +328,17 @@ Why: LinkedIn's terms ban automation, so you keep the risk small: one real profi
 :::
 
 :::takeaways
-- Turn on approval before you build the sequence, and screenshot it
-- Cold email goes from a separate, authenticated sending domain at 10 a day to start
-- Three short touches, each with your real name, postal address and opt-out line
-- LinkedIn automation breaks LinkedIn's terms: one real profile, 10 a weekday, pause on any warning
-- Judge results against your own numbers, never vendor claims
+- Turn on approval before you build the sequence. Take a screenshot.
+- Messages to strangers go from a separate sending address, 10 a day to start.
+- Three short messages, each with your real name, postal address and opt-out line.
+- LinkedIn bans automation. Skip it, or keep to one real profile and 10 a weekday.
+- Judge results against your own numbers.
 :::
 
 ## Go deeper
 
-- [Origami Sequencer](https://origami.chat/blog/origami-sequencer-now-live) - steps, connected inboxes and profiles, pacing
+- [Origami Sequencer](https://origami.chat/blog/origami-sequencer-now-live) - steps, inboxes and pacing
 - [LinkedIn: Prohibited software and extensions](https://www.linkedin.com/help/linkedin/answer/a1341387) - what LinkedIn bans and why accounts get restricted
-- [LinkedIn User Agreement](https://www.linkedin.com/legal/user-agreement) - section 8 lists the don'ts, including bots and fake profiles
-- [Google: Email sender guidelines](https://support.google.com/a/answer/81126) - authentication and spam-rate rules for sending to Gmail
-- [FTC: CAN-SPAM Act compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) - header, address and opt-out rules
+- [LinkedIn User Agreement](https://www.linkedin.com/legal/user-agreement) - section 8 lists the don'ts
+- [Google: Email sender guidelines](https://support.google.com/a/answer/81126) - the settings and spam limits for sending to Gmail
+- [FTC: CAN-SPAM Act compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) - names, address and opt-out rules

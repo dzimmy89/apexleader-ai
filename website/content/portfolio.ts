@@ -118,7 +118,7 @@ export const PORTFOLIO: readonly PortfolioBusiness[] = [
       "An online school that teaches how crypto finance works, with free lessons, a community and private coaching. It is the sister business of FromAItoBusiness and the place this course's method was first used.",
       "Besides the site, it has a go-to-market workspace where a Grok Bot per channel (YouTube, LinkedIn, X, cold email, Facebook, Instagram and TikTok) reads shared facts, drafts content and reports back, and a pipeline that turns research into long-form YouTube lectures.",
     ],
-    tools: ["Claude", "Claude Code", "Cursor", "Grok Bot", "Gemini", "GitHub"],
+    tools: ["Claude", "Claude Code", "Grok Build", "Grok Bot", "Gemini", "GitHub"],
     modules: [
       { number: 3, built: "The school site, lessons, student accounts and a coaching admin, first in Cursor and now through Claude Code pull requests." },
       { number: 4, built: "A brand and a style bible for lecture boards and thumbnails." },
@@ -127,7 +127,7 @@ export const PORTFOLIO: readonly PortfolioBusiness[] = [
       { number: 7, built: "Stripe checkout for coaching with installment plans." },
     ],
     team: [
-      { role: "Builder", tool: "Claude Code · Cursor", track: "build", task: "Builds the site, the CRM and the admin tools.", rule: "Every change lands in GitHub" },
+      { role: "Builder", tool: "Claude Code · Grok Build", track: "build", task: "Builds the site, the CRM and the admin tools.", rule: "Every change lands in GitHub" },
       { role: "Marketing", tool: "Grok Bot", track: "marketing", task: "One bot per channel drafts posts and briefs and files weekly reports.", rule: "Publishes after your OK" },
       { role: "Research", tool: "Gemini", track: "build", task: "Researches each lecture topic before the script is written.", rule: "Cites every source" },
     ],
@@ -180,7 +180,7 @@ export const PORTFOLIO: readonly PortfolioBusiness[] = [
       "Photograph what is in your kitchen, up to 50 photos at a time, and We Like Food keeps a searchable list of what you have on hand. From that it suggests meals, writes recipes and builds a 3 to 7 day plan.",
       "The on-hand list is free without an account. The first meal idea is free, then it is $10 a month through Stripe.",
     ],
-    tools: ["Claude Code", "Cursor", "Grok Bot", "Gemini", "GitHub"],
+    tools: ["Claude Code", "Grok Build", "Grok Bot", "Gemini", "GitHub"],
     modules: [
       { number: 2, built: "User research on food apps and a design for the recognition engine, written before any code." },
       { number: 3, built: "The web app, ingredient recognition and meal plans, built in Cursor with Claude Code." },
@@ -188,7 +188,7 @@ export const PORTFOLIO: readonly PortfolioBusiness[] = [
       { number: 7, built: "A $10 a month Stripe plan with one free try first." },
     ],
     team: [
-      { role: "Builder", tool: "Cursor · Claude Code", track: "build", task: "Builds the app and the photo recognition.", rule: "Every change lands in GitHub" },
+      { role: "Builder", tool: "Grok Build · Claude Code", track: "build", task: "Builds the app and the photo recognition.", rule: "Every change lands in GitHub" },
       { role: "Research", tool: "Gemini", track: "build", task: "Identifies ingredients in photos and drafts recipes and plans.", rule: "Cites every source" },
       { role: "Marketing", tool: "Grok Bot", track: "marketing", task: "Planned: drafts posts for each channel.", rule: "Publishes after your OK" },
     ],
@@ -211,13 +211,13 @@ export const PORTFOLIO: readonly PortfolioBusiness[] = [
       "The public site at getrunway.trade is Runway vault, which runs Hermes, Runway's automated strategy that trades the gap between two related markets on Hyperliquid. It is a private offering, open only to admitted investors under its offering documents.",
       "Behind it is the Runway desk, an AI co-pilot that interviews the trader before each trade, checks the risk against their own rules, keeps a journal and watches open positions.",
     ],
-    tools: ["Claude Code", "Cursor", "Gemini", "GitHub"],
+    tools: ["Claude Code", "Grok Build", "Gemini", "GitHub"],
     modules: [
       { number: 2, built: "A written product plan and agent instructions before the build." },
       { number: 3, built: "The vault site, the desk app, the risk engine and the journal, built with Cursor and Claude Code." },
     ],
     team: [
-      { role: "Builder", tool: "Cursor · Claude Code", track: "build", task: "Builds the site and the desk from written agent instructions.", rule: "Every change lands in GitHub" },
+      { role: "Builder", tool: "Grok Build · Claude Code", track: "build", task: "Builds the site and the desk from written agent instructions.", rule: "Every change lands in GitHub" },
       { role: "Research", tool: "Gemini", track: "build", task: "Runs the pre-trade interview and adds market context.", rule: "Cites every source" },
     ],
     screenshot: {

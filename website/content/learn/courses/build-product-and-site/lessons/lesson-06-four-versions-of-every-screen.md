@@ -2,8 +2,10 @@
 module: 2
 lesson_number: 6
 course: build-product-and-site
-template: v2
+template: v3
 checked: 2026-12
+needs: build-product-and-site/3
+pairs: agent-skills/3
 ---
 
 # Lesson 6: Four Versions of Every Screen
@@ -19,7 +21,7 @@ transcript: When you ask an agent for one design, you get one guess, and you eit
 :::
 
 :::key-concept
-**Paper** is a design app whose canvas is made of real HTML and CSS, so what you design is already close to code. Its **MCP server** lets an agent create frames, set text and styles, take screenshots of what it drew, and read any frame back as code. The method: ask for **four different versions** of one screen, all inside your brand, then **pick and merge** the best parts of two. Choosing between options is much easier than describing what you want from nothing.
+**Paper** is a design app. Its canvas is made of the same building blocks as a web page, so what you design is already close to code. Paper can link to your AI builder, which can then draw on the canvas and read a design back as code. The method: ask for **four different versions** of one screen, all in your brand. Then **pick and merge** the best parts. Choosing between options is far easier than describing what you want from nothing.
 :::
 
 :::figure
@@ -46,39 +48,46 @@ source: Build the Product and the Site, Lesson 6
 
 ## What you'll be able to do
 
-- Install Paper and connect it to Claude Code, Codex or Cursor
-- Have an agent draw four versions of one screen on the canvas
-- Keep every version on brand with your design system skill
+- Install Paper and connect it to Claude Code
+- Have your builder draw four versions of one screen
 - Merge the best parts of two versions into one
-- Turn the chosen frame into code for your site
+- Turn the chosen design into code for your site
+
+## Before you start
+
+You need:
+
+- Your site from Lessons 1 to 5, and Claude Code
+- Your brand colors and fonts written down. The Brand in a Day course covers this.
+- Paper. It has a free plan for trying it out. Pro is $16 per editor a month, billed yearly.
+- About 40 minutes
 
 ## Why this matters
 
-In Lesson 3 you mocked up the page as images with Codex. Images are good for picking a mood. They're harder to build from: the agent has to guess the spacing and sizes from a picture. A Paper frame is made of the same building blocks as a web page, so the agent can read exact sizes, colours and text straight from it.
+In Lesson 3 you mocked up the page as pictures. Pictures are good for picking a mood. They are harder to build from. The builder has to guess the spacing and sizes.
 
-And four versions beat one because taste is easier to recognise than describe. You might not be able to say "I want the price bigger than the plan name," but you'll know it when you see version C.
+A Paper design is made of the same parts as a web page. The builder can read exact sizes, colors and words straight from it.
 
-## Install Paper and connect it
+Four versions beat one, since taste is easier to spot than to describe. You may not be able to say "I want the price bigger than the plan name". You will know it when you see version C.
 
-Download Paper Desktop from paper.design and open it. Paper is in open alpha as of November 2026: it works well, and it changes often. The desktop app runs the MCP server, so **Paper must be open, with a file open,** while the agent works.
+## Step 1: Install Paper and connect it
 
-In Paper, open the MCP panel (with nothing selected) and click **Add to Claude**, **Add to Codex** or **Add to Cursor**. Or install it by hand:
+Paper is still an early release. It works well, and it changes often.
 
-```bash
-# Claude Code
-claude plugin marketplace add paper-design/agent-plugins
-claude plugin install paper-desktop@paper
-```
+1. Download Paper Desktop from [paper.design](https://paper.design). Open it.
+2. Make a new file. Call it `pricing-page`.
+3. Click an empty part of the canvas, so nothing is selected. Open the MCP panel.
+4. Click **Add to Claude**.
+5. Close Claude Code and open it again.
+6. In Claude Code, type `/mcp`.
 
-In Cursor, type `/add-plugin paper-desktop` in the agent panel. Restart your agent, then check it's connected: `/mcp` in Claude Code should list Paper.
+You should see Paper in the list.
 
-### What it costs
+Keep Paper open, with your file open, the whole time the builder works. The link only runs while the app is open.
 
-Paper has a free tier for trying it out. Pro, as of December 2026, is $16 per editor a month billed yearly (more if you pay month to month) and includes a weekly allowance of a million MCP tool calls, which is far more than a solo founder needs. Agents make many small calls while drawing, so if you hit the free limits during this lesson, that's why.
+## Step 2: Ask for four versions
 
-## Four versions, on brand
-
-Open a new Paper file called `pricing-page`. In Claude Code, with your design system skill from the Agent Skills course installed, ask:
+In Claude Code, paste this. Swap in your own business and price.
 
 ```text
 Using the Paper MCP, draw four versions of the Rolling Ledger pricing page
@@ -93,7 +102,15 @@ D: as short as possible, everything above the fold
 Label each frame. Screenshot each when done and tell me what you'd pick.
 ```
 
-Three things make this work. The design system skill keeps all four on brand, so you're comparing layouts, not colour schemes. The **same content** in each means you judge the design, not the copy. And **named directions** stop the agent from drawing four near-identical pages.
+No design-system file yet? Replace that sentence with your brand colors and fonts.
+
+You should see four labeled designs appear side by side on the Paper canvas.
+
+Three things make this work:
+
+- **One brand.** All four use your colors and fonts, so you compare layouts and not color schemes.
+- **The same words.** You judge the design and not the wording.
+- **Named directions.** They stop the builder from drawing four pages that look alike.
 
 :::figure
 id: why
@@ -141,9 +158,11 @@ takeaway: Pick parts, not a winner. A's price plus C's table becomes E.
 source: Lesson 6, Rolling Ledger pricing page
 :::
 
-## Pick and merge
+## Step 3: Pick and merge
 
-Look at the four on the canvas. Don't pick a winner; pick **parts**. Write it down as plainly as you'd tell a designer:
+Look at the four. Do not pick a winner. Pick **parts**.
+
+1. Write down what you like, as plainly as you would tell a designer:
 
 ```text
 Make version E: version A's header and big price, version C's comparison
@@ -151,9 +170,11 @@ table under it, and D's single Start button. Drop B's story but keep its
 first sentence as the subtitle. Put E to the right of the others.
 ```
 
-Then look at E on a phone: ask the agent to add a 390-wide copy of E. Most problems show up there first.
+You should see a fifth design, E, to the right of the others.
 
-You can also edit the canvas yourself: drag a block, change a word. The agent reads your changes the next time it looks.
+2. Ask: "Add a copy of E that is 390 wide." That is phone width. Most problems show up there first.
+
+You can also change the canvas yourself. Drag a block. Change a word. The builder reads your changes the next time it looks.
 
 :::video
 id: bp-l6-four-versions
@@ -165,9 +186,9 @@ poster: /learn/video/build-product-and-site/bp-l6-four-versions.jpg
 transcript: Here Claude Code draws four Rolling Ledger pricing pages on the Paper canvas, one after another, all in ink, coral and cream. The founder likes A's huge price and C's comparison with doing the books yourself. One sentence later there's a fifth frame combining them, and a phone-width copy next to it. The price wraps badly on the phone, so the founder asks for a smaller size there, and it's fixed in a minute.
 :::
 
-## From frame to code
+## Step 4: From design to code
 
-When E is right, have the agent build it. Paper can give the agent a frame's structure as code, so it doesn't work from a picture:
+When E is right, have the builder build it:
 
 ```text
 Read frame E and its 390-wide copy from Paper and build them as
@@ -176,7 +197,9 @@ CSS, no frameworks. Match the spacing and sizes in the frame. Open a
 pull request when it's done.
 ```
 
-Then review it the way you review everything: open the preview and compare it with the frame, side by side.
+You should see a link to a pull request.
+
+Review it the way you review everything. Open the result and compare it with the design, side by side.
 
 :::figure
 id: flow
@@ -205,19 +228,26 @@ source: Lesson 6, From frame to code
 :::
 
 :::warning
-Everything on the canvas is sent to the model when the agent reads it, so don't paste real customer data into a design; use made-up names and numbers. And treat the four versions as options, not instructions: if none of them is right, say so and ask for four new directions, rather than settling for the least bad one.
+Everything on the canvas is sent to the AI when the builder reads it. Do not paste real customer details into a design. Use made-up names and numbers. Treat the four versions as options, not orders. If none is right, say so and ask for four new directions.
 :::
 
 :::try-it
-Pick one screen on your site you've never been happy with. Write four one-line directions for it, as different from each other as A to D above. Even before you draw anything, you'll see your options more clearly.
+Pick one screen on your site you have never been happy with. Write four one-line directions for it, as different from each other as A to D above. You will see your options more clearly before you draw anything.
 :::
+
+## If it goes wrong
+
+- **`/mcp` does not list Paper.** Check that Paper is open with a file open. Then restart Claude Code.
+- **The four versions look alike.** Make the directions more different, and say "do not reuse the same layout".
+- **The builder stops part way.** You may have hit the free plan's limit. A builder makes many small calls while it draws. Wait, or upgrade.
+- **The built page does not match the design.** Say: "Compare the page with frame E and list every difference. Then fix them."
 
 :::checkpoint
 Q: Why give all four versions the same content?
 - [ ] It's faster for the agent
 - [x] So you compare the designs, not the words
 - [ ] Paper only allows one set of text
-Why: If the copy changes too, you can't tell whether you prefer the layout or the wording. Same content isolates the design choice.
+Why: If the words change too, you cannot tell whether you like the layout or the wording. The same content leaves only the design to judge.
 :::
 
 :::checkpoint
@@ -229,14 +259,14 @@ Why: The point of several versions is that you can merge the best parts. Picking
 :::
 
 :::takeaways
-- Paper's canvas is real HTML and CSS; its MCP server lets an agent draw on it and read frames back as code.
-- Ask for four named, genuinely different versions, all with your design system skill and the same content.
-- Pick parts, not a winner, and merge them into one version. Check it at phone width.
-- Build from the frame, then review the preview next to it.
+- Paper's canvas is built like a web page. Your builder can draw on it and read a design back as code.
+- Ask for four named, truly different versions, with one brand and the same words.
+- Pick parts, not a winner. Merge them into one version and check it at phone width.
+- Build from the design. Then compare the result with it.
 :::
 
 ## Go deeper
 
-- [Paper MCP](https://paper.design/docs/mcp) - connecting Claude Code, Codex and Cursor
+- [Paper MCP](https://paper.design/docs/mcp) - connecting Claude Code, Codex and Grok Build
 - [Paper](https://paper.design) - the design app and its pricing
-- [Agent Skills and Plugins, Lesson 3](/university/agent-skills) - writing the design system skill this lesson relies on
+- [Agent Skills and Plugins, Lesson 3](/university/agent-skills) - writing the design system file this lesson uses

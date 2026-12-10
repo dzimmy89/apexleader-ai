@@ -11,7 +11,7 @@ template: v2
 You'll have your builder agent audit your site against the eight technical checks, read-only, and then fix the most important problems in one pull request you review and merge. At the end your site's basics are clean and you have an audit report to repeat every month.
 :::
 
-**Time:** 40 minutes · **You'll need:** your site's repository in GitHub, Claude Code, Cursor or Codex, Search Console from Exercise 1, the problem list from Exercise 1 · **Builds on:** Lesson 3, and GitHub for Non-Developers
+**Time:** 40 minutes · **You'll need:** your site's repository in GitHub, Claude Code, Grok Build or Codex, Search Console from Exercise 1, the problem list from Exercise 1 · **Builds on:** Lesson 3, and GitHub for Non-Developers
 
 :::video
 id: gf-ex3-setup

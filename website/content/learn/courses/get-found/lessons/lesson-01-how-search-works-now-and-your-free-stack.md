@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 1
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+needs: get-found/0
+pairs: build-product-and-site/5
 ---
 
 # Lesson 1: How Search Works Now, and Your Free Stack
@@ -18,7 +21,7 @@ transcript: Search has two front doors now. One is the familiar list of links. T
 :::
 
 :::key-concept
-Every search result, a blue link or a line in an AI answer, comes from the same four steps: a crawler finds your page, the search engine stores it in its index, a ranking system decides it's the best match, and the result is shown as a link or quoted in an answer. Google says its AI features are built on its core Search ranking systems, so the work that gets you ranked is the work that gets you cited. Two free consoles, Google Search Console and Bing Webmaster Tools, show you what happens at each step.
+Every search result comes from the same four steps, whether it is a blue link or a line in an AI answer. A crawler finds your page. The search engine stores it in its index. A ranking system decides it is the best match. The result is shown. Google says its AI answers are built on the same ranking systems, so the work that gets you ranked also gets you quoted. Two free tools show you each step.
 :::
 
 :::figure
@@ -49,21 +52,33 @@ note: Free to read
 
 - Explain the four steps every page goes through before anyone can find it
 - Set up Google Search Console and Bing Webmaster Tools for your site
-- Read the reports that matter: pages indexed, search queries, and AI-feature visibility
-- Turn on IndexNow so Bing and other engines hear about new pages quickly
+- Read the reports that matter
+- Turn on IndexNow, so Bing hears about new pages fast
+
+## Before you start
+
+You need:
+
+- A live website on your own domain
+- A Google account and a Microsoft account. Both are free.
+- About 30 minutes
 
 ## Why this matters
 
-A solo founder can't buy attention for long. Search is the one channel that keeps paying after you stop working on a page. In 2026 a buyer may meet you as a link on Google, a source under an AI Overview, or a citation in ChatGPT. You don't need a separate plan for each. You need pages that a crawler can reach, an index that has them, and a way to see what's working. The tools for that last part are free, and most small sites have never set them up.
+A one-person business cannot buy attention for long. Search is the one channel that keeps paying after you stop working on a page.
+
+A buyer may meet you as a link on Google, as a source under an AI answer or as a mention in ChatGPT. You do not need a separate plan for each. You need pages a crawler can reach, an index that holds them and a way to see what is working.
+
+The tools for that last part are free. Most small sites have never set them up.
 
 ## The four steps
 
-1. **Crawl.** A bot such as Googlebot or Bingbot fetches your page. If robots.txt, a login wall or a firewall blocks it, nothing else happens.
-2. **Index.** The engine stores the page and works out what it's about. Thin, duplicate or broken pages may be crawled but left out.
-3. **Rank.** For each search, ranking systems pick the most helpful pages. First-hand experience, clear answers and trust signals matter here.
-4. **Show.** The result appears as a link, a rich result, or a source inside an AI answer. Google says there are no extra technical requirements to appear in AI Overviews or AI Mode beyond being indexed and eligible to show a snippet.
+1. **Crawl.** A crawler is a program that visits web pages. Google's is called Googlebot. If something blocks it, nothing else happens.
+2. **Index.** The search engine stores your page and works out what it is about. The index is its giant library. A thin, copied or broken page may be visited and still left out.
+3. **Rank.** For each search, the engine picks the most helpful pages. First-hand experience, clear answers and trust count here.
+4. **Show.** The result appears as a link or as a source inside an AI answer. Google says a page needs nothing extra to show in its AI answers. It needs to be in the index.
 
-ChatGPT, Perplexity and Claude run their own search crawlers and also lean on search indexes, which is why Bing matters more than its market share suggests. Module 3 covers how those assistants pick sources.
+ChatGPT, Perplexity and Claude also lean on search indexes. That is why Bing matters more than its size suggests.
 
 :::figure
 id: four-steps
@@ -109,19 +124,35 @@ transcript: Here's why one plan covers both front doors. Google's AI Overviews a
 | IndexNow (inside Bing Webmaster Tools) | Tells Bing and other participating engines the moment a page is added or changed | Free |
 | Google Business Profile | Your listing in Maps and local results (Lesson 4) | Free |
 
-### Search Console in five minutes
+## Step 1: Set up Google Search Console
 
-- **Pages** (under Indexing) lists which pages are indexed and the reason for each one that isn't, such as "Crawled, currently not indexed" or "Excluded by noindex tag".
-- **Performance** shows queries, clicks, impressions, click-through rate and average position. Google says clicks from AI Overviews and AI Mode are counted here under the Web search type.
-- **Generative AI performance**, launched in June 2026, shows impressions for your pages inside AI Overviews, AI Mode and Discover's AI features, by page, country, device and date. Google rolled it out to a subset of sites first, so your property may not have it yet.
-- **URL Inspection** checks one page: is it indexed, when was it last crawled, and can Google render it.
-- **Sitemaps** is where you submit `yoursite.com/sitemap.xml` so Google finds every page.
+1. Go to [search.google.com/search-console](https://search.google.com/search-console). Sign in with your Google account.
+2. Click **Add property**. Type your domain.
+3. Google shows you a way to prove the site is yours. Follow it. Your AI builder can add the proof to your site for you.
+4. Click **Verify**.
 
-### Bing Webmaster Tools in five minutes
+You should see "Ownership verified".
 
-- You can sign in and **import your site from Search Console**, which verifies it in one step.
-- **AI Performance**, added in February 2026, shows total citations in Copilot and Bing AI answers, which pages were cited, and the **grounding queries**: the short phrases the AI used to find your content. A citation isn't a click, so treat it as a visibility trend.
-- **IndexNow** pings participating engines when you publish. Many hosts and site builders have it built in. Google does not use IndexNow, so keep your sitemap submitted in Search Console too.
+5. Click **Sitemaps**. Type `sitemap.xml` and click **Submit**. A sitemap is a list of all your pages. It helps Google find each one.
+
+Now look around. Four reports matter.
+
+- **Pages** lists which pages are in the index, and the reason for each one that is not.
+- **Performance** shows what people searched, how often you showed up and how often they clicked.
+- **Generative AI performance** shows how often your pages appear in Google's AI answers. Google gave it to some sites first, so you may not have it yet.
+- **URL Inspection** checks one page. Is it in the index? When did Google last visit?
+
+A new site shows no numbers for a few days. That is normal.
+
+## Step 2: Set up Bing Webmaster Tools
+
+1. Go to [bing.com/webmasters](https://www.bing.com/webmasters). Sign in.
+2. Choose to **import your site from Search Console**. This proves ownership in one step.
+
+You should see your site listed.
+
+3. Open **AI Performance**. It counts how often Copilot and Bing's AI answers quote your pages, and the short phrases the AI used to find you. A quote is not a click. Treat it as a trend.
+4. Open **IndexNow** and turn it on. It tells Bing the moment you publish a page. Google does not use it, so keep your sitemap in Search Console too.
 
 :::figure
 id: day-one
@@ -180,9 +211,9 @@ poster: /learn/video/get-found/gf-l1-console-tour.jpg
 transcript: Here's a quick tour on a real site. In Search Console, the Pages report lists what's indexed and why the rest isn't. Performance shows the queries people typed and where we appeared. The Generative AI report shows impressions inside AI Overviews and AI Mode. In Bing Webmaster Tools we imported the site from Search Console in one click, and the AI Performance report shows how often Copilot cited our pages and the grounding queries behind each citation.
 :::
 
-## Let your builder agent check the basics
+## Step 3: Let your AI builder check the basics
 
-You don't need to read code to check the plumbing. If your site lives in GitHub, ask Claude Code, Cursor or Codex:
+You do not need to read code to check the plumbing. If your site's files are on GitHub, ask Claude Code:
 
 ```text
 Check our site's search basics. Tell me in plain English:
@@ -192,6 +223,8 @@ Check our site's search basics. Tell me in plain English:
 4. Do canonical links point at our real domain, not a preview or hosting URL?
 Change nothing. List each problem with the file and the fix you propose.
 ```
+
+You should see a short list of problems, or four passes. Lesson 3 explains each item.
 
 :::figure
 id: basics
@@ -223,12 +256,19 @@ source: Lesson 1, Let your builder agent check the basics
 :::
 
 :::warning
-Verification gives a tool access to your site's search data, not to your site. Still, verify with the method that leaves the least behind: a DNS record or an HTML tag added through a pull request you approve. Never hand an agent your domain registrar or hosting password to do it.
+Proving ownership gives a tool your site's search numbers. It does not give it your site. Still, use the method that leaves the least behind, and add it through a change you approve. Never give an AI tool the password for your domain or your site to do it.
 :::
 
 :::try-it
-Search Google for `site:yourdomain.com`. The rough count of results tells you how many of your pages Google has indexed. If a page you care about is missing, it's the first one to check in URL Inspection.
+Search Google for `site:yourdomain.com`. The rough count tells you how many of your pages Google has stored. If a page you care about is missing, check it first in URL Inspection.
 :::
+
+## If it goes wrong
+
+- **Verify fails.** The proof has not reached your live site yet. Wait ten minutes and click Verify again.
+- **"Couldn't fetch" next to your sitemap.** Your site may have no sitemap. Ask your AI builder to make one.
+- **No Generative AI report.** Google has not turned it on for your site yet. Check again next month.
+- **Bing cannot import.** Sign in to Bing with the same Google account that owns the Search Console property.
 
 :::checkpoint
 Q: A new page has been live for three weeks and gets no search traffic. What do you check first?
@@ -248,14 +288,14 @@ Why: It reports citations, not clicks, and only for Microsoft's AI answers. Use 
 
 :::takeaways
 - Every result comes from crawl, index, rank and show. Fix the earliest broken step first.
-- Google's AI features run on its core ranking systems, so SEO is also the base of AI visibility.
-- Search Console and Bing Webmaster Tools are free and now both report AI-answer visibility.
-- Submit your sitemap to Google and turn on IndexNow for Bing.
+- Google's AI answers run on its normal ranking systems. Good search work is also the base for AI answers.
+- Search Console and Bing Webmaster Tools are free. Both now report on AI answers.
+- Send your sitemap to Google and turn on IndexNow for Bing.
 :::
 
 ## Go deeper
 
-- [Google: In-depth guide to how Search works](https://developers.google.com/search/docs/fundamentals/how-search-works) - crawling, indexing and serving, from Google
-- [Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) - Google's guidance for AI Overviews and AI Mode, updated July 2026
-- [Google: Search Generative AI performance reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) - the June 2026 Search Console report
-- [Bing's AI Performance dashboard](https://explodingtopics.com/blog/bing-ai-performance) - what the citation and grounding-query metrics mean
+- [Google: In-depth guide to how Search works](https://developers.google.com/search/docs/fundamentals/how-search-works) - the steps, from Google
+- [Google: Optimizing your website for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) - Google's own advice for its AI answers
+- [Google: Search Generative AI performance reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports) - the 2026 Search Console report
+- [Bing's AI Performance dashboard](https://explodingtopics.com/blog/bing-ai-performance) - what its numbers mean

@@ -99,7 +99,7 @@ Wait for the follow-up push, review again, and merge when the check is green.
 
 7. **Close the loop.** Confirm the issue closed (or close it), check your live Pages site shows the new section, and look at the commit on `main`.
 
-8. **No paid Copilot plan?** Paste the same issue text into Cursor, Codex or Claude Code with this line added: "Work on a new branch, push, and open a pull request that references issue #1. Don't merge." Review and merge the same way.
+8. **No paid Copilot plan?** Paste the same issue text into Grok Build, Codex or Claude Code with this line added: "Work on a new branch, push, and open a pull request that references issue #1. Don't merge." Review and merge the same way.
 
 :::figure
 id: route

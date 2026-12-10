@@ -43,7 +43,7 @@ Q: Where should Codex's standing rules for your business live?
 - [ ] In a long first message you paste at the start of every chat
 - [x] In an `AGENTS.md` file in the project folder
 - [ ] In Codex's memory, so you never have to write them down
-Why: `AGENTS.md` is read by every Codex task in that project, travels with the folder, and is also read by other coding agents like Cursor and Copilot.
+Why: `AGENTS.md` is read by every Codex task in that project, travels with the folder, and is also read by other coding agents like Grok Build and Copilot.
 :::
 
 ## Steps

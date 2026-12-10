@@ -2,9 +2,10 @@
 module: 1
 lesson_number: 4
 course: ai-marketing
-template: v2
+template: v3
 checked: 2026-12
-needs: always-on-agents/3
+needs: always-on-agents/3, ai-marketing/1
+pairs: github-for-founders/2
 ---
 
 # Lesson 4: Keep Launch Materials Current With Dots
@@ -20,7 +21,7 @@ transcript: Launch materials go stale the week after launch. The price changes, 
 :::
 
 :::key-concept
-Launch materials go stale the week after launch: the price changes, a feature ships, the FAQ is wrong. An OpenAI Dot can watch one source of truth, spot what changed, and propose updates to every launch asset for your approval, so your site, one-pager and sales emails always say the same thing.
+The things that describe your offer go stale fast. The price changes. A service is added. The FAQ is wrong. An OpenAI Dot is an AI helper that keeps working when you are away. It can watch one page of facts, spot what changed and propose updates to everything else, for your approval. Your site, your one-page flyer and your sales emails then all say the same thing.
 :::
 
 :::figure
@@ -48,28 +49,37 @@ source: AI Marketing, Lesson 4
 
 ## What you'll be able to do
 
-- Build a launch kit in one place, with a single "source of truth" page the Dot checks
-- Set up a Dot with Custom Rules that let it draft edits but never send or publish
-- Run a weekly "what changed" sweep that ends in a list of proposed edits you approve
-- Use Activity View to see what the Dot did and stop it when needed
+- Put everything that describes your offer in one place, with one page of facts
+- Set up a Dot that may draft edits and may never send or publish
+- Run a weekly "what changed" check that ends in a list you approve
+- See what the Dot did, and stop it when you need to
+
+## Before you start
+
+You need:
+
+- ChatGPT with Dots. Dots come with Pro and Business Premium, and are reaching the $20 Plus plan in stages. Check [OpenAI's plans](https://openai.com/chatgpt/pricing) and your own account.
+- A Google Drive folder
+- About 45 minutes
 
 ## Why this matters
 
-For a one-person company, inconsistency looks like carelessness. A prospect sees $129 on your pricing page, $149 in your one-pager and a feature in your sales email that you removed last month. Each mismatch costs trust, and AI assistants that read your pages repeat the mistakes. Keeping eight documents in sync is boring, exact work. That makes it a good job for an agent, as long as a human approves what goes out.
+For a one-person company, mismatches look careless. A buyer sees $129 on your pricing page, $149 on your flyer and a feature in your sales email that you dropped last month.
 
-## What Dots and ChatGPT Space are
+Each mismatch costs trust. AI assistants that read your pages repeat the mistakes.
 
-OpenAI launched Dots at DevDay on 29 September 2026. A Dot is a persistent agent that keeps working after you close the chat. Each Dot has its own cloud computer and browser, connects to apps through ChatGPT's connectors and plugins, learns your preferences over time, and can run several projects at once. You talk to it in ChatGPT and, if you connect them, in Slack or Microsoft Teams. At launch, the first Dot was included for Pro and Business Premium customers. Since December 2, 2026 Dots are also rolling out to the $20 ChatGPT Plus plan, gradually, so check [OpenAI's current plans](https://openai.com/chatgpt/pricing) and your own account.
+Keeping eight documents in step is dull, exact work. That makes it a good job for AI, as long as a human approves what goes out.
 
-ChatGPT Space launched alongside Dots. It is a shared workspace where you, ChatGPT, Codex and Dots work from the same context. It holds Pages, files, presentations and spreadsheets. Pages can stay synced with connected tools such as Google Drive and Slack, and you can tag a Dot in a Page to ask for help. OpenAI's own launch example fits this lesson exactly: a Dot that learns your audience and brand standards and revises launch materials when the product changes.
+## Dots in plain terms
 
-The controls you'll use:
+A Dot keeps working after you close the chat. It has its own computer and browser online. It reaches your apps through connectors, which are the links you switch on in ChatGPT.
 
-- **Connectors** decide which apps a Dot can reach. They share permissions with your ChatGPT connectors, managed from the Connectors tab.
-- **Custom Rules** (in Settings) say which actions the Dot may take on its own, which need your approval and which it must never take. You can, for example, tell it never to send email. Custom Rules can't switch off OpenAI's core safety checks.
-- **Auto-review** checks consequential actions, like an email's recipient and content, against your rules before they run.
-- **Activity View** in the desktop app shows the Dot's tasks, status and steps, and lets you redirect or stop it.
-- **Proactive research** (the Dot looking around when you're not active) uses read-only tools: it can't message people or change content through connectors.
+You control it with four things.
+
+- **Connectors** decide which apps the Dot can reach.
+- **Custom Rules**, in Settings, say what the Dot may do alone, what needs your yes and what it must never do.
+- **Auto-review** checks a risky action against your rules before it runs.
+- **Activity View**, in the desktop app, shows what the Dot is doing and lets you stop it.
 
 :::figure
 id: controls
@@ -89,9 +99,11 @@ source: Lesson 4, What Dots and ChatGPT Space are
 asof: Nov 2026
 :::
 
-## Step 1: Build the launch kit and its source of truth
+## Step 1: Build the launch kit
 
-Make a folder (Google Drive or a ChatGPT Space) called `Launch Kit`. Put in every asset that describes your offer:
+1. Make a folder in Google Drive called `Launch Kit`.
+2. Make a document in it called `Offer Facts`. Write a short, dated list: the name of your offer, who it is for, the price, what is included, what is not, any guarantee and your three main features.
+3. Put a copy of everything else that describes your offer in the folder.
 
 | Asset | Where it lives | Who can publish it |
 |---|---|---|
@@ -102,7 +114,9 @@ Make a folder (Google Drive or a ChatGPT Space) called `Launch Kit`. Put in ever
 | FAQ | Site and Launch Kit | You |
 | Press or partner blurb (50 and 150 words) | Launch Kit folder | You |
 
-The **Offer Facts** page is a short, dated list: product name, who it's for, price and plans, what's included, what's not, guarantees, the three main features, launch date, and links. When something changes, you change it here first. Everything else follows.
+You should have one folder with your Offer Facts page and your other documents.
+
+From now on, when something changes, you change Offer Facts first. Everything else follows.
 
 :::figure
 id: truth
@@ -142,7 +156,9 @@ source: Lesson 4, Step 1
 
 ## Step 2: Set up the Dot with tight rules
 
-Name your Dot something obvious, like `Launch Dot`. Connect only the Launch Kit folder and, if your site lives on GitHub, the site repository with permission to open pull requests. Then write its Custom Rules and job:
+1. In ChatGPT, make a Dot. Name it `Launch Dot`.
+2. Connect only the Launch Kit folder. If your site's files are on GitHub, you can also connect that one repository.
+3. Paste this as its job:
 
 ```text
 Job: keep our launch materials consistent with the Offer Facts page.
@@ -159,10 +175,12 @@ prices in any billing or checkout tool, or delete files.
 If Offer Facts itself looks wrong or out of date, stop and ask me.
 ```
 
-Mirror the "must never" lines in Custom Rules so they're enforced by the product, not just written in a prompt. The rule "never send email" is one OpenAI uses as its own example.
+4. Open **Settings**, then **Custom Rules**. Add each "must never" line there too. Then the product enforces it, and it is not just a request.
+
+You should see your rules listed in Settings.
 
 :::warning
-The Dot can reach whatever its connectors reach. Don't connect your whole Drive, your billing system or your checkout. Price changes in Stripe or any payment tool are a human-only job. If a site login is needed, enter it in the secure login form, never in chat; OpenAI says that protection doesn't cover passwords typed into a conversation or a document.
+A Dot can reach whatever its connectors reach. Do not connect your whole Drive, your billing or your checkout. Changing a price in a payment tool is a job for a human only. If a site needs a login, type it in the secure login form, never in the chat.
 :::
 
 :::video
@@ -175,15 +193,27 @@ poster: /learn/video/ai-marketing/mkt-l4-rules.jpg
 transcript: A Dot can reach whatever its connectors reach. So connect less than you think. Connect only the Launch Kit folder, and your site repository with permission to open pull requests. Nothing else: not your whole Drive, not your billing system, not your checkout. Then write the job in three tiers. It may read the kit and your website, create marked-up draft copies, and open a pull request for you to review. It must ask you before editing any original document. And it must never send email or messages to anyone but you, publish, merge, change prices in any billing tool, or delete files. Mirror those must-never lines in Custom Rules, so the product enforces them, not just the prompt. If Offer Facts itself looks wrong, the Dot stops and asks. And if a site needs a login, use the secure form, never the chat. Next: the weekly sweep.
 :::
 
-## Step 3: Run the weekly sweep
+## Step 3: Run the weekly check
 
-The sweep produces a change list. You review it in five minutes, approve or reject each line, and the Dot prepares drafts. The flow:
+Try it now. Change one fact in Offer Facts, such as the price. Then tell the Dot:
 
-1. You update Offer Facts (for example, a new annual plan).
-2. On Monday the Dot compares every asset and returns a table of mismatches.
-3. You reply line by line: "approve 1, 2, 4. Reject 3. For 5, use 'per month, billed yearly'."
-4. The Dot creates marked-up draft copies and opens one pull request for the website.
-5. You read the pull request preview, merge it yourself, and replace the originals.
+```text
+Show this week's launch-kit sweep as a table, most important first. Mark anything
+that changes a price, a guarantee or a legal claim as HIGH. Don't group changes.
+Then wait for my line-by-line approval.
+```
+
+You should see a table of mismatches, with the price lines marked HIGH.
+
+Each week it then goes like this.
+
+1. You update Offer Facts.
+2. On Monday the Dot compares everything and returns the table.
+3. You answer line by line: "Approve 1, 2 and 4. Reject 3."
+4. The Dot makes marked-up draft copies. For the website, it opens a pull request.
+5. You read the drafts, approve the website change yourself and replace the originals.
+
+This takes about five minutes of your time a week.
 
 :::figure
 id: sweep
@@ -211,14 +241,6 @@ steps:
 source: Lesson 4, Step 3
 :::
 
-Ask for the review in a fixed shape so it stays fast:
-
-```text
-Show this week's launch-kit sweep as a table, most important first. Mark anything
-that changes a price, a guarantee or a legal claim as HIGH. Don't group changes.
-Then wait for my line-by-line approval.
-```
-
 :::video
 id: mkt-l4-sweep
 kind: inline
@@ -231,7 +253,12 @@ transcript: The sweep turns a week of drift into a five-minute review. Here's th
 
 ## Step 4: Check its work
 
-Open Activity View weekly for the first month. Confirm the Dot only touched the Launch Kit and the repo. Spot-check two of its "current text" quotes against the live asset; if it misquoted, tell it, and add a line to its job. OpenAI says plainly that Dots can still make mistakes and that you should review consequential work. Approving one draft doesn't give it ongoing permission to do more.
+For the first month, open Activity View once a week.
+
+1. Confirm the Dot only touched the Launch Kit and your site's files.
+2. Pick two of its "current text" quotes. Compare them with the real document.
+
+If it misquoted, tell it, and add a line to its job. OpenAI says plainly that Dots still make mistakes. Approving one draft does not give it lasting permission to do more.
 
 :::figure
 id: check
@@ -254,8 +281,15 @@ source: Lesson 4, Step 4
 :::
 
 :::try-it
-Write your Offer Facts page now: ten lines, dated today. Then open your homepage and one other asset and look for any line that disagrees. Most founders find at least one.
+Write your Offer Facts page now: ten lines, dated today. Then open your home page and one other document. Look for any line that disagrees. Most owners find at least one.
 :::
+
+## If it goes wrong
+
+- **The Dot finds nothing, but you know a price is wrong.** Check that the document is inside the Launch Kit folder and the folder is connected.
+- **The Dot edited an original.** Restore the old version from the document's history. Add "never edit originals" to Custom Rules.
+- **The table groups several changes in one row.** Say: "One change per row."
+- **You do not have Dots yet.** Do steps 1 and 3 by hand in a normal ChatGPT or Claude chat. Attach the documents and paste the same request.
 
 :::checkpoint
 Q: You raised your price. The Dot's sweep finds the old price on your pricing page, your one-pager and in your Stripe checkout. What should the Dot do about Stripe?
@@ -266,14 +300,14 @@ Why: Anything that changes money needs a human click, and agents never touch bil
 :::
 
 :::takeaways
-- One dated Offer Facts page is the source of truth; every asset follows it
-- A Dot's Custom Rules should enforce "draft and propose, never send or publish"
-- The weekly sweep ends in a change list you approve line by line
-- Activity View and spot-checks keep the Dot honest; billing stays human-only
+- One dated Offer Facts page is the truth. Everything else follows it.
+- A Dot's Custom Rules should enforce "draft and propose, never send or publish".
+- The weekly check ends in a list you approve line by line.
+- Activity View and spot checks keep the Dot honest. Billing stays with a human.
 :::
 
 ## Go deeper
 
-- [VentureBeat: OpenAI launches Dots and ChatGPT Space](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams) - what Dots and Space do, including the launch-materials example
-- [TechCrunch: OpenAI launches Dots](https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/) - launch date, availability and how to start with a primary dot
-- [OpenAI Help: Dots privacy, security and safety FAQs](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs) - Custom Rules, Activity View, approvals and credentials
+- [VentureBeat: OpenAI launches Dots and ChatGPT Space](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams) - what Dots do, with a launch-materials example
+- [TechCrunch: OpenAI launches Dots](https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/) - how to start with a first Dot
+- [OpenAI Help: Dots privacy, security and safety FAQs](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs) - Custom Rules, Activity View, approvals and logins

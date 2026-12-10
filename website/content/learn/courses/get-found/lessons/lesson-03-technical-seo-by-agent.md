@@ -2,7 +2,11 @@
 module: 1
 lesson_number: 3
 course: get-found
-template: v2
+template: v3
+checked: 2026-12
+teaches_words: true
+needs: get-found/1
+pairs: build-product-and-site/5, github-for-founders/2
 ---
 
 # Lesson 3: Technical SEO by Agent
@@ -18,7 +22,7 @@ transcript: Technical SEO sounds like a developer's job, and it used to be. Now 
 :::
 
 :::key-concept
-Technical SEO is making sure search engines and AI crawlers can reach, read and trust every page. For a small site it comes down to eight checks: crawl access, a sitemap, one canonical address per page, unique titles and descriptions, a clear heading structure, fast pages, structured data that matches what's on the page, and no broken links. Your builder agent can audit all eight and propose fixes. You approve them through a pull request, the same way as any other change.
+SEO means the work of getting found in search. Technical SEO is the plumbing part. It makes sure search engines and AI crawlers can reach, read and trust every page. For a small site it comes down to eight checks. Your AI builder can run all eight and propose fixes. You approve them through a pull request, like any other change.
 :::
 
 :::figure
@@ -47,27 +51,43 @@ note: Free to read
 
 ## What you'll be able to do
 
-- Name the eight technical checks and what "good" looks like for each
-- Run a read-only audit of your site with a builder agent
-- Read Core Web Vitals in PageSpeed Insights
-- Add structured data the right way, and test it before it goes live
+- Name the eight checks and what "good" looks like for each
+- Have your AI builder inspect your site without changing it
+- Read your page speed scores
+- Add structured data the right way, and test it first
+
+## Before you start
+
+You need:
+
+- Your site folder open in Claude Code
+- Search Console, from Lesson 1
+- About 40 minutes
 
 ## Why this matters
 
-Most small sites lose search traffic to boring technical problems: a preview address set as the canonical, a sitemap that lists deleted pages, every page with the same title, or a slow hero image. None of it is hard to fix, but finding it used to take an expert. A builder agent can read every file in your repository in minutes. That turns technical SEO from a hire into a 30-minute monthly check.
+Most small sites lose search visitors to boring plumbing problems. Every page has the same title. The page list names pages that were deleted. The top picture is slow.
+
+None of it is hard to fix. Finding it used to take an expert. An AI builder can read every file of your site in minutes. That turns this job from a hire into a 30-minute monthly check.
 
 ## The eight checks
 
 | Check | Good looks like | Where to see it |
 |---|---|---|
 | Crawl access | robots.txt allows search crawlers; private areas are disallowed; no firewall blocks Googlebot or Bingbot | `/robots.txt`, Search Console URL Inspection |
-| Sitemap | Lists every public page on your real domain, and nothing deleted or private | `/sitemap.xml`, Search Console Sitemaps |
-| Canonical | Each page names one address as the real one, on your real domain, with https | Page source, URL Inspection ("Google-selected canonical") |
+| Sitemap | Lists every public page on your real site address, and nothing deleted or private | `/sitemap.xml`, Search Console Sitemaps |
+| Canonical | Each page names one address as the real one, on your real site address, with https | Page source, URL Inspection ("Google-selected canonical") |
 | Titles and descriptions | Unique per page; title says what the page answers in about 60 characters | Page source, Search Console Performance |
 | Headings | One H1 that matches the page's question; H2s for each section | Page source |
 | Speed | Core Web Vitals "good": LCP under 2.5 s, INP under 200 ms, CLS under 0.1 | [PageSpeed Insights](https://pagespeed.web.dev/), Search Console Core Web Vitals |
 | Structured data | JSON-LD that describes only what's visible on the page | [Rich Results Test](https://search.google.com/test/rich-results), [Schema Markup Validator](https://validator.schema.org/) |
 | Links | No broken internal links; every important page linked from at least one other page | Agent audit, Ahrefs Webmaster Tools Site Audit |
+
+Three of those words need a line each.
+
+- **robots.txt** is a small file that tells crawlers where they may and may not go.
+- **A canonical link** is a line in a page that says "this is my one true address". It stops copies from competing with each other.
+- **Structured data** is a hidden label that tells search engines what a page is: a business, a person, an article.
 
 :::figure
 id: eight
@@ -114,9 +134,11 @@ poster: /learn/video/get-found/gf-l3-audit-prompt.jpg
 transcript: Here's the audit on the Rolling Ledger site in Claude Code. We paste the eight-check prompt and ask for read-only. The agent reads the robots file, the sitemap code and every page template. It reports in plain English: canonicals point at the preview address, four pages share one title, the blog has no Article markup, and the hero image is 2 megabytes. Each item has a file and a proposed fix. Nothing has changed yet.
 :::
 
-## Run the audit
+## Step 1: Run the check
 
-Ask your builder agent for a read-only audit first. Fixes come after you've read it.
+Ask for a look-only check first. Fixes come after you have read it.
+
+In Claude Code, with your site open, paste:
 
 ```text
 Audit our site for technical SEO. Read-only: change nothing.
@@ -132,7 +154,15 @@ Check these eight things and report each as OK or a problem, in plain English:
 For each problem: the file, why it matters, and the smallest fix you propose.
 ```
 
-Then check speed yourself: paste your home page and one key page into [PageSpeed Insights](https://pagespeed.web.dev/) and note the mobile Core Web Vitals. Field data from real visitors appears only once a page has enough traffic; until then, use the lab score as a guide.
+You should see eight lines, each marked OK or a problem, and no changed files.
+
+## Step 2: Check speed yourself
+
+1. Open [PageSpeed Insights](https://pagespeed.web.dev/).
+2. Paste your home page address. Click **Analyze**.
+3. Look at the **Mobile** tab.
+
+You should see three scores, each green, orange or red. Green is the goal. A new site may only show test scores, since real visitor numbers need more visitors. Use the test scores as a guide.
 
 :::figure
 id: vitals
@@ -155,16 +185,16 @@ action: Paste your home page and one key page into PageSpeed Insights and note t
 source: Lesson 3, Run the audit
 :::
 
-## Structured data, the useful kinds
+## Step 3: Know which structured data helps
 
-Structured data is a block of JSON-LD that tells search engines what a page is about. For a small business, four types cover most needs:
+For a small business, four kinds cover most needs.
 
-- **Organization** (or **LocalBusiness** if you serve an area): name, logo, URL, contact and `sameAs` links to your official profiles. Put it on the home page.
-- **Person** for the founder, on the about page, linked from articles as the author.
-- **Article** on blog posts and answer pages, with the author and the date published and modified.
+- **Organization**, or **LocalBusiness** if you serve an area. It holds your name, logo, site and contact details. Put it on the home page.
+- **Person** for the founder, on the About page.
+- **Article** on blog posts and answer pages, with the author and the dates.
 - **Product** or **Service** with real prices, where you sell something.
 
-Two warnings. First, structured data must describe what's visible on the page; adding things that aren't there breaks Google's guidelines. Second, some rich results have been cut back: Google shows FAQ rich results only for a small set of well-known government and health sites, and has dropped HowTo rich results. You can still use FAQ markup, but don't expect it to change how your result looks. Google also says structured data isn't required for AI features.
+Two warnings. First, structured data must describe what a visitor can see on the page. Adding things that are not there breaks Google's rules. Second, question-and-answer labels no longer change how most results look. Google now shows those extras for only a few well-known sites. Google also says its AI answers do not require structured data.
 
 :::figure
 id: schema
@@ -225,9 +255,11 @@ poster: /learn/video/get-found/gf-l3-agent-pr.jpg
 transcript: Now the fix. We ask the agent to fix only the canonical addresses and the duplicate titles, in one pull request. It changes two files and writes a summary we can read. We open the preview, view the page source, and see the canonical now uses the real domain. We paste the preview into the Rich Results Test to check the markup still passes. Then we merge, and ask Search Console to recrawl the home page.
 :::
 
-## Fix it through a pull request
+## Step 4: Fix it through a pull request
 
-Pick the fixes that matter most: anything that blocks crawling or indexing first, then canonicals and titles, then speed and structured data. Ask for one pull request per group so each is easy to review:
+Fix in this order: anything that blocks crawlers first, then canonical links and titles, then speed and structured data.
+
+1. Ask for one pull request per group, so each is easy to review:
 
 ```text
 Fix only these problems from your audit: [list]. Open one pull request.
@@ -235,15 +267,26 @@ In the description, list each change in plain English and how I can check
 it on the preview. Don't touch robots.txt or anything else not on the list.
 ```
 
-Review it the way GitHub for Non-Developers taught you: read the summary, open the preview, check one page yourself, then merge. After it's live, use URL Inspection on the changed pages and click **Request indexing**.
+You should see a link to a pull request.
+
+2. Review it as the GitHub course taught you. Read the summary. Open the preview. Check one page yourself. Then approve it.
+3. Once it is live, open Search Console. Paste a changed page into **URL Inspection** and click **Request indexing**. This asks Google to visit again soon.
 
 :::warning
-A wrong robots.txt or canonical change can drop your whole site from search. Never let an agent change either one without your review, and never give it hosting or registrar passwords to "fix things directly". If something breaks, revert the pull request; that's why every change goes through one.
+A wrong robots.txt or canonical change can drop your whole site from search. Never let an AI builder change either one without your review. Never give it passwords so it can "fix things directly". If something breaks, revert the pull request. That is why every change goes through one.
 :::
 
 :::try-it
-Open your home page, right-click and choose View Page Source. Search for `canonical`. Does the address use your real domain with https? If it shows a hosting or preview address, you've found your first fix.
+Open your home page. Right-click and choose View Page Source. Search for `canonical`. Does the address use your real site name with https? If it shows some other address, you have found your first fix.
 :::
+
+## If it goes wrong
+
+- **The check lists 40 problems.** Ask: "Which five matter most for being found? Rank them."
+- **The builder changed files during the check.** Say "undo that". Then repeat that the check is look-only.
+- **A speed score is red.** The usual cause is one huge picture. Ask the builder to shrink the biggest pictures on that page.
+- **The Rich Results Test shows errors.** Paste the errors to your builder and ask it to fix the structured data in a pull request.
+- **Visitors drop after a change.** Revert the pull request first. Find the cause second.
 
 :::checkpoint
 Q: The agent proposes adding FAQ structured data with ten questions that aren't on the page. What do you say?
@@ -254,15 +297,15 @@ Why: Markup for content that isn't on the page breaks Google's structured data g
 :::
 
 :::takeaways
-- Eight checks cover technical SEO for a small site. An agent can audit them in minutes.
-- Audit read-only first, then fix in small pull requests you review.
-- Core Web Vitals good: LCP under 2.5 s, INP under 200 ms, CLS under 0.1.
-- Structured data must match the visible page. Use Organization, Person, Article and Product or Service.
+- Eight checks cover the plumbing for a small site. An AI builder can run them in minutes.
+- Look first. Then fix in small pull requests you review.
+- Aim for green speed scores on mobile.
+- Structured data must match the page a visitor sees.
 :::
 
 ## Go deeper
 
 - [Google: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) - the basics from Google
-- [Google: Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) - what LCP, INP and CLS measure
-- [Google: Introduction to structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) - supported types and guidelines
-- [Ahrefs Webmaster Tools](https://ahrefs.com/webmaster-tools) - free site audit and backlinks for sites you verify
+- [Google: Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) - what the three speed scores measure
+- [Google: Introduction to structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) - the kinds Google supports and its rules
+- [Ahrefs Webmaster Tools](https://ahrefs.com/webmaster-tools) - a free site check for sites you own

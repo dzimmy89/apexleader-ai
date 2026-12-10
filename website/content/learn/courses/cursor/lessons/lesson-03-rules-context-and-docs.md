@@ -2,21 +2,24 @@
 module: 1
 lesson_number: 3
 course: cursor
-template: v2
+template: v3
+checked: 2026-12
+needs: cursor/1, claude-code/2
+pairs: brand-in-a-day/3, agent-skills/3
 ---
 
 # Lesson 3: Rules, Context and Docs
 
 :::key-concept
-Agents start every chat knowing nothing about your business. Rules are standing instructions they read automatically, context is what you point them at for this task, and docs are the reference material they look things up in. Get these three right and you stop repeating yourself.
+An agent starts every chat knowing nothing about your business. Rules are standing instructions it reads by itself. Context is what you point it at for this one job. Docs are the reference material it looks things up in. Get these three right and you stop repeating yourself.
 :::
 
 :::figure
 id: map
 kind: lessonmap
-eyebrow: Cursor · Lesson 3 of 4
+eyebrow: Grok Build · Lesson 3 of 4
 title: From retyping your preferences to company policy agents follow
-alt: Without rules, every agent session starts with you retyping plain HTML, no trackers and your brand colours. The lesson writes an AGENTS.md, adds Cursor project rules with the right apply setting, points agents at files with @-mentions instead of pasting, and replaces the removed @Docs feature with links, a local docs folder and rules. You finish with a staff handbook every agent reads.
+alt: Without rules, every agent session starts with you retyping plain HTML, no trackers and your brand colours. The lesson writes an AGENTS.md, adds Grok Build project rules with the right apply setting, points agents at files with @-mentions instead of pasting, and replaces the removed @Docs feature with links, a local docs folder and rules. You finish with a staff handbook every agent reads.
 start:
   title: Retype it every session
   text: And catch the times you forgot.
@@ -30,52 +33,67 @@ steps:
 end:
   big: Handbook
   text: Every agent, local or cloud, follows the same policy.
-source: Cursor, Lesson 3
+source: Grok Build, Lesson 3
 :::
 
 ## What you'll be able to do
 
-- Write an `AGENTS.md` file and a Cursor project rule with the right settings
-- Choose when a rule should always apply, apply to certain files, or apply only when asked
-- Point an agent at the right files with @-mentions instead of pasting
-- Give agents reference docs now that Cursor's old @Docs feature is gone
+- Write an `AGENTS.md` file and a Grok Build project rule
+- Choose when a rule applies: always, for certain files or only when asked
+- Point an agent at the right files with @, not by pasting
+- Give agents reference docs, now that the old @Docs feature is gone
+
+## Before you start
+
+You need:
+
+- Grok Build with a project folder open, as in Lesson 1
+- Your brand colors and a short list of things you never want an agent to do
+- About 30 minutes
 
 ## Why this matters
 
-Without rules, every agent session starts with you retyping "plain HTML, no trackers, our brand colors are..." and then catching the times you forgot. Rules turn your preferences into company policy that every agent follows, local or cloud, today or in six months. It's the same reason a business writes a staff handbook.
+Without rules, every session starts with you retyping "plain HTML, no trackers, our brand colors are..." Then you catch the times you forgot.
+
+Rules turn your wishes into company policy that every agent follows, today or in six months. It is why a business writes a staff handbook.
 
 ## Three kinds of instructions
 
-Cursor reads instructions from several places. Per Cursor's rules docs:
+Grok Build reads instructions from several places.
 
 | Type | Where it lives | Who it's for |
 |---|---|---|
 | `AGENTS.md` | A plain Markdown file in your project's root (or subfolders) | Any agent working in the project. Other tools like Codex and GitHub Copilot read this file too |
-| Project rules | `.mdc` files in `.cursor/rules/` | Cursor agents in this project, with fine control over when each applies |
-| User rules | Cursor settings, under Customize, then Rules | You, across all projects (for example, "explain things in plain English") |
+| Project rules | `.mdc` files in `.cursor/rules/` | Grok Build agents in this project, with fine control over when each applies |
+| User rules | Grok Build settings, under Customize, then Rules | You, across all projects (for example, "explain things in plain English") |
 
-Team rules also exist on Teams and Enterprise plans. When rules conflict, team rules win, then project rules, then user rules.
+The folder is still named `.cursor` after the rename.
+
+Team rules also exist on Team and Enterprise plans. When rules clash, team rules win, then project rules, then user rules.
 
 :::figure
 id: layers
 kind: table
 eyebrow: Three kinds of instructions
 title: Where each kind lives, and who reads it
-alt: AGENTS.md is a Markdown file in the project root read by any agent, including Codex and GitHub Copilot. Project rules are .mdc files in .cursor/rules read by Cursor agents in this project, with control over when each applies. User rules live in Cursor settings and cover you across all projects. When rules conflict, team rules win, then project, then user rules.
+alt: AGENTS.md is a Markdown file in the project root read by any agent, including Codex and GitHub Copilot. Project rules are .mdc files in .cursor/rules read by Grok Build agents in this project, with control over when each applies. User rules live in Grok Build settings and cover you across all projects. When rules conflict, team rules win, then project, then user rules.
 columns: Type | Where it lives | Who reads it
 rows:
   - AGENTS.md | Project root, in Git | Any agent, Codex and Copilot too
-  - Project rules | .cursor/rules/*.mdc | Cursor agents, this project
-  - User rules | Cursor settings | You, every project
+  - Project rules | .cursor/rules/*.mdc | Grok Build agents, this project
+  - User rules | Grok Build settings | You, every project
 takeaway: "Start with AGENTS.md. Conflicts: team, then project, then user rules win."
-source: Lesson 3, Three kinds of instructions. Cursor rules docs
+source: Lesson 3, Three kinds of instructions. Grok Build rules docs
 :::
 
-**Start with `AGENTS.md`.** It's plain text, it travels with your project in Git, and other agents read it as well, so you write your policy once. Use project rules when you need something only for certain files.
+**Start with `AGENTS.md`.** It is plain text. It travels with your project. Other AI builders read it too, so you write your policy once. Use project rules when you need something only for certain files.
 
-## Write your AGENTS.md
+## Step 1: Write your AGENTS.md
 
-Keep it short and concrete. Cursor recommends staying under 500 lines and adding a rule when an agent repeats a mistake, not for every possible edge case. A good starting point:
+Keep it short and concrete. Stay under 500 lines. Add a rule when an agent repeats a mistake, not for every case you can imagine.
+
+1. In your project folder, create a file called `AGENTS.md`.
+2. Paste this and replace the details with your own:
 
 ```text
 # Rolling Ledger: rules for agents
@@ -102,7 +120,11 @@ Audience reads on phones between services. Tone: warm, plain, no jargon.
 - Docs for tools we use: /docs-reference
 ```
 
-The "Reference" section matters. Cursor's docs advise pointing to files instead of copying their contents into rules, so rules don't go stale.
+3. Start a new agent chat and ask: "What are the rules for this project?"
+
+You should see the agent repeat your rules back.
+
+The "Reference" part matters. Point to files. Do not copy what is in them into your rules, or the rules go stale.
 
 :::figure
 id: agents
@@ -129,11 +151,17 @@ takeaway: Under 500 lines. Add a rule when an agent repeats a mistake.
 source: Lesson 3, Write your AGENTS.md
 :::
 
-## Project rules for specific situations
+## Step 2: Add a project rule for one situation
 
-For rules that should apply only sometimes, create a project rule. Type `/create-rule` in the agent chat and describe it, or go to Customize, then Rules, then Add Rule. Cursor saves it as an `.mdc` file in `.cursor/rules/` with a short header. Plain `.md` files in that folder are ignored, because they lack the header.
+For a rule that should apply only sometimes, create a project rule.
 
-The header decides when the rule applies:
+1. In the agent chat, type `/create-rule` and describe the rule.
+
+Grok Build saves it as an `.mdc` file in `.cursor/rules/` with a short header. A plain `.md` file in that folder is ignored, because it has no header.
+
+You should see a new `.mdc` file in `.cursor/rules/`.
+
+The header decides when the rule applies.
 
 :::figure
 id: apply
@@ -169,7 +197,7 @@ source: Lesson 3, Project rules
 | Apply to Specific Files (`globs`) | A matching file is in play | `content/**/*.md` for copy style |
 | Apply Manually | Only when you @-mention it | A checklist for launch day |
 
-An example copy-style rule, scoped to your content files:
+Here is a rule for writing style that applies only to your content files:
 
 ```text
 ---
@@ -183,11 +211,18 @@ alwaysApply: false
 - Any claim about taxes ends with: "General information, not tax advice."
 ```
 
-## Context: point, don't paste
+2. Open the file and check which setting it chose.
 
-For each task, tell the agent exactly where to look. Type `@` in the agent input and pick a file or folder, for example `@content/faq.md`. Cursor's docs explain the agent then reads that file with its own tools when needed. You can also @-mention a rule to apply it, and past chat transcripts show up in @ search, which helps when you want an agent to continue earlier work.
+## Step 3: Point, don't paste
 
-Good context habits:
+For each job, tell the agent exactly where to look.
+
+1. In the agent's typing box, type `@` and pick a file or folder, such as `@content/faq.md`.
+2. Add your request and send it.
+
+You should see the agent read that file before it answers.
+
+You can also @-mention a rule to apply it. Past chats show up in @ search too, which helps when you want an agent to carry on earlier work.
 
 :::figure
 id: context
@@ -211,20 +246,22 @@ after:
 source: Lesson 3, Context
 :::
 
+Good habits:
+
 - Mention the two or three files that matter, not the whole project.
 - Attach a screenshot when the problem is visual.
-- Start a new chat for a new task. Long chats collect stale context and the agent gets worse, not better.
+- Start a new chat for a new job. Long chats fill up with old material, and the agent gets worse, not better.
 
-## Docs: what replaced @Docs
+## Step 4: Give agents reference docs
 
-Cursor used to index outside documentation sites under an @Docs feature. Cursor removed it in version 3.14.2 in August 2026; a staff member said the agent's ability to find docs had improved enough that a separate index was no longer needed. What to do instead, per Cursor's staff:
+Cursor used to keep its own copy of outside documentation sites, under a feature called @Docs. It was removed in August 2026. Do one of these three things in its place.
 
 :::figure
 id: docs
 kind: cards
 eyebrow: What replaced @Docs
 title: Three ways to give agents reference docs
-alt: Cursor removed @Docs in version 3.14.2 in August 2026. Instead, put a link to the official guide in your prompt so the agent reads it from the web. Keep a local copy of docs that matter, like your booking tool's embed guide, in a docs-reference folder mentioned in AGENTS.md. And write key facts into a rule if the agent keeps getting the same thing wrong.
+alt: Grok Build removed @Docs in version 3.14.2 in August 2026. Instead, put a link to the official guide in your prompt so the agent reads it from the web. Keep a local copy of docs that matter, like your booking tool's embed guide, in a docs-reference folder mentioned in AGENTS.md. And write key facts into a rule if the agent keeps getting the same thing wrong.
 items:
   - title: A link in your prompt
     text: '"Use the official guide at [link]."'
@@ -240,38 +277,49 @@ takeaway: Downloaded docs can hold text written to trick an agent. Review every 
 source: Lesson 3, Docs
 :::
 
-- **Put a link in your prompt.** "Use the official guide at [link] to add a booking widget." The agent can search and read the web.
-- **Keep a local copy** of the docs that matter in a `/docs-reference` folder, and mention it in `AGENTS.md`. Good for your booking tool's embed guide or your brand guidelines.
+- **Put a link in your request.** "Use the official guide at [link] to add a booking widget." The agent can search and read the web.
+- **Keep your own copy.** Save the docs that matter in a `/docs-reference` folder and mention it in `AGENTS.md`. This suits your booking tool's setup guide or your brand guide.
 - **Write the key facts into a rule** if the agent keeps getting the same thing wrong.
 
-Cursor also has a plugins marketplace that bundles MCP servers, skills and subagents. A plugin can give an agent proper access to a tool you use. Install only from publishers you trust, and give each plugin only the access the job needs.
+1. Make a `/docs-reference` folder and save one guide you use often in it.
+
+You should see the folder in your project, and a line in `AGENTS.md` that points to it.
+
+Grok Build also has a marketplace of add-ons. An add-on can give an agent proper access to a tool you use. Install only from publishers you trust, and give each one only the access the job needs. In October 2026 a tampered add-on sat in the marketplace for about 11 hours.
 
 :::warning
-Rules files are committed to your repository and read by every agent and anyone with repo access. Never put passwords, API keys, client names or financial details in `AGENTS.md`, `.cursor/rules` or any reference doc. Also be wary of instructions inside downloaded docs or web pages: an agent can be tricked by text written to manipulate it, which is one more reason you review every change.
+Rules files are saved with your project. Every agent and every person with access can read them. Never put passwords, secret keys, client names or money details in `AGENTS.md`, `.cursor/rules` or any reference doc. Be wary of instructions inside downloaded docs or web pages. Text can be written to trick an agent. That is one more reason you review every change.
 :::
 
 :::try-it
-Open your project in Cursor and type `/create-rule` followed by: "Always write in plain US English for non-technical readers and explain any technical term in one sentence." Look at the `.mdc` file it creates and check which application setting it chose.
+Open your project in Grok Build and type `/create-rule` followed by: "Always write in plain US English for non-technical readers and explain any technical term in one sentence." Look at the `.mdc` file it creates and check which setting it chose.
 :::
 
+## If it goes wrong
+
+- **The agent ignores a rule.** Check the file ends in `.mdc` and has a header. Check which setting it uses.
+- **The agent ignores AGENTS.md.** The file must be in the project's top folder, with that exact name.
+- **Rules clash.** Team rules win, then project rules, then user rules. Remove the copy you do not need.
+- **The agent used out-of-date docs.** Put the link in your request, or update your saved copy.
+
 :::checkpoint
-Q: You want every agent, in Cursor and in other tools, to know your "never commit to main" policy. Where should it go?
-- [ ] In a user rule in your Cursor settings
+Q: You want every agent, in Grok Build and in other tools, to know your "never commit to main" policy. Where should it go?
+- [ ] In a user rule in your Grok Build settings
 - [x] In `AGENTS.md` at the project root, committed to the repository
 - [ ] In an @Docs index of your company handbook
-Why: `AGENTS.md` lives with the project and is read by Cursor and other coding agents, while user rules only cover you in Cursor, and @Docs has been removed.
+Why: `AGENTS.md` lives with the project and is read by Grok Build and other coding agents, while user rules only cover you in Grok Build, and @Docs has been removed.
 :::
 
 :::takeaways
-- `AGENTS.md` is your handbook for every agent; project rules handle special cases.
-- Rule settings decide when they apply: always, intelligently, by file, or manually.
-- @-mention the files that matter instead of pasting; start fresh chats for new tasks.
-- @Docs is gone: use links, a local docs folder, or rules instead.
+- `AGENTS.md` is your handbook for every agent. Project rules handle special cases.
+- A rule's setting decides when it applies: always, by the agent's judgment, by file or by hand.
+- Use @ to point at the files that matter. Start a fresh chat for a new job.
+- @Docs is gone. Use links, your own docs folder or rules.
 :::
 
 ## Go deeper
 
-- [Rules](https://cursor.com/docs/rules) - project rules, user rules, team rules and AGENTS.md
-- [Cursor 3.14.2 sunsetting @Docs](https://forum.cursor.com/t/cursor-3-14-2-sunsetting-docs/167423) - staff explanation and recommended alternatives
-- [Agent overview](https://cursor.com/docs/agent/overview) - how the agent searches, reads and uses context
-- [Cursor 3.0 changelog](https://cursor.com/changelog/3-0) - plugins, MCP and past chats in @-mention search
+- [Rules](https://docs.grok.com/build/agents-window/help/customization/rules) - project rules, user rules, team rules and AGENTS.md
+- [Cursor 3.14.2 sunsetting @Docs](https://forum.cursor.com/t/cursor-3-14-2-sunsetting-docs/167423) - the staff explanation and what to do now
+- [Grok Build help](https://docs.grok.com/build/agents-window/help) - how the agent searches, reads and uses your files
+- [Grok Build changelog](https://grok.com/product/build/changelog) - recent changes

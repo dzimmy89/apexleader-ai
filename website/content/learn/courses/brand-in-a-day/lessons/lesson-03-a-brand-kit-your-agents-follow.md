@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 3
 course: brand-in-a-day
-template: v2
+template: v3
+checked: 2026-12
+needs: brand-in-a-day/1, brand-in-a-day/2
+pairs: claude-for-founders/2, agent-skills/1
 ---
 
 # Lesson 3: A Brand Kit Your Agents Follow
 
 :::key-concept
-A brand kit is one folder: your voice guide, logo files, colors, fonts and a few templates. The trick is not making it, it's wiring it in so every agent reads it before it writes or designs: as Project knowledge in Claude, as a skill, and through a CLAUDE.md or AGENTS.md file in your code.
+A brand kit is one folder. It holds your voice guide, logo files, colors, fonts and a few templates. Making it is the easy part. The trick is to set it up so every AI tool reads it before it writes or designs. Start with a Claude Project. Two more ways come later in this lesson and are optional.
 :::
 
 :::figure
@@ -35,18 +38,30 @@ source: Brand in a Day, Lesson 3
 
 ## What you'll be able to do
 
-- Assemble a brand kit folder with a clear, agent-readable structure
-- Define colors and fonts as exact values, with contrast that passes accessibility checks
-- Load the kit into a Claude Project, package it as a Claude skill, and reference it from CLAUDE.md or AGENTS.md
-- Create two or three social templates that keep posts on-brand without a designer
+- Put together a brand kit folder that AI can read
+- Write your colors and fonts as exact values that are easy to read on screen
+- Load the kit into a Claude Project, so drafts come out on brand
+- Make two or three social templates that keep posts on brand without a designer
+
+## Before you start
+
+You need:
+
+- Your voice guide from Lesson 1 and your logo files from Lesson 2
+- A Claude account
+- About an hour
 
 ## Why this matters
 
-You'll soon have agents drafting posts, emails, proposals and pages. Each one starts from zero unless you hand it your brand. Founders who paste "use a friendly tone and our blue" into every chat get inconsistent work and waste time correcting it. Founders who wire the kit in once get on-brand drafts by default, and spend their review time on substance.
+Each AI tool starts from zero unless you hand it your brand.
 
-## The kit: one folder, plain files
+Founders who type "use a friendly tone and our blue" into every chat get uneven work and waste time fixing it. Founders who set up the kit once get on-brand drafts every time. They spend their review time on what the draft says.
 
-Keep it simple and text-first. Agents read text far more reliably than PDFs of brand books.
+## Step 1: Make the folder
+
+Keep it simple and use plain text files. AI reads text far more reliably than a PDF brand book.
+
+1. On your computer, make a folder called `brand` with this layout:
 
 ```text
 brand/
@@ -67,7 +82,7 @@ brand/
     good-email-1.md
 ```
 
-`BRAND.md` is the entry point. Keep it under a page:
+2. Create `BRAND.md`. It is the front door. Keep it under a page.
 
 :::figure
 id: folder
@@ -94,6 +109,8 @@ takeaway: Agents read text far more reliably than PDF brand books.
 source: Lesson 3, The kit
 :::
 
+3. Paste this in and replace the sample with your own details:
+
 ```text
 # Rolling Ledger brand, read this first
 Who we are: monthly bookkeeping for independent food truck owners.
@@ -106,9 +123,13 @@ use stock photos of people in suits.
 Approval: every draft that leaves the business goes to the founder first.
 ```
 
-## Colors and fonts as exact values
+You should have a `brand` folder with your voice guide, your logo files and a one-page `BRAND.md`.
 
-"Our coral" means nothing to an agent. A hex code does.
+## Step 2: Write colors and fonts as exact values
+
+"Our coral" means nothing to AI. A hex code does. A hex code is the six-character name of one exact color, such as #E8664A.
+
+1. Create `colors.md` like this:
 
 ```text
 # colors.md
@@ -120,7 +141,7 @@ Approval: every draft that leaves the business goes to the founder first.
 Rules: Coral never used for long text. Text on Cream is always Ink.
 ```
 
-Check contrast. The web accessibility standard (WCAG) asks for a contrast ratio of at least 4.5:1 for normal-size text. Ask an agent to check every text and background pair you plan to use:
+2. Check that your text is easy to read on its background. The web standard asks for a contrast of at least 4.5 to 1 for normal text.
 
 :::figure
 id: colors
@@ -138,15 +159,20 @@ takeaway: Normal text needs 4.5:1 contrast. Have an agent check every pair.
 source: Lesson 3, colors.md
 :::
 
+3. Attach `colors.md` to a Claude chat and paste this:
+
 ```text
 Read brand/colors.md. Calculate the contrast ratio for every text color on every
 background color. Mark each pair pass or fail for normal text (4.5:1) and large text (3:1).
 Suggest the smallest change to any failing color that makes it pass, keeping its character.
 ```
 
-For fonts, pick from a free library like Google Fonts so every tool and agent can use them without license questions. Two fonts is plenty: one for headings, one for everything else.
+You should see each pair marked pass or fail.
 
-## Wire it in, three ways
+4. Fix any pair that fails.
+5. Pick two fonts from a free library such as Google Fonts: one for headings and one for everything else. Write them in `type.md`.
+
+## Step 3: Load the kit into a Claude Project
 
 :::figure
 id: wire
@@ -171,9 +197,11 @@ items:
 source: Lesson 3, Wire it in
 :::
 
-### 1. A Claude Project for everyday writing
+A Project keeps files and standing instructions together. Projects are on every Claude plan.
 
-Projects keep files and standing instructions together, and they're available on every Claude plan (free accounts have a limit on how many). Create a project called "[Business] brand desk," upload everything in `brand/` as project knowledge, and set project instructions:
+1. In Claude, create a project. Call it "[Business] brand desk".
+2. Upload everything in your `brand` folder as project knowledge.
+3. Paste this into the project instructions:
 
 ```text
 You write and review content for Rolling Ledger.
@@ -183,11 +211,65 @@ End every draft with: "Brand check:" and list any rule you weren't sure about.
 You draft. The founder approves and sends. Never say a draft has been sent or posted.
 ```
 
-On Team and Enterprise plans you can share the project with others; on individual plans it's yours alone.
+4. In the project, ask for a short social post about your business.
 
-### 2. A Claude skill that travels
+You should see a draft in your voice that ends with a "Brand check" line.
 
-A skill is a folder with a `SKILL.md` file (a name, a description of when to use it, then instructions) plus any supporting files. Claude loads it automatically when the task matches the description, in any chat, not just one project. Skills are available on Free, Pro, Max, Team and Enterprise plans and need code execution turned on in settings. To add one, zip the folder and upload it under Customize, Skills.
+For most one-person businesses, this is enough. Do all your writing in this project.
+
+## Step 4: Make social templates
+
+You do not need a designer for everyday posts. You need two or three fixed layouts that AI fills with words.
+
+:::figure
+id: templates
+kind: cards
+eyebrow: Social templates
+title: Three fixed layouts, agents supply the words
+alt: Three social templates fix the look. A quote or tip card, cream background, one sentence in Ink, small logo bottom right. An announcement with a coral band, headline, one line of detail and logo. A photo post with your own photo, a consistent crop and a small logo. Sizes are 1080 square, 1080 by 1350 portrait and 1200 by 630 for link previews.
+items:
+  - title: Tip card
+    tag: 1080 x 1080
+    text: Cream, one sentence in Ink, small logo.
+    icon: quote
+  - title: Announcement
+    text: Coral band, headline, one line.
+    icon: megaphone
+  - title: Photo post
+    tag: 1080 x 1350
+    text: Your photo, same crop, small logo.
+    icon: image
+takeaway: The template fixes the look. You approve every post.
+source: Lesson 3, Social templates
+:::
+
+- **Quote or tip card.** Cream background, one sentence in Ink, small logo at the bottom right.
+- **Announcement.** Coral band at the top, a headline, one line of detail and the logo.
+- **Photo post.** Your own photo with the same crop each time and a small logo.
+
+The easy route is a design tool such as Canva. Save your colors and fonts there and build each layout once.
+
+If you already use Claude Code, it can build them as files. Paste this in your site's folder:
+
+```text
+Create brand/templates/social-tip.html: 1080x1080, background Cream, one sentence
+in Ink using the heading font at a size that fits three lines, logo-mark.png bottom
+right at 80px. Use only values from brand/colors.md and brand/type.md.
+Render three examples with these tips: [tip 1], [tip 2], [tip 3]. Save as PNG.
+```
+
+You should have two or three layouts ready to reuse.
+
+The template fixes the look. AI supplies only the words. You approve each post before it goes out.
+
+## Optional: a skill that works in every chat
+
+A Project's knowledge stays inside that project. A **skill** is a folder of instructions that Claude loads by itself whenever the job matches, in any chat.
+
+Skills work on every Claude plan. You need code execution turned on in settings.
+
+1. Make a new folder. Copy in `BRAND.md`, `voice-guide.md` and `colors.md`.
+2. Add a file called `SKILL.md` with this text:
 
 ```text
 ---
@@ -202,7 +284,7 @@ description: Use whenever writing, editing or designing anything for Rolling Led
 4. Finish with a "Brand check" listing any rule you weren't sure about.
 ```
 
-Put `BRAND.md`, `voice-guide.md` and `colors.md` in the same folder as `SKILL.md` before zipping. Claude Code reads skills too, from `.claude/skills/` in a project.
+3. Zip the folder. In Claude, upload it under Customize, Skills.
 
 :::figure
 id: skill
@@ -228,9 +310,14 @@ notes:
 source: Lesson 3, A Claude skill
 :::
 
-### 3. CLAUDE.md or AGENTS.md in your code
+The Agent Skills course covers this in depth.
 
-Your website repo from Build the Product and the Site already has a rules file. Copy the `brand/` folder into the repo and point to it. Claude Code supports importing files with `@path`, so one line pulls the kit into every session:
+## Optional: point your website's AI builder at the kit
+
+If you built a site in Build the Product and the Site, your project already has a rules file called `CLAUDE.md`.
+
+1. Copy the `brand` folder into your site's folder.
+2. Add these lines to `CLAUDE.md`:
 
 ```text
 # Brand
@@ -239,54 +326,22 @@ Your website repo from Build the Product and the Site already has a rules file. 
 - Use logo files from /brand/logo only. Never generate a new logo.
 ```
 
-Cursor and other agents read `AGENTS.md`; write the same lines there with plain file paths. Change the kit through a pull request, like any other change, so you always know which version your agents are using.
-
-## Social templates
-
-You don't need a designer for everyday posts. You need two or three fixed layouts that agents fill with words.
-
-:::figure
-id: templates
-kind: cards
-eyebrow: Social templates
-title: Three fixed layouts, agents supply the words
-alt: Three social templates fix the look. A quote or tip card, cream background, one sentence in Ink, small logo bottom right. An announcement with a coral band, headline, one line of detail and logo. A photo post with your own photo, a consistent crop and a small logo. Sizes are 1080 square, 1080 by 1350 portrait and 1200 by 630 for link previews.
-items:
-  - title: Tip card
-    tag: 1080 x 1080
-    text: Cream, one sentence in Ink, small logo.
-    icon: quote
-  - title: Announcement
-    text: Coral band, headline, one line.
-    icon: megaphone
-  - title: Photo post
-    tag: 1080 x 1350
-    text: Your photo, same crop, small logo.
-    icon: image
-takeaway: The template fixes the look. You approve every post.
-source: Lesson 3, Social templates
-:::
-
-- **Quote or tip card:** cream background, one sentence in Ink, small logo bottom right.
-- **Announcement:** coral band at the top, headline, one line of detail, logo.
-- **Photo post:** your own photo with a consistent crop and a small logo.
-
-Have your coding agent build them as simple HTML files at the right size (1080 x 1080 for square, 1080 x 1350 for portrait, 1200 x 630 for link previews) using your exact colors and fonts, then screenshot them to PNG. Or build them in a design tool like Canva with your colors and fonts saved. Either way, the template fixes the look; the agent supplies only the words, and you approve each post before it goes out.
-
-```text
-Create brand/templates/social-tip.html: 1080x1080, background Cream, one sentence
-in Ink using the heading font at a size that fits three lines, logo-mark.png bottom
-right at 80px. Use only values from brand/colors.md and brand/type.md.
-Render three examples with these tips: [tip 1], [tip 2], [tip 3]. Save as PNG.
-```
+Grok Build and other tools read a file called `AGENTS.md`. Write the same lines there with plain file paths.
 
 :::warning
-A brand kit makes drafts faster; it doesn't make them safe to publish unreviewed. Keep the approval rule in every place you wire the kit: agents draft, you approve anything that leaves the business. Don't put client names, private numbers or logins in brand files, since they get copied into many tools.
+A brand kit makes drafts faster. It does not make them safe to publish unread. Keep the approval rule everywhere you put the kit: AI drafts, and you approve anything that leaves the business. Do not put client names, private numbers or logins in brand files. They get copied into many tools.
 :::
 
 :::try-it
-Write the first three lines of your BRAND.md now: who you are in one sentence, your voice in four words, and one "never" rule. That's the core of the kit.
+Write the first three lines of your BRAND.md now: who you are in one sentence, your voice in four words and one "never" rule. That is the heart of the kit.
 :::
+
+## If it goes wrong
+
+- **Drafts ignore the voice guide.** Check that the files were uploaded to the project and that the instructions name them.
+- **Claude uses a color you never chose.** Add "No other colors" to `BRAND.md`.
+- **The skill never loads.** Make its description say plainly when to use it. Check that code execution is on.
+- **Your kit is out of date in one place.** Keep one master folder. Upload it again after each change.
 
 :::checkpoint
 Q: You want every Claude chat, not just one project, to apply your brand rules when you write a post. What's the best fit?
@@ -297,16 +352,16 @@ Why: A skill loads automatically whenever the task matches its description, in a
 :::
 
 :::takeaways
-- One brand/ folder, text-first, with BRAND.md as the entry point.
-- Exact values: hex colors, named fonts, logo rules, and contrast checked against 4.5:1.
-- Wire it in three ways: Claude Project, Claude skill, and CLAUDE.md or AGENTS.md in your repo.
-- Templates fix the look; agents fill in words; you approve every post.
+- One `brand` folder of plain text files, with BRAND.md as the front door.
+- Exact values: hex colors, named fonts, logo rules and contrast checked at 4.5 to 1.
+- Start with a Claude Project. Add a skill or a CLAUDE.md line when you need them.
+- Templates fix the look. AI fills in the words. You approve every post.
 :::
 
 ## Go deeper
 
-- [Using skills in Claude](https://support.claude.com/en/articles/12512180) - plans, turning on code execution, and uploading a custom skill
-- [Agent Skills standard](https://agentskills.io) - the shared skill format; the Agent Skills and Plugins course splits this kit into voice and design system skills for every coding agent
+- [Using skills in Claude](https://support.claude.com/en/articles/12512180) - plans, turning on code execution and uploading your own skill
+- [Agent Skills standard](https://agentskills.io) - the shared format. The Agent Skills and Plugins course splits this kit into voice and design skills.
 - [What are Projects?](https://support.claude.com/en/articles/9519177) - project knowledge, instructions and sharing
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory) - CLAUDE.md, AGENTS.md and `@path` imports
-- [Cursor rules](https://cursor.com/docs/rules) - AGENTS.md and .cursor/rules for Cursor's agents
+- [Cursor rules](https://cursor.com/docs/rules) - AGENTS.md for Grok Build

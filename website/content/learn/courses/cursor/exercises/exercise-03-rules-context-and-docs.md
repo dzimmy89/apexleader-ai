@@ -8,10 +8,10 @@ template: v2
 # Exercise 3: Write Your Agent Handbook
 
 :::key-concept
-You'll write an `AGENTS.md` for your project, add two Cursor project rules with different application settings, set up a local reference-docs folder, and prove the rules work with a test task. At the end, every agent that opens your project follows your policies without being told.
+You'll write an `AGENTS.md` for your project, add two Grok Build project rules with different application settings, set up a local reference-docs folder, and prove the rules work with a test task. At the end, every agent that opens your project follows your policies without being told.
 :::
 
-**Time:** 30 minutes · **You'll need:** Cursor, your site project from Exercise 2 · **Builds on:** Lesson 3
+**Time:** 30 minutes · **You'll need:** Grok Build, your site project from Exercise 2 · **Builds on:** Lesson 3
 
 :::figure
 id: start
@@ -43,7 +43,7 @@ Q: You saved a rule as `.cursor/rules/brand.md`, but the agent ignores it. What'
 - [ ] Rules only work on Ultra plans
 - [x] Project rules must be `.mdc` files with a header; plain `.md` files in that folder are ignored
 - [ ] The agent needs to be restarted every time a rule changes
-Why: Cursor reads project rules from `.mdc` files with frontmatter (description, globs, alwaysApply). Use `/create-rule` and Cursor creates the right format.
+Why: Grok Build reads project rules from `.mdc` files with frontmatter (description, globs, alwaysApply). Use `/create-rule` and Grok Build creates the right format.
 :::
 
 ## Steps

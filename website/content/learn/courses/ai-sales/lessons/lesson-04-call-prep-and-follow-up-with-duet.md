@@ -2,9 +2,9 @@
 module: 1
 lesson_number: 4
 course: ai-sales
-template: v2
+template: v3
 checked: 2026-12
-needs: always-on-agents/1
+needs: always-on-agents/1, ai-sales/3
 pairs: always-on-agents/2
 ---
 
@@ -21,7 +21,7 @@ transcript: Founders lose deals in two places around a call: walking in unprepar
 :::
 
 :::key-concept
-Claude Duet is Anthropic's proactive agent: it checks your connected apps, sends you a morning brief, and messages you when something needs attention. Use it as your sales assistant around every call. It prepares a one-page brief before, drafts the follow-up and CRM notes after, and asks for your approval before anything is sent.
+Claude Duet is an AI helper from Anthropic that reaches out to you first. It checks the apps you have connected, sends you a morning brief and messages you when something needs you. Use it as your sales assistant around every call. It prepares a one-page brief before. It drafts the follow-up and the CRM notes after. It asks for your approval before anything is sent.
 :::
 
 :::figure
@@ -49,29 +49,39 @@ source: AI Sales, Lesson 4
 
 ## What you'll be able to do
 
-- Set up Claude Duet with the apps a sales call depends on
-- Get a consistent one-page brief before every sales call
-- Turn your call notes into a follow-up email and CRM update within the hour
+- Set up Duet with the apps a sales call depends on
+- Get the same one-page brief before every sales call
+- Turn your call notes into a follow-up email and a CRM update within the hour
 - Keep approvals, recording consent and privacy in order
+
+## Before you start
+
+You need:
+
+- A Claude Pro plan or higher, with Gmail, Google Calendar and Google Drive connected
+- Your Pipeline tab from Lesson 3
+- Duet access, if you have it. It is still an early release with a waitlist. No Duet yet? Every request in this lesson works in a normal Claude chat. You just start it yourself.
+- About 30 minutes
 
 ## Why this matters
 
-Calls are where deals move, and founders lose deals in the two places around them: walking in unprepared, and following up three days late. Neither takes skill. Both take time you don't have on a busy day. Duet is built to reach out before you ask, which is exactly what a sales assistant should do: "Your 2pm is with Smoke and Salt Tacos. Here's your brief."
+Calls are where deals move. Owners lose deals in the two places around them: walking in unprepared, and following up three days late.
+
+Neither takes skill. Both take time you do not have on a busy day. Duet is built to speak first, which is just what a sales assistant should do: "Your 2pm is with Smoke and Salt Tacos. Here is your brief."
 
 ## Meet Claude Duet
 
-Anthropic launched Claude Duet on October 21, 2026, as a research preview. Here's what's confirmed as of December 2026:
+This is what Anthropic had confirmed as of December 2026.
 
-- It's a standalone agent product, available on claude.ai and as a Duet app for iPhone and Android.
-- Access is by waitlist or an invite from a current user, for Claude Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan. Everyone in the US who joined the waitlist by November 12 has been invited.
-- It sends a short morning brief of important items from your connected apps, and checks those apps every few hours to flag what needs attention.
-- It uses the memory, skills and connected apps from your Claude account, so if you've connected Gmail, Google Calendar or HubSpot to Claude, Duet can use them.
-- It runs in the cloud on a virtual machine with its own browser, so your computer doesn't need to be on.
-- Everything happens in one ongoing thread rather than separate chats.
-- It asks for your approval before acting on things like sending a message, making a payment, signing a document, or deleting a file. It doesn't see your passwords when given account access.
-- Background checks count toward your Claude plan's usage limits.
+- Duet is its own product, on claude.ai and as a phone app.
+- Access is by waitlist or invite, for Pro, Max and Ultra plans in the US, India, Indonesia, Brazil and Japan.
+- It sends a short morning brief and checks your connected apps every few hours.
+- It uses what your Claude account already has connected.
+- It runs online, so your computer can be off.
+- It asks before it sends a message, makes a payment, signs a document or deletes a file.
+- Its checks count toward your plan's allowance.
 
-Because it's a research preview, features and availability will change quickly. Check Anthropic's current Duet page before you rely on any specific behavior. If you aren't off the waitlist yet, every prompt in this lesson also works in regular Claude with the same connectors, or in Claude Cowork as a scheduled task. You just trigger it yourself.
+It is an early release. Details will change, so check Anthropic's Duet page.
 
 :::figure
 id: duet
@@ -100,9 +110,9 @@ asof: October 2026
 
 ## Step 1: Connect only what calls need
 
-A sales assistant needs four things: your calendar (who and when), your email (the history), your CRM (stage and notes), and your notes folder. Connect those to your Claude account and nothing more. Skip your bank, your accounting app and personal accounts. If your CRM is the Google Sheet from Lesson 3, connect Google Drive. If it's HubSpot, connect the HubSpot connector.
+A sales assistant needs four things: your calendar, your email, your CRM and your notes folder. Connect those and nothing more. Skip your bank, your books and your personal accounts.
 
-Then teach Duet the routine in its thread:
+Then teach it the routine. Paste this into Duet, or into a Claude chat:
 
 ```text
 You're my sales assistant. Remember this routine.
@@ -119,6 +129,10 @@ Brief format:
 
 After calls: When I send you notes from a call, draft (a) a follow-up email and (b) CRM updates. Don't send or update anything until I approve.
 ```
+
+You should see it confirm the routine. Ask it for a brief on your next meeting to test it.
+
+You should see a brief with six parts.
 
 :::figure
 id: brief
@@ -153,7 +167,7 @@ source: Lesson 4, Step 1
 
 ## Step 2: Read the brief like a pilot's checklist
 
-A good brief takes three minutes to read. Before the call, check:
+A good brief takes three minutes to read. Check three things before the call.
 
 :::figure
 id: preflight
@@ -179,11 +193,11 @@ action: 'Too long? Tell Duet: "Cut briefs to half a page. Drop section 4 unless 
 source: Lesson 4, Step 2
 :::
 
-- **Is the history complete?** If you know you talked at a conference and it's missing, the gap is in your connected data. Note it in the CRM.
-- **Are the facts sourced?** Click one link. Agents can mix up businesses with similar names.
-- **Is the goal one specific next step?** "Book a 30-minute walkthrough of their books for next week" beats "build rapport."
+- **Is the history complete?** If you know you met at an event and it is missing, add a note to the CRM.
+- **Are the facts sourced?** Click one link. AI can mix up businesses with similar names.
+- **Is the goal one specific next step?** "Book a 30-minute look at their books for next week" beats "build rapport".
 
-If the briefs are too long, tell Duet: "Cut briefs to half a page. Drop section 4 unless the CRM has notes." It remembers your preferences.
+Too long? Say: "Cut briefs to half a page."
 
 :::video
 id: sales-l4-brief
@@ -197,13 +211,13 @@ transcript: A good brief takes three minutes to read, in six parts. Who: name, r
 
 ## Step 3: Capture the call
 
-Take notes in whatever form you like: a few bullets in a doc, a voice memo you transcribe, or a transcript from your meeting tool.
+Take notes any way you like: a few bullets, a voice memo you turn into text or a transcript from your meeting tool.
 
 :::warning
-Recording laws differ by state and country. Some US states require everyone on the call to consent. The simple rule: always ask "Mind if I record this so I can focus on you instead of taking notes?" and only record if they say yes. Don't paste call content into a tool your client would object to, and leave out sensitive personal details that aren't needed for the follow-up.
+Recording laws differ by state and by country. Some US states require everyone on the call to agree. The simple rule: always ask "Mind if I record this so I can focus on you and not on taking notes?" Record only if they say yes. Leave out sensitive personal details that the follow-up does not need.
 :::
 
-Within an hour of the call, send your notes to Duet:
+Within an hour of the call, send your notes:
 
 ```text
 Notes from my call with Dana at Smoke and Salt Tacos:
@@ -216,9 +230,9 @@ Notes from my call with Dana at Smoke and Salt Tacos:
 Draft the follow-up email and the CRM updates.
 ```
 
-## Step 4: Approve the follow-up and the update
+You should see two things come back: a draft email and a list of proposed CRM changes.
 
-Duet should return two things. Review both:
+## Step 4: Approve the follow-up and the update
 
 :::figure
 id: approve
@@ -245,17 +259,17 @@ after:
 source: Lesson 4, Step 4
 :::
 
-**The email.** Check that it restates what they said in their words, confirms the next step and date, and promises only what you agreed. Cut any line that sounds like a brochure. Then approve the send, or copy it into your own email.
+**The email.** Check that it repeats what they said in their words, confirms the next step and the date, and promises only what you agreed. Cut any line that sounds like a brochure. Then approve the send, or copy it into your own email.
 
-**The CRM update.** It should propose: Stage moves to "Call booked" or "Proposal sent" as appropriate, a dated note, the next step ("Send pricing and sample report"), and a next step date (Thursday). Approve it, and your CRM Keeper from Lesson 3 will see the change on its next run.
+**The CRM update.** It should propose a new stage, a dated note, the next step and a date for it. Approve it.
 
-Ask Duet to keep watch:
+Then ask it to keep watch:
 
 ```text
 If I haven't sent Dana the pricing by Thursday noon, remind me. If she hasn't replied 3 business days after I send it, draft a short check-in for me to approve.
 ```
 
-That's the follow-up habit most founders never build, now running on its own. Every outgoing message still waits for your click.
+That is the follow-up habit most owners never build. Every message going out still waits for your click.
 
 :::figure
 id: cycle
@@ -300,7 +314,7 @@ transcript: Within an hour of the call, paste your notes into the Duet thread. A
 
 ## Step 5: Learn from your calls
 
-After five or ten calls, ask for a pattern review:
+After five or ten calls, ask:
 
 ```text
 Look at my last 10 call notes and follow-ups in this thread.
@@ -308,11 +322,18 @@ What questions do prospects ask most? What objections come up? Which calls led t
 Give me 5 bullet points and one change to my call routine.
 ```
 
-Use what you learn to update the brief format and your proposal template in Lesson 5.
+You should see five points and one suggested change.
 
 :::try-it
-Open your calendar and find your next external meeting. Write the one sentence for "My goal for this call." If you can't write it, that's the first thing to fix, with or without an agent.
+Open your calendar and find your next meeting with someone outside your business. Write the one sentence for "My goal for this call". If you cannot write it, fix that first, with or without AI.
 :::
+
+## If it goes wrong
+
+- **No brief arrived.** The person may not be in your Pipeline tab. Add them, or ask for the brief by hand.
+- **The brief is about the wrong business.** Give the site address and ask again.
+- **The history is empty.** Check that Gmail is connected to your Claude account.
+- **The draft promises something you never offered.** Remove it. Tell the helper: "Only repeat what was agreed in my notes."
 
 :::checkpoint
 Q: After a call, Duet drafts a follow-up promising "a free month to get started." You never offered that. What should you do?
@@ -323,14 +344,14 @@ Why: Follow-ups should only confirm what you actually agreed. Fix the draft befo
 :::
 
 :::takeaways
-- Claude Duet (research preview, Pro, Max and Ultra, waitlist or invite) is proactive: morning brief, periodic checks, one ongoing thread
-- Connect only calendar, email, CRM and notes; it uses your Claude account's connectors and memory
-- A one-page brief before every call, and a follow-up plus CRM update within the hour after
-- Duet asks before sending messages; you approve every email and record calls only with consent
+- Duet reaches out first: a morning brief, checks through the day and one ongoing thread.
+- Connect only your calendar, email, CRM and notes.
+- Get a one-page brief before every call. Send a follow-up and a CRM update within the hour after.
+- You approve every email. Record a call only with consent.
 :::
 
 ## Go deeper
 
-- [Anthropic launches Claude Duet (MacRumors)](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/) - availability, features and approval behavior at launch
-- [Claude Cowork overview](https://claude.com/cowork) - an alternative for scheduled prep while you wait for Duet access
-- [HubSpot connector for Claude](https://ecosystem.hubspot.com/marketplace/listing/hubspot-connector-for-claude) - connect your CRM to your Claude account
+- [Anthropic launches Claude Duet (MacRumors)](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/) - what it does and how it asks for approval
+- [Claude Cowork overview](https://claude.com/cowork) - another way to get timed prep while you wait for Duet
+- [HubSpot connector for Claude](https://ecosystem.hubspot.com/marketplace/listing/hubspot-connector-for-claude) - link a full CRM to your Claude account

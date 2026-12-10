@@ -2,7 +2,10 @@
 module: 1
 lesson_number: 3
 course: t3-code
-template: v2
+template: v3
+checked: 2026-12
+needs: t3-code/1
+pairs: claude-code/2, cursor/2
 ---
 
 # Lesson 3: Habits That Stretch Your Limits
@@ -18,7 +21,7 @@ transcript: Most wasted tokens come from habits, not from the plan you picked. E
 :::
 
 :::key-concept
-Each time you send a message, the agent works from the whole thread so far, not just your last line. A long, messy thread makes every new turn more expensive, and it often makes the agent worse too, because old mistakes stay in view. Short threads, clean corrections and a good setup script stretch the same plan much further. Think of it as briefing a contractor fresh for each job instead of handing them a year of emails every morning.
+Each time you send a message, the AI works from the whole thread so far, not just your last line. A long, messy thread makes every new turn cost more. It often makes the AI worse too, because old mistakes stay in view. Short threads and clean corrections stretch the same plan much further. Brief a contractor fresh for each job. Do not hand them a year of emails every morning.
 :::
 
 :::figure
@@ -45,18 +48,32 @@ source: T3 Code, Lesson 3
 
 ## What you'll be able to do
 
-- Explain why long threads use more of your limits on every turn
-- Use side chats, revert and diff comments instead of long corrections
-- Set up a `t3.json` script so agents don't rediscover your project
-- Queue work to resume when a limit resets instead of paying extra
+- Explain why long threads use more of your plan on every turn
+- Use side chats, revert and line comments in place of long corrections
+- Add a setup file so builders do not relearn your project each time
+- Queue work to resume when a limit resets, without paying extra
+
+## Before you start
+
+You need:
+
+- T3 Code set up with a project (Lesson 1)
+- One small job to run, such as a text change on your site
+- About 30 minutes
 
 ## Why this matters
 
-Two founders on the same plan can get very different amounts of work out of it. The difference is mostly how they run threads. One keeps a single thread open for a week and types "no, undo that" when something goes wrong. The other starts a fresh thread per job, rolls back with one click and points at the exact line to fix. The second founder runs out of usage later in the week and gets cleaner results.
+Two founders on the same plan can get very different amounts of work out of it. The difference is mostly how they run threads.
+
+One keeps a single thread open for a week and types "no, undo that" when something goes wrong. The other starts a fresh thread per job, rolls back with one click and points at the exact line to fix.
+
+The second founder runs out later in the week and gets cleaner results.
 
 ## Why long threads cost more
 
-Agents don't remember a thread the way a person does. On every turn, the provider processes the conversation so far, plus the files the agent reads. Providers cache repeated parts, which makes them cheaper, but they still count. So the twentieth message in a thread costs far more than the first, even if you only typed "thanks, now the footer."
+An AI does not remember a thread the way a person does. On every turn, it reads the whole chat so far, plus the files it opens.
+
+So the twentieth message in a thread costs far more than the first. That is true even if you only typed "thanks, now the footer."
 
 :::figure
 id: turns
@@ -82,11 +99,11 @@ source: Lesson 3, Why long threads cost more
 
 ## Seven habits
 
-**1. One job per thread.** Start a new thread for each job and settle it when it's done. T3 Code can link a thread to its pull request and settle it automatically when the pull request merges. Settled threads stay searchable but out of your way.
+**1. One job per thread.** Start a new thread for each job. Close it when the job is done. T3 Code can link a thread to its pull request and settle it when the change goes live. Settled threads stay searchable but out of your way.
 
-**2. Ask side questions in a side chat.** Since version 0.1.6, T3 Code has side chats: a question that sits beside the main thread, such as "What does this CSS rule do?" The answer doesn't bloat the main thread's context.
+**2. Ask side questions in a side chat.** A side chat is a question that sits beside the main thread, such as "What does this rule do?" The answer does not bloat the main thread.
 
-**3. Revert, don't argue.** Every turn saves a checkpoint. **Revert to this message** puts both your files and the agent's conversation back to that point. Then you send a clearer prompt. Typing "undo that" costs a whole new turn, often leaves stray changes, and keeps the mistake in the thread. Checkpoints aren't backups, so keep your work in GitHub too.
+**3. Revert, don't argue.** Every turn saves a checkpoint. **Revert to this message** puts your files and the chat back to that point. Then you send a clearer request. Typing "undo that" costs a whole new turn and keeps the mistake in the thread. Checkpoints are not backups, so keep your work on GitHub too.
 
 :::figure
 id: revert
@@ -111,9 +128,9 @@ after:
 source: Lesson 3, Seven habits
 :::
 
-**4. Comment on the line, not in a paragraph.** In the diff view, comment on the exact lines you'd change ("make this button orange") and send the comments back. Short and precise beats a long description of where the problem is.
+**4. Comment on the line.** In the changes view, comment on the exact lines you would change, such as "make this button orange". Then send the comments back. Short and exact beats a long description.
 
-**5. Write a setup script once.** A `t3.json` file in your project tells T3 Code how to start your site, run tests and prepare new worktrees. Without it, agents spend turns working out how your project runs. A simple one for a site:
+**5. Write a setup file once.** A file called `t3.json` tells T3 Code how to start your site and prepare new copies of it. Without it, builders spend turns working out how your project runs. A simple one for a site:
 
 ```json
 {
@@ -126,7 +143,7 @@ source: Lesson 3, Seven habits
 }
 ```
 
-Ask an agent to write yours from this example, then check it. If your site is plain HTML with no `npm`, the agent will suggest a simpler command.
+You do not write this by hand. Ask a builder to write yours from this example, then check it.
 
 :::figure
 id: t3json
@@ -149,9 +166,9 @@ notes:
 source: Lesson 3, Seven habits
 :::
 
-**6. Start small.** T3 Code accepts very long messages, but a focused prompt works better. Brief with goal, files, constraints and done-when, as in the Cursor course. Start with a read-only or tiny change before a big one.
+**6. Start small.** A focused request works better than a long one. Give the goal, the files, the limits and what done looks like. Start with a tiny change before a big one.
 
-**7. Wait for the reset instead of paying.** When a plan hits its limit, queue the next messages. Queued messages live on the computer doing the work, survive restarts and can be reordered. Since version 0.1.0, T3 Code can resume a thread on its own when the limit resets. That's usually better than switching to an API key, which bills every token.
+**7. Wait for the reset.** When a plan hits its limit, queue your next messages. Queued messages wait on your computer and survive restarts. T3 Code can resume a thread on its own when the limit resets. That usually beats paying per use.
 
 :::video
 id: t3-l3-revert
@@ -201,12 +218,32 @@ poster: /learn/video/t3-code/t3-l3-side-chats-and-comments.jpg
 transcript: Two small tools save a lot. A side chat lets us ask what a CSS rule does without adding the answer to the main job. And in the diff view, we comment right on the line we want changed, make this button orange, and send it back. The agent gets exactly what to fix, and we skip a paragraph of explanation.
 :::
 
+## Try three habits now
+
+1. Start a new thread for one small job.
+2. Give the job in four lines: goal, files, limits, done when.
+3. When the result comes back, comment on one line in the changes view and send it.
+4. If the result is wrong, choose **Revert to this message** on your last good message.
+
+You should see your files go back to how they were, and the bad turn gone from the thread.
+
+A patio builder could try it with "change the phone number in the footer". It is one file and one line.
+
 ## Measure, don't guess
 
-Habits only matter if they show up in your numbers. T3 Code's **Usage** page shows tokens by provider, model and day. In the exercise you'll run the same job twice, once the messy way and once with the habits, and compare. Your own numbers are the only ones that count. This course doesn't promise a percentage.
+Habits only matter if they show up in your numbers. T3 Code's **Usage** page shows usage by builder and by day.
+
+In the exercise you run the same job twice. Once the messy way and once with the habits. Then you compare. Your own numbers are the only ones that count. This course does not promise a percentage.
+
+## If it goes wrong
+
+- **Revert did not undo everything.** Revert only covers your project files and the chat. It cannot unsend an email or undo a change outside the project.
+- **You cannot find side chats.** Update T3 Code. They arrived in version 0.1.6.
+- **The setup file breaks the preview.** Ask a builder: "Check t3.json against how this project really starts and fix it."
+- **A queued message did not send.** The computer that does the work must be on and awake when the limit resets.
 
 :::warning
-Revert puts back the files and conversation T3 Code knows about. It can't undo things outside your project, such as an email sent or a database changed. Keep Supervised mode on for any thread that can run commands, and keep tasks that touch the outside world out of agent threads.
+Revert puts back the files and chat T3 Code knows about. It can't undo things outside your project, such as an email sent or a database changed. Keep Supervised mode on for any thread that can run commands. Keep jobs that touch the outside world out of these threads.
 :::
 
 :::try-it
@@ -231,9 +268,9 @@ Why: A side chat sits beside the main thread, so the answer doesn't add to the c
 
 :::takeaways
 - Every turn carries the whole thread, so long threads cost more each time.
-- One job per thread. Settle it when it merges.
-- Side chats for questions, revert instead of "undo," line comments instead of paragraphs.
-- A `t3.json` setup script saves agents from rediscovering your project.
+- One job per thread. Close it when the job is done.
+- Side chats for questions, revert in place of "undo", line comments in place of paragraphs.
+- A `t3.json` setup file saves builders from relearning your project.
 - When a limit hits, queue and let the thread resume after the reset.
 :::
 

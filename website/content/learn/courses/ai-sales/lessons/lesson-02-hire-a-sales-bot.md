@@ -2,9 +2,10 @@
 module: 1
 lesson_number: 2
 course: ai-sales
-template: v2
+template: v3
 checked: 2026-12
-needs: always-on-agents/4
+needs: always-on-agents/4, ai-sales/1
+pairs: ai-marketing/3
 ---
 
 # Lesson 2: Hire a Sales Bot
@@ -20,7 +21,7 @@ transcript: Twenty thoughtful first emails take a whole afternoon. A Sales Bot d
 :::
 
 :::key-concept
-A Sales Bot is a persistent agent with one job: research the next prospects on your list, draft a personal first message for each, and put the drafts in front of you. It never sends on its own. You click send, from a domain that is set up to land in inboxes, inside the rules of CAN-SPAM and each platform's terms.
+A Sales Bot is an AI helper with one job. It researches the next prospects on your list, drafts a personal first message for each and puts the drafts in front of you. It never sends by itself. You click send, from an email address that is set up to reach inboxes, inside the law and each platform's terms.
 :::
 
 :::figure
@@ -48,24 +49,36 @@ source: AI Sales, Lesson 2
 
 ## What you'll be able to do
 
-- Set up a dedicated Sales Bot in Grok Bot with a written job description
-- Configure approval rules so nothing reaches a prospect without your click
-- Check the email basics (SPF, DKIM, DMARC, volume) that decide whether you land in the inbox
-- Apply CAN-SPAM and LinkedIn's rules to every message your Bot drafts
+- Set up a Sales Bot with a written job description
+- Set approval rules so nothing reaches a prospect without your click
+- Check the email basics that decide whether you land in the inbox
+- Apply the US email law and LinkedIn's rules to every draft
+
+## Before you start
+
+You need:
+
+- Your scored lead list from Lesson 1
+- Grok Bot. It comes with The X Subscription on the Premium plan ($30 a month) and up. Check [grok.com/pricing](https://grok.com/pricing).
+- A business email address at your own web address
+- About an hour
+
+No Grok Bot? Do steps 1 and 5 in a normal Claude chat. Paste five rows of your list and the job description. The drafts are just as useful.
 
 ## Why this matters
 
-Outreach is the job most founders put off, because writing 20 thoughtful first emails takes a whole afternoon. A Sales Bot does the research and the first draft. You spend 15 minutes reviewing instead of three hours writing. But outreach is also the place where an agent can do the most damage fastest: one bad batch of emails can get your domain flagged as spam or break a law. So you hire the Bot with a short leash.
+Outreach is the job most owners put off. Writing 20 thoughtful first emails takes a whole afternoon.
 
-## Meet Grok Bot
+A Sales Bot does the research and the first draft. You spend 15 minutes reviewing where you used to spend three hours writing.
 
-Grok Bot is SpaceXAI's agent product. It started as a beta on August 11, 2026 and reached version 1.0 on November 11, 2026. Each Bot runs on a cloud computer, can sign in to websites and operate them like a person, keeps working when your laptop is closed, and can run saved routines. You can create several Bots, each with its own role. SpaceXAI's own examples include a "Sales Outbound" Bot and an "Expense Manager" Bot (you'll meet the second one in the AI Accounting course).
-
-As of December 2026, access comes with The X Subscription (which bundles Grok, Grok Bot, Cursor and X Premium) from the Premium plan, $30 a month, up. Older SuperGrok and Cursor plans that included it keep it until you switch. Check [grok.com/pricing](https://grok.com/pricing) for current access before you buy. If you use a different agent (OpenAI Dots, Claude Duet or Cowork), the same job description and approval rules apply.
+Outreach is also where AI can do the most harm, fastest. One bad batch of emails can get your address marked as spam or break a law. So you hire the Bot on a short leash.
 
 ## Step 1: Give the Bot one job, in writing
 
-Grok Bot's docs recommend one focused job per Bot, stated in the first message, with a clear point where it stops and waits for you. Create a new Bot (the **+** button in the sidebar), name it "Sales Bot," and open with its job description:
+Grok Bot's guide says to give each Bot one job, stated in the first message, with a clear point where it stops and waits for you.
+
+1. In Grok Bot, click the **+** button in the sidebar. Name the new Bot "Sales Bot".
+2. Paste this as your first message:
 
 ```text
 You are my Sales Bot. Your one job: turn my lead list into ready-to-review first emails.
@@ -80,7 +93,9 @@ Each weekday morning:
 Remember these rules for every future task. Ask me if anything is unclear.
 ```
 
-Keep your voice notes in that first message too: "short sentences, no exclamation marks, never claim results we haven't delivered."
+3. Add a line on your voice: "Short sentences. No exclamation marks. Never claim results we have not delivered."
+
+You should see the Bot confirm its job and ask about anything unclear.
 
 :::figure
 id: loop
@@ -112,7 +127,7 @@ source: Lesson 2, Step 1
 
 ## Step 2: Lock down access and approvals
 
-This is where a Sales Bot is safe or not.
+This step decides whether a Sales Bot is safe.
 
 :::figure
 id: access
@@ -153,14 +168,18 @@ takeaway: Safest of all, the Bot cannot send. It drafts into a sheet and you sen
 source: Lesson 2, Step 2
 :::
 
-**Its own login.** Create a separate Google account for the Bot (for example a second user in your Google Workspace) and share only the two sheets it needs. When the Bot reaches a login screen, Grok Bot's docs say to click **Open computer** (or **Take over**) and type the password or two-factor code yourself. Never paste passwords into the chat.
+1. **Give it its own login.** Make a separate Google account for the Bot. Share only the two sheets it needs.
+2. **Type passwords yourself.** When the Bot reaches a sign-in screen, click **Open computer** or **Take over** and type the password. Never paste a password into the chat.
+3. **Add an approval rule.** Open **Settings**, then **General**, then **Auto-review**. Add an **Ask first** rule for sending any email or message to anyone outside.
 
-**Approval rules.** Grok Bot's Auto Review checks actions before they run. In **Settings → General → Auto-review**, add an **Ask first** rule for sending any external email or message. Ask-first rules beat allow rules when both match. When an approval card appears, check the target and content, then choose **Allow once** or **Deny**. Don't click **Always allow** for anything that sends.
+You should see your Ask first rule in the list.
 
-**Know the limits.** The docs warn that all your Bots share one cloud computer, so files and signed-in browser sessions are visible across them. Separate Bots are not a security boundary. Don't sign the Sales Bot's computer in to your bank or accounting app.
+When an approval card appears later, check who it goes to and what it says. Choose **Allow once** or **Deny**. Never click **Always allow** for anything that sends.
+
+All your Bots share one online computer. A file or a login one Bot can see, they all can see. Do not sign that computer in to your bank or your books.
 
 :::warning
-The safest setup is that the Bot cannot send at all. It drafts into a sheet, and you copy approved drafts into your own email. If you later let it send from a dedicated mailbox, keep the Ask first rule on every send. Approval controls the action before it runs. It cannot unsend an email.
+The safest setup is a Bot that cannot send at all. It drafts into a sheet. You copy the approved drafts into your own email. An approval stops an action before it runs. It cannot unsend an email.
 :::
 
 :::video
@@ -175,7 +194,7 @@ transcript: This is where a Sales Bot is safe, or not. Start with its own login:
 
 ## Step 3: Make sure your email lands
 
-Even perfect drafts fail if your domain looks like a spammer. Check these with whoever set up your email (or ask Claude to walk you through your domain host's settings):
+Perfect drafts still fail if mail services think you are a spammer. Three settings prove your email is really from you. They are called SPF, DKIM and DMARC.
 
 | Basic | What it does | What to do |
 |---|---|---|
@@ -186,7 +205,9 @@ Even perfect drafts fail if your domain looks like a spammer. Check these with w
 | Bounces | Bad addresses hurt your reputation | Only use addresses you traced to a source (Lesson 1) |
 | Complaints | People marking you as spam | Google's sender guidelines ask bulk senders to stay under a 0.3% spam rate; aim for near zero |
 
-Google and Yahoo's strictest rules (including one-click unsubscribe headers) apply to senders of 5,000 or more messages a day to personal accounts. A solo founder sending 10 personal emails a day is far below that, but the same habits keep you out of the spam folder.
+You do not need to learn how they work. Ask Claude: "Walk me through turning on SPF, DKIM and DMARC for [your email service], one step at a time." Or ask whoever set up your email.
+
+Then send yourself a test email at a Gmail address. Open it, click the three dots and choose **Show original**. You should see PASS next to SPF, DKIM and DMARC.
 
 :::figure
 id: basics
@@ -209,15 +230,17 @@ source: Lesson 2, Step 3. Google email sender guidelines
 
 ## Step 4: Follow the law and the platforms
 
-**CAN-SPAM (US).** The FTC's guide is clear that the law covers business-to-business email too. For every commercial email:
+**The US email law, CAN-SPAM.** The FTC says it covers email from one business to another too. Every sales email needs:
 
-- Honest From, Reply-To and subject line
-- Identify it as an ad or offer (a plain, honest pitch does this)
-- Include a valid postal address
-- Tell people how to opt out, and honor it within 10 business days
-- You stay responsible even if a tool or agent sends for you
+- An honest From name and subject line
+- A real postal address
+- A clear way to opt out, honored within 10 business days
 
-Each violating email can cost up to $53,088, per the FTC guide. Keep a "Do not contact" tab in your lead sheet, and tell the Bot to check it before drafting. If you email people in Canada, the EU or the UK, rules are stricter (often requiring consent first), so check with a lawyer before you do.
+You stay responsible when a tool or an AI sends for you. The FTC's guide says each email that breaks the law can cost up to $53,088.
+
+Add a tab called "Do not contact" to your lead sheet. Tell the Bot to check it before every draft.
+
+Canada, the EU and the UK are stricter. They often require consent first. Check with a lawyer before you email people there.
 
 :::figure
 id: canspam
@@ -247,7 +270,7 @@ takeaway: Up to $53,088 per violating email, per the FTC guide.
 source: FTC, CAN-SPAM Act compliance guide
 :::
 
-**LinkedIn.** LinkedIn's terms prohibit bots and automation that act on the site for you, including scraping and automated messages or connection requests. Accounts get restricted for it. Keep your Sales Bot off LinkedIn. If you later decide the time saved is worth that risk, Lesson 7 shows how to run LinkedIn steps in Origami's Sequencer with one real profile, a low daily cap and approval on.
+**LinkedIn.** Its terms ban tools that act on the site for you, and that covers automatic messages and connection requests. Accounts get restricted for it. Keep your Sales Bot off LinkedIn.
 
 :::video
 id: sales-l2-law
@@ -261,7 +284,7 @@ transcript: Every message your Bot drafts has to follow the law, and the platfor
 
 ## Step 5: Review drafts like an editor
 
-Each morning, open the Outreach queue and give each draft 60 seconds:
+Each morning, open the Outreach queue. Give each draft 60 seconds.
 
 :::figure
 id: review
@@ -286,15 +309,25 @@ source: Lesson 2, Step 5
 :::
 
 1. Is the specific detail true? Click the source.
-2. Would I send this if I'd written it myself?
+2. Would I send this if I had written it?
 3. Is the ask small and clear?
-4. Are the address and opt-out line there?
+4. Are the address and the opt-out line there?
 
-Mark each draft Approved, Edit, or Reject, with a few words on why. Then tell the Bot: "Read my notes in the Outreach queue and remember what I changed." Grok Bot is designed to learn preferences like your writing voice. Corrections are how it gets better.
+Mark each draft Approved, Edit or Reject, with a few words on why. Then tell the Bot: "Read my notes in the Outreach queue and remember what I changed."
+
+Send the approved ones yourself, from your own email.
 
 :::try-it
-Write the first three lines of your Sales Bot's job description: its one job, where it gets leads, and where it must stop. If you can't say where it stops, it isn't ready to hire.
+Write the first three lines of your Sales Bot's job description: its one job, where it gets leads and where it must stop. If you cannot say where it stops, it is not ready to hire.
 :::
+
+## If it goes wrong
+
+- **The test email shows FAIL.** Paste the "Show original" text into Claude and ask what to fix.
+- **Drafts all sound the same.** Add: "Open with one detail that could only be true of this business."
+- **The Bot drafted to a guessed address.** Reject it. Repeat the rule: only emails published on the business's own site.
+- **Someone replies "stop".** Add them to "Do not contact" the same day.
+- **Your emails go to spam.** Send fewer a day, and check the three settings again.
 
 :::checkpoint
 Q: An approval card from your Sales Bot shows it wants to send 12 emails at once. You've reviewed three. What should you do?
@@ -305,16 +338,15 @@ Why: Approval covers the whole action and can't be undone after sending. Only ap
 :::
 
 :::takeaways
-- One Bot, one written job, one clear stopping point: drafted, never sent
-- Its own Google account, passwords typed by you, an Ask first rule on every send
-- SPF, DKIM, DMARC and slow volume decide whether your emails land
-- CAN-SPAM covers B2B email: honest headers, postal address, working opt-out; no LinkedIn automation
+- One Bot, one written job, one clear stop: drafted, never sent.
+- Its own Google account, passwords typed by you and an Ask first rule on every send.
+- Three settings and a slow start decide whether your emails land.
+- The US email law covers business email: honest names, a postal address and a working opt-out.
 :::
 
 ## Go deeper
 
-- [Get started with Grok Bot](https://cursor.com/docs/grok-bot/get-started) - creating a Bot, giving it a role, signing in safely
-- [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - Auto Review, Ask first rules and the shared computer warning
-- [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) - the FTC's seven requirements
-- [Google email sender guidelines](https://support.google.com/mail/answer/81126) - authentication and spam-rate rules
-- [SpaceXAI's Grok Bot (VentureBeat)](https://venturebeat.com/orchestration/spacexais-grok-bot-turns-agents-into-persistent-digital-coworkers-that-can-operate-your-apps-for-120-per-month) - launch coverage, roles and access
+- [Get started with Grok Bot](https://cursor.com/docs/grok-bot/get-started) - making a Bot, giving it a role and signing in safely
+- [Grok Bot approvals, security and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - Auto Review, Ask first rules and the shared computer
+- [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) - what the FTC requires
+- [Google email sender guidelines](https://support.google.com/mail/answer/81126) - the settings and the spam limits

@@ -2,8 +2,10 @@
 module: 2
 lesson_number: 7
 course: build-product-and-site
-template: v2
+template: v3
 checked: 2026-12
+needs: build-product-and-site/6
+pairs: brand-in-a-day/3
 ---
 
 # Lesson 7: "Make It Feel Like This"
@@ -19,7 +21,7 @@ transcript: The fastest way to tell an agent what you want is to show it. A scre
 :::
 
 :::key-concept
-A **reference** is a picture of something whose feel you want: a site, an app, a printed menu, a receipt. An **annotated** reference has arrows and notes saying exactly what you like ("this much space", "labels this small"). Give the agent references **with** your design system skill, and ask it to take the **qualities** you marked, never the layout, words or images. **CleanShot X** is a Mac tool that makes capturing and marking up references fast; any screenshot tool with arrows and text works.
+A **reference** is a picture of something whose feel you want: a site, an app, a printed menu, a receipt. A **marked-up** reference has arrows and notes that say just what you like, such as "this much space" or "labels this small". Give your builder the references and your brand rules together. Ask it to take the **qualities** you marked, never the layout, words or pictures.
 :::
 
 :::figure
@@ -46,36 +48,46 @@ source: Build the Product and the Site, Lesson 7
 
 ## What you'll be able to do
 
-- Capture full pages, parts of screens and your own site with CleanShot X or a free alternative
-- Annotate a reference so the agent knows exactly what you like about it
-- Blur anything private before a screenshot goes to an agent
-- Brief an agent with references and your design system skill together
+- Capture whole pages, parts of a screen and your own site
+- Mark up a reference, so the builder knows just what you like about it
+- Blur anything private before a screenshot goes to an AI
+- Brief the builder with references and your brand rules together
 - Use the same method to report bugs on your own site
+
+## Before you start
+
+You need:
+
+- A screenshot tool with arrows and text. On a Mac, CleanShot X costs about $35 once. Free options work too: Snipping Tool on Windows, or `Cmd+Shift+5` on a Mac.
+- Your site folder and Claude Code
+- About 30 minutes
 
 ## Why this matters
 
-"Make it feel more premium" means nothing to an agent, or to a designer. "Make the spacing like this, the labels this size, and only one colour accent, like here," with a picture, is something it can act on. Annotated references are how designers brief each other, and they work the same way with agents, which can read images.
+"Make it feel more premium" means nothing to an AI, or to a designer.
 
-There's a line to hold, though. "Feel like" is fine. "Copy this" isn't: other companies' layouts, words, photos and logos are theirs.
+"Make the spacing like this, the labels this size, and only one accent color, like here", with a picture, is something it can act on. Designers brief each other this way. It works the same with AI builders, which can read pictures.
 
-## Capture with CleanShot X
+There is a line to hold. "Feel like" is fine. "Copy this" is not. Another company's layout, words, photos and logo belong to them.
 
-CleanShot X runs on Mac only. As of November 2026 it's sold as a one-time purchase (about $35, with a year of updates) or a Pro subscription with more cloud storage; check cleanshot.com on the day. The parts that matter here:
+## Step 1: Learn your capture tool
 
-- **Area capture**: drag a box around part of the screen.
-- **Scrolling capture**: one image of a whole long page, top to bottom.
-- **Annotate**: arrows, boxes, numbered steps and text, straight after the capture.
-- **Blur or pixelate**: hide names, emails and numbers before you share.
-- **Capture text**: copy the words out of any screenshot.
-- **Screen recording**: a short clip when a bug only shows up while you click.
+These are the parts of CleanShot X that matter here. Other tools have most of them.
 
-Every capture can be dragged straight from its preview into a Claude Code, Codex or Cursor window.
+- **Area capture.** Drag a box around part of the screen.
+- **Scrolling capture.** One picture of a whole long page, top to bottom.
+- **Annotate.** Add arrows, boxes, numbers and text right after the capture.
+- **Blur.** Hide names, emails and numbers before you share.
+- **Screen recording.** A short clip, for a bug that only shows when you click.
 
-**Not on a Mac?** Windows' Snipping Tool captures and marks up screens, and ShareX (free) adds scrolling capture. On a Mac without CleanShot, `Cmd+Shift+5` captures and the preview window has basic markup.
+Try it now. Capture part of any web page and draw one arrow on it.
 
-## Build a reference folder
+You should see a picture with your arrow. You can drag it straight into Claude Code.
 
-Make a folder in your repo, `design/references/`. For Rolling Ledger, the founder collected six:
+## Step 2: Build a reference folder
+
+1. Make a folder in your site folder called `design/references`.
+2. Collect five or six things whose feel you like. For Rolling Ledger, the founder chose these:
 
 | Reference | What she marked |
 |---|---|
@@ -86,7 +98,7 @@ Make a folder in your repo, `design/references/`. For Rolling Ledger, the founde
 | A ticket stub | "Small label, big number under it" |
 | Her own current site | "This button is too far down on a phone" |
 
-Notice that only two are websites. The best references for a food truck business come from the food truck world, which is the same advice the `frontend-design` skill gives.
+Only two are websites. The best references for a food truck business come from the food truck world. A hardscape company might use a paver catalog, a job sign or a quote sheet.
 
 :::figure
 id: refs
@@ -106,7 +118,10 @@ takeaway: The best references for a food truck business come from the food truck
 source: Lesson 7, Rolling Ledger's reference folder
 :::
 
-For each one: capture it, then annotate it with **one to three** arrows and short notes. More than three and the agent can't tell what matters. Save it with a name that says what it's for: `numbers-right-aligned.png`.
+3. Capture each one. Add **one to three** arrows with short notes. With more than three, the builder cannot tell what matters.
+4. Save each with a name that says what it is for, such as `numbers-right-aligned.png`.
+
+You should see five or six marked-up pictures in the folder.
 
 :::figure
 id: receipt
@@ -131,9 +146,9 @@ takeaway: Take the quality, not the design. Three marks at most.
 source: Lesson 7, fuel receipt reference
 :::
 
-## Brief the agent
+## Step 3: Brief the builder
 
-Drop two or three references into the chat with your request. Name the quality, the brand rule and the limit:
+Drag two or three references into the chat with your request. Name the quality, the brand rule and the limit:
 
 ```text
 Here are three references. From each, take only what's marked:
@@ -146,7 +161,7 @@ anything in the references. Don't copy any layout, words or images from
 them. Draw it in Paper first so I can compare it with the references.
 ```
 
-The last line links this lesson to Lesson 6: the agent draws on the Paper canvas, you look at the frame next to the references, and only then does it build.
+You should see a new design on the Paper canvas. Look at it next to the references. Only then does the builder build.
 
 :::figure
 id: brief
@@ -180,14 +195,16 @@ poster: /learn/video/build-product-and-site/bp-l7-references.jpg
 transcript: Here the Rolling Ledger founder takes a photo of a fuel receipt, opens it in CleanShot, and draws two arrows: numbers on the right, total biggest. She drags it into Claude Code with two more references. The agent draws the monthly summary in Paper: one big total at the top in coral, receipts listed below with amounts lined up on the right, in the brand's own fonts. It looks like Rolling Ledger, not like a receipt.
 :::
 
-## The same trick for bugs
+## Step 4: Use the same trick for bugs
 
-Annotated screenshots are the best bug reports too. On your own site:
+A marked-up screenshot is the best bug report too. On your own site:
 
-1. Capture the problem (scrolling capture for a whole page, a short recording for something that happens on click).
-2. Draw one arrow and write what's wrong and what you expected: "Button is below the fold on a phone; should be visible without scrolling."
+1. Capture the problem. Use scrolling capture for a whole page, or a short recording for something that happens on a click.
+2. Draw one arrow. Write what is wrong and what you expected: "Button is too low on a phone. It should show without scrolling."
 3. Blur any real customer details.
-4. Drop it into the agent with "Fix this. Show me a screenshot of the fix at 390 wide."
+4. Drag it into the chat with: "Fix this. Show me a screenshot of the fix at 390 wide."
+
+You should see a screenshot with the problem fixed.
 
 :::figure
 id: flow
@@ -214,19 +231,26 @@ source: Lesson 7, The same trick for bugs
 :::
 
 :::warning
-Screenshots go to the model, so blur names, emails, account numbers and anything from a customer's screen before you share them. And keep references as inspiration: never ask an agent to recreate another company's page, or to use its images, logo or words. "Feel like" a calm pricing page is fine; "make ours look exactly like theirs" is not.
+Screenshots go to the AI. Blur names, emails, account numbers and anything from a customer's screen before you share. Keep references as inspiration. Never ask a builder to remake another company's page, or to use its pictures, logo or words. "Feel like a calm pricing page" is fine. "Make ours look just like theirs" is not.
 :::
 
 :::try-it
-Find one thing in the physical world of your business, a menu, a receipt, a sign, a form, and take a photo. Mark one quality you'd want on your site. That's your first reference.
+Find one thing in the physical world of your business: a menu, a receipt, a sign or a form. Take a photo. Mark one quality you would want on your site. That is your first reference.
 :::
+
+## If it goes wrong
+
+- **The builder copied the reference's layout.** Say: "Take only the marked qualities. Keep our own layout."
+- **The result uses the reference's colors.** Say: "Our brand colors win. Redo it with them."
+- **The builder missed what you marked.** Use fewer marks, bigger arrows and shorter notes.
+- **Your screenshot shows private details.** Delete it from the chat, blur it and send it again.
 
 :::checkpoint
 Q: How many things should you mark on one reference?
 - [ ] As many as you can see
 - [x] One to three
 - [ ] None; the agent will work it out
-Why: With one to three marks the agent knows exactly what matters. More than that and it has to guess which ones you care about.
+Why: With one to three marks the agent knows just what matters. With more, it has to guess which ones you care about.
 :::
 
 :::checkpoint
@@ -234,18 +258,18 @@ Q: Your reference uses green, and your brand is ink, coral and cream. What shoul
 - [ ] Use green, since you liked the reference
 - [x] Take only the marked qualities, and use the design system skill's colours
 - [ ] Mix green into the brand
-Why: The brief says the design system skill wins over anything in the references. You're borrowing a quality, not a palette.
+Why: The brief says the brand rules win over anything in the references. You are borrowing a quality, not a set of colors.
 :::
 
 :::takeaways
-- An annotated reference with one to three marks tells an agent more than a paragraph of adjectives.
-- CleanShot X captures, scrolls, annotates and blurs on a Mac; Snipping Tool or ShareX do the job on Windows.
-- Brief with references and your design system skill together, and ask for the quality, not the copy.
+- A reference with one to three marks tells a builder more than a paragraph of adjectives.
+- Any tool that captures, marks up and blurs will do.
+- Brief with references and your brand rules together. Ask for the quality, not the copy.
 - Use the same method for bug reports, and blur anything private first.
 :::
 
 ## Go deeper
 
 - [CleanShot X](https://cleanshot.com) - features and pricing
-- [ShareX](https://getsharex.com) - a free alternative for Windows
-- [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) - why references from your subject's own world work better
+- [ShareX](https://getsharex.com) - a free option for Windows
+- [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) - why references from your own trade work better

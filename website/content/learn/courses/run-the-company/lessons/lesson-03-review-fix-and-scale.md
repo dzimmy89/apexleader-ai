@@ -2,13 +2,16 @@
 module: 1
 lesson_number: 3
 course: run-the-company
-template: v2
+template: v3
+checked: 2026-12
+needs: run-the-company/2
+pairs: ai-sales/9, always-on-agents/5
 ---
 
 # Lesson 3: Review, Fix and Scale
 
 :::key-concept
-At the end of the week, you review your company the way a manager reviews a team: what got done, what went wrong, what each agent cost, and what each one earned. Then you make three kinds of change: fix a job description, pull back access, or give a proven agent a little more scope. Scope is earned in clean weeks, never assumed.
+At the end of the week, review your company the way a manager reviews a team. What got done? What went wrong? What did each agent cost, and what did it earn? Then make three kinds of change. Fix an agent's instructions. Pull back access. Or give a proven agent a little more to do. More responsibility is earned in clean weeks. It is never assumed.
 :::
 
 :::figure
@@ -35,18 +38,30 @@ source: Run the Company, Lesson 3
 
 ## What you'll be able to do
 
-- Score each agent on a one-page report card using the week's logs
-- Turn every correction into a permanent fix in that agent's job description
-- Run a monthly access and cost audit
-- Decide when to scale an agent, add a new one, or retire one
+- Score each agent on a one-page report card
+- Turn every correction into a lasting fix in that agent's instructions
+- Run a monthly check of access and costs
+- Decide when to give an agent more, add a new one or retire one
+
+## Before you start
+
+You need:
+
+- Your scorecard and decisions from Lesson 1
+- Your `Corrections` document and daily records from Lesson 2
+- About an hour on Friday afternoon
 
 ## Why this matters
 
-Agents don't get better on their own. A Grok Bot keeps its role context and a Dot learns your preferences, but the instructions you wrote in week one still drive most of their behavior, and they will repeat the same mistake until you change them. Meanwhile, routines keep running, logins pile up, and usage quietly grows. The Friday review is where you turn a week of small frustrations into lasting fixes, and where you make growth decisions with evidence instead of excitement.
+Agents do not get better by themselves. The instructions you wrote in week one still drive most of what they do. They repeat the same mistake until you change those instructions.
+
+Meanwhile, scheduled jobs keep running, logins pile up and costs quietly grow.
+
+The Friday review turns a week of small annoyances into lasting fixes. It also lets you make growth decisions with evidence, not excitement.
 
 ## Step 1: Gather the evidence
 
-You built the inputs during the week:
+You built these during the week.
 
 :::figure
 id: evidence
@@ -75,14 +90,14 @@ items:
 source: Lesson 3, Step 1
 :::
 
-- **Scorecard** from Monday, updated with Friday's numbers
+- **Scorecard** from Monday, with Friday's numbers added
 - **Decision Log** from the Monday session
 - **Triage Log** and the Friday summary from Exercise 2
-- **Corrections** doc with every miss
-- Each agent's activity record: Grok Bot routine run history, Dot Activity View, your builder's merged pull requests, Duet's thread
-- **Friday usage report** from the T3 Code course, if you run your coding agents there: tokens, limit hits and a keep, upgrade or drop decision for each AI plan
+- **Corrections** document with every miss
+- Each agent's own record of what it did, such as a Grok Bot's run history, a Dot's Activity View or Duet's chat
+- **Friday usage report** from the T3 Code course, if you use it
 
-Ask Duet (or your fallback) to assemble a first draft, then check it:
+1. Ask Duet, or Claude with the files attached, for a first draft. Paste this:
 
 ```text
 Using the Scorecard, Decision Log, Triage Log and Corrections docs for this week,
@@ -95,7 +110,11 @@ draft a one-page review:
 Use only what's in the docs. Mark anything uncertain. Don't send this to anyone.
 ```
 
-## Step 2: The agent report card
+2. Check the draft against the documents.
+
+You should have a one-page review of the week.
+
+## Step 2: Fill in the agent report card
 
 Score each agent on the same five lines. Keep it honest and short.
 
@@ -107,7 +126,12 @@ Score each agent on the same five lines. Keep it honest and short.
 | Your time | How long did its approvals and fixes take you? | Shrinking; well under its time saved |
 | Cost | What did it use this week (plan usage, add-on usage, ad spend it recommended)? | Inside the budget you set |
 
-A report card with a "boundaries" problem is never a scaling candidate that week, however good the output.
+1. Make one card per agent.
+2. Mark any agent with a "Boundaries" problem.
+
+An agent with a boundaries problem gets nothing new that week, however good its work.
+
+You should have one short card for each agent.
 
 :::figure
 id: card
@@ -136,7 +160,7 @@ source: Lesson 3, Step 2
 
 ## Step 3: Fix, don't fume
 
-Every line in your Corrections doc becomes one of three fixes:
+Every line in your Corrections document becomes one of three fixes.
 
 :::figure
 id: fixes
@@ -153,11 +177,11 @@ takeaway: Test every change on a safe input before the next live run.
 source: Lesson 3, Step 3
 :::
 
-1. **Instruction fix.** The agent didn't know. Add a line to its job description, skill or Custom Rules. Example: "Never use customer names in posts without a 'permission: yes' note in the calendar."
-2. **Access fix.** The agent could reach something it shouldn't, or couldn't reach what it needed. Remove access, or add the smallest access that solves it.
-3. **Process fix.** The handoff was the problem. Example: the Sales Bot's report arrived after Duet's brief ran, so move the routine to 7:30 AM.
+- **Instruction fix.** The agent did not know. Add a line to its instructions. For example: "Never use customer names in posts without a 'permission: yes' note in the calendar."
+- **Access fix.** The agent could reach something it should not, or could not reach what it needed. Remove access, or add the smallest access that solves it.
+- **Process fix.** The handoff was the problem. For example, the Sales Bot's report arrived after Duet's brief ran. Move the report to 7:30 AM.
 
-Ask the agent itself to propose the instruction fix, then edit it yourself:
+1. Ask the agent to propose its own instruction fix. Paste this into its chat:
 
 ```text
 This week you made these mistakes (pasted from Corrections). For each, propose
@@ -165,21 +189,26 @@ one line to add to your job description or skill that would prevent it. Don't
 change anything yet. Show me the full updated job description for approval.
 ```
 
-Test the change on a safe input before the next live run. For Grok Bot routines, that's Test run; for a Dot, give it a one-off sample task; for Duet, tell it in the thread and watch Monday's brief.
+2. Edit the result yourself and save it.
+3. Test the change on something safe before the next real run. In Grok Bot, use Test run. For a Dot, give it a one-off sample job. For Duet, tell it in the chat and watch Monday's brief.
+
+You should see the mistake not repeat in the test.
 
 :::warning
-Once a month, run an access audit. List every agent, every account it can log into, its role, and when you last reviewed it. Remove anything unused. Rotate any API key that was ever pasted somewhere it shouldn't have been. On Grok Bot, remember all Bots share one computer: sign out of sites no Bot needs. A forgotten login is a risk with no upside.
+Once a month, check access. List every agent, every account it can sign in to, its role and when you last reviewed it. Remove anything unused. Replace any secret key that was ever pasted somewhere it should not be. In Grok Bot, all Bots share one computer, so sign out of sites no Bot needs. A forgotten login is all risk and no benefit.
 :::
 
 ## Step 4: Decide what to scale
 
-Use simple, written rules so excitement doesn't make the call.
+Use simple written rules, so excitement does not make the call.
 
-**Give an agent more scope** when it has had two to four clean weeks: no boundary problems, corrections trending down, and its numbers reliable when you spot-check them. Scale in one small step: one new channel, one new task type, or a slightly larger ad budget you approve. The approval gates on public actions and money never go away.
+**Give an agent more to do** after two to four clean weeks. Clean means no boundaries problems, fewer corrections each week and numbers that hold up when you check them. Add one small thing: one new channel, one new kind of job or a slightly larger ad budget that you approve. Your approval on public actions and money never goes away.
 
-**Add a new agent** when one job keeps showing up in your Triage Log as delegated work that no agent owns, and it takes you more than an hour a week. Write its job description, access table and report format before you create it.
+**Add a new agent** when one job keeps showing up in your Triage Log with no owner, and it takes you more than an hour a week. Write its instructions, access list and report format before you create it.
 
-**Retire or pause an agent** when it costs you more time in corrections and approvals than it saves, three weeks running. Pause its routines, sign it out, remove its access, and keep its last job description in case you return to it.
+**Retire or pause an agent** when it costs you more time than it saves, three weeks in a row. Pause its scheduled jobs, sign it out and remove its access. Keep its last instructions in case you come back to it.
+
+**Upgrade your plan** only when a limit blocks work on your scorecard priorities. A shiny new feature is not a reason. Check the current pricing pages first.
 
 :::figure
 id: scale
@@ -205,7 +234,7 @@ takeaway: Approval gates on public actions and money never go away.
 source: Lesson 3, Step 4
 :::
 
-**Upgrade your plan** only when a usage limit blocks work on your scorecard priorities, not because a new feature looks good. Compare against the stack you chose in Start Here, and check the vendors' current pricing pages.
+1. Paste your rules and report cards into Claude with this:
 
 ```text
 Here are my agent report cards for the last 3 weeks (pasted). Apply these rules:
@@ -213,15 +242,22 @@ Here are my agent report cards for the last 3 weeks (pasted). Apply these rules:
 scale (name the one step), fix (name the fix), or retire. Explain in one line each.
 ```
 
-The recommendation is input. The decision is yours, written in your Decision Log.
+2. Read the advice. Then write your own decision in the Decision Log.
+
+You should have one decision per agent: keep, scale, fix or retire.
 
 :::try-it
-Pick the agent that annoyed you most this week. Write the one sentence you wish its instructions had said. Paste it into its job description now. That's a fix most founders never make.
+Pick the agent that annoyed you most this week. Write the one sentence you wish its instructions had said. Paste it into its instructions now. Most founders never make that fix.
 :::
 
 ## Step 5: Close the loop
 
-Finish the review by writing next Monday's starting point: what you changed in each agent, what you're testing, and any scorecard target you're adjusting. Put it at the top of the reports place so Monday's session starts there. That is the whole operating system: Monday sets the week, the daily brief runs it, Friday improves it. Repeat it, and the company gets a little better every week while your hours stay about the same.
+1. Write next Monday's starting point: what you changed in each agent, what you are testing and any target you are adjusting.
+2. Put it at the top of the reports place.
+
+You should see that note first when Monday's session starts.
+
+That is the whole system. Monday sets the week. The daily brief runs it. Friday improves it. Repeat it, and the company gets a little better each week while your hours stay about the same.
 
 :::figure
 id: loop
@@ -242,6 +278,13 @@ center: A little better each week
 source: Lesson 3, Step 5
 :::
 
+## If it goes wrong
+
+- **You have no Corrections document.** Start one now. Write down this week's misses from memory.
+- **The same mistake came back.** The fix was too vague. Make it one clear "Never" or "Always" line.
+- **You cannot tell what an agent costs.** Check your plan's usage page. Write the number on its card each Friday.
+- **You want to give a new agent everything.** Start it with one job and read-only access.
+
 :::checkpoint
 Q: Your Marketing Bot had excellent results this week but once posted a reply to a customer comment without approval. Should you expand its scope next week?
 - [ ] Yes, its results earned it
@@ -251,15 +294,15 @@ Why: Boundary problems disqualify scaling that week. Results don't make an unapp
 :::
 
 :::takeaways
-- Review each agent on output, accuracy, boundaries, your time and cost
-- Every correction becomes an instruction, access or process fix, tested before the next live run
-- Audit access and costs monthly; remove what isn't used
-- Scale in small steps after clean weeks; approvals on public actions and money stay forever
+- Review each agent on output, accuracy, boundaries, your time and cost.
+- Every correction becomes an instruction, access or process fix. Test it before the next real run.
+- Check access and costs each month. Remove what is not used.
+- Scale in small steps after clean weeks. Your approval on public actions and money stays for good.
 :::
 
 ## Go deeper
 
-- [Grok Bot: Manage and protect](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - recommended practices for reviewing connectors, routines and access
-- [Grok Bot: Skills, routines and automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) - editing skills, Test run and routine run history
+- [Grok Bot: Manage and protect](https://docs.x.ai/grok-bot/approvals-security-and-privacy) - good practice for reviewing what a Bot can reach
+- [Grok Bot: Skills, routines and automations](https://docs.x.ai/grok-bot/skills-routines-and-automations) - Test run and run history
 - [OpenAI Help: Dots privacy, security and safety FAQs](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs) - Activity View, Custom Rules and what approvals cover
 - [SiliconANGLE: Anthropic introduces Claude Duet](https://siliconangle.com/2026/10/22/anthropic-introduces-claude-duet-a-proactive-ai-agent-for-professionals/) - Duet's limits and why to check its judgment

@@ -2,15 +2,16 @@
 module: 1
 lesson_number: 1
 course: claude-for-founders
-template: v2
+template: v3
 checked: 2026-12
 needs: ai-basics/3
+pairs: ai-basics/4
 ---
 
 # Lesson 1: Prompts, Files and Memory
 
 :::key-concept
-Claude does its best work when it knows your business. You give it that context three ways: a well-built prompt, the files you attach, and memory that carries what it learned into later chats. Get those three right and Claude stops sounding generic and starts sounding like your strategist.
+Claude does its best work when it knows your business. You tell it in three ways: a clear request, the files you attach, and memory, which carries what it learned into later chats. Get those three right and it stops sounding like anyone's helper and starts sounding like yours.
 :::
 
 :::figure
@@ -37,29 +38,35 @@ source: Claude for Founders, Lesson 1
 
 ## What you'll be able to do
 
-- Write a prompt that names the role, the context, the task and the output you want
-- Attach the right files so Claude works from your real numbers and documents
-- Turn memory on, check what Claude remembers, and edit or delete it
-- Choose when to use an incognito chat or a chat with memory turned off
+- Write a request, called a prompt, with a role, background, a task and the output you want
+- Attach files so Claude works from your real numbers
+- See what Claude remembers about you, and edit or delete it
+- Keep a chat out of memory when you want to
+
+## Before you start
+
+You need:
+
+- A Claude account. Free is enough for Lessons 1 to 4 of this course. Lesson 5 needs Pro, at $20 a month.
+- One real file from your business, such as a price list or a sales sheet
+- About 13 minutes
+
+If you did AI Basics Lesson 3, the first part will feel familiar. This lesson goes one step further.
 
 ## Why this matters
 
-As a solo founder you are the CEO, the marketer and the bookkeeper. Claude is the first hire on your AI team: a strategist and writer who never gets tired. But a new hire with no briefing writes bland copy and gives safe advice. Five minutes spent on context saves an hour of rewrites, and memory means you brief Claude once instead of every morning.
+You are the boss, the marketer and the bookkeeper. Claude is a writer and thinking partner who never gets tired.
 
-## Which plan you need
-
-Claude has four individual plans: Free, Pro ($20 a month), Max (from $100) and Ultra ($200). As of December 2026, every plan includes chat, web search, file creation, memory, connectors, skills and artifacts. Pro adds more usage, Claude Code, Research and full Projects (Free is capped at five projects). Max adds more of Pro's usage. Ultra, which replaced the old Max 20x in November 2026, adds 10x Pro's weekly usage, drops the five-hour limit once your account is verified, and gets new features first. Check the [current plan comparison](https://claude.com/pricing) before you pay, because limits and prices change.
-
-For this course, Free is enough for Lessons 1 to 4. Lesson 5 (file work, formerly called Cowork) needs a paid plan.
+But a new hire with no briefing writes bland copy and gives safe advice. Five minutes of background saves an hour of rewrites. And memory means you brief it once, not every morning.
 
 ## Build a prompt like a brief
 
-A good prompt reads like a brief you would hand a freelancer. It has four parts:
+A prompt is what you type to Claude. A good one reads like a brief you would hand a freelancer. It has four parts.
 
-1. **Role**: who Claude should act as.
-2. **Context**: who you are, who the customer is, what you already know.
-3. **Task**: the one thing you want done.
-4. **Output**: the format, length and tone you expect.
+1. **Role.** Who Claude should act as.
+2. **Background.** Who you are, who the customer is, what you already know. The lesson's figures call this "context".
+3. **Task.** The one thing you want done.
+4. **Output.** The form, length and tone you expect.
 
 Here is a weak prompt and a strong one for the same job.
 
@@ -95,44 +102,45 @@ Write a cold email for my business.
 ```
 
 ```text
-Act as a direct-response copywriter for small service businesses.
+Act as a copywriter for small service businesses.
 
-Context: I run Rolling Ledger, a monthly bookkeeping service for independent
-food trucks in the US. Owners are busy, work with their hands all day,
-and hate paperwork. Most use a card reader and a shoebox of receipts.
+Background: I run Rolling Ledger, a monthly bookkeeping service for
+food trucks. Owners are busy, work with their hands all day, and hate
+paperwork. Most have a card reader and a shoebox of receipts.
 Our offer is flat-fee monthly books plus a one-page profit report.
 
-Task: Write a first-touch cold email to a food truck owner.
+Task: Write a first email to a food truck owner who has never heard of us.
 
-Output: Under 120 words. Plain language, no jargon. One clear call to action:
-reply "yes" for a free 15-minute books check. Give me two subject line options.
+Output: Under 120 words. Plain words. One clear next step: reply "yes"
+for a free 15-minute books check. Give me two subject lines.
 ```
 
-The second version gives Claude the facts it needs to be specific. If you skip the context, Claude fills the gaps with guesses.
+The second one gives Claude the facts it needs. Skip the background and it fills the gaps with guesses.
+
+A contractor would write the same four parts with different facts: paver patios and retaining walls, homeowners in three named neighbourhoods, a free estimate as the next step.
 
 Two habits make prompts better fast:
 
-- **Ask Claude to ask first.** End with "Before you write, ask me up to five questions that would make this better." You will often discover what you forgot to say.
-- **Iterate in the same chat.** Say "shorter," "warmer," or "rewrite the opening for an owner who has been burned by an accountant before." Claude keeps the earlier context.
+- **Ask Claude to ask first.** End with: "Before you write, ask me up to five questions that would make this better." You will find what you forgot to say.
+- **Fix it in the same chat.** Say "shorter" or "warmer". Claude keeps what you told it before.
 
-## Work from files, not memory of files
+## Work from your files
 
-Claude reads what you attach. Drag files into the message box or use the "+" button. Good candidates for a founder:
+Claude reads what you attach.
 
-- A pricing sheet or a spreadsheet export of last quarter's sales
-- A competitor's brochure saved as a PDF
-- Your notes from customer calls
-- A draft you want edited
-
-Then point Claude at the file and tell it what to do with it:
+1. Press the **plus** button next to the typing box.
+2. Pick a file. A price list, a sales sheet, notes from customer calls, a draft you want fixed.
+3. Say what to do with it.
 
 ```text
-Attached is a CSV of my last 90 days of sales. Find my three best-selling
-services by revenue, flag anything that looks like a pricing mistake, and give me
-the answer as a short table plus three plain-English takeaways.
+Attached is a list of my last 90 days of sales. Find my three best-selling
+services by revenue. Flag anything that looks like a pricing mistake.
+Give me a short table and three plain-English points.
 ```
 
-Claude can also create files for you, such as a Word document, a spreadsheet with working formulas, or a slide deck, when "Code execution and file creation" is turned on in Settings > Capabilities. Ask for the file by name: "Give me this as an Excel file with a totals row."
+You should see a table and three points that use numbers from your file.
+
+Claude can also make a file for you. Ask by name: "Give me this as an Excel file with a totals row."
 
 :::figure
 id: files
@@ -160,20 +168,26 @@ source: Lesson 1, Work from files
 :::
 
 :::warning
-Don't paste secrets into a chat: no passwords, API keys, full card numbers or bank logins. If a file contains customer personal data, remove the columns Claude doesn't need before you upload it.
+Keep secrets out of a chat: no passwords, full card numbers or bank logins. If a file has customers' personal details, remove the columns Claude doesn't need before you add it.
 :::
 
 ## Memory: brief Claude once
 
-Memory lets Claude carry useful facts from one chat into the next. Since July 2026, memory is stored as individual, categorized entries that Claude updates as you talk, and since August 2026 those entries appear under **Topics** in Settings > Memory.
+Memory lets Claude carry useful facts from one chat into the next. It is on by default on Free, Pro, Max and Ultra.
 
-What you should know, as of December 2026:
+To see what it remembers:
 
-- **It is on by default** for Free, Pro, Max and Ultra. Team and Enterprise owners turn it on for their organization.
-- **Turn it on or off** in Settings > Memory with "Generate memory from chats." When you turn it off you can **Pause memory** (keep what exists, stop using it) or **Reset memory** (delete everything, including project memories).
-- **See and edit it** in Settings > Memory under Topics. Open a topic, edit it, or delete it. You can also just say "Remember that our fee is flat monthly, never hourly" or "Forget what I said about the bakery idea."
-- **Sensitive topics** such as health or politics are not saved unless you turn on "Include sensitive topics in memory."
-- **Chat search** ("Search and reference chats" in the same settings page) lets Claude look up past conversations. It is available on paid plans, not Free.
+1. Click your name in the bottom corner, then **Settings**.
+2. Click **Memory**.
+3. Look under **Topics**. Open one to read it.
+
+You should see short notes about you and your business, sorted by topic.
+
+You can change it three ways:
+
+- **Edit or delete a topic** on that page.
+- **Tell it in a chat.** "Remember that our fee is flat monthly, never hourly." Or "Forget what I said about the bakery idea."
+- **Switch it off.** On the same page, turn off **Generate memory from chats**. You can pause it, which keeps what is there, or reset it, which deletes everything.
 
 :::figure
 id: memory
@@ -194,14 +208,14 @@ source: Claude help center, memory and chat search
 asof: October 2026
 :::
 
-### When to switch memory off
+### When to keep a chat out of memory
 
 Not every chat should shape how Claude sees your business.
 
-- **Incognito chat**: click the ghost icon in the upper right of a new chat. It is not saved to history or memory. Use it for one-off questions, a sensitive personal matter, or testing a prompt with a clean slate.
-- **Memory off for one chat**: start a new chat, open "+", switch "Memory" off, then send your first message. The setting locks after that first message. Unlike incognito, the chat stays in your history.
+- **Incognito chat.** Click the ghost icon at the top right of a new chat. It is not saved anywhere. Use it for a one-off question or anything personal.
+- **Memory off for one chat.** Start a new chat, press **plus**, and switch **Memory** off before your first message. The chat stays in your list, but nothing is learned from it.
 
-A good rule: business strategy chats use memory. Brainstorms about a different idea, or anything personal, go incognito.
+A simple rule: business chats use memory. Anything personal, or about a different idea, goes incognito.
 
 :::figure
 id: incognito
@@ -224,12 +238,12 @@ source: Lesson 1, When to switch memory off
 :::
 
 :::try-it
-Open Claude and type: "What do you remember about me and my business? List it as bullets and tell me where each item came from." Then open Settings > Memory and compare. Delete anything that is out of date.
+Open Claude and type: "What do you remember about me and my business? List it as bullets." Then open Settings, Memory and compare. Delete anything that is out of date.
 :::
 
 ## Put it together: your founder brief
 
-The fastest way to get value is a reusable founder brief: a short block of context you paste at the start of important chats (and later put into a Project in Lesson 2). Keep it under a page:
+The quickest win is a founder brief: a short block of facts you paste at the start of important chats. Keep it under a page. In Lesson 2 you will store it so you never paste it again.
 
 :::figure
 id: founderbrief
@@ -264,33 +278,51 @@ note: Rolling Ledger example
 
 ```text
 FOUNDER BRIEF
-Business: Rolling Ledger, monthly bookkeeping for independent food trucks (US).
-Customer: food truck owner-operators, 1 to 5 staff, $150k to $600k revenue.
+Business: Rolling Ledger, monthly bookkeeping for food trucks.
+Customer: food truck owner-operators, 1 to 5 staff.
 Offer: flat monthly fee, books closed by the 10th, one-page profit report.
 Voice: plain, warm, practical. No accounting jargon. Short sentences.
-Goals this quarter: 10 paying clients, a simple website, a referral program.
-Rules: never promise tax outcomes; tax questions go to a licensed CPA.
+Goals this quarter: 10 paying clients, a simple website, a referral scheme.
+Rules: never promise a tax result. Tax questions go to a licensed CPA.
 ```
 
 If you don't have a business yet, use Rolling Ledger as your practice business through this course.
 
+## What it costs
+
+| Plan | Price | What changes |
+|---|---|---|
+| Free | $0 | Chat, files and memory, with a limit on how much you can use |
+| Pro | $20 a month | More use, Claude Code, and more than five Projects |
+| Max | $100 a month | Much more use |
+| Ultra | $200 a month | The most use, for people who build all day |
+
+Check the [plan page](https://claude.com/pricing) before you pay. Prices and limits change.
+
+## If it goes wrong
+
+- **The answer is still bland.** Your background was thin. Add three real facts: who the customer is, what you charge, what makes you different.
+- **It ignored your file.** Name the file in your prompt: "Using the attached price list, ..."
+- **It remembers something wrong.** Open Settings, Memory, find the topic and fix or delete it. Or say "That's wrong. Our fee is $149, not $129. Remember that."
+- **It remembers something private.** Delete that topic. Next time use an incognito chat.
+- **You can't find Memory in Settings.** Update the app. On a work account, your organisation's owner may have it switched off.
+
 :::checkpoint
-Q: You want Claude to help plan a surprise party for your partner, and you don't want that to show up in future business chats. What should you use?
+Q: You want Claude to help plan a surprise party, and you don't want that turning up in your business chats. What should you use?
 - [ ] A normal chat, then ask Claude to forget it later
 - [x] An incognito chat
-- [ ] A project with "Use account memory" turned on
-Why: Incognito chats are not saved to history or memory, so nothing carries over. Asking Claude to forget after the fact works, but it is an extra step you might miss.
+- [ ] A chat with memory switched on
+Why: An incognito chat is not saved to your history or to memory, so nothing carries over. Asking it to forget later works, but it is a step you might miss.
 :::
 
 :::takeaways
-- Brief Claude like a freelancer: role, context, task, output.
-- Attach real files and say exactly what to do with them; keep secrets and unneeded personal data out.
-- Memory is on by default on individual plans; review and prune it in Settings > Memory.
-- Use incognito or memory-off chats for anything that should not shape future answers.
+- Brief Claude like a freelancer: role, background, task, output
+- Attach real files and say what to do with them. Keep secrets out
+- Memory is on by default. Check and tidy it in Settings
+- Use an incognito chat for anything that should not shape later answers
 :::
 
 ## Go deeper
 
-- [Use Claude's chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) - memory settings, incognito, project memory
-- [Claude release notes](https://support.claude.com/en/articles/12138966-release-notes) - dated changes to memory, Cowork and artifacts
-- [Claude plans and pricing](https://claude.com/pricing) - current plan comparison
+- [Use Claude's chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) - memory settings and incognito chats
+- [Claude plans and pricing](https://claude.com/pricing) - the current plan comparison

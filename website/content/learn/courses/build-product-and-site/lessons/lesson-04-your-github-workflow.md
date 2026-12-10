@@ -2,14 +2,16 @@
 module: 1
 lesson_number: 4
 course: build-product-and-site
-template: v2
-needs: github-for-founders/2
+template: v3
+checked: 2026-12
+needs: github-for-founders/2, build-product-and-site/2
+pairs: claude-code/4
 ---
 
 # Lesson 4: Your GitHub Workflow
 
 :::key-concept
-GitHub is where your site's code lives, with every version saved. Your agents do the typing: they make a branch, commit the change and open a pull request. You do the approving: you look at the preview and the change list, then click merge. Nothing reaches the live site without your click.
+GitHub is where your site's files live, with every version saved. Your AI builder does the typing. It makes a branch, commits the change and opens a pull request. You do the approving. You look at the result and the list of changes, then click merge. Nothing reaches the live site without your click.
 :::
 
 :::figure
@@ -38,23 +40,36 @@ source: Build the Product and the Site, Lesson 4
 
 - Put your site in a GitHub repository with a clean history
 - Explain branch, commit, pull request and merge in one sentence each
-- Run a simple loop where agents propose changes and you approve them
+- Run a simple loop where the builder proposes and you approve
 - Keep secrets, private files and accidental deletions out of your repo
+
+## Before you start
+
+You need:
+
+- Your site folder from Lessons 2 and 3
+- A free GitHub account with two-factor sign-in turned on. GitHub Lesson 1 shows you how.
+- GitHub's `gh` tool, installed and signed in. Claude Code Lesson 4 walks you through it.
+- About 30 minutes
 
 ## Why this matters
 
-Without version control, your site lives in one folder on one laptop, and every agent session is a gamble. With GitHub, every change is saved, labeled and reversible. It also gives you an approval gate: a pull request is a change waiting for your yes. That fits the rule that runs through this whole program: agents prepare, you approve anything that goes out into the world. Your website is out in the world.
+Right now your site lives in one folder on one laptop. Every build session is a gamble.
+
+With GitHub, every change is saved, labeled and easy to undo. You also get an approval step. A pull request is a change waiting for your yes.
+
+That fits the rule of this whole program: AI prepares, and you approve anything that goes out into the world. Your website is out in the world.
 
 ## Four words in plain English
 
 | Word | Plain English | Rolling Ledger example |
 |---|---|---|
-| Repository (repo) | The project folder, stored on GitHub with its full history | `rolling-ledger-site` |
-| Commit | A saved snapshot with a note about what changed | "Add FAQ section from content/faq.md" |
+| Repository, or repo | The project folder, kept on GitHub with its full history | `rolling-ledger-site` |
+| Commit | A saved snapshot with a note on what changed | "Add FAQ section from content/faq.md" |
 | Branch | A safe copy to work on without touching the live version | `faq-section` |
-| Pull request (PR) | A request to merge a branch into the main version, with a list of changes for review | "Add FAQ section" waiting for your approval |
+| Pull request, or PR | A request to add a branch to the main version, with a list of changes to review | "Add FAQ section", waiting for your yes |
 
-The main branch (usually called `main`) is your live site. Lesson 5 connects it to your host so that whatever is on `main` gets published.
+The main branch is called `main`. It is your live site. In Lesson 5, whatever is on `main` gets published.
 
 :::figure
 id: words
@@ -84,15 +99,8 @@ source: Lesson 4, Four words
 
 ## Set it up once
 
-You need a GitHub account. A free account is enough for this course. Turn on two-factor authentication in your account settings before you do anything else: this account will control your public website.
-
-Then pick how you'll talk to GitHub. Any of these work:
-
-- **Let the agent do it.** Claude Code, Cursor and Codex can all run git commands. Claude Code's docs recommend installing GitHub's `gh` command-line tool so Claude can create repos and pull requests for you. You log in to `gh` yourself, in your browser.
-- **GitHub Desktop.** A free app with buttons for commit, push, branch and pull request. Good if you like to see what's happening.
-- **The GitHub website.** You can review and merge pull requests entirely in the browser, which is all you need day to day.
-
-A first-time setup prompt for your coding agent:
+1. Open your site folder in Claude Code.
+2. Paste this:
 
 ```text
 Turn this folder into a git repository and publish it to GitHub as a new
@@ -105,22 +113,25 @@ Before the first commit:
 Use the gh tool. If I need to log in, tell me and wait.
 ```
 
-Approve the file list, let it push, then open the repo on github.com and look around. You should see `index.html`, `styles.css`, `SPEC.md`, `AGENTS.md` or `CLAUDE.md`, `/content` and `/images`.
+You should see a list of files and a question asking for your OK.
 
-**Public or private?** A landing page has nothing secret in it, and the simplest free hosting (GitHub Pages) publishes from public repos on the free plan. Paid GitHub plans can publish Pages from private repos. Whatever you choose, assume anything in the repo could one day be public, so keep client data, contracts and finances out of it entirely.
+3. Read the list. It should hold your page, your style file, SPEC.md, your rules file, `content` and `images`. Say OK.
+4. Open github.com and click your new repo.
+
+You should see the same files there.
+
+**Public or private?** A landing page has nothing secret in it. Either choice works. But assume anything in the repo could be public one day. Keep client details, contracts and money records out of it.
 
 ## The everyday loop
 
-Every change, from a typo fix to a new section, follows the same six steps.
+Every change follows the same six steps, from a typo fix to a new section.
 
-1. **Ask on a branch.** Tell the agent what you want and to use a new branch.
-2. **Agent commits.** It makes the change, checks it and commits with a clear message.
-3. **Agent opens a pull request** with a summary, a screenshot and a checklist.
-4. **You review.** Read the summary, look at the "Files changed" tab, check the preview.
-5. **You merge,** or ask for changes in a comment.
-6. **The host publishes `main`** (set up in Lesson 5).
-
-The prompt you'll reuse:
+1. **You ask, on a branch.** Say what you want and tell the builder to use a new branch.
+2. **The builder commits.** It makes the change, checks it and saves it with a clear note.
+3. **The builder opens a pull request,** with a summary and a screenshot.
+4. **You review.** Read the summary. Look at "Files changed". Check the result.
+5. **You merge,** or you ask for changes in a comment.
+6. **The live site updates** from `main`. You set this up in Lesson 5.
 
 :::figure
 id: loop
@@ -152,6 +163,8 @@ takeaway: '"Don''t merge. I''ll review and merge." Put it in your rules file too
 source: Lesson 4, The everyday loop
 :::
 
+Here is the request you will reuse:
+
 ```text
 On a new branch, make this change: [what you want].
 Follow SPEC.md and AGENTS.md. Check it at 375px and 1280px.
@@ -163,23 +176,27 @@ Commit with a clear message, push, and open a pull request that includes:
 Don't merge. I'll review and merge.
 ```
 
-"Don't merge" is the line that keeps you in charge. Put the same rule in your AGENTS.md or CLAUDE.md so every agent follows it by default:
+Try it now with a small change, such as one new FAQ answer. You should see a link to a pull request.
+
+"Don't merge" is the line that keeps you in charge. Add these two lines to your rules file, so the builder follows them every time:
 
 ```text
 - Never commit directly to main. Always work on a branch and open a pull request.
 - Never merge a pull request. The founder merges.
 ```
 
-## How to review a pull request without reading code
+## Review a pull request without reading code
 
-Open the pull request on github.com. In about two minutes:
+Open the pull request on github.com. Give it two minutes.
 
 - **Read the summary.** Does it match what you asked for, and only that?
-- **Scan "Files changed."** Expect `index.html` and `styles.css`. Be suspicious of new files you didn't ask for, new `<script>` tags, or changes to `.gitignore`.
-- **Look at the screenshots** or the host's preview link (Lesson 5 shows how Netlify, Vercel and Cloudflare Pages create one for every pull request).
-- **Check the red lines.** Removed lines show in red. A big red block you didn't expect means the agent deleted something.
+- **Scan "Files changed".** Expect your page file and your style file. Be wary of new files you did not ask for.
+- **Look at the screenshots.** Lesson 5 adds a preview link, so you can open the changed site itself.
+- **Check the red lines.** Removed lines show in red. A big red block you did not expect means something was deleted.
 
-If it's right, click **Merge pull request**. If not, leave a comment like you would for a contractor and ask the agent to address it on the same branch.
+If it is right, click **Merge pull request**. You should see a purple "Merged" label.
+
+If it is not right, leave a comment as you would for a contractor. Ask the builder to fix it on the same branch.
 
 :::figure
 id: review
@@ -225,35 +242,42 @@ items:
 source: Lesson 4, Undo is a feature
 :::
 
-- Bad merge? Ask: "Revert the last merged pull request on main and open a PR for the revert." GitHub also has a **Revert** button on merged pull requests.
-- Want to see what the site looked like last Tuesday? Every commit is a snapshot.
-- Agent session went sideways before committing? Throw away the branch. `main` never changed.
+- **Bad merge?** Open the merged pull request and click **Revert**. Review and merge the new pull request it makes.
+- **Want last Tuesday's version?** Every commit is a snapshot.
+- **A session went sideways before it committed?** Throw away the branch. `main` never changed.
 
 :::warning
-Never put passwords, API keys, tokens or customer data in a repository, even a private one. If one slips in, removing the file is not enough, because it stays in the history: revoke or rotate the key at the service that issued it, then clean up. Give agents their own scoped access (for example a `gh` login limited to this repo where possible), never your main password, and keep "the founder merges" as a hard rule.
+Never put passwords, secret keys or customer details in a repository. That holds for a private one too. If one slips in, deleting the file is not enough, since it stays in the history. Replace the key at the service that gave it to you, then clean up. And keep "the founder merges" as a hard rule.
 :::
 
 :::try-it
-Open any public repository on github.com, click the **Pull requests** tab, open a closed one and click **Files changed**. Find the green (added) and red (removed) lines. That's the whole skill you need to review your agent's work.
+Open any public repository on github.com. Click the **Pull requests** tab, open a closed one and click **Files changed**. Find the green lines, which were added, and the red lines, which were removed. That is all you need to check your builder's work.
 :::
 
+## If it goes wrong
+
+- **The builder says it cannot reach GitHub.** Sign in to `gh` again, as in Claude Code Lesson 4.
+- **The file list includes something private.** Say: "Do not commit that file. Add it to .gitignore."
+- **The builder committed straight to `main`.** Add the two rules above to your rules file and start a new session.
+- **The pull request has no screenshot.** Comment: "Add before and after screenshots at phone width."
+
 :::checkpoint
-Q: Your agent opens a pull request to fix a typo, and "Files changed" shows edits to index.html, styles.css and a new file called analytics.js. What do you do?
+Q: Your agent opens a pull request to fix a typo. "Files changed" shows edits to index.html, styles.css and a new file called analytics.js. What do you do?
 - [ ] Merge it, since the typo is fixed
 - [x] Ask the agent in a PR comment why analytics.js was added and to remove anything outside the typo fix
 - [ ] Close GitHub and edit the live site by hand instead
-Why: A pull request should do one thing. An unrequested script is exactly what review is for, and your spec says no tracking without asking.
+Why: A pull request should do one thing. A script nobody asked for is just what review is for, and your spec says no tracking without asking.
 :::
 
 :::takeaways
-- Repo, commit, branch, pull request: agents type, you approve.
-- Never commit to main and never let an agent merge; put both rules in your rules file.
-- Review a PR in two minutes: summary, files changed, screenshots, red lines.
-- Turn on two-factor authentication and keep secrets and client data out of every repo.
+- Repo, commit, branch, pull request: the builder types, you approve.
+- The builder never commits to `main` and never merges. Put both rules in your rules file.
+- Review a pull request in two minutes: summary, files changed, screenshots, red lines.
+- Keep secrets and client details out of every repo.
 :::
 
 ## Go deeper
 
 - [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - using the gh tool, committing and opening pull requests from a session
-- [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) - the git prompts Claude Code understands, such as committing and creating branches
-- [Claude Code desktop app](https://code.claude.com/docs/en/desktop) - diff view and reviewing changes before you create a pull request
+- [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) - the requests Claude Code understands for commits and branches
+- [Claude Code desktop app](https://code.claude.com/docs/en/desktop) - reviewing changes before you create a pull request
