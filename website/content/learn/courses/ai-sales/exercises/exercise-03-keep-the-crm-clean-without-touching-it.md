@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 3
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 3: Set Up a Self-Updating Pipeline
 
 :::key-concept
-You'll build a six-field Pipeline, write the rules that define "clean," and schedule an agent to update it from your email and calendar each weekday. You'll finish with a working CRM and your first CRM report.
+At the end you have a simple pipeline: one row per deal, with its stage and next step. An AI helper reads your email and calendar each weekday and keeps the rows current. It tells you what it changed and asks before the big changes.
 :::
 
-**Time:** 35 minutes · **You'll need:** Your Lead list workbook from Exercises 1 and 2, Claude Cowork or Grok Bot (or HubSpot's free CRM plus the Claude connector) · **Builds on:** Lesson 3
+**Time:** 35 minutes · **You'll need:** your Lead list file from Exercises 1 and 2, Claude working on your files (Cowork) or Grok Bot · **Builds on:** Lesson 3
 
 :::video
 id: sales-ex3-setup
@@ -59,7 +59,7 @@ after:
 source: Exercise 3
 :::
 
-1. **Choose your CRM.** Default: a "Pipeline" tab in your Lead list workbook. If you chose HubSpot, create the six fields as deal properties instead and connect the HubSpot connector to Claude.
+1. **Choose where it lives.** The simple choice is a `Pipeline` tab in your Lead list file. If you already use a sales tool that Claude can connect to, create the same six fields there.
 
 2. **Create the Pipeline columns:**
 
@@ -67,21 +67,23 @@ source: Exercise 3
 Business name | Contact | Stage | Last touch | Next step | Next step date | Value | Notes
 ```
 
-Copy in every lead with Status "Contacted" from Exercise 2. Set their Stage to Contacted.
+   Copy in every lead with Status "Contacted" from Exercise 2. Set Stage to Contacted.
 
-3. **Write the CRM rules doc.** Make a doc called "CRM rules" with the six-field table from Lesson 3 (allowed values and rule for each). Add a section "Apply vs propose" listing what the agent may change and what it must only flag.
+3. **Write the rules.** Make a doc called `CRM rules`. CRM is short for customer relationship manager, the place you track deals. Copy in the six-field table from Lesson 3. Add a part called "Apply vs propose". List what the helper may change, and what it may only flag for you.
 
-4. **Add a "CRM report" tab** with a blank area at the top for the daily report.
+4. **Add a report tab.** Call it `CRM report`. Leave space at the top for the daily report.
 
-5. **Give the agent access.** In Cowork, connect only the folder that holds the workbook (or connect Google Drive), plus your email and calendar connectors. In Grok Bot, sign the Bot's computer in to its own Google account with the workbook shared to it. Don't give it access to anything financial.
+5. **Give the helper access.** In Claude, connect only the folder that holds the file, plus your email and calendar. In Grok Bot, sign the Bot in to its own Google account and share the file with it. Give it nothing to do with money.
 
-6. **Paste the job.** Use the CRM Keeper prompt from Lesson 3, adjusted to your file names. Run it once manually.
+6. **Paste the job.** Use the CRM Keeper request from Lesson 3 with your file names. Run it once by hand.
 
-7. **Check the first run.** Open three changed rows and compare them with the actual emails. Approve or reject each proposal in the report.
+   You should see changed rows in Pipeline and a list of changes in CRM report.
 
-8. **Schedule it.** In Cowork, type `/schedule` and set it for weekdays at 5pm (your computer needs to be on and the app open). In Grok Bot, ask the Bot to save the job as a routine for weekdays at 5pm.
+7. **Check the first run.** Open three changed rows. Compare them with the real emails. Approve or reject each proposal in the report.
 
-9. **Set your weekly habit.** Add a recurring 10-minute calendar event, "Read CRM report," on Friday afternoons.
+8. **Schedule it.** In Claude, type `/schedule` and set weekdays at 5pm. Your computer must be on with the app open. In Grok Bot, ask the Bot to save the job as a routine for weekdays at 5pm.
+
+9. **Set your weekly habit.** Add a 10-minute calendar event each Friday afternoon: "Read CRM report".
 
 :::figure
 id: route
@@ -115,6 +117,12 @@ steps:
 source: Exercise 3, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **A row changed and you cannot see why.** Ask the helper to add the email subject and date next to every change.
+- **The helper moved a deal to Won or Lost.** That must be a proposal. Add it to the "propose only" list in CRM rules.
+- **The scheduled run did not happen.** In Claude, check that the app was open at 5pm. Then run it by hand.
 
 ## Done when
 
@@ -180,6 +188,8 @@ Suggested next steps: call Smoke and Salt prep; reply to Curbside Crepes; give M
 Schedule: weekdays 5pm. Friday 10-minute review on the calendar.
 Access: the workbook folder, email and calendar for Pipeline people only. No bank, no deletes.
 ```
+
+A patio builder's stages might be: Asked for a quote, Site visit booked, Quote sent, Won, Lost.
 :::
 
 :::coached

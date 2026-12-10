@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 5
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 5: Build a Proposal System and Send Version One
 
 :::key-concept
-You'll create an Offer facts sheet, a one-page proposal template, and a first proposal drafted by Claude. Then you'll set up an OpenAI Dot (or Cowork) to keep drafts current, and freeze a dated PDF ready to send.
+At the end you have one sheet that holds your prices and terms, a one-page proposal template and a first proposal drafted from them. An AI helper keeps drafts in line with the sheet. A dated PDF is saved and ready to send.
 :::
 
-**Time:** 35 minutes · **You'll need:** Claude, ChatGPT with a Dot (Plus, Pro or Business) or Claude working on your files (formerly Cowork), your Pipeline and call notes from Exercise 4 · **Builds on:** Lesson 5
+**Time:** 35 minutes · **You'll need:** Claude, ChatGPT with a Dot (on Plus, Pro or Business) or Claude working on your files, your Pipeline and call notes from Exercise 4 · **Builds on:** Lesson 5
 
 :::video
 id: sales-ex5-setup
@@ -59,23 +59,25 @@ after:
 source: Exercise 5
 :::
 
-1. **Create "Offer facts."** A Google Sheet with four tabs: Packages, Terms, Proof, Clients. Fill in at least two packages (sample business: "Monthly Books" and "Monthly Books + Payroll Prep"), your payment terms, one proof point you can document (or "None yet"), and a Clients row for the prospect from Exercise 4.
+1. **Create Offer facts.** Make a Google Sheet with four tabs: Packages, Terms, Proof and Clients. Add at least two packages and your payment terms. Add one proof point you can back up, or write "None yet". Add a Clients row for the prospect from Exercise 4.
 
-2. **Generate the template.** Run the template prompt from Lesson 5 in Claude. Save it as "Proposal template" with placeholders that match your sheet's columns exactly.
+2. **Make the template.** Run the template request from Lesson 5 in Claude. Save the result as `Proposal template`. Its blanks must match your sheet's column names exactly.
 
-3. **Draft the first proposal.** Give Claude your call notes, the template and the client's row. Use the "skeptical truck owner" prompt from Lesson 5. Apply the edits you agree with.
+3. **Draft the first proposal.** Give Claude your call notes, the template and the client's row. Then run the "skeptical truck owner" request from Lesson 5. Apply the edits you agree with.
 
-4. **Check every claim.** Highlight every number and every result statement. Confirm each one is in your Offer facts sheet. Delete anything that isn't.
+4. **Check every claim.** Highlight each number and each result. Find each one in Offer facts. Delete any that is not there.
 
 5. **Set up the updater.** Choose one:
-   - **OpenAI Dot:** create a Page in ChatGPT Space for this proposal, tag it "Proposal - Draft," and give your Dot the job from Lesson 5. In Custom Rules, prohibit sharing Pages and sending messages outside the business.
-   - **Claude Cowork:** put the draft in a connected folder named "Proposals/Drafts," and schedule a daily task that checks drafts against the Offer facts sheet and logs any changes. Tell it never to touch "Proposals/Sent."
+   - **ChatGPT Dot:** create a Page in ChatGPT Space for this proposal. Tag it "Proposal - Draft". Give your Dot the job from Lesson 5. In Custom Rules, forbid sharing Pages and sending messages outside the business.
+   - **Claude:** put the draft in a connected folder named `Proposals/Drafts`. Schedule a daily task that checks drafts against Offer facts and logs any change. Tell it never to touch `Proposals/Sent`.
 
-6. **Test the update.** Change one package price in Offer facts by a dollar. Run the updater once. Confirm the draft changed and logged the change. Change the price back and run it again.
+6. **Test the update.** Change one package price in Offer facts by a dollar. Run the updater once.
+
+   You should see the new price in the draft and a line in the log. Change the price back and run it again.
 
 7. **Freeze version one.** Export the proposal as `Proposal_<Client>_<YYYY-MM-DD>_v1.pdf`. Move or retag the original as Sent so it stops updating.
 
-8. **Send (if it's a real deal).** Send the PDF from your own email with a three-line note. Update the Clients tab and your Pipeline: stage "Proposal sent," next step "Follow up," date in three business days.
+8. **Send, if the deal is real.** Send the PDF from your own email with a three-line note. Update the Clients tab and your Pipeline: stage "Proposal sent", next step "Follow up", date in three business days.
 
 :::figure
 id: route
@@ -112,6 +114,12 @@ steps:
 source: Exercise 5, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The draft shows your lowest price or margin.** Those notes belong in a private file the helper cannot open. Move them out of Offer facts.
+- **The updater changed a sent proposal.** Restore it from version history. Move sent files to a folder the helper cannot edit.
+- **A blank in the template did not fill.** Its name does not match a column. Make them the same.
 
 ## Done when
 
@@ -178,6 +186,8 @@ Dot rules: prohibit sharing Pages or sending messages; require approval for anyt
 FROZEN: Proposal_SmokeAndSalt_2026-10-23_v1.pdf. Page tag: Proposal - Sent.
 Sent by the founder from her own email. Clients tab: Sent, Oct 23. Pipeline: Proposal sent.
 ```
+
+A patio builder's Packages tab might list patio, walkway and retaining wall work, with "price after site visit" and no figure.
 :::
 
 :::coached
