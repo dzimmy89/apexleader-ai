@@ -74,6 +74,24 @@ export function v3Problems(raw: string, level: "starter" | "core" | "advanced"):
   return out;
 }
 
+/**
+ * What a `template: v3` exercise still breaks. An exercise is shorter than a
+ * lesson and has no "Before you start" box: its "You'll need" line does that job.
+ */
+export function v3ExerciseProblems(raw: string, level: "starter" | "core" | "advanced"): string[] {
+  const out: string[] = [];
+  const r = readability(raw);
+  if (r.grade > V3_LIMITS.grade) out.push(`reads at grade ${r.grade}; the limit is ${V3_LIMITS.grade}`);
+  const terms = termsInLesson(raw, 100);
+  const max = V3_LIMITS.glossaryTerms[level];
+  const teachesWords = /^teaches_words:\s*true\s*$/m.test(raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "");
+  if (terms.length > max && !teachesWords) out.push(`uses ${terms.length} glossary words (${terms.map((t) => t.term).join(", ")}); a ${level} exercise may use ${max}`);
+  if (!/^\*\*Time:\*\* .+You'll need:.+$/m.test(raw)) out.push('has no "**Time:** ... You\'ll need: ..." line');
+  if (!/^## Done when\s*$/m.test(raw)) out.push('has no "## Done when" section');
+  if (!/^:::example\s*$/m.test(raw)) out.push("has no :::example block");
+  return out;
+}
+
 export function lessonTemplate(raw: string): string | null {
   const front = raw.match(/^---\n([\s\S]*?)\n---/);
   return front?.[1]!.match(/^template:\s*(\S+)\s*$/m)?.[1] ?? null;

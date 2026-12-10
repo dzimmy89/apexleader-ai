@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { allLessons, getCoursesInOrder, lessonLevel } from "../lib/learn/catalog";
 import { readPiece } from "../lib/learn/content";
-import { lessonTemplate, readability, syllables, v3Problems } from "../lib/learn/readability";
+import { lessonTemplate, readability, syllables, v3ExerciseProblems, v3Problems } from "../lib/learn/readability";
 
 describe("readability", () => {
   it("counts syllables well enough", () => {
@@ -65,5 +65,25 @@ describe("readability", () => {
     }
     const avg = waiting.length ? (waiting.reduce((a, b) => a + b, 0) / waiting.length).toFixed(1) : "n/a";
     console.log(`  v3 lessons checked: ${v3}. Lessons still on the old template: ${waiting.length}, average grade ${avg}.`);
+  });
+
+  it("every v3 exercise meets the exercise limits", () => {
+    let v3 = 0;
+    let waiting = 0;
+    for (const course of getCoursesInOrder()) {
+      for (const lesson of allLessons(course)) {
+        if (!lesson.exercise) continue;
+        const raw = readPiece(course.id, "exercises", lesson.exercise);
+        if (!raw) continue;
+        if (lessonTemplate(raw) !== "v3") {
+          waiting += 1;
+          continue;
+        }
+        v3 += 1;
+        const problems = v3ExerciseProblems(raw, lessonLevel(course, lesson));
+        assert.deepEqual(problems, [], `${course.id}/exercise ${lesson.number} ${problems.join("; ")}`);
+      }
+    }
+    console.log(`  v3 exercises checked: ${v3}. Exercises still on the old template: ${waiting}.`);
   });
 });
