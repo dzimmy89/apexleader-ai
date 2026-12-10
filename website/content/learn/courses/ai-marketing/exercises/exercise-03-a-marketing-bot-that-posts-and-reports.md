@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 3
 course: ai-marketing
-template: v2
+template: v3
 ---
 
 # Exercise 3: Hire Your Marketing Bot
 
 :::key-concept
-You'll write the Marketing Bot's job description and access list, set up its scoped logins, and run its first draft-and-queue job and weekly brief. At the end you'll have a Bot (or a ready-to-paste spec if you don't have Grok Bot access yet) that works only from approved calendar rows.
+At the end you have a Marketing Bot with a written job and limited logins. It queues only the posts you approved, as drafts. It also writes you a weekly report. If you do not have Grok Bot yet, you finish with the full setup written down and ready to paste.
 :::
 
-**Time:** 40 minutes · **You'll need:** Grok Bot access through The X Subscription's Premium plan or higher, or an older Cursor or SuperGrok plan (or Dots/Duet as a fallback), a scheduling tool with approval workflow, your content calendar from Exercise 1 · **Builds on:** Lesson 3
+**Time:** 40 minutes · **You'll need:** Grok Bot (on the Grok Premium plan or higher, or an older Cursor or SuperGrok plan), or Dots or Duet as a fallback, a scheduling tool with an approval step, your content calendar from Exercise 1 · **Builds on:** Lesson 3
 
 :::video
 id: mkt-ex3-setup
@@ -59,17 +59,17 @@ after:
 source: Exercise 3
 :::
 
-1. **List the access.** Write a table: Tool | Account the Bot uses | Role | Can publish? (must be No) | How you'll revoke it. Include your scheduler, the calendar sheet and read-only analytics. Nothing else.
+1. **List the access.** Write a table: Tool | Account the Bot uses | Role | Can publish? (must be No) | How you will remove it. Include your scheduler, the calendar sheet and read-only stats. Nothing else.
 
-2. **Create the logins.** Set up a marketing email address for the Bot. Invite it to your scheduler with a draft or contributor role and turn on the scheduler's approval workflow. Share only the `Content Calendar` sheet with it. Give it viewer access to analytics.
+2. **Create the logins.** Set up a marketing email address for the Bot. Invite it to your scheduler in a draft role and turn on the approval step. Share only the `Content Calendar` sheet with it.
 
-3. **Create the Bot.** In Grok Bot, create a Bot named `Marketing Bot`. Paste the job description from Lesson 3, filled in with your tools, time zone and channels. Keep the "You may not" list intact.
+3. **Create the Bot.** In Grok Bot, make a Bot named `Marketing Bot`. Paste the job description from Lesson 3 with your tools, time zone and channels. Keep the "You may not" list as it is.
 
-4. **Set Auto-review.** Under Settings, then General, then Auto-review, add Ask first rules for publishing, sending messages, replying, deleting, purchasing and changing account settings. Check the current docs if the menu has moved.
+4. **Set the rules.** Open Settings, then General, then Auto-review. Add Ask first rules for publishing, sending messages, replying, deleting, buying and changing account settings.
 
-5. **Sign in safely.** When the Bot reaches a login, use Takeover (or the secure request form) to enter the password and any two-factor code yourself. Never paste a password into the chat.
+5. **Sign in safely.** When the Bot reaches a login, use Takeover to type the password yourself. Never paste a password into the chat.
 
-6. **Run it once by hand.** Make sure your calendar has at least three `approved` rows in the next three days. Then ask:
+6. **Run it once by hand.** Make sure three rows in the next three days are `approved`. Then ask:
 
    ```text
    Run your daily job once now. Queue the next 3 days of approved rows as drafts
@@ -77,11 +77,13 @@ source: Exercise 3
    you changed.
    ```
 
-   Check each draft in the scheduler against the sheet word for word.
+   You should see three drafts in your scheduler and nothing published.
 
-7. **Get the first brief.** Ask the Bot to produce the weekly brief using the format in Lesson 3, with a link for every number. Open two of the links and confirm the numbers match.
+7. **Check the drafts.** Compare each one with the sheet, word for word.
 
-8. **Save and schedule.** Ask it to save the daily job and the brief as skills, then create two routines (weekdays 8:00 AM, Mondays 9:00 AM). Use Test run on each. No Grok Bot access yet? Save the job description, access table and brief format in your `Marketing` project as your spec.
+8. **Get the first report.** Ask for the weekly brief in the Lesson 3 format, with a link for every number. Open two links and check the numbers match.
+
+9. **Save and schedule.** Ask it to save both jobs as skills. Create two routines: weekdays at 8:00 AM and Mondays at 9:00 AM. Use Test run on each.
 
 :::figure
 id: route
@@ -118,6 +120,12 @@ steps:
 source: Exercise 3, steps 1 to 8
 note: No access yet? Save the spec
 :::
+
+## If you get stuck
+
+- **You have no Grok Bot access.** Save the job description, access table and report format in your `Marketing` project. That is your setup, ready for later.
+- **The Bot can publish.** Its scheduler role is too high. Drop it to a draft or contributor role.
+- **A draft differs from the sheet.** Tell the Bot: "Use the approved text exactly. Change nothing."
 
 ## Done when
 
@@ -183,6 +191,8 @@ WEEKLY BRIEF (first one, week of Oct 26)
 Founder's spot-check: reach and clicks both matched LinkedIn analytics.
 Routines: daily queue, weekdays 8:00 AM; weekly brief, Mondays 9:00 AM. Both passed Test run.
 ```
+
+A patio builder's Bot would do the same job for a Facebook page: queue the approved job photos and captions as drafts for the owner to post.
 :::
 
 :::coached
