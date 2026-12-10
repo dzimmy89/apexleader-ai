@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 3
 course: ai-accounting
-template: v2
+template: v3
 ---
 
 # Exercise 3: Set Up Invoicing and a Monday Collections Review
 
 :::key-concept
-You'll write payment terms, fix your invoice template, load three reminder emails into your accounting app, and run an agent-built receivables summary. You'll finish with an invoicing system that chases politely on its own and a Monday list of who needs a personal follow-up.
+At the end your invoices state clear terms and your app sends polite reminders on its own. Each Monday Claude gives you a short list of who owes what and who needs a personal note from you.
 :::
 
-**Time:** 35 minutes · **You'll need:** QuickBooks Online or Wave from Exercise 1, Claude (Cowork for the scheduled version), your Finance folder · **Builds on:** Lesson 3
+**Time:** 35 minutes · **You'll need:** QuickBooks Online or Wave from Exercise 1, the Claude desktop app, your Finance folder · **Builds on:** Lesson 3
 
 :::video
 id: acct-ex3-setup
@@ -59,21 +59,23 @@ after:
 source: Exercise 3
 :::
 
-1. **Write your terms.** In a doc called "Payment terms," write: due date (for example Net 14), deposit rule for project work, accepted payment methods, and who should receive invoices. Leave late fees out unless your accountant or lawyer says they're fine in your state and contract.
+1. **Write your terms.** In a doc called `Payment terms`, write the due date (for example 14 days), your deposit rule for project work, how people can pay and who gets the invoice. Leave late fees out unless your accountant or lawyer says they are fine in your state.
 
-2. **Fix the invoice template.** In your accounting app, edit the default invoice to show your logo, the due date, a payment link (if you've enabled payments), your terms, and this line: "We will never change our payment details by email. If you get a message saying otherwise, please call us."
+2. **Fix the invoice template.** In your accounting app, edit the default invoice. Show your logo, the due date, a payment link if you take online payments, and your terms. Add this line: "We will never change our payment details by email. If you get a message saying otherwise, please call us."
 
-3. **Write the reminders.** Run the reminder prompt from Lesson 3 in Claude. Edit the three emails to sound like you.
+3. **Write the reminders.** Run the reminder request from Lesson 3 in Claude. Edit the three emails until they sound like you.
 
-4. **Load the reminders.** In QuickBooks, set up reminders (and Invoicing on Autopilot if it's on your plan) so invoices are drafted for your review. In Wave Pro, turn on automatic reminders. On Wave Starter, put the three emails in your calendar as tasks for each open invoice instead.
+4. **Load the reminders.** In QuickBooks, set up reminders. If your plan has Invoicing on Autopilot, set it to draft invoices for your review. In Wave Pro, turn on automatic reminders. On Wave Starter, add the three emails to your calendar as tasks for each open invoice.
 
-5. **Create a sample receivables file.** Export your AR aging report as `AR aging.csv` into Finance. No invoices yet? Ask Claude to create a sample with 8 invoices for a food truck bookkeeping service: two current, two 5 to 14 days late, two 15 to 30 days late, one 45 days late, and one 75 days late, with a "Reminders sent" column.
+5. **Get a list of unpaid invoices.** Export your AR aging report as `AR aging.csv` into Finance. That report lists unpaid invoices by how late they are. No invoices yet? Ask Claude for a sample with 8 invoices for a food truck bookkeeping service: two current, two 5 to 14 days late, two 15 to 30 days late, one 45 days late and one 75 days late, with a "Reminders sent" column.
 
-6. **Run the review.** In Cowork (Finance folder only), run the weekly receivables prompt from Lesson 3. Check that it put each invoice in the right bucket and drafted only the follow-ups the rules call for.
+6. **Run the review.** In Claude, with only the Finance folder connected, run the weekly receivables request from Lesson 3.
 
-7. **Act like the founder.** Edit and send one personal follow-up yourself (to a real client, or to your own email for practice). Write down your decision for the 75-day invoice: keep chasing, pause work, or ask your accountant about writing it off.
+   You should see each invoice in a group by how late it is, and a draft note only where your rules call for one.
 
-8. **Schedule it.** Schedule the review for Mondays at 8am with `/schedule`.
+7. **Act like the owner.** Edit and send one personal follow-up yourself, to a real client or to your own email for practice. Write down your call on the 75-day invoice: keep chasing, pause work, or ask your accountant about writing it off.
+
+8. **Schedule it.** Type `/schedule` and set the review for Mondays at 8am.
 
 :::figure
 id: route
@@ -107,6 +109,12 @@ steps:
 source: Exercise 3, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **A client emails new bank details.** Do not reply or pay. Call them on a number you already have.
+- **The reminders sound cold.** Paste two emails you wrote yourself and ask Claude to match them.
+- **An invoice is in the wrong group.** Check the due date in the file. Fix the file, then run the review again.
 
 ## Done when
 
@@ -185,6 +193,8 @@ of $149, two weeks apart, agreed in writing. Update the invoice myself if they a
 Scheduled: Monday receivables review, 8am, Finance folder only.
 The prompt still ends: Never change invoice amounts, due dates, or payment details.
 ```
+
+A patio builder's terms might be: a deposit before materials are ordered and the rest due on the final walk-through.
 :::
 
 :::coached

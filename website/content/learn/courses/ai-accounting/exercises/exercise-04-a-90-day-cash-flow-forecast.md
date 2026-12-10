@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 4
 course: ai-accounting
-template: v2
+template: v3
 ---
 
 # Exercise 4: Build Your 13-Week Cash Forecast
 
 :::key-concept
-You'll build a 13-week cash forecast in Google Sheets with Gemini's help, fill it from your receivables and expenses, add a late-payer scenario, and write your first Monday note. You'll end with the sheet you'll update every week.
+At the end you have a Google Sheet that shows your cash for the next 13 weeks. It turns red in any week that drops below your safe level. You also test what happens if your biggest payment comes in late.
 :::
 
-**Time:** 40 minutes · **You'll need:** A Google account (Gemini in Sheets if your plan includes it, or Claude or ChatGPT for formulas), your AR aging and Expense log from Exercises 2 and 3 · **Builds on:** Lesson 4
+**Time:** 40 minutes · **You'll need:** a Google account (Gemini in Sheets if your plan has it, or Claude or ChatGPT for formulas), your AR aging file and Expense log from Exercises 2 and 3 · **Builds on:** Lesson 4
 
 :::video
 id: acct-ex4-setup
@@ -59,23 +59,25 @@ after:
 source: Exercise 4
 :::
 
-1. **Create the sheet.** New Google Sheet called "Cash forecast." Put the 13 Monday dates starting this week in B1 to N1, and the row labels from Lesson 4 in column A.
+1. **Create the sheet.** Make a new Google Sheet called `Cash forecast`. Put the next 13 Monday dates in B1 to N1. Put the row labels from Lesson 4 in column A.
 
-2. **Build the formulas.** Open Gemini in the side panel and use the formula prompt from Lesson 4. No Gemini? Paste the same request into Claude or ChatGPT and copy the formulas in. Test by typing 1,000 into a cash-in cell and checking that closing cash and the next week's opening cash both change.
+2. **Build the formulas.** Open Gemini in the side panel and use the formula request from Lesson 4. No Gemini? Paste the same request into Claude or ChatGPT and copy the formulas in. Test it: type 1,000 into a cash-in cell.
 
-3. **Add the warning.** Set your minimum buffer in row 21 (a number you'd feel uneasy dropping below). Ask Gemini to highlight closing cash cells below the buffer in red, or use Format, Conditional formatting.
+   You should see closing cash change, and next week's opening cash change with it.
 
-4. **Fill cash in.** Using your AR aging file, put each open invoice in the week you expect it to be paid, based on that client's history. Using the sample business? Use the sample file from Exercise 3 and assume clients pay 10 days after the due date on average.
+3. **Add the warning.** In row 21, set your minimum buffer. That is the cash level you would not want to drop below. Ask Gemini to turn closing cash red when it is under the buffer. Or use Format, then Conditional formatting.
 
-5. **Fill cash out.** From your Expense log and bank export, list recurring costs in the right weeks. Add owner pay, a tax set-aside line, and any quarterly estimated tax payment that falls in the next 13 weeks. Optional: run the Cowork input-gathering prompt from Lesson 4 to produce these tables, then check its assumptions before pasting.
+4. **Fill cash in.** From your AR aging file, put each open invoice in the week you expect it to be paid. Go by how that client has paid before. Using the sample business? Assume clients pay 10 days after the due date.
 
-6. **Chart it.** Insert a line chart of closing cash and minimum buffer. If Gemini inserted it, remember it won't update when your data changes, so rebuild it with Insert, Chart.
+5. **Fill cash out.** From your Expense log and bank export, put repeating costs in the right weeks. Add owner pay, a tax set-aside line and any quarterly tax payment due in these 13 weeks.
 
-7. **Run the late-payer scenario.** Duplicate the tab as "Late payer," move your largest expected payment four weeks later, and ask Gemini (or check yourself) which weeks fall below the buffer.
+6. **Chart it.** Insert a line chart of closing cash and the minimum buffer. A chart Gemini inserts will not update when your numbers change. Build it with Insert, then Chart.
 
-8. **Write the Monday note.** In A23: "Lowest point: $X in week of Y. Action: Z." Pick a real action if the late-payer case dips below the buffer.
+7. **Test a late payer.** Duplicate the tab as `Late payer`. Move your largest expected payment four weeks later. Check which weeks fall below the buffer.
 
-9. **Book the habit.** Add a recurring 10-minute Monday event, "Update cash forecast."
+8. **Write the Monday note.** In A23 write: "Lowest point: $X in week of Y. Action: Z." Pick a real action if the late-payer case dips below the buffer.
+
+9. **Book the habit.** Add a 10-minute event every Monday: "Update cash forecast".
 
 :::figure
 id: route
@@ -112,6 +114,12 @@ steps:
 source: Exercise 4, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **Next week's opening cash does not change.** It must equal last week's closing cash. Ask Gemini to fix that one formula.
+- **You do not know your buffer.** Start with one month of fixed costs.
+- **The numbers look too good.** Check that owner pay and the tax set-aside are both in cash out.
 
 ## Done when
 
@@ -197,6 +205,8 @@ A23: Lowest point: $2,400 in week of Dec 28 (late payer). Action: ask for a 50% 
 on the next catch-up project, and move the $400 printer purchase to February.
 Calendar: "Update cash forecast", Mondays, 10 minutes, recurring.
 ```
+
+A patio builder's forecast swings with deposits and material orders. Put each job's deposit, supplier bill and final payment in its own week.
 :::
 
 :::coached
