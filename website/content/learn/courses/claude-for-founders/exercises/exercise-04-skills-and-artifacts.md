@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 4
 course: claude-for-founders
-template: v2
+template: v3
 ---
 
 # Exercise 4: Package a Recurring Task as a Skill and Ship a Sales Deck
 
 :::key-concept
-You'll turn one task you repeat every week into a working Claude skill, then use Slides to build a short sales deck for your business. At the end you have an installed skill you can reuse forever and a deck exported to PowerPoint or PDF.
+At the end you have two things. A skill: a saved set of steps Claude follows for one task you repeat every week. And a short sales deck for your business, saved as PowerPoint or PDF.
 :::
 
-**Time:** 30 minutes · **You'll need:** A Claude account with code execution turned on, your Company HQ Project, a zip tool (built into Mac and Windows) · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** A Claude account with code execution turned on, your Company HQ Project, a computer (zipping a folder is built into Mac and Windows) · **Builds on:** Lesson 4
 
 :::figure
 id: start
@@ -48,9 +48,11 @@ Why: Claude loads the header up front and reads the full instructions only when 
 
 ## Steps
 
-1. Pick one recurring task: a client update, a proposal, a weekly social post, or a reply to a common question. If you're using the sample business, use the monthly client update.
-2. Check **Settings > Capabilities** and make sure **Code execution and file creation** is on.
-3. In your Company HQ Project, ask Claude to draft the skill:
+1. **Pick one repeat task.** A client update, a proposal, a weekly post or a reply to a common question. The sample business uses the monthly client update.
+
+2. **Check one setting.** Open **Settings > Capabilities**. Make sure **Code execution and file creation** is on.
+
+3. **Ask Claude to draft the skill.** In Company HQ, send:
 
 ```text
 Help me write a Claude skill for this recurring task: [describe the task and how
@@ -60,11 +62,19 @@ use it). Then sections: Inputs to ask for if missing, Steps, Rules, and one Exam
 Include a rule that the output is labeled DRAFT FOR FOUNDER APPROVAL.
 ```
 
-4. Read the draft carefully. Cut anything vague. Make sure there are no passwords, keys or customer personal data in it.
-5. On your computer, create a folder with the same name as the skill, save the text as `SKILL.md` inside it, and zip the folder.
-6. Go to **Customize > Skills**, click **+**, **+ Create skill**, **Upload a skill**, and upload the zip. Make sure it is on.
-7. Test it in a new chat with a realistic request that should trigger it. Then test one request that should not trigger it. If the skill misfires, edit the description and re-upload.
-8. Now build the deck:
+   You should see the text of a file called SKILL.md.
+
+4. **Read the draft.** Cut anything vague. Make sure it holds no passwords, keys or customer details.
+
+5. **Make the folder.** On your computer, make a folder with the same name as the skill. Save the text inside it as `SKILL.md`. Then zip the folder: right-click it and choose Compress or Send to zip.
+
+6. **Upload it.** Go to **Customize > Skills**. Click **+**, then **+ Create skill**, then **Upload a skill**. Pick the zip. Make sure the skill is switched on.
+
+   You should see your skill in the list.
+
+7. **Test it twice.** In a new chat, ask for something that should use the skill. Then ask for something that should not. If it fires at the wrong time, edit the description and upload again.
+
+8. **Build the deck.** Send:
 
 ```text
 Create a Slides deck: a 6-slide sales deck for my business aimed at my ideal
@@ -73,8 +83,11 @@ speaker notes on each, last slide is the call to action. Don't invent customer
 quotes or results.
 ```
 
-9. Edit at least two slides yourself in the Slides editor. Check the speaker notes for anything internal you would not want a prospect to see.
-10. Export the deck to PowerPoint or PDF and save it.
+   You should see six slides open in the Slides editor.
+
+9. **Edit two slides yourself.** Read the speaker notes. Remove anything you would not want a customer to see.
+
+10. **Export it.** Save the deck as PowerPoint or PDF.
 
 :::figure
 id: route
@@ -111,10 +124,16 @@ source: Exercise 4, steps 1 to 10
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The upload is refused.** The file inside must be named exactly `SKILL.md`, and the folder name must match the skill name.
+- **The skill never fires.** The description is too vague. Start it with "Use when" and name the task.
+- **The deck invents a quote or a number.** Say "Remove anything not in project knowledge."
+
 ## Done when
 
-- [ ] Your skill is uploaded, switched on, and triggered correctly on a test request
-- [ ] The skill includes inputs, steps, rules, an example and the approval label
+- [ ] Your skill is uploaded, switched on and used on a test request
+- [ ] The skill has inputs, steps, rules, an example and the approval label
 - [ ] A 6-slide deck exists with no invented quotes or numbers
 - [ ] The deck is exported and saved on your computer
 
@@ -164,3 +183,4 @@ source: Exercise 4, step 8
 note: Illustrative Rolling Ledger deck
 :::
 
+A patio builder's first skill might be "write the quote follow-up". Its deck might show three finished patios and how a job runs from site visit to final sweep.

@@ -88,7 +88,7 @@ export function v3ExerciseProblems(raw: string, level: "starter" | "core" | "adv
   if (terms.length > max && !teachesWords) out.push(`uses ${terms.length} glossary words (${terms.map((t) => t.term).join(", ")}); a ${level} exercise may use ${max}`);
   if (!/^\*\*Time:\*\* .+You'll need:.+$/m.test(raw)) out.push('has no "**Time:** ... You\'ll need: ..." line');
   if (!/^## Done when\s*$/m.test(raw)) out.push('has no "## Done when" section');
-  if (!/^:::example\s*$/m.test(raw)) out.push("has no :::example block");
+  if (!/^:::example\s*$/m.test(raw) && !/^id: result\s*$/m.test(raw)) out.push("shows no example: add an :::example block or a figure with id result");
   return out;
 }
 

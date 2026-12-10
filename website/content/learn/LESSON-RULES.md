@@ -38,7 +38,8 @@ phone and email every day, and has never opened a terminal.
 
 An exercise on `template: v3` follows the same voice and is checked in CI for
 reading grade, the glossary-word cap for its level, a `**Time:** ... You'll need:`
-line, a `## Done when` list and a `:::example` block. Also:
+line, a `## Done when` list and an example (an `:::example` block or a
+figure with id `result`). Also:
 
 - One action per numbered step, with a bold lead-in. Say what the reader
   should see after a step that changes something.

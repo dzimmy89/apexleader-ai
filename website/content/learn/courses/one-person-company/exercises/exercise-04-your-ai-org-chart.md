@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 4
 course: one-person-company
-template: v2
+template: v3
 ---
 
 # Exercise 4: Draw Your AI Org Chart
 
 :::key-concept
-You'll build a one-page AI Org Chart for your business: you at the top, five function boxes, a role card for each filled role, and a Friday review checklist. It pulls together your Delegation Map, Stack Decision and Access Policy into one document you'll keep updating.
+At the end you have a one-page AI Org Chart. You are at the top. Under you are five boxes, one for each part of the business. Each filled box has a short role card. A Friday checklist sits at the bottom. It pulls your first three documents into one page you keep updating.
 :::
 
 **Time:** 35 minutes · **You'll need:** Your three documents from Exercises 1 to 3, any AI chat, a doc or whiteboard tool · **Builds on:** Lesson 4
@@ -59,11 +59,11 @@ after:
 source: Exercise 4
 :::
 
-1. **Draw the frame.** Put "Founder (you): approves anything external or about money" at the top. Under it, five boxes: Chief of Staff, Sales and Customers, Marketing and Content, Finance Assistant, Product and Website.
+1. **Draw the frame.** At the top write "Founder (you): approves anything external or about money". Under it draw five boxes: Chief of Staff, Sales and Customers, Marketing and Content, Finance Assistant, Product and Website.
 
-2. **Fill boxes from your stack.** Using your Stack Decision, put a tool in each box you can fill today. Leave the rest as "Me for now" or "Open". If you use the sample Rolling Ledger business, a $20 stack might look like: Chief of Staff = Claude Duet (if admitted) or "Open"; Finance Assistant = Claude chat with a receipts project; Product and Website = free GitHub plus your main chat tool; the rest "Me for now".
+2. **Fill the boxes you can.** Use your Stack Decision. Put a tool in each box you can fill today. Mark the rest "Me for now" or "Open". Most people fill one or two.
 
-3. **Write role cards** for each filled box, six lines each:
+3. **Write a role card** for each filled box. Six lines each:
 
 ```text
 ROLE:
@@ -74,7 +74,7 @@ APPROVAL: (one line summary)
 REVIEW: (daily check and weekly review)
 ```
 
-4. **Run the audit prompt:**
+4. **Ask for an audit.** Send this request:
 
 ```text
 Here is my AI org chart and role cards: [paste].
@@ -87,7 +87,9 @@ Act as an operations manager for a one-person company.
 Return a fix list of no more than 8 items.
 ```
 
-5. **Apply the fixes** you agree with. Ignore any suggestion that gives an agent money access.
+   You should see a fix list of eight items or fewer.
+
+5. **Apply the fixes you agree with.** Ignore any that would give an AI access to money.
 
 6. **Add the Friday review** at the bottom of the chart:
 
@@ -100,7 +102,9 @@ FRIDAY REVIEW (15 minutes)
 [ ] Note any plan nobody used this month
 ```
 
-7. **Put a date on it** and save as "AI Org Chart v1". Set a recurring 15-minute Friday calendar block.
+7. **Date it and save it** as "AI Org Chart v1".
+
+8. **Block the time.** Put a repeating 15-minute slot on your Friday calendar.
 
 :::figure
 id: route
@@ -136,13 +140,19 @@ source: Exercise 4, steps 1 to 7
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **You can only fill one box.** That is normal on a $20 budget. One filled box with a clear card beats five vague ones.
+- **Two boxes do the same job.** Give the job to one. Move the other to a different job.
+- **The audit list is long.** Pick the two fixes about access or approval. Leave the rest for Friday.
+
 ## Done when
 
-- [ ] The chart shows you at the top and all five function boxes
+- [ ] The chart shows you at the top and all five boxes
 - [ ] Every filled box has a six-line role card with tool, access and approval
-- [ ] No job has two owners, and no agent has money access
+- [ ] No job has two owners, and no AI has access to money
 - [ ] You applied at least two fixes from the audit
-- [ ] The Friday review checklist is on the chart and on your calendar
+- [ ] The Friday review is on the chart and on your calendar
 
 :::example
 title: See an example result
@@ -215,6 +225,8 @@ REVIEW: I check drafts each Monday; 15-minute review on Fridays.
 ```
 
 **Fixes applied from the audit:** removed calendar access the finance assistant did not need, and added "delete" to the chief of staff's approval rule.
+
+A patio builder might fill one box first: Sales and Customers, with a chat plan that drafts quotes and follow-up texts.
 :::
 
 :::coached
