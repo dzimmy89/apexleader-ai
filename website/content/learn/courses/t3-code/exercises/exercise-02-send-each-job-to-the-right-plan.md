@@ -2,16 +2,38 @@
 module: 1
 lesson_number: 2
 course: t3-code
-template: v2
+template: v3
 ---
 
 # Exercise 2: Plan on One, Build on Another
 
 :::key-concept
-You'll write a routing card for your business, then add one real feature to your site by planning it with one agent and building it with another. At the end you'll have a card that decides future jobs for you and a pull request that two plans shared.
+At the end you have a routing card: a short table that says which agent gets which kind of job. You also add one real feature to your site. One agent plans it, a second one builds it and you review the result as a pull request.
 :::
 
-**Time:** 45 minutes · **You'll need:** T3 Code from Exercise 1, at least two agents on different plans (for example Claude Code and Codex), your site's repository in GitHub · **Builds on:** Lesson 2
+**Time:** 45 minutes · **You'll need:** T3 Code from Exercise 1, at least two agents on different plans (for example Claude Code and Codex), your site's project on GitHub · **Builds on:** Lesson 2
+
+:::video
+id: t3-ex2-setup
+kind: exercise-setup
+status: paused
+src: /learn/video/t3-code/t3-ex2-setup.mp4
+captions: /learn/video/t3-code/t3-ex2-setup.vtt
+poster: /learn/video/t3-code/t3-ex2-setup.jpg
+transcript: In this exercise you'll route one real feature across two plans. First fill in a routing card for six Rolling Ledger jobs, using only the plans you pay for. Then add a Monthly and Annual toggle to the pricing page. Plan it with Claude Code in plan mode, write the five-line handoff note, and have Codex build it in its own worktree. Open a pull request, but don't merge it yet, and note what each plan used.
+:::
+
+## Warm-up
+
+:::checkpoint
+Q: Which of these belongs in a handoff note?
+- [ ] The whole chat history, pasted in
+- [x] The goal, the files, the decisions made, what done looks like, and what not to touch
+- [ ] Your API keys, so the next agent can test things
+Why: The next agent doesn't see the last one's reasoning. Five short lines give it everything it needs, without repeating the whole conversation or exposing secrets.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,41 +58,19 @@ after:
 source: Exercise 2
 :::
 
-:::video
-id: t3-ex2-setup
-kind: exercise-setup
-status: paused
-src: /learn/video/t3-code/t3-ex2-setup.mp4
-captions: /learn/video/t3-code/t3-ex2-setup.vtt
-poster: /learn/video/t3-code/t3-ex2-setup.jpg
-transcript: In this exercise you'll route one real feature across two plans. First fill in a routing card for six Rolling Ledger jobs, using only the plans you pay for. Then add a Monthly and Annual toggle to the pricing page. Plan it with Claude Code in plan mode, write the five-line handoff note, and have Codex build it in its own worktree. Open a pull request, but don't merge it yet, and note what each plan used.
-:::
+1. **List your plans.** Write down every AI plan you pay for and its price today, with the date. Only those plans go on your card.
 
-## Warm-up
-
-:::checkpoint
-Q: Which of these belongs in a handoff note?
-- [ ] The whole chat history, pasted in
-- [x] The goal, the files, the decisions made, what done looks like, and what not to touch
-- [ ] Your API keys, so the next agent can test things
-Why: The next agent doesn't see the last one's reasoning. Five short lines give it everything it needs, without repeating the whole conversation or exposing secrets.
-:::
-
-## Steps
-
-1. **List your plans.** Write down every AI plan you pay for and its price today, with the date. Only those plans can go on your card.
-
-2. **Fill the routing card.** Create `notes/routing-card.md` with three columns, Job, Send to and Why, and fill these six jobs:
+2. **Fill the routing card.** Create `notes/routing-card.md` with three columns: Job, Send to and Why. Fill in these six jobs:
    - Write the pricing page copy
    - Fix the booking form so it works on phones
    - Write tests for the quote calculator
    - Lay out a new blog post page
-   - Review a branch before it's merged
+   - Review a branch before it is merged
    - Fix a typo
 
-3. **Add the card to your brief.** Copy the card into `AGENTS.md` under "Which agent does what". If you use Claude Code, make sure `CLAUDE.md` contains `@AGENTS.md`.
+3. **Add the card to your brief.** Copy the card into `AGENTS.md` under "Which agent does what". If you use Claude Code, check `CLAUDE.md` contains `@AGENTS.md`.
 
-4. **Plan with your planning agent.** Start a thread on Claude Code (or your planner from the card), switch to **plan mode**, and send:
+4. **Plan with your planning agent.** Start a thread on Claude Code, or the planner on your card. Switch to **plan mode** and send:
 
 ```text
 Plan a Monthly/Annual toggle for pricing.html. Annual price is 10 times
@@ -78,15 +78,17 @@ the monthly price. Read the page first. Don't change any files. End with
 a five-line handoff note: Goal, Files, Decisions, Done when, Don't.
 ```
 
-5. **Check the note.** Read the handoff note. Fix anything that doesn't match what you want, such as which option shows first.
+   You should get a plan and a short handoff note. No files change.
 
-6. **Build with your building agent.** Start a new thread on Codex (or your builder) in a **new worktree**. Paste only the handoff note, then add: "Build this. Show me screenshots at 375px and 1280px wide."
+5. **Check the note.** Read the handoff note. Fix anything that does not match what you want, such as which option shows first.
 
-7. **Review the diff.** Open the diff for the branch. Comment on any line you'd change and send the comments back. Repeat until it's right.
+6. **Build with your building agent.** Start a new thread on Codex, or your builder, in a **new worktree**. A worktree is a separate copy of the project. Paste only the handoff note. Add: "Build this. Show me screenshots at 375px and 1280px wide."
 
-8. **Open a pull request.** Use T3 Code's commit and pull request button. Don't merge it yet. Give it a second look in GitHub first, as in GitHub for Non-Developers.
+7. **Review the diff.** Open the diff for the branch. Comment on any line you would change and send the comments back. Repeat until it is right.
 
-9. **Record what each plan used.** On the Usage page, note the tokens for each provider today. Add them to `notes/routing-card.md` under "First routed job".
+8. **Open a pull request.** Use T3 Code's commit and pull request button. Do not merge yet. Look at it once more on GitHub first.
+
+9. **Record what each plan used.** On the Usage page, note today's tokens for each provider. Add them to `notes/routing-card.md` under "First routed job".
 
 :::figure
 id: route
@@ -116,6 +118,12 @@ steps:
 source: Exercise 2, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The builder asks questions the plan already answered.** Your handoff note is thin. Add the missing answer to the note and paste it again.
+- **The planner starts building.** You are not in plan mode. Revert and switch modes.
+- **You only have one paid plan.** Use it to plan and a free tier to build, or do both on one agent in two threads.
 
 ## Done when
 
@@ -154,6 +162,8 @@ rows:
   - The pull request | Both plans | $149 monthly, $1,490 annual
 source: Exercise 2, Rolling Ledger example
 :::
+
+A patio builder's card might send wording to Claude Code and photo gallery layout to Codex.
 :::
 
 :::coached

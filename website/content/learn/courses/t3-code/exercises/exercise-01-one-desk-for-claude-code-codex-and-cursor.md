@@ -2,38 +2,16 @@
 module: 1
 lesson_number: 1
 course: t3-code
-template: v2
+template: v3
 ---
 
 # Exercise 1: Two Agents, One Question
 
 :::key-concept
-You'll set up T3 Code, connect two agents you already pay for, and ask both the same read-only question about your site in separate threads. At the end you'll have a working desk, a feel for how each agent thinks, and your first token numbers to compare.
+At the end T3 Code is set up as one desk for the AI builders you already pay for. You ask two of them the same question about your site, with no changes allowed. You save both answers and note how much each one used.
 :::
 
-**Time:** 40 minutes · **You'll need:** A Mac, Windows or Linux computer, at least two of Claude Code, Codex or Grok Build installed and signed in, your site's folder (or the Rolling Ledger site from Build the Product and Site) · **Builds on:** Lesson 1
-
-:::figure
-id: start
-kind: compare
-eyebrow: Exercise 1 · 40 minutes
-title: Where you start, and what you'll have in 40 minutes
-alt: You start with two or more coding agents installed and signed in, each in its own app. You finish with T3 Code connected to at least two of them in Supervised mode, both agents' answers to the same read-only question in notes/t3-first-run.md with token totals, three lines comparing them, and no other files changed.
-before:
-  label: Where you start
-  title: Two agents, two apps
-  items:
-    - Claude Code, Codex or Grok Build, signed in
-    - Your site's folder
-after:
-  label: What you'll have
-  title: One desk and a first comparison
-  items:
-    - Two providers ready, Supervised mode
-    - Both answers with token totals
-    - Three lines comparing them
-source: Exercise 1
-:::
+**Time:** 40 minutes · **You'll need:** a Mac, Windows or Linux computer, at least two of Claude Code, Codex or Grok Build installed and signed in, your site's folder (or the Rolling Ledger site from Build the Product and Site) · **Builds on:** Lesson 1
 
 :::video
 id: t3-ex1-setup
@@ -57,17 +35,41 @@ Why: A worktree gives each thread its own copy and branch of the project. Today'
 
 ## Steps
 
-1. **Check your agents.** In a terminal, confirm each agent you'll use is signed in on this computer: `claude auth login` for Claude Code and `codex login` for Codex. If you use Grok Build, you'll sign in from T3 Code in step 3.
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 1 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with two or more coding agents installed and signed in, each in its own app. You finish with T3 Code connected to at least two of them in Supervised mode, both agents' answers to the same read-only question in notes/t3-first-run.md with token totals, three lines comparing them, and no other files changed.
+before:
+  label: Where you start
+  title: Two agents, two apps
+  items:
+    - Claude Code, Codex or Grok Build, signed in
+    - Your site's folder
+after:
+  label: What you'll have
+  title: One desk and a first comparison
+  items:
+    - Two providers ready, Supervised mode
+    - Both answers with token totals
+    - Three lines comparing them
+source: Exercise 1
+:::
 
-2. **Install T3 Code.** Download the desktop app from t3.codes, or run `npx t3@latest` if you have Node 22.16 or newer. Write down the version number shown in Settings.
+1. **Check your agents.** Open a terminal, the window where you type commands. Check each agent is signed in on this computer: `claude auth login` for Claude Code and `codex login` for Codex. For Grok Build, you sign in from T3 Code in step 3.
 
-3. **Connect providers.** Open **Settings → Providers**. Make sure at least two agents show as ready. Switch on Grok Build if you want it and sign in. Take a screenshot.
+2. **Install T3 Code.** Download the desktop app from t3.codes. Or run `npx t3@latest` if you have Node 22.16 or newer. Write down the version number shown in Settings.
 
-4. **Set Supervised mode.** Change the permission mode from Full access to **Supervised**. Take a screenshot of this too.
+3. **Connect providers.** A provider is one of your AI builders. Open **Settings → Providers**.
 
-5. **Add your project.** Add your site's folder. If you don't have one yet, use the Rolling Ledger site, a monthly bookkeeping service for independent food truck owners at $149 a month.
+   You should see at least two marked as ready. Switch on Grok Build if you want it and sign in. In this list it may still be called Cursor. Take a screenshot.
 
-6. **Thread 1, Claude Code.** Start a thread on the current checkout using Claude Code and send:
+4. **Set Supervised mode.** Change the permission mode from Full access to **Supervised**, so agents ask before they act. Take a screenshot.
+
+5. **Add your project.** Add your site's folder. None yet? Use the Rolling Ledger site: monthly bookkeeping for independent food truck owners at $149 a month.
+
+6. **Thread 1, Claude Code.** A thread is one conversation with one agent. Start a thread on the current checkout with Claude Code and send:
 
 ```text
 Read this site's files and list every page. For each page, name one thing
@@ -75,13 +77,13 @@ that could confuse an independent food truck owner reading it on their phone.
 Plain English, one line each. Don't change any files.
 ```
 
-7. **Thread 2, Codex.** Start a second thread using Codex and send the same message, word for word.
+7. **Thread 2, Codex.** Start a second thread with Codex. Send the same message, word for word.
 
-8. **Save the answers.** Create `notes/t3-first-run.md` in the project and paste both answers under the headings "Claude Code" and "Codex". You can do this yourself, or approve one agent writing the file.
+8. **Save the answers.** Create `notes/t3-first-run.md` in the project. Paste both answers under the headings "Claude Code" and "Codex". Do it yourself, or approve one agent writing the file.
 
-9. **Note the numbers.** For each thread, write down the token total T3 Code shows for it (or the totals on the Usage page for today, split by provider). Add them under each answer.
+9. **Note the numbers.** Tokens are the units AI use is counted in. For each thread, write down the token total T3 Code shows. Add it under each answer.
 
-10. **Compare.** Add three lines at the bottom: which answer was more useful, which caught something the other missed, and which used fewer tokens.
+10. **Compare.** Add three lines at the bottom: which answer was more useful, which caught something the other missed and which used fewer tokens.
 
 :::figure
 id: route
@@ -111,6 +113,12 @@ steps:
 source: Exercise 1, steps 1 to 10
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **A provider shows as not ready.** Sign in to that agent in the terminal first. Then reopen Settings.
+- **An agent asks to change a file.** Deny it. This exercise is read-only until step 8.
+- **You cannot find the token count.** Open the Usage page and read today's totals by provider.
 
 ## Done when
 
@@ -156,6 +164,8 @@ after:
     - Default for quick site checks
 source: Exercise 1, Rolling Ledger example
 :::
+
+A patio builder would ask both agents: "What on this site would confuse a homeowner who wants a quote?"
 :::
 
 :::coached

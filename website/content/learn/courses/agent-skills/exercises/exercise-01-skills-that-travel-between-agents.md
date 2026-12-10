@@ -2,16 +2,38 @@
 module: 1
 lesson_number: 1
 course: agent-skills
-template: v2
+template: v3
 ---
 
 # Exercise 1: One Skill, Two Agents
 
 :::key-concept
-You'll check one shared skill before installing it, install it in two agents, and give both the same job. At the end you'll have a trust check you can reuse for every skill, and proof that one skill makes two different agents work the same way.
+At the end you have a trust check you can reuse for any skill someone else wrote. You check one shared skill before you install it, add it to two agents and give both the same job. Then you see whether one skill makes two different agents work the same way.
 :::
 
 **Time:** 40 minutes · **You'll need:** Claude Code, plus Codex or Grok Build, installed and signed in; your site's folder (or the Rolling Ledger site from Build the Product and Site) · **Builds on:** Lesson 1
+
+:::video
+id: sk-ex1-setup
+kind: exercise-setup
+status: paused
+src: /learn/video/agent-skills/sk-ex1-setup.mp4
+captions: /learn/video/agent-skills/sk-ex1-setup.vtt
+poster: /learn/video/agent-skills/sk-ex1-setup.jpg
+transcript: In this exercise you'll put one skill into two agents. First list what each agent already has. Then pick one code review skill from the wshobson agents collection, read it, and run the five trust checks. Install it in Claude Code and in your second agent, and ask both to review the same page of the Rolling Ledger site. You'll finish with a short note comparing the two reviews.
+:::
+
+## Warm-up
+
+:::checkpoint
+Q: Where should "our site is plain HTML and CSS on GitHub Pages" go?
+- [x] The project rules file, like `CLAUDE.md` or `AGENTS.md`
+- [ ] A skill
+- [ ] A marketplace
+Why: It's a fact every session needs, so it belongs in the rules file that loads every time. Skills hold procedures you only need sometimes.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,31 +58,9 @@ after:
 source: Exercise 1
 :::
 
-:::video
-id: sk-ex1-setup
-kind: exercise-setup
-status: paused
-src: /learn/video/agent-skills/sk-ex1-setup.mp4
-captions: /learn/video/agent-skills/sk-ex1-setup.vtt
-poster: /learn/video/agent-skills/sk-ex1-setup.jpg
-transcript: In this exercise you'll put one skill into two agents. First list what each agent already has. Then pick one code review skill from the wshobson agents collection, read it, and run the five trust checks. Install it in Claude Code and in your second agent, and ask both to review the same page of the Rolling Ledger site. You'll finish with a short note comparing the two reviews.
-:::
+1. **Take stock.** A skill is a folder of instructions an agent loads when a job calls for it. In Claude Code, type `/plugin` and note what is installed. Then ask: "List every skill you can use right now, with its one-line description." Do the same in your second agent. Save both lists in `notes/skills-before.md`.
 
-## Warm-up
-
-:::checkpoint
-Q: Where should "our site is plain HTML and CSS on GitHub Pages" go?
-- [x] The project rules file, like `CLAUDE.md` or `AGENTS.md`
-- [ ] A skill
-- [ ] A marketplace
-Why: It's a fact every session needs, so it belongs in the rules file that loads every time. Skills hold procedures you only need sometimes.
-:::
-
-## Steps
-
-1. **Take stock.** In Claude Code, type `/plugin` and note what's installed. Then ask: "List every skill you can use right now, with its one-line description." Do the same in your second agent. Save both lists in `notes/skills-before.md`.
-
-2. **Pick one skill.** Open the plugin catalog in the wshobson/agents repository on GitHub and find a code review skill in the `developer-essentials` plugin. Write down its name.
+2. **Pick one skill.** On GitHub, open the plugin catalog in the wshobson/agents project. Find a code review skill in the `developer-essentials` plugin. Write down its name.
 
 3. **Read it.** Open its `SKILL.md` on GitHub and read it to the end.
 
@@ -76,9 +76,9 @@ Install where:     (this project or everywhere)
 Verdict:           install / don't install
 ```
 
-For the scripts and files lines, ask your agent: "Read this SKILL.md and list every command it would run and every file it would change."
+   For the scripts and files lines, ask your agent: "Read this SKILL.md and list every command it would run and every file it would change."
 
-5. **Install in Claude Code.** Run `/plugin marketplace add wshobson/agents`, then `/plugin install developer-essentials@claude-code-workflows`.
+5. **Install in Claude Code.** Run `/plugin marketplace add wshobson/agents`. Then run `/plugin install developer-essentials@claude-code-workflows`.
 
 6. **Install in your second agent.** For Codex: `codex plugin marketplace add wshobson/agents`, then `codex plugin add developer-essentials@claude-code-workflows`. For Grok Build or another agent, install only the one skill with `npx skills add wshobson/agents --skill <skill-name>` and pick your agent.
 
@@ -89,7 +89,9 @@ Use your code review skill on index.html. List the five most important
 problems, most serious first, one line each. Don't change any files.
 ```
 
-8. **Compare.** Save both answers in `notes/skills-compare.md` and add three lines: what both caught, what only one caught, and whether the skill made the two reviews look alike.
+   You should get five problems from each agent, most serious first.
+
+8. **Compare.** Save both answers in `notes/skills-compare.md`. Add three lines: what both caught, what only one caught and whether the skill made the two reviews look alike.
 
 :::figure
 id: route
@@ -119,6 +121,12 @@ steps:
 source: Exercise 1, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The skill runs a script you do not understand.** Do not install it. Pick one that is instructions only.
+- **The install command fails.** Check the spelling of the plugin name. Then update the agent and try again.
+- **The agent does not use the skill.** Name it: "Use the code review skill from developer-essentials."
 
 ## Done when
 
@@ -163,6 +171,8 @@ after:
 takeaway: Same skill, same severity order, so the two reviews line up.
 source: Exercise 1, Rolling Ledger example
 :::
+
+A patio builder would run the same review on their quote request page, where a broken form costs real jobs.
 :::
 
 :::coached

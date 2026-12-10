@@ -2,16 +2,38 @@
 module: 1
 lesson_number: 4
 course: t3-code
-template: v2
+template: v3
 ---
 
 # Exercise 4: Friday Usage Report
 
 :::key-concept
-You'll pair your phone with T3 Code over a private connection, start and approve one small job from it, then build your first weekly usage report with a keep, upgrade or drop decision for every AI plan you pay for. At the end you'll have a remote that keeps agents moving and a report you can repeat every Friday.
+At the end your phone works as a remote for T3 Code over a private link. You start and approve one small job from it. You also write your first weekly usage report, with a keep, upgrade or drop decision for each AI plan you pay for.
 :::
 
-**Time:** 35 minutes · **You'll need:** T3 Code from the earlier exercises, a phone with the T3 Code app (or a second computer with a browser), about a week of agent work in T3 Code, your plan prices · **Builds on:** Lesson 4
+**Time:** 35 minutes · **You'll need:** T3 Code from the earlier exercises, a phone with the T3 Code app (or a second computer with a browser), about a week of work in T3 Code, your plan prices · **Builds on:** Lesson 4
+
+:::video
+id: t3-ex4-setup
+kind: exercise-setup
+status: paused
+src: /learn/video/t3-code/t3-ex4-setup.mp4
+captions: /learn/video/t3-code/t3-ex4-setup.vtt
+poster: /learn/video/t3-code/t3-ex4-setup.jpg
+transcript: In this exercise you'll make your phone a remote and read the meter. Pair your phone over your home network or Tailscale, then queue one small Rolling Ledger job from it and approve the diff on the phone. Then open the Usage page, set the range to seven days, and fill in the Friday report: one row per plan, with price, tokens, limit hits, API-equivalent value and a decision.
+:::
+
+## Warm-up
+
+:::checkpoint
+Q: A friend asks for your T3 Code pairing link so they can see how it works. What do you do?
+- [ ] Send it, since it only shows the screen
+- [x] Don't share it. Anyone with the link can run commands in your projects
+- [ ] Send it, then change your Claude password
+Why: The pairing link is a credential for your host computer. Treat it like a password and show your friend on your own device instead.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,52 +58,32 @@ after:
 source: Exercise 4
 :::
 
-:::video
-id: t3-ex4-setup
-kind: exercise-setup
-status: paused
-src: /learn/video/t3-code/t3-ex4-setup.mp4
-captions: /learn/video/t3-code/t3-ex4-setup.vtt
-poster: /learn/video/t3-code/t3-ex4-setup.jpg
-transcript: In this exercise you'll make your phone a remote and read the meter. Pair your phone over your home network or Tailscale, then queue one small Rolling Ledger job from it and approve the diff on the phone. Then open the Usage page, set the range to seven days, and fill in the Friday report: one row per plan, with price, tokens, limit hits, API-equivalent value and a decision.
-:::
+1. **Install the app.** Get T3 Code on your phone from the App Store or Google Play. Or use a browser on a second computer.
 
-## Warm-up
+2. **Pair privately.** Put both devices on the same network. On your main computer, run `npx t3@latest pair`, or use **Settings → Connections**. If you use Tailscale, run `npx t3@latest pair --tailscale`. Scan the QR code or open the link. Do not send the link to yourself through a chat app.
 
-:::checkpoint
-Q: A friend asks for your T3 Code pairing link so they can see how it works. What do you do?
-- [ ] Send it, since it only shows the screen
-- [x] Don't share it. Anyone with the link can run commands in your projects
-- [ ] Send it, then change your Claude password
-Why: The pairing link is a credential for your host computer. Treat it like a password and show your friend on your own device instead.
-:::
+3. **Check the connection.** Open **Settings → Connections** on the main computer.
 
-## Steps
-
-1. **Install the app.** Install T3 Code on your phone from the App Store or Google Play, or use a browser on a second computer.
-
-2. **Pair privately.** On your host computer, with both devices on the same network, run `npx t3@latest pair`, or use **Settings → Connections**. If you use Tailscale, run `npx t3@latest pair --tailscale`. Scan the QR code or open the link. Don't send the link to yourself through a chat app.
-
-3. **Check the connection.** In **Settings → Connections** on the host, confirm your phone is listed. Take a screenshot.
+   You should see your phone in the list. Take a screenshot.
 
 4. **Start a job from the phone.** In a new worktree thread with Supervised mode on, send a small job. For Rolling Ledger: "Add the line 'Monthly bookkeeping for independent food truck owners' under the footer logo. Only edit index.html."
 
-5. **Approve from the phone.** When the diff is ready, read it on the phone. Approve it, or comment and send back, then open the pull request from the phone.
+5. **Approve from the phone.** When the diff is ready, read it on the phone. Approve it, or comment and send it back. Then open the pull request from the phone.
 
-6. **Open the Usage page.** On the host or the phone, set the range to the last 7 days and group by provider. Then switch between tokens and cost.
+6. **Open the Usage page.** Set the range to the last 7 days and group by provider. Switch between tokens and cost.
 
-7. **Fill the report.** Create `notes/usage-report-<date>.md` with one row per plan you pay for:
+7. **Fill the report.** Create `notes/usage-report-<date>.md` with one row for each plan you pay for:
 
 ```text
 | Plan | Price (date checked) | Tokens this week | Limit hits | API-equivalent | Decision |
 |------|----------------------|------------------|------------|----------------|----------|
 ```
 
-Count limit hits from your memory and each provider's own usage screen. Use T3 Code's numbers for tokens and API-equivalent value, and note that they only cover work run through T3 Code.
+   Count limit hits from memory and from each provider's own usage screen. Use T3 Code's numbers for tokens and API-equivalent value. They cover only work run through T3 Code.
 
-8. **Decide.** Apply the three rules from Lesson 4 (upgrade after more than two limit hits, drop under a third used two weeks running, otherwise keep) and write one decision per plan, with one sentence of why.
+8. **Decide.** Apply the three rules from Lesson 4. Upgrade after more than two limit hits. Drop a plan that is under a third used two weeks running. Otherwise keep. Write one decision per plan with one sentence of why.
 
-9. **Set a reminder.** Add a weekly Friday reminder in your calendar, or ask your chief of staff agent from Always-On Agents to remind you.
+9. **Set a reminder.** Add a Friday reminder that repeats each week.
 
 :::figure
 id: route
@@ -113,6 +115,12 @@ steps:
 source: Exercise 4, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The phone will not pair.** Check both devices are on the same Wi-Fi. A guest network often blocks this.
+- **Someone asks for your pairing link.** Do not share it. The link gives control of your agents.
+- **You have less than a week of data.** Fill the report with what you have and mark it "partial week".
 
 ## Done when
 
@@ -151,6 +159,8 @@ rows:
 note: Example numbers. Your report will differ.
 source: Exercise 4, Rolling Ledger example
 :::
+
+A patio builder could approve a small wording fix from the job site and read the usage report on Friday afternoon.
 :::
 
 :::coached
