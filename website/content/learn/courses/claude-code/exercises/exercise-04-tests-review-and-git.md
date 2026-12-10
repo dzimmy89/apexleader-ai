@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 4
 course: claude-code
-template: v2
+template: v3
 ---
 
 # Exercise 4: Put Your Site Under Git, Review It and Open Your First PR
 
 :::key-concept
-You'll put your website project on GitHub, expand the calculator tests, run an independent review, and ship the work through a pull request you merge yourself. At the end you have a private GitHub repo with history, a test command, a definition of done in CLAUDE.md, and your first merged PR.
+At the end your website project is saved on GitHub with its full history. It has more tests, a second review and a written "done" rule. You have also approved your first pull request, which is a change set out for you to review before it goes in.
 :::
 
 **Time:** 35 minutes · **You'll need:** Claude Code, your website project from Exercise 3, a free GitHub account · **Builds on:** Lesson 4
@@ -48,7 +48,7 @@ Why: Tests are your proof. Editing them to pass hides the bug instead of fixing 
 
 ## Steps
 
-1. Open your project in Claude Code and set up git:
+1. **Start the history.** Open your project in Claude Code and send:
 
 ```text
 Turn this folder into a git repository if it isn't one. Create a .gitignore
@@ -56,16 +56,20 @@ that excludes system files, editor files, .env and any secrets files.
 Make the first commit. Explain each step in plain English.
 ```
 
-2. Install the GitHub CLI if you don't have it (ask Claude: "How do I install gh on my computer?"), then run `gh auth login` yourself in a terminal and sign in through the browser. Never paste a GitHub password or token into the chat.
-3. Create the repo:
+2. **Sign in to GitHub.** Ask Claude: "How do I install gh on my computer?" Follow its steps. Then run `gh auth login` yourself and sign in through the browser. Never paste a GitHub password into the chat.
+
+3. **Put the project on GitHub:**
 
 ```text
 Create a private GitHub repository for this project with gh, push main,
 and give me the link.
 ```
 
-4. Open the link and confirm the repo is **Private** and your files are there.
-5. Start a branch and expand the tests:
+4. **Check it.** Open the link.
+
+   You should see your files, and the word **Private**.
+
+5. **Add more tests on a branch.** A branch is a separate draft of your project:
 
 ```text
 Create a branch called calculator-tests. Add tests for the calculator covering
@@ -74,16 +78,17 @@ Add one command to run all tests, document it in CLAUDE.md, run it, fix any
 real bugs, and show me the output.
 ```
 
-6. Run the independent review:
+6. **Ask for a second review:**
 
 ```text
 /code-review
 ```
 
-Read the findings. Ask Claude to fix the ones that affect correctness. Skip pure style comments.
+   Read the findings. Ask Claude to fix the ones that affect whether the page works. Skip pure style notes.
 
-7. Add the "Definition of done" section from Lesson 4 to CLAUDE.md, with your real test command.
-8. Ship it:
+7. **Write your "done" rule.** Add the "Definition of done" section from Lesson 4 to CLAUDE.md.
+
+8. **Send it for approval:**
 
 ```text
 Run all tests. If they pass, commit with a descriptive message, push the branch,
@@ -91,8 +96,11 @@ and open a pull request. In the description, explain the change for a
 non-developer and list what I should check by hand.
 ```
 
-9. Open the PR on GitHub. Read the description and click through the changed files. Merge it yourself.
-10. Back in Claude Code, ask: "Switch to main, pull the latest, and show me the git history as a plain-English list."
+   You should see a link to a pull request.
+
+9. **Approve it yourself.** Open the pull request on GitHub. Read the summary. Click through the changed files. Then merge it. To merge is to approve the change into the main copy.
+
+10. **Catch up.** Back in Claude Code, ask: "Switch to main, pull the latest, and show me the git history as a plain-English list."
 
 :::figure
 id: route
@@ -125,11 +133,17 @@ source: Exercise 4, steps 1 to 10
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **`gh` is not found.** Close and reopen Claude Code after installing it.
+- **The project shows as Public.** Open its Settings on GitHub and change the visibility to Private.
+- **The pull request has a file you did not expect.** Ask Claude what it is and why it changed, before you merge.
+
 ## Done when
 
-- [ ] A private GitHub repo holds your project, with no secrets or .env files in it
+- [ ] A private GitHub project holds your site, with no passwords or .env files in it
 - [ ] The test command is in CLAUDE.md and the tests pass
-- [ ] `/code-review` ran and correctness findings were fixed
+- [ ] `/code-review` ran and the real problems were fixed
 - [ ] You merged your first pull request yourself on GitHub
 
 :::coached
@@ -171,3 +185,4 @@ items:
 source: Exercise 4, Rolling Ledger example
 :::
 
+A patio builder's history might read: "Added gallery page", "Fixed phone number in footer", "Added quote form".

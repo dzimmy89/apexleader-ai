@@ -1,14 +1,14 @@
 ---
-module: 2
+module: 1
 lesson_number: 8
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 8: Schedule Your Monday SEO Brief
 
 :::key-concept
-You'll give one always-on agent read-only access to your search data, write its job description, run it once by hand, and put it on a Monday schedule. At the end you'll get a short SEO brief every week with three actions waiting for your OK.
+At the end you get a short search report every Monday. One always-on AI helper reads your search numbers but cannot change anything. It ends each report with three actions that wait for your OK.
 :::
 
 **Time:** 35 minutes · **You'll need:** an always-on agent from Always-On Agents or AI Marketing (Marketing Bot, Dots or Claude Code), Search Console, your marketing sheet with the Refresh Log · **Builds on:** Lesson 8
@@ -58,23 +58,27 @@ Why: The agent watches and suggests. Every change to your site comes back throug
 
 ## Steps
 
-1. **Pick the agent.** Choose one from the table in Lesson 8. Write down why.
+1. **Pick the helper.** Choose one from the table in Lesson 8. Write down why.
 
-2. **Give it its own login.** Make sure the agent uses its own Google account, not yours. For a Claude Code session using an MCP connection, use a connection that has read-only access.
+2. **Give it its own login.** The helper should use its own Google account, not yours.
 
-3. **Add it to Search Console.** In **Settings → Users and permissions**, click **Add user**, enter the agent's email and choose **Restricted**.
+3. **Add it to Search Console.** Open **Settings → Users and permissions**. Click **Add user**, enter the helper's email and choose **Restricted**. Restricted means it can look but not change.
 
-4. **Write the job.** Paste the job description from Lesson 8 into the agent. Replace the brief's headline with the three numbers you chose in the lesson's try-it.
+   You should see the helper in the user list as Restricted.
 
-5. **Set the gates.** Turn on approval for sending, publishing and any change. For Claude Code, confirm it can open pull requests but can't merge.
+4. **Write the job.** Paste the job description from Lesson 8 into the helper. Put your three chosen numbers in the headline.
 
-6. **Run it once by hand.** Ask the agent to produce this week's brief now.
+5. **Set the gates.** Turn on approval for sending, publishing and any change. If you use Claude Code, check it can open pull requests but cannot merge.
 
-7. **Check the numbers.** Open Search Console yourself and compare the headline numbers and one mover with what the agent wrote. If anything is wrong, tell the agent what it misread and run it again.
+6. **Run it once by hand.** Ask the helper for this week's brief now.
 
-8. **Schedule it.** Set the routine or task for Monday at 7:00 your time.
+   You should see a short report with three numbers and three suggested actions.
 
-9. **Approve one action.** From the first brief, approve one suggested action and see it through: a pull request reviewed and merged, or a task added to your content calendar.
+7. **Check the numbers.** Open Search Console yourself. Compare the headline numbers with what the helper wrote. If one is wrong, tell it what it misread and run it again.
+
+8. **Schedule it.** Set it for Monday at 7:00 your time.
+
+9. **Approve one action.** Pick one suggestion from the first brief and see it through: a pull request reviewed and merged, or a job added to your content calendar.
 
 :::figure
 id: route
@@ -111,6 +115,12 @@ steps:
 source: Exercise 8, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The numbers do not match.** The usual cause is the wrong date range. Tell the helper "last 7 days, compared with the 7 days before".
+- **The helper wants edit access.** Say no. Restricted is enough to write a report.
+- **The brief is too long.** Tell it: "Three numbers, three movers, three actions. One screen."
 
 ## Done when
 
@@ -153,6 +163,8 @@ rows:
 action: Always check the first brief against Search Console yourself. Agents misread date ranges.
 source: Exercise 8, example result
 :::
+
+A patio builder's three numbers might be clicks, calls from the Google listing and quote requests.
 :::
 
 :::coached

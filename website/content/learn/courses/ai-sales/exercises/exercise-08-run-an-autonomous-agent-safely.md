@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 8
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 8: The $10 Explee Test
 
 :::key-concept
-You'll set up Explee with the four safety settings from Lesson 8, prune it to one audience, review its first 10 drafts, and let it send one day's capped budget. At the end you'll have a Test log with real numbers and a written decision: keep testing, fix and retest, or stop.
+At the end you have tested Explee with one day of sending and a small, fixed budget. You have a log with real numbers and a one-line decision: keep testing, fix and retest, or stop.
 :::
 
-**Time:** 35 minutes, plus a check the next day · **You'll need:** An Explee account (new accounts get free credits; if you add a card, use one you can monitor), your ICP doc, your compliant footer from Exercise 2 · **Builds on:** Lesson 8
+**Time:** 35 minutes, plus a check the next day · **You'll need:** an Explee account (new accounts get free credits; if you add a card, use one you can watch), your ICP doc, your footer from Exercise 2 · **Builds on:** Lesson 8
 
 :::video
 id: sales-ex8-setup
@@ -60,33 +60,36 @@ source: Exercise 8
 :::
 
 :::warning
-Only send real emails for a real business you run. If you're working with the Rolling Ledger sample business, do steps 1 to 5 to see how the tool behaves, then stop. Don't add credit or let it send on behalf of a business that doesn't exist.
+Only send real emails for a real business you run. If you are using the Rolling Ledger sample, do steps 1 to 5 to see how the tool behaves, then stop. Do not add credit or let it send for a business that does not exist.
 :::
 
-1. **Add a Test log tab** to your Lead list workbook with these columns:
+1. **Add a Test log tab.** Put it in your Lead list file with these columns:
 
 ```text
 Date | Audience | Emails sent | Spend | Replies | Positive replies | Opt-outs | Bounced or stale | Notes
 ```
 
-2. **Start Explee.** Paste your business domain. Don't add credit yet if the tool lets you explore first.
+2. **Start Explee.** Paste your business website address. Do not add credit yet if the tool lets you look around first.
 
-3. **Change the four settings.** Before anything sends:
+3. **Change four settings.** Do this before anything sends:
    - Autopilot: **off**
    - Daily budget: **$10** (up to $30 if $10 is below the minimum)
    - Sender name and signature: **your real name, business, postal address and opt-out line**
    - Audiences switched on: **one**
-   Screenshot each setting. If you can't turn Autopilot off or set your real name, stop here and write that in Notes.
 
-4. **Prune the audiences.** Delete any suggested segment your ICP disqualifies. Keep one. Open 10 sample prospects and count wrong fits. If more than two, edit the segment description and check again.
+   Take a screenshot of each. If you cannot turn Autopilot off or set your real name, stop here and write that in Notes.
 
-5. **Review 10 drafts.** For each: check one detail against the prospect's site, confirm the offer is described correctly, confirm the footer, and remove any claim about results. Edit or reject as needed.
+4. **Trim the audiences.** Delete any group your ICP rules out. Keep one. Open 10 sample prospects and count the wrong fits. More than two? Edit the group's description and check again.
 
-6. **Send one day.** Using your free credits (or $10 to $30 you add), switch on the one campaign and let it run for one day at your daily cap.
+5. **Review 10 drafts.** For each one, check a detail against the prospect's site. Check the offer is right and the footer is there. Remove any claim about results.
 
-7. **Log the results the next day.** Fill one row in Test log. Count "Bounced or stale" from bounce notices and replies like "no longer here" or "we closed." Work out cost per positive reply by hand, or write "none yet."
+6. **Send for one day.** Use your free credits, or $10 to $30 you add. Switch on the one campaign and let it run for a day at your limit.
 
-8. **Decide.** Under the log, write one line: Keep testing, Fix and retest, or Stop, plus the reason. Check your card statement for the charge.
+7. **Log the results the next day.** Fill one row in Test log. Count "Bounced or stale" from bounce notices and replies like "no longer here". Work out cost per positive reply by hand, or write "none yet".
+
+   You should see one full row in the log.
+
+8. **Decide.** Under the log, write one line: Keep testing, Fix and retest, or Stop, with the reason. Check your card statement for the charge.
 
 :::figure
 id: route
@@ -123,6 +126,12 @@ steps:
 source: Exercise 8, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The tool wants to send before you review.** Autopilot is still on. Turn it off, or stop the test.
+- **Many emails bounce.** The contact data is old. Log it and choose Stop or Fix.
+- **No replies after a day.** That is a result too. Log zero and decide from the opt-outs and bounces.
 
 ## Done when
 
@@ -193,6 +202,8 @@ DECISION: Fix and retest. Half the replies were stale. Tighten the audience to t
 with a review in the last 90 days and rerun at $10.
 Card: no charge. The test used $10 of the $30 free credits.
 ```
+
+A patio builder would keep one audience, such as pool builders in their county, and delete every national group.
 :::
 
 :::coached

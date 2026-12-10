@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 1
 course: ai-marketing
-template: v2
+template: v3
 ---
 
 # Exercise 1: Build and Approve Your First 30-Day Calendar
 
 :::key-concept
-You'll turn your brand kit and offer into four content pillars and a 30-day calendar in a spreadsheet, reviewed and marked up by you. At the end you'll have a sheet with a Status column that every later exercise in this course reads from.
+At the end you have 30 days of content planned in a spreadsheet. AI drafts it from your brand kit and your offer. You review every row and mark the keepers. Each later exercise in this course reads from that sheet.
 :::
 
 **Time:** 40 minutes · **You'll need:** Claude (or ChatGPT/Gemini), Google Sheets or Excel, your brand kit from Brand in a Day · **Builds on:** Lesson 1
@@ -59,9 +59,9 @@ after:
 source: Exercise 1
 :::
 
-1. **Set up your project.** Create a Claude Project (or a ChatGPT project or Gemini Gem) called `Marketing`. Upload your brand kit, a one-paragraph description of your offer and a short customer profile. No business yet? Use **Rolling Ledger**: monthly bookkeeping for independent food truck owners, $149 a month, run by one founder, customers who hate paperwork and fear tax season.
+1. **Set up your project.** In Claude, create a Project called `Marketing`. Upload your brand kit, one paragraph on your offer and a short description of your customer. No business yet? Use **Rolling Ledger**: monthly bookkeeping for food truck owners at $149 a month.
 
-2. **Get your pillars.** Paste this prompt:
+2. **Get your themes.** A content pillar is a theme you post about again and again. Paste:
 
    ```text
    You are my head of content. Using the files in this project, propose 4 content
@@ -70,11 +70,11 @@ source: Exercise 1
    Flag anything that would need an accountant's or lawyer's review.
    ```
 
-   Keep three or four pillars. Rewrite any that don't sound like your customers.
+   Keep three or four. Rewrite any that do not sound like your customers.
 
-3. **Pick your rhythm.** Choose one main channel and decide posts per week (three is a good start). Add one weekly article if you have a blog. Write it down in one line, for example: "LinkedIn Mon/Wed/Fri, blog article Thursday."
+3. **Pick your rhythm.** Choose one main channel and how many posts a week. Three is a good start. Write it in one line, such as "Facebook Mon/Wed/Fri".
 
-4. **Generate the calendar.** Paste:
+4. **Ask for the calendar.** Paste:
 
    ```text
    Build a 30-day content calendar starting Monday [date]. Columns:
@@ -85,13 +85,15 @@ source: Exercise 1
    Return a table only.
    ```
 
-5. **Move it into a sheet.** Paste into Google Sheets or Excel. Name the tab `Content Calendar`, freeze the header row, and add a `Notes` column. Set sharing to you only for now.
+   You should see a table with a row for each post and a Status column.
 
-6. **Review in one pass.** For each row: approve, edit then approve, or delete. Check that it is true, sounds like you, is safe (no client names, no advice stated as fact) and teaches or shows one thing. Change Status to `approved` on the keepers.
+5. **Move it into a sheet.** Paste it into Google Sheets or Excel. Name the tab `Content Calendar`. Add a `Notes` column. Keep it private for now.
 
-7. **Fill the gaps.** Ask Claude to replace the rows you deleted, giving it the row numbers and any pillar changes. Review the new rows the same way.
+6. **Review every row once.** Approve it, edit and approve it, or delete it. Check four things: it is true, it sounds like you, it names no client and it teaches or shows one thing. Change Status to `approved` on the keepers.
 
-8. **Repurpose week one.** Take your first article idea and ask for three social posts and one newsletter paragraph from it. Add them to the sheet as `draft`.
+7. **Fill the gaps.** Tell Claude which rows you deleted and ask for new ones. Review those the same way.
+
+8. **Reuse week one.** Take your first article idea. Ask for three social posts and one newsletter paragraph from it. Add them to the sheet as `draft`.
 
 :::figure
 id: route
@@ -127,6 +129,12 @@ steps:
 source: Exercise 1, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **A post quotes a number you cannot prove.** Delete the number or the post. A made-up figure is the fastest way to lose trust.
+- **Every post sounds the same.** Give Claude two posts you wrote yourself and say "match this voice".
+- **Thirty days feels like too much.** Approve the first two weeks. Come back for the rest.
 
 ## Done when
 
@@ -200,6 +208,8 @@ note: Example numbers
 | **Total** | **21 rows: 15 approved, 6 draft** |
 
 The review took 40 minutes. Every fourth row points to the $149-a-month offer, and every approved claim has a source in its row.
+
+A patio builder's themes might be: finished jobs, how a patio is built, care tips and answers to common questions.
 :::
 
 :::coached

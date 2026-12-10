@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 7
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 7: Build a Sequence and Approve Your First Five
 
 :::key-concept
-You'll turn on approval in Origami, connect a separate sending inbox, build a three-step email sequence for your Exercise 6 leads, and approve the first five messages yourself. If you choose to add LinkedIn steps, you'll set them up inside the limits from Lesson 7. At the end you have a sequence that sends follow-ups on time and never sends anything you haven't read.
+At the end you have a three-email series in Origami that sends follow-ups on time. Nothing goes out until you have read it. You approve the first five messages yourself and check the next morning that only those went out.
 :::
 
-**Time:** 40 minutes · **You'll need:** Your Lead list with Origami rows from Exercise 6, your compliant footer from Exercise 2, an Origami paid plan, a sending inbox on a separate domain (or Origami's sending inboxes) · **Builds on:** Lesson 7
+**Time:** 40 minutes · **You'll need:** your Lead list with Origami rows from Exercise 6, your footer from Exercise 2, an Origami paid plan, a sending inbox on a separate domain (or Origami's sending inboxes) · **Builds on:** Lesson 7
 
 :::video
 id: sales-ex7-setup
@@ -60,32 +60,35 @@ source: Exercise 7
 :::
 
 :::warning
-Only send real messages for a real business you run. If you're working with the Rolling Ledger sample business, build and review everything through step 7, but leave the sequence paused and don't send.
+Only send real messages for a real business you run. If you are using the Rolling Ledger sample, build and review everything through step 7. Leave the sequence paused and do not send.
 :::
 
-1. **Turn on approval.** Find Origami's approval setting and turn it on so every message waits for you. Screenshot it and save the image in your sales folder.
+1. **Turn on approval.** Find Origami's approval setting and turn it on, so every message waits for you. Take a screenshot and save it in your sales folder.
 
-2. **Connect the sending inbox.** Connect an inbox on a separate sending domain, or let Origami set up sending inboxes. Confirm SPF, DKIM and DMARC for that domain using the steps from Exercise 2, and send a test email to yourself. Check that replies reach an inbox you read every day.
+2. **Connect the sending inbox.** Use an inbox on a separate sending domain, or let Origami set up sending inboxes. Check SPF, DKIM and DMARC for that domain with the steps from Exercise 2. Send a test email to yourself. Check that replies reach an inbox you read every day.
 
-3. **Set the cap.** Set the daily limit to 10 new emails per inbox with warmup on.
+3. **Set the limit.** Set it to 10 new emails a day per inbox, with warmup on.
 
-4. **Write the three steps.** Create a sequence named "Rolling Ledger: hiring signal." Add:
+4. **Write the three steps.** Create a sequence named "Rolling Ledger: hiring signal". Add:
    - Step 1, day 0: under 120 words, one specific detail, one line on what you do, one small question
-   - Step 2, day 3: under 80 words, one useful tip related to their signal
+   - Step 2, day 3: under 80 words, one useful tip tied to their signal
    - Step 3, day 7: under 50 words, a polite close
-   Add your footer (real name, business, postal address, opt-out line) to every step. If you let Origami personalize, paste the voice rules from Lesson 7 first.
 
-5. **Decide on LinkedIn.** Write one sentence in your sales folder: "I am / am not using automated LinkedIn steps, because..." If you are:
+   Add your footer to every step. If you let Origami personalize, paste the voice rules from Lesson 7 first.
+
+5. **Decide on LinkedIn.** Write one line in your sales folder: "I am / am not using automated LinkedIn steps, because..." If you are:
    - Connect only your own LinkedIn profile
-   - Add a connection request (no note) on day 0 and a two-line message 3 days after acceptance
-   - Set the LinkedIn limit to 10 connection requests a weekday
+   - Add a connection request with no note on day 0, and a two-line message 3 days after they accept
+   - Set the limit to 10 connection requests a weekday
    - Write your pause rule: "Any LinkedIn warning or ID check: pause LinkedIn steps for 2 weeks"
 
-6. **Enroll 20 leads.** Add the 20 leads you scored in Exercise 6.
+6. **Add 20 leads.** Enroll the 20 leads you scored in Exercise 6.
 
-7. **Approve five.** Review the first five drafted messages. For each, check the detail against the lead's site, confirm the footer, and edit at least one. Approve, edit or reject, and log each in your Outreach queue tab with a note.
+7. **Approve five.** Read the first five drafts. For each, check the detail against the lead's site and check the footer. Edit at least one. Approve, edit or reject each, and log it in your Outreach queue tab with a note.
 
-8. **Check the next morning.** Confirm only approved messages went out, and log any replies, opt-outs or bounces.
+   You should see five messages marked approved and the rest still waiting.
+
+8. **Check the next morning.** Make sure only approved messages went out. Log any replies, opt-outs or bounces.
 
 :::figure
 id: route
@@ -120,6 +123,12 @@ steps:
 source: Exercise 7, steps 1 to 8
 note: Times are estimates. Rolling Ledger sample stays paused.
 :::
+
+## If you get stuck
+
+- **You cannot find the approval setting.** Do not enroll anyone. Ask Origami support where it is, and wait.
+- **Someone replies "not interested".** Add them to Do not contact and check the sequence stopped for them.
+- **Your test email lands in spam.** One of the three email settings is off. Fix it before any real send.
 
 ## Done when
 
@@ -189,6 +198,8 @@ Enrolled: 20. Reviewed: 5 (3 as written; 2 edited: wrong job opening, too long)
 Next morning: 5 sent, all approved. Replies 1 (positive: "send me pricing"),
 opt-outs 0, bounces 0.
 ```
+
+A patio builder writing to pool firms might open with: "Saw you finished the pool on Oak Street. We build the patio around jobs like that."
 :::
 
 :::coached

@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 1
 course: one-person-company
-template: v2
+template: v3
 ---
 
 # Exercise 1: Build Your Delegation Map
 
 :::key-concept
-You'll turn a week of your real work into a delegation map: every recurring task sorted into "agent alone", "agent drafts, I approve" and "only me", with your first agent job written as a brief. This map feeds every other exercise in the course.
+At the end you have a delegation map. It lists the jobs from one real week, sorted into three piles: "agent alone", "agent drafts, I approve" and "only me". You also have your first AI job written as a brief. Every other exercise in this course uses this map.
 :::
 
-**Time:** 25 minutes · **You'll need:** Any AI chat (free tier is fine), your calendar or to-do list from last week, a doc or spreadsheet · **Builds on:** Lesson 1
+**Time:** 25 minutes · **You'll need:** Any AI chat (a free plan is fine), your calendar or to-do list from last week, a doc or spreadsheet · **Builds on:** Lesson 1
 
 :::video
 id: opc-ex1-setup
@@ -52,9 +52,9 @@ source: Exercise 1, step 2
 note: Sample rows
 :::
 
-1. **Pick your business.** Use your own. If you do not have one yet, use the sample: *Rolling Ledger*, a monthly bookkeeping and invoicing service for independent food truck owners, run by one founder.
+1. **Pick your business.** Use your own. If you do not have one yet, use the sample: *Rolling Ledger*, which keeps the books for food truck owners.
 
-2. **Dump last week.** Open your calendar, to-do list or sent mail and list every task you did, one per line, with rough minutes. Aim for 20 or more lines. If you use the sample business, ask the AI to generate a realistic week:
+2. **List last week.** Open your calendar, to-do list or sent mail. Write every job you did, one per line, with rough minutes. Aim for 20 lines or more. If you use the sample business, ask the AI for a week:
 
 ```text
 Generate a realistic list of 25 tasks a solo founder running "Rolling Ledger"
@@ -62,7 +62,7 @@ Generate a realistic list of 25 tasks a solo founder running "Rolling Ledger"
 Include minutes for each. Mix client work, sales, admin, marketing and finance.
 ```
 
-3. **Sort it.** Paste your list into an AI chat with this prompt:
+3. **Sort it.** Paste your list into an AI chat with this request:
 
 ```text
 Here is my week as a solo founder: [paste list].
@@ -74,9 +74,13 @@ hiring decisions). Be strict: if it leaves the business or touches money,
 it cannot be "Agent alone". Then total the minutes per pile.
 ```
 
-4. **Check the sort yourself.** Move any task you disagree with. Pay special attention to anything involving money: payments, refunds and payroll go in "Only me".
+   You should see a table with a pile and a reason for every job, and total minutes for each pile.
 
-5. **Pick your first job.** From the "Agent drafts, I approve" pile, choose the recurring task with the most minutes. Write it as a brief using the template from Lesson 1:
+4. **Check the sort yourself.** Move any job you disagree with. Anything with money goes in "Only me": payments, refunds and payroll.
+
+5. **Pick your first job.** Look at the "Agent drafts, I approve" pile. Choose the job that repeats and takes the most minutes.
+
+6. **Write it as a brief.** Use the template from Lesson 1:
 
 ```text
 You are my [role] for [business].
@@ -87,7 +91,7 @@ You never: move money or share customer data outside these apps.
 Each [day/week], report: what you did, what is waiting for me, what you were unsure about.
 ```
 
-6. **Save the map** as "Delegation Map" in a doc or spreadsheet. You will reuse it in Exercises 2 to 4.
+7. **Save the map.** Call it "Delegation Map". You will use it again in Exercises 2 to 4.
 
 :::figure
 id: route
@@ -120,17 +124,23 @@ source: Exercise 1, steps 1 to 6
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **Your list is short.** Scroll your sent mail and texts for the week. Most people forget half of what they did.
+- **The AI put a money job in an agent pile.** Move it yourself. Then tell the AI: "Anything that touches money is Only me."
+- **You cannot pick a first job.** Take the one you put off most often.
+
 ## Done when
 
-- [ ] You have 20 or more real (or sample) tasks with minutes
-- [ ] Every task is in one of three piles, and nothing involving money is delegated
+- [ ] You have 20 or more real (or sample) jobs with minutes
+- [ ] Every job is in one of three piles, and nothing with money is handed off
 - [ ] You know the total minutes in each pile
-- [ ] Your first agent job is written as a brief with an approval line
+- [ ] Your first AI job is written as a brief with an approval line
 - [ ] The map is saved where you can find it next lesson
 
 :::example
 title: See an example result
-Here is the map for the sample business, Rolling Ledger, with example numbers. Yours will look different, and that's the point.
+Here is the map for the sample business, Rolling Ledger, with example numbers. Yours will look different, and that is the point.
 
 :::video
 id: opc-ex1-reveal
@@ -188,6 +198,8 @@ You must ask me before: sending any email, changing an invoice, or deleting anyt
 You never: move money or share customer data outside these apps.
 Each Monday, report: what you drafted, what is waiting for me, and anything you were unsure about.
 ```
+
+A patio builder's first job might be the quote write-up after each site visit. The AI drafts it. The owner checks the price and sends it.
 :::
 
 :::coached

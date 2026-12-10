@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 2
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 2: Hire Your Sales Bot and Approve Five Drafts
 
 :::key-concept
-You'll write your Sales Bot's job description and approval rules, check your email domain's basics, add a compliant footer, and approve your first five outreach drafts. At the end you'll have a working draft-and-approve outreach system and an Outreach queue sheet.
+At the end you have a Sales Bot with a written job and clear limits. It drafts five first emails a day into a sheet. You read each one, then approve, edit or reject it. You send the good ones yourself.
 :::
 
-**Time:** 40 minutes · **You'll need:** Your Lead list sheet from Exercise 1, a business email on your own domain, Grok Bot access (or Claude, ChatGPT or another agent) · **Builds on:** Lesson 2
+**Time:** 40 minutes · **You'll need:** your Lead list sheet from Exercise 1, a business email on your own domain, Grok Bot (or Claude, ChatGPT or another AI helper) · **Builds on:** Lesson 2
 
 :::video
 id: sales-ex2-setup
@@ -59,13 +59,13 @@ after:
 source: Exercise 2
 :::
 
-1. **Add the Outreach queue.** In your Lead list workbook, add a tab called "Outreach queue" with columns:
+1. **Add the Outreach queue.** In your Lead list file, add a tab called `Outreach queue` with these columns:
 
 ```text
 Business name | Contact email | Source of email | Draft subject | Draft body | Status (Drafted/Approved/Edit/Rejected) | My notes | Date
 ```
 
-2. **Write your compliant footer.** Create it once and reuse it in every draft:
+2. **Write your footer.** US law says a sales email must show who you are, a postal address and a way to opt out. Write it once and reuse it:
 
 ```text
 [Your name], [Business name]
@@ -73,23 +73,25 @@ Business name | Contact email | Source of email | Draft subject | Draft body | S
 Not interested? Reply "no thanks" and I won't email again.
 ```
 
-3. **Check your domain basics.** Ask Claude or ChatGPT: "My business email is on [Google Workspace / Microsoft 365 / other] with the domain [yourdomain.com]. Walk me through checking whether SPF, DKIM and DMARC are set up, step by step, in plain language." Use a free DNS lookup tool or your domain host's DNS page to confirm each one. Write Yes or No for each in a note. If any is No, fix it before sending anything.
+3. **Check your email setup.** SPF, DKIM and DMARC are three settings that prove an email really comes from you. Ask Claude or ChatGPT: "My business email is on [Google Workspace / Microsoft 365 / other] with the domain [yourdomain.com]. Walk me through checking whether SPF, DKIM and DMARC are set up, step by step, in plain language." Write Yes or No for each in a note. If any is No, fix it before you send anything.
 
-4. **Create the Bot.** In Grok Bot, click **+** to create a Bot named "Sales Bot." If you don't have Grok Bot, use a Claude Project or a ChatGPT Dot with the same text. Paste your job description, based on Lesson 2's template. Make sure it includes:
+4. **Create the Bot.** In Grok Bot, click **+** and name the Bot "Sales Bot". No Grok Bot? Use a Claude Project or a ChatGPT Dot with the same text. Paste the job description from Lesson 2. Make sure it includes:
    - Its one job and where it reads leads from
-   - The five-rows-a-day limit and Score threshold
+   - The limit of five rows a day and the lowest Score to use
    - "Check the Do not contact tab before drafting"
    - Your footer, your voice notes, and "Never send. Never use LinkedIn."
 
-5. **Lock it down.** Share only the Lead list workbook with the Bot's own Google account. In Grok Bot, go to **Settings → General → Auto-review** and add an **Ask first** rule for sending any email or message. Write these rules in a note so you can show them later.
+5. **Limit what it can do.** Share only the Lead list file with the Bot's own Google account. In Grok Bot, go to **Settings → General → Auto-review**. Add an **Ask first** rule for sending any email or message.
 
-6. **Run it once.** Ask the Bot: "Do today's run now." It should produce five drafts in the Outreach queue and stop.
+6. **Run it once.** Ask the Bot: "Do today's run now."
 
-7. **Review like an editor.** For each draft, click the source of the email and the personal detail. Mark each Approved, Edit or Rejected, with a short note. Edit at least one draft yourself.
+   You should see five drafts in the Outreach queue, and nothing sent.
+
+7. **Review like an editor.** For each draft, open the source of the email address and of the personal detail. Mark it Approved, Edit or Rejected with a short note. Edit at least one draft yourself.
 
 8. **Teach it.** Tell the Bot: "Read my notes and edits in the Outreach queue and remember what I changed for future drafts."
 
-9. **Send the approved ones yourself**, from your own email, one at a time. Update Status in the Lead list to "Contacted."
+9. **Send the approved ones yourself.** Use your own email, one at a time. Change Status in the Lead list to "Contacted".
 
 :::figure
 id: route
@@ -127,6 +129,12 @@ steps:
 source: Exercise 2, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **A draft has a detail you cannot find.** Reject it. Tell the Bot to link the source for every detail.
+- **The Bot drafted more than five.** Paste the limit again as the first line of its job.
+- **You have no email on your own domain.** Stop before step 9. Build and review the drafts, and send once the email is set up.
 
 ## Done when
 
@@ -196,6 +204,8 @@ SPF: Yes   DKIM: was off -> turned on   DMARC: added, p=none
 Sent: 4 approved drafts, by hand from the founder's own inbox, one at a time.
 Lead list Status: Contacted (4). Note to the Bot: never cite review sites for personal details.
 ```
+
+A patio builder might point the Bot at builders and pool firms, never at homeowners who did not ask to hear from them.
 :::
 
 :::coached

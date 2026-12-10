@@ -34,6 +34,21 @@ phone and email every day, and has never opened a terminal.
 10. **A starter exercise.** The exercise can be finished in 15 minutes with
     only what the lesson taught, and says what "done" looks like.
 
+## Exercises
+
+An exercise on `template: v3` follows the same voice and is checked in CI for
+reading grade, the glossary-word cap for its level, a `**Time:** ... You'll need:`
+line, a `## Done when` list and an example (an `:::example` block or a
+figure with id `result`). Also:
+
+- One action per numbered step, with a bold lead-in. Say what the reader
+  should see after a step that changes something.
+- Explain a new word in the step that uses it.
+- End the steps with `## If you get stuck`: the two or three usual snags.
+- The example shows the sample business and adds one line for a trades business.
+- Keep the `:::coached` box. It is for coaching clients and may ask for more.
+  The word cap does not count the coaching box or the warm-up question.
+
 ## Levels
 
 - **Starter**: assumes nothing. Slug `lesson-00-...`, number 0.

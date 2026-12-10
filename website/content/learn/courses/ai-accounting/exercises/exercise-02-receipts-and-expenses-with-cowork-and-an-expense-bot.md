@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 2
 course: ai-accounting
-template: v2
+template: v3
 ---
 
 # Exercise 2: Build Your Receipts Pipeline
 
 :::key-concept
-You'll set up a receipts Inbox, have Claude Cowork file and log ten receipts into an Expense log, write the job description for a Grok Bot Expense Bot, and produce your first exceptions list. You'll end with a receipts system that runs weekly.
+At the end you have a receipts system that runs each week. Claude renames, files and logs ten receipts from one folder. You check its work and get a short list of the ones that need your eyes.
 :::
 
-**Time:** 35 minutes · **You'll need:** The Claude desktop app with Cowork (paid plan), 10 receipts (from your email or the sample set below), your Finance folder from Exercise 1, Grok Bot access (optional) · **Builds on:** Lesson 2
+**Time:** 35 minutes · **You'll need:** the Claude desktop app on a paid plan, 10 receipts (from your email or the sample set below), your Finance folder from Exercise 1, Grok Bot (optional) · **Builds on:** Lesson 2
 
 :::video
 id: acct-ex2-setup
@@ -59,21 +59,23 @@ after:
 source: Exercise 2
 :::
 
-1. **Create the folders** inside Finance: `Receipts/Inbox`, `Receipts/Filed/2026`, and an empty spreadsheet `Expense log.xlsx` with a sheet named "Log."
+1. **Create the folders.** Inside Finance, make `Receipts/Inbox` and `Receipts/Filed/2026`. Add an empty spreadsheet called `Expense log.xlsx` with a sheet named "Log".
 
-2. **Gather ten receipts** into Inbox. Use real ones from your email (save as PDF) or phone photos. No receipts yet? Ask Claude: "Create 10 realistic sample receipts as separate short text files for a one-person bookkeeping business: software subscriptions, a coffee meeting, office supplies, a contractor invoice, and one obviously personal purchase. Vary the dates across October 2026." Save them into Inbox.
+2. **Gather ten receipts.** Put them in Inbox. Use real ones from your email, saved as PDF, or phone photos. None yet? Ask Claude: "Create 10 realistic sample receipts as separate short text files for a one-person bookkeeping business: software subscriptions, a coffee meeting, office supplies, a contractor invoice, and one obviously personal purchase. Vary the dates across October 2026." Save them into Inbox.
 
-3. **Connect only Finance in Cowork** and paste the filing prompt from Lesson 2. Watch the plan before approving it.
+3. **Connect only Finance.** In Claude, connect the Finance folder and nothing else. Paste the filing request from Lesson 2. Read its plan before you approve it.
 
-4. **Check its work.** Open the Log. Confirm at least five rows against the receipts. Look at the "Needs review" list: did it catch the personal purchase?
+   You should see the receipts renamed and moved to Filed, with a row for each in the Log.
 
-5. **Fix and teach.** Correct any wrong category. Then add to the prompt: "Notes from my review: [your corrections]." Save the final prompt as "Receipts job" in your Finance folder.
+4. **Check its work.** Open the Log. Compare at least five rows with the receipts. Look at the "Needs review" list. Did it catch the personal purchase?
 
-6. **Schedule it.** In Cowork, type `/schedule` and set the Receipts job for once a week at a time your computer is on.
+5. **Fix and teach.** Correct any wrong category. Then add to the request: "Notes from my review: [your corrections]." Save the final text as `Receipts job` in your Finance folder.
 
-7. **Write the Expense Bot job.** List three vendors whose invoices live behind a login (web host, software, phone). Write the Expense Bot job description from Lesson 2 with your vendors filled in. If you have Grok Bot, create the Bot, add **Ask first** rules for purchases, transfers, settings changes and deletions, and run it once, typing passwords yourself via **Open computer**. If not, keep the job description for later and download those three invoices by hand into Inbox.
+6. **Schedule it.** In Claude, type `/schedule`. Set the Receipts job for once a week at a time your computer is on.
 
-8. **Run the exceptions check.** Export the last 30 days of transactions from your accounting app as `Bank export.csv` into Finance (or ask Claude to create a matching sample file). Run the exceptions prompt from Lesson 2 and save the result.
+7. **Write the Expense Bot job.** List three vendors whose invoices sit behind a login, such as your web host or phone company. Fill in the Expense Bot job from Lesson 2 with those vendors. If you have Grok Bot, create the Bot. Add **Ask first** rules for purchases, transfers, settings changes and deletions. Run it once and type the passwords yourself with **Open computer**. No Grok Bot? Keep the job for later and download those three invoices by hand.
+
+8. **Run the exceptions check.** Export the last 30 days from your accounting app as `Bank export.csv` into Finance. Or ask Claude to make a matching sample file. Run the exceptions request from Lesson 2 and save the result.
 
 :::figure
 id: route
@@ -109,6 +111,12 @@ steps:
 source: Exercise 2, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **Claude asks for more folders.** Say no. This job needs Finance only.
+- **A receipt photo is hard to read.** It should land in "Needs review". Type the amount and date yourself.
+- **The personal purchase was filed as business.** Fix the row. Add "flag anything that looks personal" to the Receipts job.
 
 ## Done when
 
@@ -189,6 +197,8 @@ EXCEPTIONS (14 bank transactions, October)
 (c) Amount mismatch: none
 Cleared: phone carrier, the Expense Bot downloaded the invoice on the 3rd
 ```
+
+A patio builder's Inbox fills with supplier tickets and fuel receipts. A phone photo at the counter is enough.
 :::
 
 :::coached

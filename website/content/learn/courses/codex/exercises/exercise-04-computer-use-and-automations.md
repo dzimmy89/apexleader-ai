@@ -2,16 +2,28 @@
 module: 1
 lesson_number: 4
 course: codex
-template: v2
+template: v3
 ---
 
 # Exercise 4: Automate Your Monday Money Check
 
 :::key-concept
-You'll write an approval rule into your agent brief, run one tightly scoped computer use task on a spreadsheet, then turn a proven task into a weekly automation that flags transactions and drafts (but never sends) follow-ups. At the end you'll have a Monday report that writes itself and waits for your review.
+At the end you have a Monday report that writes itself and waits for you. Codex reads a bank export, flags odd transactions and drafts follow-ups. It never sends them. You also try one small task where Codex works your spreadsheet app directly.
 :::
 
-**Time:** 35 minutes · **You'll need:** Codex on Mac or Windows 11 (computer use isn't available everywhere; check your region), your tools project, a sample bank export CSV (instructions below) · **Builds on:** Lesson 4
+**Time:** 35 minutes · **You'll need:** Codex on Mac or Windows 11 (computer use is not offered everywhere; check your region), your tools project, a sample bank export file (made in step 2) · **Builds on:** Lesson 4
+
+## Warm-up
+
+:::checkpoint
+Q: Codex asks to use your banking app during a spreadsheet task. Which answer fits your approval rule?
+- [ ] Always allow, so future runs don't stop
+- [ ] Allow once, since you're watching
+- [x] Deny, and stop the task; banking apps are off limits for agents
+Why: Agents never move money or log into banking. Work from an exported file instead, which gives read-only data without access to the account.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,19 +48,7 @@ after:
 source: Exercise 4
 :::
 
-## Warm-up
-
-:::checkpoint
-Q: Codex asks to use your banking app during a spreadsheet task. Which answer fits your approval rule?
-- [ ] Always allow, so future runs don't stop
-- [ ] Allow once, since you're watching
-- [x] Deny, and stop the task; banking apps are off limits for agents
-Why: Agents never move money or log into banking. Work from an exported file instead, which gives read-only data without access to the account.
-:::
-
-## Steps
-
-1. **Add the approval rule.** Append this to `AGENTS.md` in your tools project:
+1. **Add the approval rule.** Add this to the end of `AGENTS.md` in your tools project:
 
 ```text
 ## Approval rule
@@ -58,7 +58,7 @@ services, change prices, or make or approve any payment. Never open
 banking, payment or email apps. Put drafts in /drafts and say they're ready.
 ```
 
-2. **Make a sample export.** Never use real client data for practice. Ask Codex:
+2. **Make a sample export.** Never practice on real client data. Ask Codex:
 
 ```text
 Create /exports/bank/2026-10-19.csv with 40 made-up transactions for a
@@ -67,9 +67,9 @@ small bookkeeping business: date, description, amount, category. Include
 SAMPLE in the first row.
 ```
 
-3. **Set up computer use (optional but recommended).** Open Codex settings, find **Computer Use**, install it, and grant the operating system permissions it asks for (on Mac: Screen Recording and Accessibility). Close email, banking and messaging apps first.
+3. **Set up computer use.** This step is optional. Computer use lets Codex click and type in your apps. Close email, banking and messaging apps first. Open Codex settings, find **Computer Use** and install it. Grant what your system asks for. On a Mac that is Screen Recording and Accessibility.
 
-4. **Run one scoped computer use task.** Open the CSV in your spreadsheet app, then:
+4. **Run one small computer use task.** Open the CSV in your spreadsheet app. Then send:
 
 ```text
 @Numbers (or @Excel) In the open file 2026-10-19.csv, add a column
@@ -78,9 +78,9 @@ and exact duplicates "DUPLICATE". Don't change any other cells. Don't
 open any other app. Save as /reports/flagged-sample.csv and stop.
 ```
 
-When asked to approve the app, choose allow once. Watch it work. Cancel if it touches another window.
+   When asked to approve the app, choose allow once. Watch it work. Cancel if it touches another window.
 
-5. **Prove the task in chat first.** Now do the same job without computer use, which is more reliable for files:
+5. **Prove the job in chat.** Now do the same job without computer use. This way is more reliable for files:
 
 ```text
 Read the newest CSV in /exports/bank. Flag transactions over $500, blank
@@ -90,11 +90,11 @@ note to myself in /drafts/questions-<date>.md asking what it was.
 Don't change the CSV. Don't email anyone. End with "Ready for review."
 ```
 
-Check the report against the CSV for two flagged rows.
+   You should see a report and draft follow-ups. Check two flagged rows against the CSV.
 
-6. **Turn it into an automation.** Once the output is right, ask Codex to make it a weekly automation for Monday at 8:00, using the same prompt. Confirm it's scheduled and note that it needs your computer awake and the app running.
+6. **Make it weekly.** Once the output is right, ask Codex to run the same request every Monday at 8:00. Check it is scheduled. Your computer must be awake with the app running.
 
-7. **Run it once now** (or wait for Monday) and review the report and drafts. Nothing should have been sent anywhere.
+7. **Run it once now.** Or wait for Monday. Read the report and the drafts. Nothing should have been sent anywhere.
 
 :::figure
 id: route
@@ -126,6 +126,12 @@ source: Exercise 4, steps 1 to 7
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **Codex asks to open your banking app.** Deny it. This task needs the spreadsheet only.
+- **Computer use is not in your settings.** It may not be offered where you are. Skip steps 3 and 4.
+- **The Monday run did not happen.** Your computer was asleep or the app was closed. Run it by hand, then adjust your sleep settings.
+
 ## Done when
 
 - [ ] `AGENTS.md` includes the approval rule
@@ -133,21 +139,6 @@ note: Times are estimates
 - [ ] You ran one computer use task with allow-once approval, or noted why it isn't available to you
 - [ ] A weekly automation produces a report and drafts, and sends nothing
 - [ ] You checked at least two flagged rows by hand
-
-:::coached
-**For 1-on-1 coaching clients.** Automate one real weekly routine safely.
-
-1. List your three most repetitive weekly admin tasks and mark which have an export or file you can give Codex instead of an app login.
-2. Build the best candidate as a chat task on real but exported data, check it twice by hand, then schedule it.
-3. Write the access map for it: which folders it reads, where drafts go, and which apps and accounts it must never touch.
-
-**Bring to your session:** the task list, the first two automation outputs, and the access map.
-
-**Your coach will:**
-- Check the output against your real numbers for errors
-- Review the access map for anything that could send, post or pay
-- Decide with you whether this belongs in Codex or in an always-on agent
-:::
 
 :::figure
 id: result
@@ -168,3 +159,19 @@ takeaway: Check two flagged rows against the CSV before you trust the routine.
 source: Exercise 4, sample export of 40 transactions
 :::
 
+A patio builder's Monday check might flag supplier charges over $500 and any deposit that has not arrived.
+
+:::coached
+**For 1-on-1 coaching clients.** Automate one real weekly routine safely.
+
+1. List your three most repetitive weekly admin tasks and mark which have an export or file you can give Codex instead of an app login.
+2. Build the best candidate as a chat task on real but exported data, check it twice by hand, then schedule it.
+3. Write the access map for it: which folders it reads, where drafts go, and which apps and accounts it must never touch.
+
+**Bring to your session:** the task list, the first two automation outputs, and the access map.
+
+**Your coach will:**
+- Check the output against your real numbers for errors
+- Review the access map for anything that could send, post or pay
+- Decide with you whether this belongs in Codex or in an always-on agent
+:::

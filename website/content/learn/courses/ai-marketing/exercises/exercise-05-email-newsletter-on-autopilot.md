@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 5
 course: ai-marketing
-template: v2
+template: v3
 ---
 
 # Exercise 5: Launch a Newsletter Your Agent Drafts and You Send
 
 :::key-concept
-You'll set up a newsletter with the legal basics, a welcome sequence and an issue template, then run the weekly draft routine once. At the end you'll have issue one sitting as a draft with a test email in your inbox, waiting for your click.
+At the end you have a newsletter set up with the legal basics, a short welcome series and a template for each issue. An AI helper has drafted issue one. A test copy is in your inbox, and it goes out only when you click.
 :::
 
-**Time:** 35 minutes · **You'll need:** a newsletter tool account (beehiiv, Kit, Mailchimp, Buttondown or similar), your Marketing project, your Marketing Bot or another agent from Exercise 3 · **Builds on:** Lesson 5
+**Time:** 35 minutes · **You'll need:** a newsletter tool (beehiiv, Kit, Mailchimp, Buttondown or similar), your Marketing project, your Marketing Bot or another AI helper from Exercise 3 · **Builds on:** Lesson 5
 
 :::video
 id: mkt-ex5-setup
@@ -59,11 +59,11 @@ after:
 source: Exercise 5
 :::
 
-1. **Set up the tool.** Create your publication. Turn on double opt-in. Add your physical mailing address to the footer (a PO box or registered private mailbox works under CAN-SPAM). Confirm the unsubscribe link appears on every email.
+1. **Set up the tool.** Create your newsletter. Turn on double opt-in, which makes each new reader confirm by email. Add your mailing address to the footer. A PO box works. Check the unsubscribe link shows on every email.
 
-2. **Write the signup promise.** One line for your signup form: what readers get and how often. Example for Rolling Ledger: "One short email every Friday: a money tip for food truck owners and nothing salesy."
+2. **Write the signup promise.** One line that says what readers get and how often. For example: "One short email every Friday: a money tip for food truck owners."
 
-3. **Write the welcome sequence.** Ask Claude:
+3. **Write the welcome series.** Ask Claude:
 
    ```text
    Using my brand voice and offer, draft a 3-email welcome sequence for new
@@ -72,13 +72,13 @@ source: Exercise 5
    our best answer page and a soft offer. Under 200 words each. No hype words.
    ```
 
-   Edit each email, then set it up as an automation in your tool. You've approved this copy once; it can run on its own.
+   Edit each email. Then set the series to send on its own in your tool.
 
-4. **Save the issue template.** Add the template from Lesson 5 to your `Marketing` project, plus your voice rules. Write issue one's opening paragraph yourself.
+4. **Save the issue template.** Add the template from Lesson 5 to your `Marketing` project, with your voice rules. Write the opening paragraph of issue one yourself.
 
-5. **Give the agent a draft-only seat.** Invite your Marketing Bot's email as a writer or contributor (a role that can't send or see subscribers), or create an API key limited to drafts if your tool supports it. Add an approval rule for sending in the agent's own settings.
+5. **Give the helper a draft-only seat.** Invite its email as a writer or contributor. That role cannot send and cannot see your readers.
 
-6. **Run the draft job once.** Ask the agent:
+6. **Run the draft job once.** Ask the helper:
 
    ```text
    Draft this week's newsletter now using the issue template, my opening
@@ -87,9 +87,11 @@ source: Exercise 5
    plus 2 alternative subject lines. Do not schedule or send to the list.
    ```
 
-7. **Review like a reader.** Open the test on your phone. Click every link. Read it out loud. Fix anything off. Schedule it yourself, or leave it as a draft if you aren't ready to launch.
+   You should see a draft in your newsletter tool and a test email in your inbox.
 
-8. **Make it weekly.** Ask the agent to save the job as a skill and add a Thursday routine. Add a newsletter section to its Monday brief.
+7. **Review like a reader.** Open the test on your phone. Tap every link. Read it out loud. Fix what is off. Schedule it yourself, or leave it as a draft.
+
+8. **Make it weekly.** Ask the helper to save the job as a skill and add a Thursday routine.
 
 :::figure
 id: route
@@ -125,6 +127,12 @@ steps:
 source: Exercise 5, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The helper can send.** Its role is too high. Change it to writer or contributor.
+- **No test email arrives.** Check your spam folder. Then send a test from the tool yourself.
+- **You have no readers yet.** Launch anyway with five customers who said yes. Add the signup line to your site and your invoices.
 
 ## Done when
 
@@ -196,6 +204,8 @@ scheduled by the founder, Friday 7:00 AM
 Agent seat: Contributor (can create drafts; cannot send or view subscribers)
 Routine: Thursdays 2:00 PM, newsletter section added to the Monday brief
 ```
+
+A patio builder might send one email a month, not one a week: a seasonal care tip and one finished job.
 :::
 
 :::coached

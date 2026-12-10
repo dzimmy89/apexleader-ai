@@ -2,16 +2,28 @@
 module: 1
 lesson_number: 2
 course: brand-in-a-day
-template: v2
+template: v3
 ---
 
 # Exercise 2: Make Your Logo Set and Image Style
 
 :::key-concept
-You'll explore logo concepts with an AI image tool, rebuild the winner as a clean SVG logo set with your own design choices, run a basic trademark check, and write image style rules with three on-brand images. Everything lands in your brand/ folder.
+At the end your `brand` folder holds a clean logo set, notes on your own design choices, a record of your name checks, and three images in one style with the rules that made them.
 :::
 
-**Time:** 40 minutes · **You'll need:** ChatGPT, Codex or the Gemini app (any plan with image generation), your coding agent (Claude Code, Grok Build or Codex) for the SVG step, your voice guide from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 40 minutes · **You'll need:** ChatGPT, Codex or the Gemini app (any plan that makes images), an AI builder (Claude Code, Grok Build or Codex) for the logo files, your voice guide from Exercise 1 · **Builds on:** Lesson 2
+
+## Warm-up
+
+:::checkpoint
+Q: Which statement about AI-generated logos is most accurate?
+- [ ] If the AI tool's terms let you use it commercially, nobody else can use a similar logo
+- [ ] Copyright and trademark are the same thing
+- [x] A logo produced by prompts alone may be hard to protect, so add human design work and run a trademark search
+Why: Commercial-use terms don't give exclusivity, and the US Copyright Office has said prompts alone generally aren't authorship. Trademark conflicts are a separate check.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,19 +48,7 @@ after:
 source: Exercise 2
 :::
 
-## Warm-up
-
-:::checkpoint
-Q: Which statement about AI-generated logos is most accurate?
-- [ ] If the AI tool's terms let you use it commercially, nobody else can use a similar logo
-- [ ] Copyright and trademark are the same thing
-- [x] A logo produced by prompts alone may be hard to protect, so add human design work and run a trademark search
-Why: Commercial-use terms don't give exclusivity, and the US Copyright Office has said prompts alone generally aren't authorship. Trademark conflicts are a separate check.
-:::
-
-## Steps
-
-1. **Brief and explore (10 minutes).** In ChatGPT, Codex or Gemini, paste (adjust for your business and voice):
+1. **Brief and explore.** Take 10 minutes. In ChatGPT, Codex or Gemini, paste this with your business and voice:
 
     ```text
     Create 8 logo concepts for [Business], [one sentence on what you do].
@@ -58,9 +58,9 @@ Why: Commercial-use terms don't give exclusivity, and the US Copyright Office ha
     must read at 32 px wide. White background, numbered grid.
     ```
 
-2. **Stress-test two favorites.** Ask to see each at favicon size, in one color, on a dark background, and on a mock business card. Pick one.
+2. **Test two favorites.** Ask to see each one very small, in one color, on a dark background and on a mock business card. Pick one.
 
-3. **Rebuild it as a vector.** In your coding agent, attach the chosen concept and paste:
+3. **Rebuild it as clean files.** An SVG is a logo file that stays sharp at any size. In your AI builder, attach the concept you chose and paste:
 
     ```text
     Recreate the attached logo concept as SVG files in /brand/logo:
@@ -70,15 +70,17 @@ Why: Commercial-use terms don't give exclusivity, and the US Copyright Office ha
     Show me each file rendered at 32 px, 200 px and 800 px wide.
     ```
 
-    Make at least three deliberate changes yourself (font weight, spacing, color, symbol shape) and have the agent apply them. Write those decisions in `brand/logo/NOTES.md` with the date.
+    You should see the logo files in `brand/logo`.
 
-4. **Check the name and look.** Search your business name and two close spellings in the USPTO Trademark search system (or your country's trademark office). Google your name with your industry. Run a reverse image search on your logo. Record what you searched and found in `brand/logo/NOTES.md`. If anything is close, change it now or talk to a trademark lawyer before going further.
+    Make at least three changes of your own, such as letter weight, spacing, color or shape. Have the builder apply them. Write those choices in `brand/logo/NOTES.md` with the date.
 
-5. **Write your image style rules.** Ask Claude (in your brand Project) to draft six to eight rules based on your voice guide: photo or illustration, light, settings, people, one accent color, no text or logos. Edit and save as `brand/image-style.md`.
+4. **Check the name and look.** Search your business name and two close spellings in the USPTO Trademark search, or your country's trademark office. Search the web for your name with your trade. Run a reverse image search on your logo. Write what you searched and found in `brand/logo/NOTES.md`. If anything is close, change it now or talk to a trademark lawyer.
 
-6. **Make three images in that style.** In Gemini or ChatGPT, generate one image you love using the rules, then use it as a reference for two more. Check every image for odd hands, faces, text and brand logos. Save the keepers to `brand/images/`.
+5. **Write your image style rules.** In your brand Project, ask Claude to draft six to eight rules from your voice guide: photo or drawing, light, settings, people, one accent color, no text or logos. Edit them and save as `brand/image-style.md`.
 
-7. **Swap in the new logo.** If your landing page from Build the Product and the Site is live, ask your coding agent to replace the old logo and favicon on a branch and open a pull request with screenshots. Review and merge it yourself.
+6. **Make three images in that style.** In Gemini or ChatGPT, make one image you love with the rules. Use it as the reference for two more. Check each for odd hands, faces, text and other firms' logos. Save the keepers to `brand/images/`.
+
+7. **Swap in the new logo.** Is your site from Build the Product and the Site live? Ask your AI builder to replace the old logo and the small browser-tab icon. Have it open a pull request, which is a change that waits for your OK, with screenshots. Review and approve it yourself.
 
 :::figure
 id: route
@@ -108,6 +110,12 @@ source: Exercise 2, steps 1 to 7
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The logo has garbled letters.** That is normal in the concept stage. The rebuild in step 3 sets the name in real type.
+- **The logo vanishes when small.** Drop the fine detail. Ask for a simpler symbol-only version for small sizes.
+- **You have no AI builder set up.** Stop after step 2 and steps 4 to 6. Do the rebuild after the Claude Code course.
+
 ## Done when
 
 - [ ] brand/logo holds an SVG logo, black and white versions, a square mark and a favicon, all sharp at every size
@@ -115,21 +123,6 @@ note: Times are estimates
 - [ ] No close conflicts turned up, or you've changed the design or booked legal advice
 - [ ] brand/image-style.md has 6 to 8 rules, and brand/images holds three consistent images that follow them
 - [ ] No image or logo includes another company's mark, a real person's likeness or "in the style of" a living artist
-
-:::coached
-**For 1-on-1 coaching clients.** Take the mark from draft to defensible.
-
-1. Put your two finalist logos in front of five target customers next to two competitors' logos, and ask which business they'd trust with their money and why. Record the answers.
-2. Prepare a one-page trademark brief: the name, the logo, the goods and services you'll offer, the countries you'll sell in, and your search results, ready for a lawyer.
-3. Build a logo usage sheet (clear space, minimum size, allowed backgrounds, misuse examples) as a single PNG for future agents and suppliers.
-
-**Bring to your session:** both finalists, the customer feedback, your trademark brief and the usage sheet.
-
-**Your coach will:**
-- Pick the final mark with you based on the customer evidence, not taste alone
-- Review the trademark brief so a lawyer's time is spent well
-- Check every image for trust and legal risk before it goes into the brand kit
-:::
 
 :::figure
 id: result
@@ -160,3 +153,19 @@ takeaway: Check every file at 32, 200 and 800 pixels wide.
 source: Exercise 2, step 3
 :::
 
+A patio builder's image rules might be: real job photos only, shot in daylight, no stock pictures and no people's faces without their OK.
+
+:::coached
+**For 1-on-1 coaching clients.** Take the mark from draft to defensible.
+
+1. Put your two finalist logos in front of five target customers next to two competitors' logos, and ask which business they'd trust with their money and why. Record the answers.
+2. Prepare a one-page trademark brief: the name, the logo, the goods and services you'll offer, the countries you'll sell in, and your search results, ready for a lawyer.
+3. Build a logo usage sheet (clear space, minimum size, allowed backgrounds, misuse examples) as a single PNG for future agents and suppliers.
+
+**Bring to your session:** both finalists, the customer feedback, your trademark brief and the usage sheet.
+
+**Your coach will:**
+- Pick the final mark with you based on the customer evidence, not taste alone
+- Review the trademark brief so a lawyer's time is spent well
+- Check every image for trust and legal risk before it goes into the brand kit
+:::

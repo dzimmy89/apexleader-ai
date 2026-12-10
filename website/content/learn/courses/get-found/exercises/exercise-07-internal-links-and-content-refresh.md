@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 7
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 7: Refresh Three Pages and Link Them From Your Strongest
 
 :::key-concept
-You'll find your slipping pages in Search Console, decide what to do with each, refresh up to three, and add internal links from your strongest pages, all in one reviewed pull request. At the end you'll have a refresh routine you can run every quarter.
+At the end your slipping pages are fixed. You find the pages that lost visitors, decide what to do with each, update up to three and link to them from your strongest pages. It all goes through one pull request you review. You can repeat this every three months.
 :::
 
-**Time:** 40 minutes · **You'll need:** Search Console with at least 3 months of data, Claude or Claude Code, your site's repository · **Builds on:** Lesson 7
+**Time:** 40 minutes · **You'll need:** Search Console with at least 3 months of data, Claude or Claude Code, your site's project · **Builds on:** Lesson 7
 
 :::video
 id: gf-ex7-setup
@@ -53,23 +53,27 @@ Why: Two pages competing for the same queries split their strength. Merging with
 
 ## Steps
 
-1. **Export the comparison.** In Search Console Performance, compare the last 3 months with the previous 3 months, open the Pages tab and export it.
+1. **Export the comparison.** In Search Console, open Performance. Compare the last 3 months with the 3 months before. Open the Pages tab and export it.
 
-   New site with too little data? Use the pages you published in Exercise 6 and earlier, and skip to step 4 with "refresh" as the decision for your oldest page.
+   New site with little data? Use your oldest page and skip to step 4 with "refresh" as the decision.
 
-2. **Find the slippers.** Give the export to Claude with the decay prompt from Lesson 7.
+2. **Find the slipping pages.** Give the export to Claude with the decay request from Lesson 7.
 
-3. **Decide.** Add a `Refresh Log` tab to your marketing sheet: URL | Clicks before | Clicks after | Decision | Reason | Done date. Decide refresh, merge or leave for each page, using the table in Lesson 7.
+   You should see a short list of pages that lost clicks.
 
-4. **Refresh up to three.** For each page marked refresh, run the refresh prompt from Lesson 7 with the page text and its queries. Check every marked change and confirm every flagged fact.
+3. **Decide.** Add a `Refresh Log` tab to your marketing sheet: Page | Clicks before | Clicks after | Decision | Reason | Done date. For each page choose refresh, merge or leave, using the table in Lesson 7.
 
-5. **Merge if needed.** For each merge, ask your builder agent to move the useful content into the stronger page and add a 301 redirect from the old address.
+4. **Refresh up to three.** For each page marked refresh, run the refresh request from Lesson 7 with the page text and its searches. Check every marked change. Confirm every flagged fact.
 
-6. **Add internal links.** Run the internal-link prompt from Lesson 7 with your export and sitemap.
+5. **Merge if needed.** For each merge, ask your AI builder to move the useful parts into the stronger page. Ask it to add a redirect, so the old address sends visitors to the new one.
 
-7. **Ship one pull request.** Ask the builder agent to put the refreshes, merges, redirects and links in one pull request, with `dateModified` updated only on pages whose content changed.
+6. **Add links between your pages.** Run the internal-link request from Lesson 7 with your export and sitemap.
 
-8. **Review and merge.** Check the preview, click a redirect to make sure it works, merge, and request indexing for each changed page.
+7. **Ship one pull request.** Ask the builder to put the refreshes, merges, redirects and links in one pull request. The "last updated" date should change only on pages whose words changed.
+
+8. **Review and merge.** Check the preview. Click a redirect to make sure it works. Merge. Then request indexing for each changed page.
+
+   You should see the old address land on the new page.
 
 9. **Set the routine.** Add "Run the refresh routine" to your calendar every 3 months.
 
@@ -108,6 +112,12 @@ steps:
 source: Exercise 7, steps 1 to 9
 note: New site? Refresh your oldest page instead
 :::
+
+## If you get stuck
+
+- **Nothing slipped.** Good. Refresh your oldest page anyway, to learn the routine.
+- **Two pages fight over the same searches.** Merge the weaker into the stronger. Lesson 7's table covers this.
+- **The refresh changed a fact.** Check it against your own records before you accept it.
 
 ## Done when
 
@@ -150,6 +160,8 @@ takeaway: Six weeks later, the tax page was back above its old click level.
 source: Exercise 7, example result
 note: Example numbers
 :::
+
+A patio builder's usual refresh is the pricing page: last year's price per square foot is out of date by spring.
 :::
 
 :::coached

@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 4
 course: github-for-founders
-template: v2
+template: v3
 ---
 
 # Exercise 4: Hand Your First Work Order to an Agent
 
 :::key-concept
-You'll turn your site's to-do list into well-written issues, give agents standing instructions, assign one issue to Copilot cloud agent, steer it with an @copilot comment, and merge the result through your gate. At the end you'll have a working backlog and a repeatable delegate-review-merge loop.
+At the end your site's to-do list lives on GitHub as issues. An issue is a written work order. You give one to an AI builder, steer it with a comment and approve the result through your gate. You can repeat that loop for every job.
 :::
 
-**Time:** 30 minutes · **You'll need:** Your site repo from Exercises 2 and 3; a paid Copilot plan (Pro or higher) for the agent steps · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** Your site project from Exercises 2 and 3. A paid Copilot plan (Pro or higher) for the agent steps, or another AI builder · **Builds on:** Lesson 4
 
 :::figure
 id: start
@@ -47,7 +47,7 @@ Why: GitHub holds workflow runs on Copilot's pushes until a human approves them,
 
 ## Steps
 
-1. **Add standing instructions.** In your site repo, create `.github/copilot-instructions.md` on a branch and merge it through a pull request:
+1. **Add standing rules.** In your site project, create `.github/copilot-instructions.md` on a branch and merge it through a pull request:
 
 ```text
 # House rules for agents working on this site
@@ -59,12 +59,12 @@ Why: GitHub holds workflow runs on Copilot's pushes until a human approves them,
 - In the pull request, list files changed and anything you were unsure about.
 ```
 
-2. **Write three issues.** Click **Issues**, then **New issue**, and write three work orders using What / Done when / Files / Out of scope. For Rolling Ledger, use these or your own:
-   - Add a "Who it's for" section with three bullets (single-truck owners, multi-truck owners, new food truck owners)
-   - Add a simple FAQ with four questions and answers you supply in the issue
+2. **Write three issues.** Click **Issues**, then **New issue**. Give each one four parts: What, Done when, Files, Out of scope. For Rolling Ledger, use these or your own:
+   - Add a "Who it's for" section with three bullets
+   - Add a simple FAQ with four questions and answers you supply
    - Add a footer with business hours and a contact email
 
-Here's the first, filled in:
+   Here is the first, filled in:
 
 ```text
 Title: Add a "Who it's for" section
@@ -82,24 +82,28 @@ Files: index.html only.
 Out of scope: pricing, contact details, any new styling files.
 ```
 
-3. **Label them.** Add labels `content` or `idea` so the backlog is sortable. This is your product to-do list from now on.
+3. **Label them.** Add the label `content` or `idea` to each. This is your to-do list from now on.
 
-4. **Assign one to Copilot.** Open the "Who it's for" issue, click **Assignees**, choose **Copilot**, check the repository and base branch (`main`), and confirm. If you don't have a paid Copilot plan, skip to step 8 and use another agent instead.
+4. **Assign one to Copilot.** Open the "Who it's for" issue. Click **Assignees** and choose **Copilot**. Check the project and base branch (`main`) and confirm. No paid Copilot plan? Skip to step 9.
 
-5. **Watch the session.** Open the **Agents** tab (or the link on the issue) and read the session log as it works. Note what files it read and what it ran.
+5. **Watch it work.** Open the **Agents** tab, or the link on the issue. Read the log. Note which files it read.
 
-6. **Review and steer.** When the pull request arrives, click **Approve and run workflows** so your link check runs. Do your two-minute review. Then leave one steering comment, even if it's minor:
+6. **Let the check run.** When the pull request arrives, click **Approve and run workflows**.
+
+   You should see your link check start.
+
+7. **Review and steer.** Do your two-minute review. Then leave one comment, even a small one:
 
 ```text
 @copilot Make the bullet for first-year food truck owners mention that we set up
 their books from day one. Keep everything else the same.
 ```
 
-Wait for the follow-up push, review again, and merge when the check is green.
+8. **Merge and confirm.** Wait for the new change, review again and merge when the check is green.
 
-7. **Close the loop.** Confirm the issue closed (or close it), check your live Pages site shows the new section, and look at the commit on `main`.
+   You should see the issue closed and the new section on your live site.
 
-8. **No paid Copilot plan?** Paste the same issue text into Grok Build, Codex or Claude Code with this line added: "Work on a new branch, push, and open a pull request that references issue #1. Don't merge." Review and merge the same way.
+9. **No paid Copilot plan?** Paste the same issue text into Claude Code, Codex or Grok Build with this line added: "Work on a new branch, push, and open a pull request that references issue #1. Don't merge." Review and merge the same way.
 
 :::figure
 id: route
@@ -131,12 +135,18 @@ source: Exercise 4, steps 1 to 8
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **Copilot is not in the Assignees list.** Your plan does not include the cloud agent. Use step 9.
+- **The link check never starts.** Checks on an AI's pull request wait for your click. Press **Approve and run workflows**.
+- **The AI changed more than you asked.** Comment with what to undo. Tighten the "Out of scope" line in your next issue.
+
 ## Done when
 
 - [ ] `.github/copilot-instructions.md` with house rules is merged on `main`
-- [ ] Three labeled issues exist, each with What, Done when, Files and Out of scope
-- [ ] One issue became a pull request from an agent, which you steered with a comment
-- [ ] The change passed the link check, merged through your ruleset, and shows on the live site
+- [ ] Three labelled issues exist, each with What, Done when, Files and Out of scope
+- [ ] One issue became a pull request from an AI builder, which you steered with a comment
+- [ ] The change passed the link check, merged through your ruleset and shows on the live site
 
 :::coached
 **For 1-on-1 coaching clients.** Run a week of real work through issues.
@@ -178,3 +188,4 @@ stages:
 source: Exercise 4, Rolling Ledger example
 :::
 
+A patio builder's three issues might be: add a gallery of finished patios, add the service area and add a "Request a quote" button to every page.

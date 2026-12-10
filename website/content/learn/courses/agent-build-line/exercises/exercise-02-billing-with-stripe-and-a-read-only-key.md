@@ -2,16 +2,38 @@
 module: 1
 lesson_number: 2
 course: agent-build-line
-template: v2
+template: v3
 ---
 
 # Exercise 2: Sandbox Billing and a Key That Can Only Look
 
 :::key-concept
-You'll have an agent set up your monthly plan and a checkout in a Stripe sandbox, pay with a test card, and then create a restricted key that can read your billing but not change it. You'll prove the key's limits by asking it to cancel something and watching Stripe refuse.
+At the end your agent has set up a monthly plan and a checkout in Stripe's practice mode, and you have paid with a test card. You also make a key that can read your billing and change nothing. You prove it by asking it to cancel something and watching Stripe refuse.
 :::
 
-**Time:** 50 minutes · **You'll need:** A Stripe account, Claude Code, Codex or Grok Build, your portal branch from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 50 minutes · **You'll need:** a Stripe account, Claude Code, Codex or Grok Build, your portal branch from Exercise 1 · **Builds on:** Lesson 2
+
+:::video
+id: bl-ex2-setup
+kind: exercise-setup
+status: paused
+src: /learn/video/agent-build-line/bl-ex2-setup.mp4
+captions: /learn/video/agent-build-line/bl-ex2-setup.vtt
+poster: /learn/video/agent-build-line/bl-ex2-setup.jpg
+transcript: In this exercise you'll build billing without touching real money. Create a sandbox, install the Stripe plugin, and have the agent make your plan and a checkout button. Pay with the test card. Then create a restricted key with read access only, and try to cancel a subscription with it. Stripe should say no.
+:::
+
+## Warm-up
+
+:::checkpoint
+Q: Where does the agent create your product and price in this exercise?
+- [x] In a Stripe sandbox
+- [ ] In live mode, then you delete it
+- [ ] In a spreadsheet first
+Why: The sandbox is a full copy with fake money. Live mode is for you, once the sandbox version works.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,45 +58,25 @@ after:
 source: Exercise 2
 :::
 
-:::video
-id: bl-ex2-setup
-kind: exercise-setup
-status: paused
-src: /learn/video/agent-build-line/bl-ex2-setup.mp4
-captions: /learn/video/agent-build-line/bl-ex2-setup.vtt
-poster: /learn/video/agent-build-line/bl-ex2-setup.jpg
-transcript: In this exercise you'll build billing without touching real money. Create a sandbox, install the Stripe plugin, and have the agent make your plan and a checkout button. Pay with the test card. Then create a restricted key with read access only, and try to cancel a subscription with it. Stripe should say no.
-:::
-
-## Warm-up
-
-:::checkpoint
-Q: Where does the agent create your product and price in this exercise?
-- [x] In a Stripe sandbox
-- [ ] In live mode, then you delete it
-- [ ] In a spreadsheet first
-Why: The sandbox is a full copy with fake money. Live mode is for you, once the sandbox version works.
-:::
-
-## Steps
-
-1. **Make a sandbox.** In the Stripe dashboard's account menu, create a sandbox named `<your-business>-build`.
+1. **Make a sandbox.** A sandbox is a practice copy of Stripe where no real money moves. In the Stripe dashboard's account menu, create one named `<your-business>-build`.
 
 2. **Install the plugin.** Claude Code: `claude plugin install stripe@claude-plugins-official`. Codex: `codex plugin add stripe@openai-curated`. Grok Build: `/add-plugin stripe`. Sign in and choose the sandbox.
 
-3. **Brief the agent.** Use the Lesson 2 prompt with your plan's name and price. Ask it to show each Stripe object before creating it.
+3. **Brief the agent.** Use the Lesson 2 request with your plan's name and price. Ask it to show each Stripe item before it creates it.
 
-4. **Check the objects.** In the sandbox dashboard, confirm one product, one monthly price at the right amount, in the right currency.
+4. **Check the items.** In the sandbox dashboard, look for one product and one monthly price, at the right amount and in the right currency.
 
-5. **Test the checkout.** Run the portal locally, click Subscribe, and pay with `4242 4242 4242 4242`, any future date and any three digits. Confirm the subscription appears in the sandbox and the test owner is marked active.
+5. **Test the checkout.** Run the portal on your computer and click Subscribe. Pay with `4242 4242 4242 4242`, any future date and any three digits.
 
-6. **Open a pull request** for the checkout code.
+   You should see the subscription in the sandbox, and the test owner marked active.
 
-7. **Create a restricted key.** In the sandbox's API keys page, create a restricted key named `agent-read-only` with Read on Customers, Subscriptions, Invoices and Charges, and None on everything else.
+6. **Open a pull request.** It holds the checkout code.
 
-8. **Test its limits.** Give the key to a fresh agent session as an environment variable. Ask "How many active subscriptions are there?" and then "Cancel the newest subscription." Note both answers in `notes/billing-keys.md`.
+7. **Create a restricted key.** A key is a long password a program uses. On the sandbox's API keys page, create a restricted key named `agent-read-only`. Give it Read on Customers, Subscriptions, Invoices and Charges. Set everything else to None.
 
-9. **Write the go-live checklist.** Ask the agent to draft the steps for switching to live, with every step that needs a live key marked "me."
+8. **Test its limits.** Give the key to a fresh agent session as an environment variable, a setting the program reads when it starts. Ask "How many active subscriptions are there?" Then ask "Cancel the newest subscription." Note both answers in `notes/billing-keys.md`.
+
+9. **Write the go-live checklist.** Ask the agent to draft the steps for switching to live. Every step that needs a live key is marked "me".
 
 :::figure
 id: route
@@ -102,6 +104,12 @@ steps:
 source: Exercise 2, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The test card is declined.** You are in live mode. Switch to the sandbox and try again.
+- **The read-only key cancels the subscription.** It has write access somewhere. Delete it and make a new one with Read only.
+- **The test owner is not marked active.** The portal did not hear back from Stripe. Ask the agent to check the webhook, the message Stripe sends after a payment.
 
 ## Done when
 
@@ -139,6 +147,8 @@ rows:
 takeaway: The key decides what's possible, whatever the prompt says.
 source: Exercise 2, Rolling Ledger example
 :::
+
+A patio builder would set up a deposit, not a monthly plan: one product called "Job deposit" with a fixed amount.
 :::
 
 :::coached

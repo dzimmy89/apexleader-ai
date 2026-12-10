@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 1
 course: claude-code
-template: v2
+template: v3
 ---
 
 # Exercise 1: Install Claude Code and Build Your First Web Page
 
 :::key-concept
-You'll install Claude Code, run your first session, and build a one-page website for your business in a folder on your computer. At the end you have a working install and a real `index.html` page you can open in your browser and keep improving through this course.
+At the end Claude Code is installed and working. You also have a one-page website for your business in a folder on your computer. You can open it in your browser and keep improving it through this course.
 :::
 
 **Time:** 30 minutes · **You'll need:** A Pro or Max Claude plan, a Mac or Windows computer, your founder brief or the Rolling Ledger sample · **Builds on:** Lesson 1
@@ -48,12 +48,15 @@ Why: Claude works on the folder you start it in, so a dedicated project folder k
 
 ## Steps
 
-1. Choose your path: desktop app (Code tab) or terminal. If you've never used a terminal, choose the desktop app.
-2. Install:
-   - Desktop: download and install the Claude desktop app, sign in, click **Code**.
-   - Terminal: run the install command for your system from Lesson 1, open a new terminal, and run `claude --version`. If it fails, run `claude doctor` and follow the fix it suggests.
-3. Create a folder called `my-business-site` (or `rolling-ledger-site`). In the desktop app, choose **Local** and **Open folder…**. In the terminal, run `cd my-business-site` and then `claude`, and sign in when the browser opens.
-4. Paste this prompt, filling in your details or using the sample business:
+1. **Install the app.** Download the Claude desktop app, install it and sign in. Click **Code**.
+
+   You should see the Code tab open with no upgrade message.
+
+2. **Make a folder.** On your computer, make a folder called `my-business-site`.
+
+3. **Open it.** In the app, choose **Local**, then **Open folder…**, and pick the folder.
+
+4. **Ask for the page.** Paste this, with your details or the sample business:
 
 ```text
 I'm not a developer. Build a simple one-page website in this folder using plain
@@ -64,17 +67,24 @@ readable fonts, good contrast. When done, list the files you created and tell me
 how to open the page.
 ```
 
-5. Watch what Claude does. If it asks for permission, read what it wants to do before approving.
-6. Open `index.html` in your browser. Then make three improvements in plain English, one at a time, for example a shorter headline, a brand color, and a call-to-action button.
-7. Press Esc (or the stop button) once while Claude is working, then redirect it with a new instruction, so you've practiced steering.
-8. Ask Claude:
+5. **Watch what Claude does.** When it asks for permission, read what it wants to do before you approve.
+
+6. **Open the page.** In the folder, double-click `index.html`.
+
+   You should see your page in your browser.
+
+7. **Ask for three changes.** One at a time, in plain words. For example a shorter headline, a brand colour and a button. Refresh the browser after each.
+
+8. **Stop it once.** While Claude is working, press Esc or the stop button. Then give it a new instruction. Now you know how to steer.
+
+9. **Ask what the files are:**
 
 ```text
 Explain each file in this folder in two sentences for a non-developer, and tell
 me which file I would edit to change the headline text myself.
 ```
 
-9. Change one word of the headline yourself in that file, save, and refresh the browser.
+10. **Change one word yourself.** Open the file Claude named, change one word of the headline, save and refresh the browser.
 
 :::figure
 id: route
@@ -110,11 +120,17 @@ source: Exercise 1, steps 1 to 9
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The Code tab asks you to upgrade.** Claude Code needs a paid plan. Check which account you signed in with.
+- **The page looks unchanged.** Refresh the browser. If it is still the same, ask Claude "Did you save the change to index.html?"
+- **You prefer typing commands.** The lesson shows the command-line path. It builds the same page.
+
 ## Done when
 
-- [ ] `claude --version` prints a version, or the Code tab opens without an upgrade prompt
-- [ ] Your folder contains a working `index.html` you can open in a browser
-- [ ] You made at least three improvements by prompting and one by hand
+- [ ] The Code tab opens without an upgrade message
+- [ ] Your folder holds a working `index.html` you can open in a browser
+- [ ] You made three changes by asking and one by hand
 - [ ] You stopped and redirected Claude at least once
 
 :::coached
@@ -154,3 +170,4 @@ notes:
 source: Exercise 1, Rolling Ledger example
 :::
 
+A patio builder's page might lead with "Paver patios, walls and driveways" and put the phone number at the top.

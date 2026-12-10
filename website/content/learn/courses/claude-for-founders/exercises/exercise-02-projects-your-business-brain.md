@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 2
 course: claude-for-founders
-template: v2
+template: v3
 ---
 
 # Exercise 2: Build Your Company HQ Project
 
 :::key-concept
-You'll build a working "Company HQ" Project with instructions, five knowledge files and a decision log, then test it on a real planning question. At the end you have a business brain that every future strategy chat starts from.
+At the end you have a "Company HQ" Project in Claude. It holds your instructions, five files about your business and a log of decisions. You test it on a real planning question. Every future planning chat starts from it.
 :::
 
 **Time:** 30 minutes · **You'll need:** Your founder brief from Exercise 1, a Claude account (Free allows up to 5 Projects) · **Builds on:** Lesson 2
@@ -48,9 +48,11 @@ Why: A decision log tells Claude what is already settled and why, so it builds o
 
 ## Steps
 
-1. Go to Projects and click **+ New Project**. Name it "Company HQ" (or "Rolling Ledger HQ" if you're using the sample business).
-2. Click **Set project instructions** and paste the template from Lesson 2. Replace the business details with yours. Keep the Never list, including "Never give tax or legal advice" and the DRAFT FOR FOUNDER APPROVAL rule.
-3. Create your knowledge files. If you don't have them yet, have Claude draft them in a normal chat, then review each one before you upload:
+1. **Make the Project.** Go to Projects and click **+ New Project**. Name it "Company HQ".
+
+2. **Add the instructions.** Click **Set project instructions** and paste the template from Lesson 2. Swap in your business details. Keep the Never list, including "Never give tax or legal advice" and the DRAFT FOR FOUNDER APPROVAL rule.
+
+3. **Draft your files.** If you do not have them yet, ask Claude in a normal chat:
 
 ```text
 Using my founder brief below, draft three short documents, each under one page:
@@ -62,18 +64,28 @@ Mark anything you guessed with [CHECK].
 [paste founder brief]
 ```
 
-4. Fix every [CHECK] item with real facts or remove it. Do not upload guesses as facts.
-5. Create a fifth file called DECISION LOG with today's date and at least three decisions you have already made (for example: "Flat monthly fee, not hourly, because owners hate surprise bills").
-6. Upload all five to the Project knowledge panel with **+**.
-7. Start a chat inside the Project and run this test:
+   You should see three short documents, with [CHECK] beside anything Claude was unsure of.
+
+4. **Fix every [CHECK].** Put in the real fact or remove the line. Do not upload guesses as facts.
+
+5. **Start a decision log.** Make a file called DECISION LOG. Add today's date and three decisions you have already made. For example: "Flat monthly fee, not hourly, because owners hate surprise bills".
+
+6. **Upload the files.** In the Project, use **+** on the knowledge panel. Add your founder brief, the three documents and the decision log.
+
+   You should see five files listed.
+
+7. **Test it.** Start a chat inside the Project and send:
 
 ```text
 Using only project knowledge, give me a 30-day plan to land my first 3 customers.
 One page. Week by week. End with the single riskiest assumption in the plan.
 ```
 
-8. Check the answer for invented facts. If you find one, add the true fact to the right knowledge file and re-upload it.
-9. At the end of the chat, ask Claude to summarize the decisions you made as dated bullets. Add them to the decision log and re-upload.
+   You should see a one-page plan that uses your real offer and prices, without you explaining them again.
+
+8. **Check for invented facts.** If you find one, add the true fact to the right file and upload it again.
+
+9. **Log the decisions.** Ask Claude to list the decisions from this chat as dated bullets. Add them to the decision log and upload it again.
 
 :::figure
 id: route
@@ -99,11 +111,17 @@ steps:
 source: Exercise 2, steps 1 to 9
 :::
 
+## If you get stuck
+
+- **The plan ignores your files.** Check you are chatting inside the Project, not in a normal chat.
+- **Claude still asks what you sell.** The offer file is missing or still has [CHECK] gaps. Fix it and upload again.
+- **You have fewer than three past decisions.** Write the ones you are leaning toward and mark them "not final".
+
 ## Done when
 
 - [ ] Company HQ exists with instructions that include Always and Never lists
-- [ ] Five knowledge files are uploaded, with no [CHECK] guesses left in them
-- [ ] A 30-day plan was produced without you re-explaining your business
+- [ ] Five files are uploaded, with no [CHECK] guesses left
+- [ ] You got a 30-day plan without explaining your business again
 - [ ] The decision log has at least five dated entries
 
 :::coached
@@ -148,3 +166,4 @@ source: Exercise 2, step 5
 note: Illustrative Rolling Ledger entries
 :::
 
+A patio builder's first log entries might be: "Pavers and walls only, no pools" and "We quote within two days of the site visit".
