@@ -11,7 +11,7 @@ template: v3
 At the end Google and Bing both know your site is yours and have started collecting numbers on it. You also have a one-page snapshot of where you stand today. Every later lesson is measured against it.
 :::
 
-**Time:** 35 minutes · **You'll need:** your live site on your own web address, access to its DNS settings or its GitHub project, a Google account and a Microsoft account · **Builds on:** Lesson 1, and Build the Product and the Site
+**Time:** 35 minutes · **You'll need:** your live site on your own web address, access to its DNS settings, a Google account and a Microsoft account · **Builds on:** Lesson 1, and Build the Product and the Site
 
 :::video
 id: gf-ex1-setup
