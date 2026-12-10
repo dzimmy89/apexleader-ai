@@ -2,16 +2,28 @@
 module: 1
 lesson_number: 3
 course: cursor
-template: v2
+template: v3
 ---
 
 # Exercise 3: Write Your Agent Handbook
 
 :::key-concept
-You'll write an `AGENTS.md` for your project, add two Grok Build project rules with different application settings, set up a local reference-docs folder, and prove the rules work with a test task. At the end, every agent that opens your project follows your policies without being told.
+At the end every agent that opens your project follows your rules without being told. You write an `AGENTS.md` file, add two Grok Build rules, give agents a folder of reference notes and prove it all works with a test task.
 :::
 
 **Time:** 30 minutes · **You'll need:** Grok Build, your site project from Exercise 2 · **Builds on:** Lesson 3
+
+## Warm-up
+
+:::checkpoint
+Q: You saved a rule as `.cursor/rules/brand.md`, but the agent ignores it. What's the likely reason?
+- [ ] Rules only work on Ultra plans
+- [x] Project rules must be `.mdc` files with a header; plain `.md` files in that folder are ignored
+- [ ] The agent needs to be restarted every time a rule changes
+Why: Grok Build reads project rules from `.mdc` files with frontmatter (description, globs, alwaysApply). Use `/create-rule` and Grok Build creates the right format.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,21 +48,9 @@ after:
 source: Exercise 3
 :::
 
-## Warm-up
+1. **List what agents got wrong.** Look back at Exercises 1 and 2. Write down three things you had to correct: wording, style or a file it should not have touched.
 
-:::checkpoint
-Q: You saved a rule as `.cursor/rules/brand.md`, but the agent ignores it. What's the likely reason?
-- [ ] Rules only work on Ultra plans
-- [x] Project rules must be `.mdc` files with a header; plain `.md` files in that folder are ignored
-- [ ] The agent needs to be restarted every time a rule changes
-Why: Grok Build reads project rules from `.mdc` files with frontmatter (description, globs, alwaysApply). Use `/create-rule` and Grok Build creates the right format.
-:::
-
-## Steps
-
-1. **Collect what agents keep getting wrong.** Look back at Exercises 1 and 2. Write down three things you had to correct (wording, style, a file it shouldn't have touched).
-
-2. **Draft AGENTS.md with an agent.** In Agent, send:
+2. **Draft AGENTS.md with an agent.** This file holds the standing rules for your project. Send:
 
 ```text
 Help me write AGENTS.md for this project. Use these sections: About the
@@ -62,9 +62,9 @@ merge, work on a branch; don't change pricing or legal text unless asked.
 Keep it under 60 lines. Only create AGENTS.md.
 ```
 
-Read it line by line and cut anything vague.
+   Read it line by line. Cut anything vague.
 
-3. **Add an always-on rule.** Type `/create-rule` and describe:
+3. **Add a rule that always applies.** Type `/create-rule` and describe:
 
 ```text
 Always: explain what you're about to change in plain English before
@@ -72,9 +72,9 @@ changing it, and end every task with a list of files changed and anything
 you were unsure about.
 ```
 
-Open the new `.mdc` file in `.cursor/rules/` and confirm it's set to always apply.
+   Open the new `.mdc` file in `.cursor/rules/`. The folder kept its old name. Check the rule is set to always apply.
 
-4. **Add a file-scoped rule.** Type `/create-rule` again:
+4. **Add a rule for one folder.** Type `/create-rule` again:
 
 ```text
 For files in content/: short sentences, talk to one food truck owner as "you",
@@ -83,20 +83,20 @@ and any tax statement ends with "General information, not tax advice."
 Apply only to content/**/*.md.
 ```
 
-Check the header has `globs: content/**/*.md` and `alwaysApply: false`.
+   Check the top of the file has `globs: content/**/*.md` and `alwaysApply: false`. That means it applies only to files in `content/`.
 
-5. **Set up reference docs.** Create a folder `docs-reference/`. Add one useful document as a Markdown or text file, for example your booking tool's embed instructions copied from its help page, or your brand guidelines. Make sure `AGENTS.md` mentions the folder under Reference.
+5. **Set up reference notes.** Create a folder called `docs-reference/`. Add one useful document as a text file, such as your booking tool's setup steps or your brand guide. Make sure `AGENTS.md` names the folder under Reference.
 
-6. **Test the rules.** Start a new chat (fresh context) and give a deliberately vague task:
+6. **Test the rules.** Start a new chat and give a vague task on purpose:
 
 ```text
 Add a short "Pricing" teaser section with a sentence about our plans and
 a sentence about tax deductions.
 ```
 
-Check: Did it explain first? Did it avoid putting prices outside `content/pricing.md`? Did the tax sentence get the disclaimer? Did it list files changed? If not, tighten the rule that failed and try again.
+   You should see it explain first, keep prices in `content/pricing.md`, add the tax disclaimer and list the files it changed. If one fails, tighten that rule and try again.
 
-7. **Commit the handbook** on a branch with the message "Add agent handbook and rules".
+7. **Save the handbook.** Commit it on a branch with the message "Add agent handbook and rules".
 
 :::figure
 id: route
@@ -129,6 +129,12 @@ source: Exercise 3, steps 1 to 7
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The agent ignores a rule.** Check the file ends in `.mdc`, not `.md`, and sits in `.cursor/rules/`.
+- **AGENTS.md is long.** Cut it to one screen. Agents follow short, specific rules best.
+- **The folder rule fires everywhere.** `alwaysApply` is set to true. Change it to false.
+
 ## Done when
 
 - [ ] `AGENTS.md` exists, under 60 lines, with About, How we build, Never and Reference sections
@@ -136,21 +142,6 @@ note: Times are estimates
 - [ ] A `docs-reference/` folder with at least one document is listed in `AGENTS.md`
 - [ ] A test task in a fresh chat followed the rules, or you fixed the rule that failed
 - [ ] No passwords, keys or client details appear in any rules file
-
-:::coached
-**For 1-on-1 coaching clients.** Turn your business knowledge into agent policy.
-
-1. Write the real `AGENTS.md` for your main project, including the facts agents most often get wrong about your offer, audience and compliance limits.
-2. Add a `.cursor/BUGBOT.md` draft listing the five things a reviewer must always flag in your business (for example any change to pricing, forms or data handling).
-3. Assemble a `docs-reference/` folder with the three external docs your build depends on most.
-
-**Bring to your session:** `AGENTS.md`, your rules files, the BUGBOT.md draft, and one transcript where an agent ignored a rule.
-
-**Your coach will:**
-- Edit your rules for clarity and remove anything an agent can't act on
-- Check for sensitive details that shouldn't live in a repository
-- Diagnose the ignored rule and show how to scope it better
-:::
 
 :::figure
 id: result
@@ -176,3 +167,19 @@ items:
 source: Exercise 3, step 6
 :::
 
+A patio builder's rules might be: never invent a price, a review or a license number, and name the real material in every job description.
+
+:::coached
+**For 1-on-1 coaching clients.** Turn your business knowledge into agent policy.
+
+1. Write the real `AGENTS.md` for your main project, including the facts agents most often get wrong about your offer, audience and compliance limits.
+2. Add a `.cursor/BUGBOT.md` draft listing the five things a reviewer must always flag in your business (for example any change to pricing, forms or data handling).
+3. Assemble a `docs-reference/` folder with the three external docs your build depends on most.
+
+**Bring to your session:** `AGENTS.md`, your rules files, the BUGBOT.md draft, and one transcript where an agent ignored a rule.
+
+**Your coach will:**
+- Edit your rules for clarity and remove anything an agent can't act on
+- Check for sensitive details that shouldn't live in a repository
+- Diagnose the ignored rule and show how to scope it better
+:::
