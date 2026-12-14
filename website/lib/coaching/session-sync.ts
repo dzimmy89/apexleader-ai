@@ -16,7 +16,7 @@ import type { CoachingSessionDoc, SessionStatus } from "@/lib/coaching/sessions"
  * session, and a session whose end has passed is marked completed. Runs from
  * the cron and from Sessions → "Sync calendar". Uses the calendar scope the
  * site already has. Calls hosted from a mailbox on another Workspace
- * (COACH_EXTRA_ACCOUNTS, e.g. hello@defiuniversity.xyz) are read from that
+ * (COACH_EXTRA_ACCOUNTS, set in the deploy workflow) are read from that
  * mailbox's primary calendar the same way, once its Workspace has delegation.
  */
 export const COACHING_SESSIONS = "coaching_sessions";

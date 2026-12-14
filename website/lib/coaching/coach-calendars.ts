@@ -40,7 +40,7 @@ export function coachBusyCalendarIds(): string[] {
 
 /**
  * Mailboxes on other Google Workspaces that also host coaching calls, from
- * COACH_EXTRA_ACCOUNTS (comma separated), e.g. hello@defiuniversity.xyz.
+ * COACH_EXTRA_ACCOUNTS (comma separated, set in the deploy workflow).
  *
  * Domain-wide delegation is per Workspace, so the site's service account
  * reaches these only after that Workspace's admin adds the same client ID
