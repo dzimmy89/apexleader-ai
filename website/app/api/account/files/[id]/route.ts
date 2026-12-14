@@ -23,7 +23,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
   if (file.driveFileId) {
     try {
-      const video = await streamDriveFile(file.driveFileId, request.headers.get("range"));
+      const video = await streamDriveFile(file.driveFileId, request.headers.get("range"), file.driveOwner);
       return new Response(video.body, {
         status: video.status,
         headers: {

@@ -22,8 +22,8 @@ import {
   type CoachEvent,
   type SyncedSession,
 } from "../lib/coaching/session-sync";
-import { recordingFromAttachments } from "../lib/coaching/meet-recordings";
-import { coachReadCalendarIds } from "../lib/coaching/coach-calendars";
+import { playbackOwner, recordingFromAttachments, recordingOwner } from "../lib/coaching/meet-recordings";
+import { coachExtraAccounts, coachReadCalendarIds, coachRecordingAccounts } from "../lib/coaching/coach-calendars";
 import { bodiesFromPayload, getSentEmail, setGmailFetchForTests } from "../lib/crm/email-view";
 import { buildPersonTimeline } from "../lib/crm/timeline";
 import { POST as addToPipeline } from "../app/api/admin/coaching/route";
@@ -331,6 +331,61 @@ describe("Calendar sync", () => {
   it("recount leaves clients without a session total alone", async () => {
     await mem.collection("client_records").doc("x@example.com").set({ email: "x@example.com" });
     assert.equal(await recountClientSessions(mem as unknown as Firestore, "x@example.com"), null);
+  });
+
+  it("keeps checking other mailboxes after one mailbox's Drive fails", async () => {
+    await seedClient();
+    const events = [
+      event({ id: "du1", start: "2026-10-10T15:00:00.000Z", end: "2026-10-10T16:00:00.000Z", account: "hello@other.example" }),
+      event({ id: "du2", start: "2026-10-12T15:00:00.000Z", end: "2026-10-12T16:00:00.000Z", account: "hello@other.example" }),
+      event({ id: "own1", start: "2026-10-14T15:00:00.000Z", end: "2026-10-14T16:00:00.000Z" }),
+    ];
+    const tried: string[] = [];
+    const owners: Array<string | undefined> = [];
+    const result = await syncCoachingCalendar({
+      now: new Date(NOW),
+      listEvents: async (_a: Date, _b: Date, errors: string[]) => {
+        errors.push("hello@third.example: unauthorized_client");
+        return events;
+      },
+      findRecording: async ({ event: e }: { event: CoachEvent }) => {
+        tried.push(e.id);
+        if (e.account) throw new Error("unauthorized_client");
+        return { fileId: "vid-own", title: "rec", owner: "hello@fromaitobusiness.com" };
+      },
+      publishRecording: async ({ session, owner }: { session: SyncedSession; owner?: string }) => {
+        owners.push(owner);
+        return `rec_${session.id}`;
+      },
+    });
+    assert.deepEqual(tried, ["du1", "own1"], "the second call in the failing mailbox is skipped, hello@ still runs");
+    assert.equal(result.recordings, 1);
+    assert.deepEqual(owners, ["hello@fromaitobusiness.com"]);
+    assert.match(String(result.recordingError), /^hello@other\.example: /);
+    assert.deepEqual(result.accountErrors, ["hello@third.example: unauthorized_client"]);
+    assert.equal(mem.store.get("coaching_sessions/cal_du1")?.status, "completed", "calls on the other calendar become sessions");
+  });
+
+  it("looks for the recording in the organizer's Drive when that mailbox is ours", () => {
+    const accounts = ["hello@fromaitobusiness.com", "hello@defiuniversity.xyz"];
+    assert.equal(recordingOwner({ organizer: "Hello@DeFiUniversity.xyz", account: undefined }, accounts), "hello@defiuniversity.xyz");
+    assert.equal(recordingOwner({ organizer: "client@example.com", account: "hello@defiuniversity.xyz" }, accounts), "hello@defiuniversity.xyz");
+    assert.equal(recordingOwner({ organizer: null }, accounts), "hello@fromaitobusiness.com");
+    assert.equal(playbackOwner("hello@defiuniversity.xyz", accounts), "hello@defiuniversity.xyz");
+    assert.equal(playbackOwner("attacker@example.com", accounts), "hello@fromaitobusiness.com", "unknown owners fall back to hello@");
+    assert.equal(playbackOwner(null, accounts), "hello@fromaitobusiness.com");
+  });
+
+  it("reads extra mailboxes from COACH_EXTRA_ACCOUNTS", () => {
+    const before = process.env.COACH_EXTRA_ACCOUNTS;
+    process.env.COACH_EXTRA_ACCOUNTS = " Hello@DeFiUniversity.xyz, hello@fromaitobusiness.com,,nope ";
+    try {
+      assert.deepEqual(coachExtraAccounts(), ["hello@defiuniversity.xyz"]);
+      assert.deepEqual(coachRecordingAccounts(), ["hello@fromaitobusiness.com", "hello@defiuniversity.xyz"]);
+    } finally {
+      if (before === undefined) delete process.env.COACH_EXTRA_ACCOUNTS;
+      else process.env.COACH_EXTRA_ACCOUNTS = before;
+    }
   });
 
   it("finds a Meet recording attached to the event", () => {
