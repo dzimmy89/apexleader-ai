@@ -33,6 +33,8 @@ export interface ClientFile {
   size: number | null;
   /** A Meet recording in David's Drive, streamed through the site. */
   driveFileId: string | null;
+  /** The mailbox whose Drive holds driveFileId; null means hello@. */
+  driveOwner: string | null;
   sessionId: string | null;
   /** "meet_auto" when the calendar sync added it. */
   source: string | null;
@@ -59,6 +61,7 @@ function readFile(id: string, data: Record<string, unknown>): ClientFile {
     contentType: typeof data.contentType === "string" ? data.contentType : null,
     size: typeof data.size === "number" ? data.size : null,
     driveFileId: typeof data.driveFileId === "string" && data.driveFileId ? data.driveFileId : null,
+    driveOwner: typeof data.driveOwner === "string" && data.driveOwner ? data.driveOwner : null,
     sessionId: typeof data.sessionId === "string" && data.sessionId ? data.sessionId : null,
     source: typeof data.source === "string" ? data.source : null,
     hidden: data.hidden === true,
