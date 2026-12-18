@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Lock } from "lucide-react";
-import { SectionReveal } from "@/components/SectionReveal";
+import { CourseCover } from "@/components/learn/CourseCover";
 import { LockedNotice } from "@/components/learn/LockedNotice";
 import { ProgressBar } from "@/components/learn/ProgressBar";
 import { ButtonLink, Chip, Panel } from "@/components/system";
@@ -65,9 +65,9 @@ export default async function CoursePage({ params }: PageProps) {
           </ol>
         </nav>
 
-        <SectionReveal className="page-header mb-12">
+        <header className="mb-14 grid gap-10 md:grid-cols-[minmax(0,1fr)_13rem] md:items-end lg:grid-cols-[minmax(0,1fr)_15rem]">
           <div className="min-w-0">
-            <p className="section-eyebrow">
+            <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] font-medium text-[var(--color-text-muted)]">
               Stage {stage.number} · {LEVEL[stage.level]}
             </p>
             <h1 className="page-title">
@@ -76,7 +76,9 @@ export default async function CoursePage({ params }: PageProps) {
             <p className="page-intro">{course.description}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {courseLevel(course) === "advanced" ? <Chip tone="warning">Advanced · optional</Chip> : null}
-              <Chip>{course.modules.length} modules</Chip>
+              <Chip>
+                {course.modules.length} {course.modules.length === 1 ? "module" : "modules"}
+              </Chip>
               <Chip>{course.lessonCount} lessons</Chip>
               <Chip>
                 About {hours} {hours === 1 ? "hour" : "hours"}
@@ -95,14 +97,21 @@ export default async function CoursePage({ params }: PageProps) {
                 <ProgressBar done={done} total={lessons.length} label="Course progress" />
               </div>
             ) : null}
+            <div className="mt-7 flex flex-wrap gap-3">
+              {/* When the course is locked the notice below carries the primary action. */}
+              <ButtonLink href={`/university/${course.id}/lessons/${firstOpen.slug}`} tone={lock === "open" ? "primary" : "secondary"}>
+                {done > 0 ? "Continue" : "Start the first lesson"}
+              </ButtonLink>
+            </div>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            {/* When the course is locked the notice below carries the primary action. */}
-            <ButtonLink href={`/university/${course.id}/lessons/${firstOpen.slug}`} tone={lock === "open" ? "primary" : "secondary"}>
-              {done > 0 ? "Continue" : "Start the first lesson"}
-            </ButtonLink>
-          </div>
-        </SectionReveal>
+          <CourseCover
+            id={course.id}
+            title={course.title}
+            label={`Stage ${stage.number}`}
+            size="lg"
+            className="mx-auto hidden w-full max-w-[15rem] -rotate-[1.5deg] md:flex"
+          />
+        </header>
 
         {lock !== "open" ? <LockedNotice lock={lock} next={`/university/${course.id}`} /> : null}
 
