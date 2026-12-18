@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/Logo";
 import { MobileMenu } from "./MobileMenu";
 import { AccountNavLink } from "./AccountNavLink";
 import { NavLinks } from "./NavLinks";
+import { ThemeToggle } from "./theme/ThemeToggle";
 
 /**
  * Sticky header on a three-column grid: wordmark on the left, section links
@@ -33,6 +34,7 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center justify-self-end gap-3">
+          <ThemeToggle className="hidden md:inline-flex" />
           <div className="hidden items-center gap-3 xl:flex">
             <AccountNavLink className="whitespace-nowrap px-3" />
             <Link

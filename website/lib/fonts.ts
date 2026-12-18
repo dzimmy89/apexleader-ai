@@ -50,4 +50,12 @@ const mono = localFont({
   display: "swap",
 });
 
-export const fontVariables = `${display.variable} ${body.variable} ${ui.variable} ${mono.variable}`;
+/** The one serif word in a headline (italic only). */
+const serif = localFont({
+  src: [{ path: "../fonts/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" }],
+  fallback: ["Georgia", "serif"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+export const fontVariables = `${display.variable} ${body.variable} ${ui.variable} ${mono.variable} ${serif.variable}`;

@@ -1,13 +1,17 @@
 ---
 colors:
-  bg: oklch(17% 0.02 262)          # ink
-  surface: oklch(97% 0.012 85)     # paper
-  accent: oklch(71% 0.19 45)       # signal orange
+  bg: "#fbf8f2"                    # paper (light, the default)
+  panel: "#ffffff"                 # sheet
+  text: "#1b1f2a"                  # ink
+  accent: "#b94516"                # orange for text and lines on paper
+  accent_fill: "#e8622a"           # button orange, ink text on it
+  dark_bg: oklch(17% 0.02 262)     # .dark / .theme-ink / lesson figures
   track_marketing: oklch(76% 0.12 190)
   track_sales: oklch(72% 0.14 295)
   track_accounting: oklch(84% 0.16 125)
 fonts:
-  display: Bricolage Grotesque
+  display: Bricolage Grotesque (600 for headlines)
+  serif: Instrument Serif italic (one word per headline, .serif-em)
   body: Instrument Sans
   ui: Instrument Sans
   mono: JetBrains Mono
@@ -22,7 +26,9 @@ libraries:
 
 # FromAItoBusiness — Design System
 
-**Direction:** Founder's Desk (October 2026 rebrand from ApexLeader.ai)
+**Direction:** Founder's Desk in daylight (December 2026). Light paper is the default; `.dark` on `<html>` (the reader's sun/moon toggle, `components/theme/`) and `.theme-ink` (one ink band per page) bring back the October ink palette. Use `--color-accent-fill` + `--color-on-accent` for orange buttons and `--color-accent` for orange text. Plan: https://claude.ai/artifact/6PznuKJkXvp1QHa94XBJgo
+
+Earlier direction: Founder's Desk (October 2026 rebrand from ApexLeader.ai)
 
 One founder directing a crew of AI agents from a calm desk. The brand sells control, not magic: deep ink pages, warm paper for the one highlighted block per screen, and a single signal orange that always means "move forward". The live brand kit is at `/brand` (`app/(site)/brand/page.tsx`); the logo is `components/brand/Logo.tsx`.
 
