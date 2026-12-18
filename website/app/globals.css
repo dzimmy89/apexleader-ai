@@ -1428,3 +1428,123 @@ select:-webkit-autofill:focus {
   color: var(--color-text);
   box-shadow: var(--shadow-sheet);
 }
+
+/* ---------------------------------------------------------------------------
+   Lesson page (design upgrade 2/5): 18px reading text on a ~65ch measure,
+   margin notes in place of boxed callouts, figures as paper sheets.
+   --------------------------------------------------------------------------- */
+.lesson-prose {
+  font-size: 1.125rem;
+}
+
+.lesson-prose :where(p, ul, ol, blockquote, h2, h3, .margin-note) {
+  max-width: 40rem;
+}
+
+.lesson-prose :where(p, ul, ol) {
+  line-height: 1.72;
+}
+
+.margin-note {
+  margin: 2.25rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--color-border-strong);
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.margin-note-label {
+  margin-bottom: 0.375rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.margin-note-key {
+  border-left-color: var(--color-accent-fill);
+}
+
+.margin-note-key :where(p, li) {
+  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 1.3em;
+  line-height: 1.45;
+}
+
+.margin-note-key .margin-note-label {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-accent);
+}
+
+.margin-note-success {
+  border-left-color: var(--color-success);
+}
+
+.margin-note-success .margin-note-label {
+  color: var(--color-success);
+}
+
+.margin-note-warning {
+  border-left-color: var(--color-warning);
+}
+
+.margin-note-warning .margin-note-label {
+  color: var(--color-warning);
+}
+
+.lesson-sheet-img {
+  background: var(--color-panel);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Lesson labels read as sentence case and quiet, not shouted. */
+.lesson-eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* Thin reading-progress line under the sticky header. */
+.reading-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--site-header-h, 4rem);
+  z-index: 40;
+  height: 2px;
+  pointer-events: none;
+}
+
+.reading-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent-fill);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reading-progress > span {
+    transition: transform 80ms linear;
+  }
+}
+
+/* Inside a lesson, labels drop the uppercase tracking, and paper cards
+   (exercise gate, coaching step, cheat sheet) sit on the page as sheets. */
+#lesson-content .section-eyebrow {
+  font-size: var(--text-small);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#lesson-content .parchment-card {
+  border-color: transparent;
+  border-radius: 6px;
+  box-shadow: var(--shadow-sheet);
+}

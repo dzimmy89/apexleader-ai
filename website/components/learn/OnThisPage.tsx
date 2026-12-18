@@ -175,11 +175,13 @@ export function OnThisPage({
     <nav
       aria-label="On this page"
       className={cn(
-        "panel ui-surface text-[length:var(--text-small)]",
-        variant === "inline" ? "mb-10 p-4 [&_ol]:columns-2 [&_ol]:gap-8 [&_li]:break-inside-avoid" : "p-3"
+        "ui-surface text-[length:var(--text-small)]",
+        variant === "inline"
+          ? "mb-10 border-y border-[var(--color-border)] py-4 [&_ol]:columns-2 [&_ol]:gap-8 [&_li]:break-inside-avoid"
+          : "border-l border-[var(--color-border)] py-1 pl-1"
       )}
     >
-      <p className="ui-label mb-2 px-3">On this page</p>
+      <p className="mb-2 px-3 font-medium text-[var(--color-text-muted)]">On this page</p>
       <SectionList sections={sections} active={active} lockedFrom={lockedFrom} />
     </nav>
   );
