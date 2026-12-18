@@ -6,6 +6,7 @@ import { CTAButton } from "@/components/CTAButton";
 import { TrackedLink } from "@/components/TrackedLink";
 import { StickyCta } from "@/components/editorial/StickyCta";
 import { NextOpenings } from "@/components/home/NextOpenings";
+import { Scribble } from "@/components/home/Scribble";
 import { PORTFOLIO } from "@/content/portfolio";
 import { URLS } from "@/content/site";
 import { BRAND } from "@/lib/brand";
@@ -68,14 +69,6 @@ const CALL_STEPS = [
   },
 ] as const;
 
-const BRIEF = [
-  { who: "Accounting", what: "Chased 3 overdue invoices", value: "$1,840" },
-  { who: "Accounting", what: "Filed and matched receipts", value: "14" },
-  { who: "Sales", what: "New leads from the weekend", value: "5" },
-  { who: "Marketing", what: "Posts scheduled this week", value: "4" },
-  { who: "Chief of staff", what: "Cash runway at current pace", value: "11 wks" },
-] as const;
-
 const PROOF_SLUGS = ["the-node", "we-like-food", "omnifolio", "zins"];
 
 const HOME_FAQ = [
@@ -123,10 +116,6 @@ function planNote(pkg: CoachingPackage): string | null {
   return `or ${longest.installments} × ${each}`;
 }
 
-function Kicker({ children }: { children: React.ReactNode }) {
-  return <p className="section-eyebrow">{children}</p>;
-}
-
 export default async function HomePage() {
   const packages = await getPackages({ activeOnly: true });
   const recommendedId =
@@ -141,13 +130,15 @@ export default async function HomePage() {
 
       {/* Hero: the result, the person, the times. */}
       <section data-sticky-guard className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 pb-14 pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:pb-20 lg:pt-20">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 pb-16 pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-16">
           <div>
-            <h1 className="text-[length:var(--text-display)] leading-[1.02] text-[var(--color-text)]">
-              Run your business with an AI team.{" "}
-              <span className="signal-text">I&apos;ll set it up with you.</span>
+            <h1 className="text-[length:var(--text-display)] leading-[1.04] text-[var(--color-text)]">
+              Run your business with an AI team. I&apos;ll set it up{" "}
+              <Scribble>
+                <span className="serif-em">with you.</span>
+              </Scribble>
             </h1>
-            <p className="mt-6 max-w-xl text-[length:var(--text-lead)] leading-[1.6] text-[var(--color-text-muted)]">
+            <p className="mt-8 max-w-xl text-[length:var(--text-lead)] leading-[1.6] text-[var(--color-text-muted)]">
               I&apos;m {BRAND.coachName}. I run my own businesses on Claude, Gemini, Grok bots and
               coding agents. On a{" "}
               <strong className="font-semibold text-[var(--color-text)]">free 30-minute call</strong>{" "}
@@ -155,7 +146,7 @@ export default async function HomePage() {
               <strong className="font-semibold text-[var(--color-text)]">a written plan</strong>,
               whether or not you hire me.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <CTAButton
                 href={`${URLS.coachingDiscovery}?source=home_hero`}
                 size="lg"
@@ -167,118 +158,110 @@ export default async function HomePage() {
                 What happens on the call
               </CTAButton>
             </div>
-            <p className="mt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+            <p className="mt-5 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-faint)]">
+              30 minutes on Google Meet · No pitch deck · Written plan emailed after
+            </p>
+            <p className="mt-3 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
               Not ready for a call?{" "}
               <TrackedLink
                 href="/plan"
                 location="hero_home_plan"
-                className="font-semibold text-[var(--color-text)] underline underline-offset-4"
+                className="font-semibold text-[var(--color-text)] underline decoration-[var(--color-accent-fill)] underline-offset-4"
               >
                 Get 3 real jobs done by AI this week, free
               </TrackedLink>
             </p>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
-              {["30 minutes on Google Meet", "No pitch deck", "Written plan emailed after"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <Check size={15} className="text-[var(--color-positive)]" aria-hidden />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <figure className="mt-8 flex max-w-xl items-center gap-4 border-t border-[var(--color-border-muted)] pt-6">
-              <Image
-                src="/images/david-zimmerman-studio.jpg"
-                alt=""
-                width={96}
-                height={120}
-                className="h-12 w-12 shrink-0 rounded-full object-cover object-top"
-              />
-              <blockquote className="font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] leading-snug text-[var(--color-text-muted)]">
-                <span className="font-semibold text-[var(--color-text)]">
-                  &ldquo;One call should turn &lsquo;I should use AI&rsquo; into a plan you can
-                  start on Monday.&rdquo;
-                </span>{" "}
-                {BRAND.coachFirstName}
-              </blockquote>
-            </figure>
           </div>
 
-          <div
-            id="book"
-            className="panel scroll-mt-28 rounded-[var(--radius-lg)] p-6 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)]"
-          >
-            <div className="flex items-center gap-4">
+          <div className="relative mx-auto w-full max-w-[26rem] lg:pb-20 lg:pl-8">
+            <div className="sheet hidden aspect-[4/5] overflow-hidden rounded-[18px] rotate-[1.2deg] sm:block">
               <Image
                 src="/images/david-zimmerman-studio.jpg"
                 alt={`${BRAND.coachName}, founder of ${BRAND.name}`}
-                width={112}
-                height={140}
+                width={1056}
+                height={1320}
                 priority
-                className="h-14 w-14 shrink-0 rounded-full object-cover object-top"
+                sizes="(min-width: 1024px) 26rem, 90vw"
+                className="h-full w-full object-cover object-top"
               />
-              <div>
-                <h2 className="text-lg text-[var(--color-text)]">Free call with {BRAND.coachFirstName}</h2>
-                <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
-                  30 min · Google Meet · free
-                </p>
-              </div>
             </div>
-            <p className="mono-label mt-5 flex items-center gap-2 text-[var(--color-positive)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-positive)]" aria-hidden />
-              Next open times on {BRAND.coachFirstName}&apos;s calendar
-            </p>
-            <NextOpenings className="mt-4" location="home_hero" />
+            <div
+              id="book"
+              className="sheet relative scroll-mt-28 rounded-[14px] p-5 sm:-mt-16 sm:ml-3 sm:mr-2 sm:-rotate-[1.5deg] lg:absolute lg:bottom-0 lg:-left-4 lg:m-0 lg:w-[23rem]"
+            >
+              <div className="mb-4 flex items-center gap-3">
+                <Image
+                  src="/images/david-zimmerman-studio.jpg"
+                  alt=""
+                  width={112}
+                  height={140}
+                  className="h-12 w-12 shrink-0 rounded-full object-cover object-top sm:hidden"
+                />
+                <div>
+                  <h2 className="font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] font-semibold tracking-normal text-[var(--color-text)]">
+                    Next open times
+                  </h2>
+                  <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-faint)]">
+                    Live from {BRAND.coachFirstName}&apos;s calendar · your time zone
+                  </p>
+                </div>
+              </div>
+              <NextOpenings days={1} location="home_hero" />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Proof bar */}
-      <section className="border-y border-[var(--color-border-muted)]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-6 md:flex-row md:items-center md:justify-between">
-          <p className="mono-label">Businesses {BRAND.coachFirstName} built and runs this way</p>
-          <ul className="flex flex-wrap items-center gap-x-8 gap-y-2 font-[family-name:var(--font-display)] text-[1.0625rem] font-bold text-[var(--color-text-muted)]">
+      {/* Proof: real businesses, shown. */}
+      <section className="border-y border-[var(--color-border)]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:items-center md:gap-10">
+          <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] leading-snug text-[var(--color-text-muted)]">
+            Businesses I built and run with the same tools I teach.{" "}
+            <Link href="/portfolio" className="whitespace-nowrap font-medium text-[var(--color-accent)] underline-offset-4 hover:underline">
+              See the portfolio
+            </Link>
+          </p>
+          <ul className="grid grid-cols-2 gap-5 md:grid-cols-4">
             {proof.map((b) => (
               <li key={b.slug}>
-                <Link href={`/portfolio/${b.slug}`} className="transition-colors hover:text-[var(--color-text)]">
-                  {b.name}
+                <Link href={`/portfolio/${b.slug}`} className="group block">
+                  {b.screenshot ? (
+                    <span className="sheet block aspect-[16/10] overflow-hidden rounded-[10px]">
+                      <Image
+                        src={b.screenshot.src}
+                        alt=""
+                        width={1440}
+                        height={900}
+                        sizes="(min-width: 768px) 14rem, 45vw"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </span>
+                  ) : null}
+                  <span className="mt-2.5 block font-[family-name:var(--font-ui)] text-[length:var(--text-small)] font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)]">
+                    {b.name}
+                  </span>
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/portfolio"
-                className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] font-medium text-[var(--color-accent)] underline-offset-4 hover:underline"
-              >
-                See the portfolio
-              </Link>
-            </li>
           </ul>
         </div>
       </section>
 
-      {/* Pains */}
+      {/* Pains, as the notes an owner would stick on the monitor. */}
       <section className="mx-auto max-w-6xl px-6 py-[var(--space-section)]">
-        <Kicker>Sound familiar?</Kicker>
-        <h2 className="mt-3 max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
-          You know AI could run half your week. It isn&apos;t yet.
+        <h2 className="max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
+          You know AI could run half your week. <span className="serif-em">It isn&apos;t yet.</span>
         </h2>
-        <ul className="mt-10 grid border-t border-[var(--color-border)] md:grid-cols-3">
+        <ul className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
           {PAINS.map((pain, i) => (
-            <li
-              key={pain.quote}
-              className={`flex flex-col gap-3 py-7 md:pr-7 ${
-                i > 0
-                  ? "border-t border-[var(--color-border-muted)] md:border-l md:border-t-0 md:pl-7"
-                  : ""
-              }`}
-            >
-              <p className="font-[family-name:var(--font-display)] text-[1.3125rem] font-semibold leading-snug text-[var(--color-text)]">
-                &ldquo;{pain.quote}&rdquo;
-              </p>
-              <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] text-[var(--color-text-muted)]">
+            <li key={pain.quote}>
+              <div className={`sticky-note ${["-rotate-[1.6deg]", "rotate-[1.1deg]", "-rotate-[0.8deg]"][i % 3]}`}>
+                <p className="serif-em text-[1.75rem] leading-[1.15] lg:text-[2rem]">&ldquo;{pain.quote}&rdquo;</p>
+              </div>
+              <p className="mt-6 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] text-[var(--color-text-muted)]">
                 {pain.body}
               </p>
-              <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] font-medium text-[var(--color-positive)]">
+              <p className="mt-2 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] font-semibold text-[var(--color-text)]">
                 {pain.fix}
               </p>
             </li>
@@ -286,226 +269,213 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      {/* The call */}
+      {/* The call, and the plan you keep. */}
       <section id="the-call" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-[var(--space-section)]">
-        <Kicker>The free call</Kicker>
-        <h2 className="mt-3 max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
-          Thirty minutes, and you leave with a plan.
-        </h2>
-        <ol className="mt-10 grid gap-5 md:grid-cols-3">
-          {CALL_STEPS.map((step) => {
-            const keep = "keep" in step && step.keep;
-            return (
-              <li
-                key={step.title}
-                className={`flex flex-col gap-2.5 rounded-[var(--radius-lg)] p-7 ${
-                  keep ? "parchment-card" : "panel"
-                }`}
-              >
-                <span
-                  className={`mono-label ${keep ? "text-[var(--color-coaching-ink)]" : ""}`}
-                >
-                  {step.when}
-                </span>
-                <h3 className={`text-[1.3125rem] ${keep ? "" : "text-[var(--color-text)]"}`}>{step.title}</h3>
-                <p
-                  className={`font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] ${
-                    keep ? "text-[var(--color-text-muted-on-parchment)]" : "text-[var(--color-text-muted)]"
-                  }`}
-                >
-                  {step.body}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <CTAButton href={`${URLS.coachingDiscovery}?source=home_call_steps`} location="home_call_steps">
-            Book the free call
-          </CTAButton>
-          <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-faint)]">
-            The call is recorded so your plan is built from what you said.
-          </p>
-        </div>
-      </section>
-
-      {/* The result, shown */}
-      <section className="mx-auto max-w-6xl px-6 pb-[var(--space-section)]">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
+        <div className="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
           <div>
-            <Kicker>What it looks like after</Kicker>
-            <h2 className="mt-3 text-[length:var(--text-h2)] text-[var(--color-text)]">
-              Monday at 7am, your AI team has already started.
+            <h2 className="text-[length:var(--text-h2)] text-[var(--color-text)]">
+              Thirty minutes, and you leave with <span className="serif-em">a plan.</span>
             </h2>
-            <p className="mt-5 font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
-              This is the brief a coached owner gets each Monday. Agents chase invoices, file
-              receipts and draft replies. You approve what matters, in one place.
-            </p>
-            <p className="mt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
-              Rolling Ledger is the example business we build in the course: a one-person
-              bookkeeping service for food trucks.
-            </p>
-          </div>
-          <figure>
-            <div className="parchment-card rounded-[var(--radius-lg)] p-6 shadow-[0_40px_70px_-40px_rgb(0_0_0/0.8)] md:p-7">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--color-border-on-parchment)] pb-3">
-                <p className="font-[family-name:var(--font-display)] text-[1.1875rem] font-bold">
-                  Rolling Ledger · Monday brief
-                </p>
-                <p className="mono-label text-[var(--color-text-muted-on-parchment)]">Mon 7:02 am</p>
-              </div>
-              <dl className="mt-4 grid gap-2.5">
-                {BRIEF.map((row) => (
-                  <div
-                    key={row.what}
-                    className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 sm:grid-cols-[7.5rem_1fr_auto]"
-                  >
-                    <span className="mono-label col-span-2 text-[var(--color-text-muted-on-parchment)] sm:col-span-1">
-                      {row.who}
-                    </span>
-                    <dt className="font-[family-name:var(--font-ui)] text-[length:var(--text-ui)]">{row.what}</dt>
-                    <dd className="font-[family-name:var(--font-mono)] text-[length:var(--text-small)] tabular-nums">
-                      {row.value}
-                    </dd>
+            <ol className="mt-10 grid gap-7">
+              {CALL_STEPS.map((step, i) => (
+                <li key={step.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4">
+                  <span className="font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-none text-[var(--color-accent)]">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-[1.25rem] text-[var(--color-text)]">{step.title}</h3>
+                    <p className="mt-1 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] text-[var(--color-text-muted)]">
+                      {step.body}
+                    </p>
                   </div>
-                ))}
-              </dl>
-              <div className="mt-5 flex items-center justify-between gap-3 rounded-[var(--radius-md)] bg-[var(--color-coaching-subtle)] px-3.5 py-2.5 font-[family-name:var(--font-ui)] text-[length:var(--text-small)]">
-                <span className="font-semibold">2 follow-up emails are waiting for your OK</span>
-                <span className="shrink-0 rounded-full bg-[var(--color-text-on-parchment)] px-3 py-1 text-[length:var(--text-label)] font-semibold text-[var(--color-surface)]">
-                  Review
-                </span>
-              </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <CTAButton href={`${URLS.coachingDiscovery}?source=home_call_steps`} location="home_call_steps">
+                Book the free call
+              </CTAButton>
+              <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-faint)]">
+                The call is recorded so your plan is built from what you said.
+              </p>
             </div>
-            <figcaption className="mono-label mt-3 normal-case tracking-normal">
-              Example business. Figures are illustrative.
-            </figcaption>
+          </div>
+
+          <figure className="relative mx-auto w-full max-w-[30rem] px-3 pb-6 pt-3 sm:px-6">
+            <div aria-hidden="true" className="paper-sheet absolute inset-x-6 bottom-2 top-8 rounded-md rotate-[3.5deg] sm:left-12" />
+            <div className="paper-sheet relative rounded-md p-7 -rotate-[1.6deg] sm:p-10">
+              <div className="flex items-baseline justify-between gap-4 border-b-2 border-[#1b1f2a] pb-3">
+                <p className="font-[family-name:var(--font-display)] text-[1.375rem] font-semibold">Your one-page AI plan</p>
+                <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] text-[var(--color-text-faint)]">Example</p>
+              </div>
+              <p className="mt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+                Rolling Ledger · food truck bookkeeping
+              </p>
+              <dl className="font-[family-name:var(--font-ui)]">
+                <dt className="mt-6 text-[length:var(--text-caption)] font-semibold text-[var(--color-text-faint)]">First agent</dt>
+                <dd className="mt-1 text-[1.1875rem] font-semibold leading-snug">Invoice chaser, drafts reminders for your OK</dd>
+                <dt className="mt-5 text-[length:var(--text-caption)] font-semibold text-[var(--color-text-faint)]">Tools</dt>
+                <dd className="mt-1">Claude · Gmail · Google Sheets</dd>
+                <dt className="mt-5 text-[length:var(--text-caption)] font-semibold text-[var(--color-text-faint)]">This week</dt>
+                <dd className="mt-1">
+                  <ol className="list-decimal space-y-1 pl-5 text-[length:var(--text-ui)]">
+                    <li>Export overdue invoices to one sheet</li>
+                    <li>Write the reminder rules in plain words</li>
+                    <li>Run it Monday, check each draft</li>
+                  </ol>
+                </dd>
+              </dl>
+              <p aria-hidden="true" className="hand-note absolute -right-14 top-[7.25rem] hidden -rotate-[9deg] text-[1.625rem] leading-none xl:block">
+                start here
+                <svg viewBox="0 0 60 30" className="ml-auto mt-1 block h-6 w-12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M56 4 C 44 20, 26 24, 6 20" />
+                  <path d="M14 13 L 5 20 L 15 26" />
+                </svg>
+              </p>
+            </div>
+            <figcaption className="sr-only">An example of the one-page plan emailed after the call, for the course&apos;s example business.</figcaption>
           </figure>
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-[var(--space-section)]">
-        <Kicker>Coaching</Kicker>
-        <h2 className="mt-3 max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
-          {packages.length === 3 ? "Three ways" : "Ways"} to work together. Every one starts with the free call.
-        </h2>
-        <ul data-sticky-guard className="mt-10 grid gap-5 lg:grid-cols-3">
-          {packages.map((pkg) => {
-            const recommended = pkg.id === recommendedId;
-            const note = planNote(pkg);
-            return (
-              <li
-                key={pkg.id}
-                className={`relative flex flex-col gap-4 rounded-[var(--radius-lg)] border p-7 ${
-                  recommended
-                    ? "border-[var(--color-accent)] bg-[var(--color-panel)]"
-                    : "border-[var(--color-border)]"
-                }`}
-              >
-                {recommended ? (
-                  <span className="mono-label absolute -top-3 left-7 rounded-full bg-[var(--color-accent-fill)] px-2.5 py-1 text-[var(--color-on-accent)]">
-                    Recommended
-                  </span>
-                ) : null}
-                <h3 className="text-[1.375rem] text-[var(--color-text)]">{pkg.name}</h3>
-                <p className="flex flex-wrap items-baseline gap-x-2.5">
-                  <span className="font-[family-name:var(--font-display)] text-[2.5rem] font-extrabold leading-none tracking-tight tabular-nums text-[var(--color-text)]">
-                    {pkg.priceDisplay}
-                  </span>
-                  {note ? (
-                    <span className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-faint)]">
-                      {note}
-                    </span>
-                  ) : null}
-                </p>
-                <p className="font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] text-[var(--color-text-muted)]">
-                  {pkg.tagline}
-                </p>
-                <ul className="grid flex-1 content-start gap-2 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] text-[var(--color-text)]">
-                  <li className="flex gap-2">
-                    <Check size={16} className="mt-1 shrink-0 text-[var(--color-positive)]" aria-hidden />
-                    {pkg.sessionCount} private sessions over {pkg.durationWeeks} weeks
-                  </li>
-                  {pkg.deliverables.slice(0, 2).map((d) => (
-                    <li key={d} className="flex gap-2">
-                      <Check size={16} className="mt-1 shrink-0 text-[var(--color-positive)]" aria-hidden />
-                      {d}
-                    </li>
-                  ))}
-                  {pkg.bestFor ? (
-                    <li className="mt-1 text-[length:var(--text-small)] text-[var(--color-text-muted)]">
-                      Best for: {pkg.bestFor.charAt(0).toLowerCase() + pkg.bestFor.slice(1)}
-                    </li>
-                  ) : null}
-                </ul>
-                <CTAButton
-                  href={`${URLS.coachingDiscovery}?packageId=${pkg.id}&source=home_pricing`}
-                  variant={recommended ? "coaching" : "ghost"}
-                  track="coaching"
-                  location={`home_pricing_${pkg.id}`}
-                  className="w-full"
+      {/* Pricing, on an ink band. */}
+      <section id="pricing" className="theme-ink scroll-mt-24">
+        <div className="mx-auto max-w-6xl px-6 py-[var(--space-section)]">
+          <h2 className="max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
+            {packages.length === 3 ? "Three ways" : "Ways"} to work together. Every one starts with{" "}
+            <span className="serif-em">the free call.</span>
+          </h2>
+          <ul data-sticky-guard className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-start">
+            {packages.map((pkg) => {
+              const recommended = pkg.id === recommendedId;
+              const note = planNote(pkg);
+              return (
+                <li
+                  key={pkg.id}
+                  className={`relative flex flex-col gap-4 rounded-[var(--radius-lg)] p-7 ${
+                    recommended
+                      ? "parchment-card !border-transparent shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] lg:-translate-y-4"
+                      : "border border-[var(--color-border)]"
+                  }`}
                 >
-                  Talk about {pkg.name}
-                </CTAButton>
-              </li>
-            );
-          })}
-        </ul>
-        <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
-          <li>
-            <strong className="font-semibold text-[var(--color-text)]">14-day full refund</strong> if you
-            change your mind before the first session
-          </li>
-          <li>
-            <strong className="font-semibold text-[var(--color-text)]">No pressure</strong> to buy on the call
-          </li>
-          <li>
-            <Link href="/coaching" className="text-[var(--color-accent)] underline-offset-4 hover:underline">
-              Everything in each package
-            </Link>
-          </li>
-        </ul>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className={`text-[1.375rem] ${recommended ? "" : "text-[var(--color-text)]"}`}>{pkg.name}</h3>
+                    {recommended ? (
+                      <span className="serif-em text-[1.25rem] text-[var(--color-coaching-ink)]">Recommended</span>
+                    ) : null}
+                  </div>
+                  <p className="flex flex-wrap items-baseline gap-x-2.5">
+                    <span className="font-[family-name:var(--font-display)] text-[2.75rem] font-semibold leading-none tracking-tight tabular-nums">
+                      {pkg.priceDisplay}
+                    </span>
+                    {note ? (
+                      <span
+                        className={`font-[family-name:var(--font-ui)] text-[length:var(--text-small)] ${
+                          recommended ? "text-[var(--color-text-muted-on-parchment)]" : "text-[var(--color-text-faint)]"
+                        }`}
+                      >
+                        {note}
+                      </span>
+                    ) : null}
+                  </p>
+                  <p
+                    className={`font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] ${
+                      recommended ? "text-[var(--color-text-muted-on-parchment)]" : "text-[var(--color-text-muted)]"
+                    }`}
+                  >
+                    {pkg.tagline}
+                  </p>
+                  <ul className="grid flex-1 content-start gap-2 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)]">
+                    <li className="flex gap-2">
+                      <Check size={16} className="mt-1 shrink-0 text-[var(--color-positive)]" aria-hidden />
+                      {pkg.sessionCount} private sessions over {pkg.durationWeeks} weeks
+                    </li>
+                    {pkg.deliverables.slice(0, 2).map((d) => (
+                      <li key={d} className="flex gap-2">
+                        <Check size={16} className="mt-1 shrink-0 text-[var(--color-positive)]" aria-hidden />
+                        {d}
+                      </li>
+                    ))}
+                    {pkg.bestFor ? (
+                      <li
+                        className={`mt-1 text-[length:var(--text-small)] ${
+                          recommended ? "text-[var(--color-text-muted-on-parchment)]" : "text-[var(--color-text-muted)]"
+                        }`}
+                      >
+                        Best for: {pkg.bestFor.charAt(0).toLowerCase() + pkg.bestFor.slice(1)}
+                      </li>
+                    ) : null}
+                  </ul>
+                  <CTAButton
+                    href={`${URLS.coachingDiscovery}?packageId=${pkg.id}&source=home_pricing`}
+                    variant={recommended ? "coaching" : "ghost"}
+                    track="coaching"
+                    location={`home_pricing_${pkg.id}`}
+                    className="w-full"
+                  >
+                    Talk about {pkg.name}
+                  </CTAButton>
+                </li>
+              );
+            })}
+          </ul>
+          <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-2 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+            <li>
+              <strong className="font-semibold text-[var(--color-text)]">14-day full refund</strong> if you
+              change your mind before the first session
+            </li>
+            <li>
+              <strong className="font-semibold text-[var(--color-text)]">No pressure</strong> to buy on the call
+            </li>
+            <li>
+              <Link href="/coaching" className="text-[var(--color-accent)] underline-offset-4 hover:underline">
+                Everything in each package
+              </Link>
+            </li>
+          </ul>
+        </div>
       </section>
 
       {/* Founder */}
-      <section className="border-y border-[var(--color-border-muted)] bg-[var(--color-panel)]/40">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-[var(--space-section)] md:grid-cols-[minmax(0,20rem)_1fr] md:items-center md:gap-14">
+      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-[var(--space-section)] md:grid-cols-[minmax(0,20rem)_1fr] md:items-center md:gap-16">
+        <div className="sheet mx-auto w-full max-w-[20rem] overflow-hidden rounded-[18px] -rotate-[1deg]">
           <Image
             src="/images/david-zimmerman-studio.jpg"
             alt={`${BRAND.coachName}, founder of ${BRAND.name}`}
             width={1056}
             height={1320}
             sizes="(min-width: 768px) 20rem, 70vw"
-            className="w-full max-w-[20rem] rounded-[var(--radius-lg)] object-cover"
+            className="w-full object-cover"
           />
-          <div>
-            <Kicker>Who you&apos;ll talk to</Kicker>
-            <blockquote className="mt-4 font-[family-name:var(--font-display)] text-[clamp(1.5rem,1.1rem+1.4vw,2.125rem)] font-semibold leading-tight tracking-tight text-[var(--color-text)]">
-              <span className="signal-text">&ldquo;</span>Most owners know AI could build and run
-              their business. They don&apos;t know where to start. I give you the plan, the tools
-              and someone to check your work each week.<span className="signal-text">&rdquo;</span>
-            </blockquote>
-            <p className="mt-6 max-w-2xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
-              I build with these tools every day, then teach what works. I&apos;ve built and run my
-              own businesses as one person with an AI team: the sites, the marketing, the sales
-              follow-up and the books. Every coaching session is with me, not an assistant.
-            </p>
-            <p className="mt-4 max-w-2xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
-              My method is simple. Map how the work gets done today, hand one piece to AI and get
-              it working well, then do the next.
-            </p>
-            <p className="mt-6 font-[family-name:var(--font-display)] text-[1.375rem] font-bold text-[var(--color-text)]">
-              {BRAND.coachName}
-            </p>
-          </div>
+        </div>
+        <div>
+          <blockquote className="serif-em text-[clamp(1.875rem,1.3rem+1.8vw,2.75rem)] leading-[1.15] text-[var(--color-text)]">
+            &ldquo;Most owners know AI could build and run their business. They don&apos;t know where
+            to start. I give you the plan, the tools and someone to check your work each week.&rdquo;
+          </blockquote>
+          <p className="mt-8 max-w-2xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
+            I build with these tools every day, then teach what works. I&apos;ve built and run my
+            own businesses as one person with an AI team: the sites, the marketing, the sales
+            follow-up and the books. Every coaching session is with me, not an assistant.
+          </p>
+          <p className="mt-4 max-w-2xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
+            My method is simple. Map how the work gets done today, hand one piece to AI and get
+            it working well, then do the next.
+          </p>
+          <p className="mt-6 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] font-semibold text-[var(--color-text)]">
+            {BRAND.coachName}{" "}
+            <Link href="/about" className="font-normal text-[var(--color-accent)] underline-offset-4 hover:underline">
+              About me
+            </Link>
+          </p>
         </div>
       </section>
 
       {/* Questions */}
-      <section className="mx-auto max-w-6xl px-6 py-[var(--space-section)]">
-        <Kicker>Questions</Kicker>
-        <h2 className="mt-3 text-[length:var(--text-h2)] text-[var(--color-text)]">Before you book</h2>
+      <section className="mx-auto max-w-6xl border-t border-[var(--color-border)] px-6 py-[var(--space-section)]">
+        <h2 className="text-[length:var(--text-h2)] text-[var(--color-text)]">
+          Before you <span className="serif-em">book</span>
+        </h2>
         <div className="mt-8 grid gap-x-12 md:grid-cols-2">
           {HOME_FAQ.map((item, i) => (
             <details key={item.question} open={i === 0} className="group border-t border-[var(--color-border)] py-5">
@@ -524,17 +494,24 @@ export default async function HomePage() {
 
       {/* The ask, again */}
       <section data-sticky-guard className="mx-auto max-w-6xl px-6 pb-10">
-        <div className="parchment-card grid gap-8 rounded-[var(--radius-lg)] p-8 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-12 md:p-12">
+        <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-16">
           <div>
-            <h2 className="text-[length:var(--text-h2)]">Pick a time. Leave with a plan.</h2>
-            <p className="mt-4 max-w-xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted-on-parchment)]">
+            <h2 className="text-[length:var(--text-h2)] text-[var(--color-text)]">
+              Pick a time. Leave with <span className="serif-em">a plan.</span>
+            </h2>
+            <p className="mt-5 max-w-xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
               Thirty minutes on your business, free. The worst case is a written AI plan you can
               use on your own.
             </p>
           </div>
-          <NextOpenings days={1} surface="paper" location="home_closer" />
+          <div className="sheet rounded-[18px] p-6 md:p-8">
+            <p className="mb-4 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] font-semibold text-[var(--color-text)]">
+              Next open times
+            </p>
+            <NextOpenings days={1} location="home_closer" />
+          </div>
         </div>
-        <p className="mt-8 border-t border-[var(--color-border-muted)] pt-6 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] text-[var(--color-text-muted)]">
+        <p className="mt-12 border-t border-[var(--color-border)] pt-6 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] text-[var(--color-text-muted)]">
           Not ready to talk?{" "}
           <Link
             href="/university"
