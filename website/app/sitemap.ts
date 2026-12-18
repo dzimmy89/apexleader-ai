@@ -9,6 +9,7 @@ const CORE_PATHS = [
   "/about",
   "/university",
   "/coaching",
+  "/plan",
   "/coaching/pay",
   "/portfolio",
   "/privacy",

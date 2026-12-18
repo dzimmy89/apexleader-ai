@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { CTAButton } from "@/components/CTAButton";
+import { TrackedLink } from "@/components/TrackedLink";
 import { StickyCta } from "@/components/editorial/StickyCta";
 import { NextOpenings } from "@/components/home/NextOpenings";
 import { PORTFOLIO } from "@/content/portfolio";
@@ -166,6 +167,16 @@ export default async function HomePage() {
                 What happens on the call
               </CTAButton>
             </div>
+            <p className="mt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+              Not ready for a call?{" "}
+              <TrackedLink
+                href="/plan"
+                location="hero_home_plan"
+                className="font-semibold text-[var(--color-text)] underline underline-offset-4"
+              >
+                Get 3 real jobs done by AI this week, free
+              </TrackedLink>
+            </p>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
               {["30 minutes on Google Meet", "No pitch deck", "Written plan emailed after"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5">
