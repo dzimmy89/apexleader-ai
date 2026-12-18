@@ -24,8 +24,8 @@ export function PortraitFrame({
   className?: string;
 }) {
   return (
-    <figure className={cn("parchment-card p-3 md:p-4", className)}>
-      <div className={cn("relative aspect-[4/5] overflow-hidden", reveal && "portrait-curtain")}>
+    <figure className={cn("sheet rounded-[14px] p-3 rotate-[1.2deg] md:p-3.5", className)}>
+      <div className={cn("relative aspect-[4/5] overflow-hidden rounded-[8px]", reveal && "portrait-curtain")}>
         <Image
           src={FOUNDER_PORTRAIT.src}
           alt={FOUNDER_PORTRAIT.alt}
@@ -37,7 +37,7 @@ export function PortraitFrame({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-3 font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] font-medium text-muted-on-parchment">
+        <figcaption className="mt-3 font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] font-medium text-[var(--color-text-muted)]">
           {caption}
         </figcaption>
       ) : null}

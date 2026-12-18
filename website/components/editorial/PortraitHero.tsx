@@ -96,7 +96,7 @@ export function PortraitHero({
           ) : null}
         </div>
         <div className="hidden md:col-span-5 md:block lg:col-span-4 lg:col-start-9">
-          <PortraitFrame eager reveal caption={portraitCaption} />
+          <PortraitFrame eager caption={portraitCaption} />
         </div>
       </div>
     </section>

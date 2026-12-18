@@ -35,10 +35,6 @@ const RULES = [
   "No customer or private data goes into a tool until you've checked how that tool handles it.",
 ];
 
-function Kicker({ children }: { children: React.ReactNode }) {
-  return <p className="section-eyebrow">{children}</p>;
-}
-
 export default function AboutPage() {
   const named = FOUNDER_NAMED_RESULTS.map((slug) => PORTFOLIO.find((b) => b.slug === slug)).filter(
     (b): b is NonNullable<typeof b> => Boolean(b)
@@ -57,10 +53,9 @@ export default function AboutPage() {
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-14 pt-12 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-16 md:pb-20 md:pt-20">
           <div>
-            <Kicker>About {BRAND.coachName}</Kicker>
-            <h1 className="mt-4 text-[length:var(--text-display)] leading-[1.04] text-[var(--color-text)]">
+            <h1 className="text-[length:var(--text-display)] leading-[1.04] text-[var(--color-text)]">
               I&apos;ve built businesses since 2007.{" "}
-              <span className="signal-text">Now I build them with an AI team.</span>
+              Now I build them with <span className="serif-em">an AI team.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[length:var(--text-lead)] leading-[1.6] text-[var(--color-text-muted)]">
               I&apos;m {BRAND.coachFirstName}, based in Wyoming. I use every tool in these lessons every
@@ -76,15 +71,17 @@ export default function AboutPage() {
               </CTAButton>
             </div>
           </div>
-          <Image
-            src="/images/david-zimmerman-studio.jpg"
-            alt={`${BRAND.coachName}, founder of ${BRAND.name}`}
-            width={1056}
-            height={1320}
-            priority
-            sizes="(min-width: 768px) 24rem, 70vw"
-            className="w-full max-w-[24rem] justify-self-center rounded-[var(--radius-lg)] object-cover md:justify-self-end"
-          />
+          <div className="sheet w-full max-w-[22rem] justify-self-center overflow-hidden rounded-[18px] rotate-[1.2deg] md:justify-self-end">
+            <Image
+              src="/images/david-zimmerman-studio.jpg"
+              alt={`${BRAND.coachName}, founder of ${BRAND.name}`}
+              width={1056}
+              height={1320}
+              priority
+              sizes="(min-width: 768px) 22rem, 70vw"
+              className="w-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
@@ -93,8 +90,8 @@ export default function AboutPage() {
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-6 px-6 py-8 md:grid-cols-4">
           {facts.map((f) => (
             <div key={f.label}>
-              <dt className="mono-label">{f.label}</dt>
-              <dd className="mt-1 font-[family-name:var(--font-display)] text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-bold leading-tight text-[var(--color-text)]">
+              <dt className="font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">{f.label}</dt>
+              <dd className="mt-1 font-[family-name:var(--font-display)] text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-semibold leading-tight text-[var(--color-text)]">
                 {f.value}
               </dd>
             </div>
@@ -104,9 +101,8 @@ export default function AboutPage() {
 
       {/* What he built */}
       <section id="built" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-[var(--space-section)]">
-        <Kicker>Proof you can open</Kicker>
-        <h2 className="mt-3 max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
-          I don&apos;t teach this from slides. I built these.
+        <h2 className="max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
+          I don&apos;t teach this from slides. <span className="serif-em">I built these.</span>
         </h2>
         <p className="mt-4 max-w-2xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
           Each one was built with the same tools and steps as the lessons, by one person. Open any of
@@ -120,7 +116,7 @@ export default function AboutPage() {
           ))}
         </ul>
 
-        <h3 className="mono-label mt-12">Also built this way</h3>
+        <h3 className="mt-14 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] font-semibold tracking-normal text-[var(--color-text)]">Also built this way</h3>
         <ul className="mt-4 divide-y divide-[var(--color-border-muted)] border-y border-[var(--color-border-muted)]">
           {rest.map((b) => (
             <li key={b.slug}>
@@ -149,17 +145,17 @@ export default function AboutPage() {
       </section>
 
       {/* Tools */}
-      <section className="border-y border-[var(--color-border-muted)] bg-[var(--color-panel)]/40">
+      <section className="theme-ink">
         <div className="mx-auto max-w-6xl px-6 py-[var(--space-section)]">
-          <Kicker>What I use every day</Kicker>
-          <h2 className="mt-3 max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
-            Every tool in the lessons is one I work in daily.
+          <h2 className="max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
+            Every tool in the lessons is one I work in <span className="serif-em">daily.</span>
           </h2>
           <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
             {TOOLS.map((t) => (
               <li key={t.name} className="border-t border-[var(--color-border-muted)] pt-4">
                 <p className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-text)]">
-                  {t.name} <span className="mono-label ml-1 normal-case tracking-normal">{t.maker}</span>
+                  {t.name}{" "}
+                  <span className="ml-1 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] font-normal text-[var(--color-text-faint)]">{t.maker}</span>
                 </p>
                 <p className="mt-1 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
                   {t.job}
@@ -178,14 +174,13 @@ export default function AboutPage() {
 
       {/* How he works with you */}
       <section className="mx-auto max-w-6xl px-6 py-[var(--space-section)]">
-        <Kicker>How I work with you</Kicker>
-        <h2 className="mt-3 max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
-          One piece of your week at a time.
+        <h2 className="max-w-3xl text-[length:var(--text-h2)] text-[var(--color-text)]">
+          One piece of your week <span className="serif-em">at a time.</span>
         </h2>
-        <ol className="mt-8 grid gap-6 md:grid-cols-3">
+        <ol className="mt-10 grid gap-8 border-t border-[var(--color-border)] pt-8 md:grid-cols-3">
           {METHOD.map((m) => (
-            <li key={m.step} className="panel rounded-[var(--radius-lg)] p-6">
-              <p className="mono-label text-[var(--color-accent)]">Step {m.step}</p>
+            <li key={m.step}>
+              <p className="font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-none text-[var(--color-accent)]">{m.step}</p>
               <h3 className="mt-2 text-xl text-[var(--color-text)]">{m.title}</h3>
               <p className="mt-2 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] leading-relaxed text-[var(--color-text-muted)]">
                 {m.body}
@@ -204,15 +199,22 @@ export default function AboutPage() {
 
       {/* The ask */}
       <section className="mx-auto max-w-6xl px-6 pb-[var(--space-section)]">
-        <div className="parchment-card grid gap-8 rounded-[var(--radius-lg)] p-8 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-12 md:p-12">
+        <div className="grid gap-10 border-t border-[var(--color-border)] pt-[var(--space-block)] md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-16">
           <div>
-            <h2 className="text-[length:var(--text-h2)]">Tell me what takes up your week.</h2>
-            <p className="mt-4 max-w-xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted-on-parchment)]">
+            <h2 className="text-[length:var(--text-h2)] text-[var(--color-text)]">
+              Tell me what takes up <span className="serif-em">your week.</span>
+            </h2>
+            <p className="mt-4 max-w-xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
               Thirty minutes on your business, free. You leave with a written one-page AI plan,
               whether or not you hire me.
             </p>
           </div>
-          <NextOpenings days={1} surface="paper" location="about_closer" />
+          <div className="sheet rounded-[18px] p-6 md:p-8">
+            <p className="mb-4 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] font-semibold text-[var(--color-text)]">
+              Next open times
+            </p>
+            <NextOpenings days={1} location="about_closer" />
+          </div>
         </div>
       </section>
     </>
