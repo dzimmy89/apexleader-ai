@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, X } from "lucide-react";
 import { CTAButton } from "@/components/CTAButton";
-import { SectionReveal } from "@/components/SectionReveal";
 import { PackageGrid } from "@/components/coaching/PackageGrid";
 import { PayNowLink } from "@/components/coaching/PayNowLink";
 import { PortfolioCard } from "@/components/portfolio/PortfolioCard";
@@ -170,17 +169,8 @@ const FAQS = [
   },
 ] as const;
 
-const SESSION_LINE = /^\d+\s*×/;
-const INHERITS_LINE = /^Everything in /;
-
-function ownFeatures(pkg: PackageCardData): string[] {
-  return pkg.features.filter((f) => !INHERITS_LINE.test(f));
-}
-
 export default async function CoachingPage() {
   const packages = await fetchPackagesForGrid();
-  const institutional = packages.find((p) => p.id === "institutional");
-  const mastery = packages.find((p) => p.id === "mastery");
 
   return (
     <>
@@ -188,7 +178,11 @@ export default async function CoachingPage() {
 
       <PortraitHero
         eyebrow="Private AI coaching"
-        title={`Private AI coaching with ${BRAND.coachName}.`}
+        title={
+          <>
+            Private AI coaching with <span className="serif-em">{BRAND.coachName}.</span>
+          </>
+        }
         subtitle="One-to-one sessions on using AI and building with AI in your own business. Start with a free 30-minute call."
         primary={{
           label: "Book a free 30-minute call",
@@ -227,11 +221,9 @@ export default async function CoachingPage() {
             intro="Private coaching works best for people who want to build the skill themselves."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <div className="panel">
-              <div className="panel-head">
-                <h3 className="text-[length:var(--text-h4)]">It fits if</h3>
-              </div>
-              <ul className="panel-body space-y-3.5 font-[family-name:var(--font-ui)] text-[15px] leading-snug text-[var(--color-text)]">
+            <div className="sheet rounded-[14px] p-6 md:p-7">
+              <h3 className="text-[length:var(--text-h4)] text-[var(--color-text)]">It fits if</h3>
+              <ul className="mt-4 space-y-3.5 font-[family-name:var(--font-ui)] text-[15px] leading-snug text-[var(--color-text)]">
                 {FIT.for.map((line) => (
                   <li key={line} className="flex gap-3">
                     <Check size={16} strokeWidth={2.5} className="mt-0.5 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
@@ -240,11 +232,9 @@ export default async function CoachingPage() {
                 ))}
               </ul>
             </div>
-            <div className="panel">
-              <div className="panel-head">
-                <h3 className="text-[length:var(--text-h4)]">It is not for you if</h3>
-              </div>
-              <ul className="panel-body space-y-3.5 font-[family-name:var(--font-ui)] text-[15px] leading-snug text-[var(--color-text)]">
+            <div className="rounded-[14px] border border-[var(--color-border)] p-6 md:p-7">
+              <h3 className="text-[length:var(--text-h4)] text-[var(--color-text)]">It is not for you if</h3>
+              <ul className="mt-4 space-y-3.5 font-[family-name:var(--font-ui)] text-[15px] leading-snug text-[var(--color-text)]">
                 {FIT.notFor.map((line) => (
                   <li key={line} className="flex gap-3">
                     <X size={16} className="mt-0.5 shrink-0 text-[var(--color-text-muted)]" aria-hidden="true" />
@@ -264,11 +254,11 @@ export default async function CoachingPage() {
             eyebrow="The method"
             title="Four steps, repeated until they are yours."
           />
-          <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid gap-8 border-t border-[var(--color-border)] pt-8 md:grid-cols-2 lg:grid-cols-4">
             {METHOD.map((step, i) => (
-              <li key={step.title} className="panel p-6">
-                <p className="font-[family-name:var(--font-display)] text-[1.75rem] leading-none text-[var(--color-accent)] tabular-nums md:text-4xl">
-                  {`0${i + 1}`}
+              <li key={step.title}>
+                <p className="font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-none text-[var(--color-accent)] tabular-nums">
+                  {i + 1}
                 </p>
                 <h3 className="mt-4 text-[length:var(--text-h4)] text-[var(--color-text)]">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-muted)]">{step.body}</p>
@@ -307,7 +297,7 @@ export default async function CoachingPage() {
         </div>
       </section>
 
-      <section id="packages" className="px-6 py-[var(--space-section)]">
+      <section id="packages" className="theme-ink scroll-mt-24 px-6 py-[var(--space-section)]">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             folio="04"
@@ -351,7 +341,7 @@ export default async function CoachingPage() {
           <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, i) => (
               <li key={step.title}>
-                <p className="section-eyebrow">{`Step ${i + 1}`}</p>
+                <p className="font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-none text-[var(--color-accent)] tabular-nums">{i + 1}</p>
                 <h3 className="mt-3 text-[length:var(--text-h4)] text-[var(--color-text)]">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-text-muted)]">{step.body}</p>
               </li>
@@ -359,60 +349,6 @@ export default async function CoachingPage() {
           </ol>
         </div>
       </section>
-
-      {institutional ? (
-        <section className="px-6 py-[var(--space-section)]">
-          <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <SectionHeading
-                folio="07"
-                eyebrow="Inner Circle, itemized"
-                title={`What ${institutional.priceDisplay} covers.`}
-                intro={`${institutional.sessionCount} sessions with ${BRAND.coachFirstName}. It starts with a free call.`}
-              />
-              <div data-sticky-guard className="mt-8">
-                <CTAButton
-                  variant="coaching"
-                  href={`${URLS.coachingDiscovery}?packageId=${institutional.id}`}
-                  location="coaching_institutional_call"
-                >
-                  Book a free 30-minute call
-                </CTAButton>
-              </div>
-            </div>
-            <div className="md:col-span-7">
-              <SectionReveal>
-                <div className="parchment-card p-6 md:p-8">
-                  <p className="ui-label">{institutional.name} adds</p>
-                  <ul className="mt-3 space-y-2.5 font-[family-name:var(--font-ui)] text-[15px] leading-snug">
-                    {ownFeatures(institutional).map((item) => (
-                      <li key={item} className="flex gap-3">
-                        <Check size={16} strokeWidth={2.5} className="mt-0.5 shrink-0 text-[var(--color-coaching-ink)]" aria-hidden="true" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  {mastery ? (
-                    <>
-                      <p className="ui-label mt-8">Plus everything in {mastery.name}</p>
-                      <ul className="mt-3 space-y-2 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] leading-snug text-muted-on-parchment">
-                        {ownFeatures(mastery)
-                          .filter((item) => !SESSION_LINE.test(item))
-                          .map((item) => (
-                            <li key={item} className="flex gap-3">
-                              <Check size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
-                              {item}
-                            </li>
-                          ))}
-                      </ul>
-                    </>
-                  ) : null}
-                </div>
-              </SectionReveal>
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <FounderBlock
         folio="08"

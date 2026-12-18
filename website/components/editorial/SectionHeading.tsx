@@ -7,7 +7,6 @@ type Surface = "dark" | "parchment";
  * and brightest element; the eyebrow is a small semibold label above it.
  */
 export function SectionHeading({
-  folio,
   eyebrow,
   title,
   intro,
@@ -16,6 +15,7 @@ export function SectionHeading({
   align = "left",
   className,
 }: {
+  /** Kept for callers; the section number is no longer shown. */
   folio?: string;
   eyebrow: string;
   title: React.ReactNode;
@@ -35,17 +35,6 @@ export function SectionHeading({
           onParchment && "on-parchment"
         )}
       >
-        {folio ? (
-          <span
-            aria-hidden="true"
-            className={cn(
-              "font-normal tracking-normal",
-              onParchment ? "text-muted-on-parchment" : "text-[var(--color-text-faint)]"
-            )}
-          >
-            § {folio}
-          </span>
-        ) : null}
         <span>{eyebrow}</span>
       </p>
       <h2
