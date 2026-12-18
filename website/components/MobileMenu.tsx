@@ -7,6 +7,7 @@ import { AccountNavLink } from "./AccountNavLink";
 import { NavLinks } from "./NavLinks";
 import Link from "next/link";
 import { URLS } from "@/content/site";
+import { ThemeToggle } from "./theme/ThemeToggle";
 
 /** Phone navigation: a full-height sheet with Escape, backdrop and focus trapping. */
 export function MobileMenu({
@@ -45,6 +46,10 @@ export function MobileMenu({
               Book a free call
             </Link>
             <AccountNavLink className="btn-block" onClick={close} />
+          </div>
+          <div className="mt-6 flex items-center justify-between border-t border-[var(--color-border)] pt-5 md:hidden">
+            <span className="text-[length:var(--text-ui)] text-[var(--color-text-muted)]">Light or dark</span>
+            <ThemeToggle />
           </div>
         </Dialog.Popup>
       </Dialog.Portal>

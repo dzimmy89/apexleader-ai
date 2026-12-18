@@ -4,6 +4,7 @@ import "./globals.css";
 import { BRAND } from "@/lib/brand";
 import { GTM_ID } from "@/lib/gtm";
 import { fontVariables } from "@/lib/fonts";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { SITE_URL } from "@/lib/seo/site-url";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         {GTM_ID ? (
           <Script id="gtm-init" strategy="afterInteractive">
@@ -45,7 +46,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </Script>
         ) : null}
       </head>
-      <body>{children}</body>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

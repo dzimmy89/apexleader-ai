@@ -137,7 +137,7 @@ html {
   h6 {
     font-family: var(--font-display);
     line-height: 1.05;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
@@ -461,7 +461,7 @@ html {
   .panel-foot {
     padding: 1rem 1.25rem;
     border-top: 1px solid var(--color-border);
-    background: oklch(0% 0 0 / 0.12);
+    background: color-mix(in oklch, var(--color-text) 4%, transparent);
   }
 
   /* A row inside a panel: label left, value right, chip and action optional. */
@@ -517,32 +517,32 @@ html {
   }
 
   .chip-success {
-    color: oklch(82% 0.14 150);
-    background: oklch(82% 0.14 150 / 0.1);
+    color: var(--color-success);
+    background: color-mix(in oklch, var(--color-success) 12%, transparent);
     border-color: transparent;
   }
 
   .chip-warning {
-    color: oklch(82% 0.12 90);
-    background: oklch(82% 0.12 90 / 0.1);
+    color: var(--color-warning);
+    background: color-mix(in oklch, var(--color-warning) 12%, transparent);
     border-color: transparent;
   }
 
   .chip-danger {
-    color: oklch(80% 0.14 25);
-    background: oklch(80% 0.14 25 / 0.1);
+    color: var(--color-danger);
+    background: color-mix(in oklch, var(--color-danger) 12%, transparent);
     border-color: transparent;
   }
 
   .chip-info {
-    color: oklch(82% 0.08 230);
-    background: oklch(82% 0.08 230 / 0.1);
+    color: var(--color-info);
+    background: color-mix(in oklch, var(--color-info) 12%, transparent);
     border-color: transparent;
   }
 
   .chip-positive {
-    color: oklch(80% 0.1 165);
-    background: oklch(80% 0.1 165 / 0.1);
+    color: var(--color-positive);
+    background: color-mix(in oklch, var(--color-positive) 12%, transparent);
     border-color: transparent;
   }
 
@@ -727,14 +727,18 @@ html {
   }
 
   .btn-primary {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-bg);
+    background: var(--color-accent-fill);
+    border-color: var(--color-accent-fill);
+    color: var(--color-on-accent);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
+    background: var(--color-accent-fill-hover);
+    border-color: var(--color-accent-fill-hover);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
   }
 
   .btn-positive {
@@ -859,7 +863,7 @@ html {
     font-family: var(--font-ui);
     font-size: 1rem;
     color: var(--color-text);
-    background: oklch(0% 0 0 / 0.18);
+    background: color-mix(in oklch, var(--color-panel) 70%, transparent);
     border: 1px solid var(--color-border-strong);
     transition: border-color var(--duration-fast) var(--ease-out);
   }
@@ -1015,7 +1019,7 @@ html {
   .meter > span {
     display: block;
     height: 100%;
-    background: var(--color-accent);
+    background: var(--color-accent-fill);
   }
 
   .parchment-card .meter,
@@ -1060,8 +1064,8 @@ select:-webkit-autofill:focus {
   --card-foreground: var(--color-text);
   --popover: var(--color-panel-raised);
   --popover-foreground: var(--color-text);
-  --primary: var(--color-accent);
-  --primary-foreground: var(--color-bg);
+  --primary: var(--color-accent-fill);
+  --primary-foreground: var(--color-on-accent);
   --secondary: var(--color-panel-raised);
   --secondary-foreground: var(--color-text);
   --muted: var(--color-panel-raised);
@@ -1075,8 +1079,8 @@ select:-webkit-autofill:focus {
   --radius: 0.625rem;
   --sidebar: var(--color-panel);
   --sidebar-foreground: var(--color-text);
-  --sidebar-primary: var(--color-accent);
-  --sidebar-primary-foreground: var(--color-bg);
+  --sidebar-primary: var(--color-accent-fill);
+  --sidebar-primary-foreground: var(--color-on-accent);
   --sidebar-accent: var(--color-panel-raised);
   --sidebar-accent-foreground: var(--color-text);
   --sidebar-border: var(--color-border);
@@ -1308,7 +1312,9 @@ select:-webkit-autofill:focus {
     );
   }
 
-  .blueprint-grid {
+  /* The grid texture belongs to the ink palette only; paper stays plain. */
+  :is(.dark, .theme-ink) .blueprint-grid,
+  .dark.blueprint-grid {
     background-image:
       linear-gradient(var(--color-border-muted) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-border-muted) 1px, transparent 1px);
@@ -1394,4 +1400,31 @@ select:-webkit-autofill:focus {
     color: var(--track, var(--color-accent));
     background: color-mix(in oklch, var(--track, var(--color-accent)) 14%, transparent);
   }
+}
+
+/* Founder's Desk in daylight (December 2026). */
+
+/* One ink band on a light page (pricing, proof). Lesson figures get the
+   same palette from tokens.css. */
+.theme-ink {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* The one serif word in a headline: ink, italic, a touch larger so its
+   x-height matches Bricolage. Never orange. */
+.serif-em {
+  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+/* A paper object on the desk: white sheet, soft shadow. */
+.sheet {
+  background: var(--color-panel);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sheet);
 }

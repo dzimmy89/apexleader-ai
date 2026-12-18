@@ -404,7 +404,7 @@ export default async function HomePage() {
                 }`}
               >
                 {recommended ? (
-                  <span className="mono-label absolute -top-3 left-7 rounded-full bg-[var(--color-accent)] px-2.5 py-1 text-[var(--color-bg)]">
+                  <span className="mono-label absolute -top-3 left-7 rounded-full bg-[var(--color-accent-fill)] px-2.5 py-1 text-[var(--color-on-accent)]">
                     Recommended
                   </span>
                 ) : null}

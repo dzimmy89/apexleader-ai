@@ -1,8 +1,74 @@
+/* FromAItoBusiness "Founder's Desk in daylight" (December 2026).
+   Light is the default: warm paper pages, white sheets for the things on
+   the desk, ink text, and signal orange for action. `.dark` (the reader's
+   toggle, set on <html> by next-themes) and `.theme-ink` (one ink band on
+   a light page, lesson figures) bring back the October ink palette.
+   Accent has two jobs: --color-accent is orange for text and lines (deep
+   enough to read on paper); --color-accent-fill is the button orange, and
+   --color-on-accent is the text on it. */
 :root {
-  /* FromAItoBusiness "Founder's Desk" — deep ink + paper + signal orange (OKLCH).
-     Each colour has one job: ink is the page, panels are cards on it, paper
-     is the one highlighted block per screen, signal orange is action and
-     progress, and lines are neutral so they never compete with the signal. */
+  color-scheme: light;
+  --color-bg: #fbf8f2;
+  --color-panel: #ffffff;
+  --color-panel-raised: #f6f1e8;
+  --color-surface: #f3ede2;
+  --color-surface-raised: #eae2d3;
+  --color-surface-dark: var(--color-panel);
+
+  --color-border-muted: rgb(27 31 42 / 0.08);
+  --color-border: rgb(27 31 42 / 0.14);
+  --color-border-strong: rgb(27 31 42 / 0.3);
+  --color-border-on-parchment: rgb(27 31 42 / 0.14);
+  --color-border-strong-on-parchment: rgb(27 31 42 / 0.34);
+
+  /* Contrast on paper: text 15.5:1, muted 7:1, faint 5.2:1. */
+  --color-text: #1b1f2a;
+  --color-text-muted: #4f5566;
+  --color-text-faint: #626779;
+  --color-text-on-parchment: #1b1f2a;
+  --color-text-muted-on-parchment: #4f5566;
+
+  --color-accent: #b94516;
+  --color-accent-hover: #9c3a12;
+  --color-accent-subtle: rgb(232 98 42 / 0.12);
+  --color-accent-ink: #b94516;
+  --color-accent-fill: #e8622a;
+  --color-accent-fill-hover: #f07a3e;
+  --color-on-accent: #1b1f2a;
+  /* Track colours, deep enough for text on paper. */
+  --color-track-marketing: #18716c;
+  --color-track-sales: #6a4bb0;
+  --color-track-accounting: #466d10;
+  --color-positive: #18716c;
+  --color-positive-subtle: rgb(24 113 108 / 0.12);
+  --color-coaching: #b94516;
+  --color-coaching-subtle: rgb(232 98 42 / 0.12);
+  --color-positive-ink: #18716c;
+  --color-coaching-ink: #b94516;
+
+  --color-success: #2e7d4f;
+  --color-success-ink: #2e7d4f;
+  --color-success-subtle: rgb(46 125 79 / 0.12);
+  --color-warning: #8f5a0c;
+  --color-warning-ink: #8f5a0c;
+  --color-warning-subtle: rgb(143 90 12 / 0.12);
+  --color-danger: #b42318;
+  --color-danger-ink: #b42318;
+  --color-danger-subtle: rgb(180 35 24 / 0.1);
+  --color-info: #2b5fa8;
+  --color-info-ink: #2b5fa8;
+  --color-info-subtle: rgb(43 95 168 / 0.12);
+
+  /* Paper objects on the desk: a white sheet with a soft two-layer shadow. */
+  --shadow-sheet: 0 1px 2px rgb(27 31 42 / 0.06), 0 14px 34px -12px rgb(27 31 42 / 0.22);
+  --shadow-soft: 0 1px 2px rgb(27 31 42 / 0.05), 0 6px 16px -10px rgb(27 31 42 / 0.18);
+}
+
+/* The October ink palette: dark mode, ink bands and lesson figures. */
+.dark,
+.theme-ink,
+.fg {
+  color-scheme: dark;
   --color-bg: oklch(17% 0.02 262);
   --color-panel: oklch(21.5% 0.024 262);
   --color-panel-raised: oklch(25.5% 0.028 262);
@@ -53,7 +119,14 @@
   --color-info: oklch(76% 0.1 240);
   --color-info-ink: oklch(46% 0.12 240);
   --color-info-subtle: oklch(76% 0.1 240 / 0.14);
+  --color-accent-fill: oklch(71% 0.19 45);
+  --color-accent-fill-hover: oklch(76% 0.17 52);
+  --color-on-accent: oklch(17% 0.02 262);
+  --shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.6);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25);
+}
 
+:root {
 /* Type scale. Headlines are Bricolage Grotesque; everything else is Instrument Sans. */
   --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 4.75rem);
   --text-h1: clamp(2.375rem, 1.8rem + 2.6vw, 3.75rem);
