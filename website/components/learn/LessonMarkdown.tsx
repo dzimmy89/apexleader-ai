@@ -67,7 +67,7 @@ const components: Components = {
   img: ({ src, alt }) =>
     typeof src === "string" ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt={alt ?? ""} loading="lazy" className="my-6 h-auto w-full border border-[var(--color-border)]" />
+      <img src={src} alt={alt ?? ""} loading="lazy" className="lesson-sheet-img my-6 h-auto w-full" />
     ) : null,
   strong: ({ children }) => <strong className="font-bold text-[var(--color-text)]">{children}</strong>,
   // Long inline code (UTM links) wraps instead of widening the page on phones.

@@ -9,6 +9,7 @@ import type { LearnProgress } from "@/lib/learn/progress";
 import { CourseOutline, type OutlineCurrent } from "./CourseOutline";
 import { LessonMobileBar, OutlineScroller } from "./LessonPanels";
 import { OnThisPage } from "./OnThisPage";
+import { ReadingProgress } from "./ReadingProgress";
 
 /**
  * Shell shared by lesson, exercise and quiz pages: the course outline on the
@@ -64,6 +65,7 @@ export function PieceLayout({
 
   return (
     <section className="px-6 pb-[calc(var(--space-section)+4rem)] pt-6 lg:pb-[var(--space-section)] lg:pt-10">
+      <ReadingProgress />
       <a
         href="#lesson-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-[var(--color-bg)] focus:p-3 focus:text-[var(--color-accent)]"
@@ -77,7 +79,7 @@ export function PieceLayout({
       >
         <aside className="hidden lg:block">
           <OutlineScroller className="no-scrollbar lesson-panel sticky overflow-y-auto pr-2">
-            <div className="panel ui-surface">{outline}</div>
+            <div className="ui-surface border-r border-[var(--color-border)] pr-3">{outline}</div>
           </OutlineScroller>
         </aside>
 
@@ -110,7 +112,7 @@ export function PieceLayout({
               </ol>
             </nav>
             <header>
-              <p className="section-eyebrow">{eyebrow}</p>
+              <p className="lesson-eyebrow">{eyebrow}</p>
               <h1 className="mt-3 text-[2.125rem] leading-[1.08] md:text-[3rem]">{title}</h1>
               {promise ? (
                 <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-[var(--color-text)] md:text-[1.1875rem]">{promise}</p>

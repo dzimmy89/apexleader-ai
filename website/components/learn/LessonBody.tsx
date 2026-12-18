@@ -13,11 +13,11 @@ const CALLOUT_LABEL: Record<string, string> = {
   "try-it": "Try it",
 };
 
-/* The coloured bar on the left says what kind of note it is. */
+/* A margin note: a coloured rule on the left says what kind it is. */
 const CALLOUT_TONE: Record<string, string> = {
-  "key-concept": "",
-  takeaways: "notice-success",
-  warning: "notice-warning",
+  "key-concept": "margin-note-key",
+  takeaways: "margin-note-success",
+  warning: "margin-note-warning",
   "try-it": "",
 };
 
@@ -37,9 +37,9 @@ function renderSegments(segments: LessonSegment[], showCoached: boolean): React.
         return <LessonMarkdown key={i} text={seg.text} />;
       case "callout":
         return (
-          <aside key={i} className={cn("notice prose-serif my-8 p-5 md:p-6 [&_p:last-child]:mb-0", CALLOUT_TONE[seg.kind])}>
+          <aside key={i} className={cn("margin-note [&_p:last-child]:mb-0", CALLOUT_TONE[seg.kind])}>
             <div className="min-w-0">
-              <p className="ui-label mb-2 text-[var(--color-text)]">{CALLOUT_LABEL[seg.kind]}</p>
+              <p className="margin-note-label">{CALLOUT_LABEL[seg.kind]}</p>
               <LessonMarkdown text={seg.text} />
             </div>
           </aside>
@@ -52,7 +52,7 @@ function renderSegments(segments: LessonSegment[], showCoached: boolean): React.
               src={seg.image}
               alt={seg.alt}
               loading="lazy"
-              className="mx-auto h-auto w-full max-w-2xl border border-[var(--color-border)]"
+              className="lesson-sheet-img mx-auto h-auto w-full max-w-2xl"
             />
             {seg.title ? (
               <figcaption className="mt-2 text-center font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] text-[var(--color-text-muted)]">
