@@ -108,6 +108,7 @@ jobs:
           npx tsx --conditions=react-server scripts/test-seo.ts
           npx tsx scripts/test-learn-figures.ts
           npx tsx scripts/test-lesson-funnel.ts
+          npx tsx scripts/test-sales-page-events.ts
           npx tsx scripts/test-lesson-links.ts
           npx tsx scripts/test-lesson-readability.ts
           npx tsx scripts/test-portfolio.ts

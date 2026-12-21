@@ -51,6 +51,8 @@ interface CalendarPickerProps {
   rescheduleSessionId?: string;
   /** Called once a booking is confirmed (the account page refreshes its session list). */
   onBooked?: (booking: BookedSession) => void;
+  /** Called when a visitor picks a time, before they confirm (the /start funnel count). */
+  onTimePicked?: () => void;
   /** Parchment (the default, for /coaching/book) or the charcoal panel on /account. */
   surface?: "parchment" | "dark";
   /**
@@ -62,6 +64,8 @@ interface CalendarPickerProps {
   prefillName?: string;
   prefillEmail?: string;
   prefillPhone?: string;
+  /** Starting text for the question box, from an answer already given on /start. */
+  prefillNote?: string;
   /** Public discovery booking: also offer an optional mobile and one question. */
   askQuestion?: boolean;
 }
@@ -128,17 +132,19 @@ export function CalendarPicker({
   accountBooking = false,
   rescheduleSessionId,
   onBooked,
+  onTimePicked,
   surface = "parchment",
   initialSlot,
   prefillName,
   prefillEmail,
   prefillPhone,
+  prefillNote,
   askQuestion = false,
 }: CalendarPickerProps) {
   const [name, setName] = useState(defaultName ?? prefillName ?? "");
   const [email, setEmail] = useState(defaultEmail ?? prefillEmail ?? "");
   const [phone, setPhone] = useState(prefillPhone ?? "");
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(prefillNote ?? "");
   const [viewerTimezone, setViewerTimezone] = useState(COACH_TIMEZONE);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [slots, setSlots] = useState<Slot[]>([]);
@@ -489,7 +495,10 @@ export function CalendarPicker({
                         <button
                           key={slot.start}
                           type="button"
-                          onClick={() => setSelectedSlot(slot)}
+                          onClick={() => {
+                            setSelectedSlot(slot);
+                            onTimePicked?.();
+                          }}
                           aria-pressed={active}
                           className={cn(optionBase, active && optionActive)}
                         >

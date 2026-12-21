@@ -15,6 +15,7 @@ const CORE_PATHS = [
   "/coaching",
   "/plan",
   "/course",
+  "/start",
   "/coaching/pay",
   "/portfolio",
   "/privacy",

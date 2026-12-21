@@ -113,10 +113,10 @@ export const PORTFOLIO: readonly PortfolioBusiness[] = [
     name: "DeFi University",
     status: "live",
     url: "https://defiuniversity.xyz",
-    oneLine: "An online school and 1-on-1 coaching for crypto finance, with a Grok Bot marketing team.",
+    oneLine: "An online school and 1-on-1 coaching for crypto finance, with AI drafting its marketing.",
     about: [
       "An online school that teaches how crypto finance works, with free lessons, a community and private coaching. It is the sister business of FromAItoBusiness and the place this course's method was first used.",
-      "Besides the site, it has a go-to-market workspace where a Grok Bot per channel (YouTube, LinkedIn, X, cold email, Facebook, Instagram and TikTok) reads shared facts, drafts content and reports back, and a pipeline that turns research into long-form YouTube lectures.",
+      "Besides the site, it has a go-to-market workspace where Claude reads shared facts and drafts the content for its YouTube, LinkedIn and X channels, and a pipeline that turns research into long-form YouTube lectures.",
     ],
     tools: ["Claude", "Claude Code", "Grok Build", "Grok Bot", "Gemini", "GitHub"],
     modules: [
@@ -128,7 +128,7 @@ export const PORTFOLIO: readonly PortfolioBusiness[] = [
     ],
     team: [
       { role: "Builder", tool: "Claude Code · Grok Build", track: "build", task: "Builds the site, the CRM and the admin tools.", rule: "Every change lands in GitHub" },
-      { role: "Marketing", tool: "Grok Bot", track: "marketing", task: "One bot per channel drafts posts and briefs and files weekly reports.", rule: "Publishes after your OK" },
+      { role: "Marketing", tool: "Claude", track: "marketing", task: "Drafts the posts and video clips for each channel and tracks how they do.", rule: "Works from the owner's approved plan" },
       { role: "Research", tool: "Gemini", track: "build", task: "Researches each lecture topic before the script is written.", rule: "Cites every source" },
     ],
     screenshot: {

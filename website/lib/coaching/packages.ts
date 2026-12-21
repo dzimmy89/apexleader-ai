@@ -245,3 +245,16 @@ export type PublicPlanId = "full" | "3pay" | "6pay";
 export function isPublicPlan(plan: PaymentPlan): plan is PaymentPlan & { id: PublicPlanId } {
   return plan.id === "full" || plan.id === "3pay" || plan.id === "6pay";
 }
+
+/** "or 6 × $125" for the longest public payment plan, or null when there is none. */
+export function planNote(pkg: CoachingPackage): string | null {
+  const plans = pkg.paymentPlans.filter(isPublicPlan).filter((p) => p.installments > 1);
+  if (plans.length === 0) return null;
+  const longest = plans.reduce((a, b) => (b.installments > a.installments ? b : a));
+  const each = longest.perPayment.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: longest.perPayment % 1 === 0 ? 0 : 2,
+  });
+  return `or ${longest.installments} × ${each}`;
+}
