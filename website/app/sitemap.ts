@@ -9,6 +9,7 @@ import { absoluteUrl } from "@/lib/seo/site-url";
 const CORE_PATHS = [
   "/",
   "/about",
+  "/press",
   "/university",
   "/coaching",
   "/plan",
