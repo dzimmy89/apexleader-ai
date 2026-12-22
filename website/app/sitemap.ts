@@ -10,6 +10,7 @@ const CORE_PATHS = [
   "/",
   "/about",
   "/press",
+  "/ai-tool-prices",
   "/university",
   "/coaching",
   "/plan",
