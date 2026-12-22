@@ -121,7 +121,7 @@ export default function AiToolPricesPage() {
           page shows no yearly price, the table says so. We do not rank the tools here, and no maker pays to be
           listed. You may quote these tables with a link to this page. To see how {BRAND.coachFirstName} uses these
           tools on real work, start with the{" "}
-          <Link href="/lessons" className="underline underline-offset-4">
+          <Link href="/university" className="underline underline-offset-4">
             free lessons
           </Link>
           .
