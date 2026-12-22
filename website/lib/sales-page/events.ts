@@ -19,7 +19,6 @@ export const SALES_PAGE_SOURCES = [
   "spotify",
   "twitch",
   "kick",
-  "skool",
   "show",
   "email",
   "direct",
