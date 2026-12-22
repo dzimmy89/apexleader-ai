@@ -8,6 +8,7 @@ import { TOOLS } from "@/content/course";
 import { FOUNDER_NAMED_RESULTS, PORTFOLIO, PORTFOLIO_STATUS } from "@/content/portfolio";
 import { URLS } from "@/content/site";
 import { BRAND } from "@/lib/brand";
+import { founderNode, JsonLd, organizationNode } from "@/lib/seo/json-ld";
 
 export const metadata: Metadata = {
   title: `About ${BRAND.coachName}`,
@@ -49,6 +50,7 @@ export default function AboutPage() {
 
   return (
     <>
+      <JsonLd data={[organizationNode(), founderNode()]} />
       {/* Who */}
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-14 pt-12 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-16 md:pb-20 md:pt-20">

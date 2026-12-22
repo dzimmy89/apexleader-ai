@@ -105,6 +105,7 @@ jobs:
       - name: Courses and coaching tests
         run: |
           npx tsx scripts/test-learn-courses.ts
+          npx tsx --conditions=react-server scripts/test-seo.ts
           npx tsx scripts/test-learn-figures.ts
           npx tsx scripts/test-lesson-funnel.ts
           npx tsx scripts/test-lesson-links.ts

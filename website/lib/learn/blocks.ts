@@ -45,6 +45,11 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
  * `checked: YYYY-MM` front matter line, as "December 2026". Null when the
  * lesson has no such line.
  */
+/** The month a lesson's facts were checked, as "2026-12", or null. */
+export function factsCheckedMonth(raw: string): string | null {
+  return raw.match(/^---\n[\s\S]*?^checked:\s*(\d{4}-(?:0[1-9]|1[0-2]))\s*$[\s\S]*?^---$/m)?.[1] ?? null;
+}
+
 export function factsChecked(raw: string): string | null {
   const front = raw.match(/^---\n([\s\S]*?)\n---/);
   const m = front?.[1]!.match(/^checked:\s*(\d{4})-(\d{2})\s*$/m);

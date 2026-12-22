@@ -4,6 +4,8 @@ import { privacySections } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  description: "How FromAItoBusiness collects, uses and protects your information.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

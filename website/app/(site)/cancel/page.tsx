@@ -8,6 +8,7 @@ import { URLS } from "@/content/site";
 export const metadata: Metadata = {
   title: "Payment Cancelled",
   description: "Your payment was cancelled. No charges were made.",
+  robots: { index: false },
 };
 
 export default function CancelPage() {

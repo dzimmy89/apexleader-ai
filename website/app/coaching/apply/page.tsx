@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Apply for FromAItoBusiness's Inner Circle: 24 weekly 1-on-1 sessions over six months with direct access to David.",
   robots: { index: true },
+  alternates: { canonical: "/coaching/apply" },
 };
 
 interface ApplyPageProps {

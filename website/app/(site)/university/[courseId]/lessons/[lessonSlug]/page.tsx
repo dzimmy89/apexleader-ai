@@ -14,11 +14,13 @@ import { BeforeThisLesson, LessonWords, WorksWellWith } from "@/components/learn
 import { findLesson, getCourse, lessonByLegacySlug, lessonKey, lessonLevel, LEVEL_LABEL } from "@/lib/learn/catalog";
 import { termsInLesson } from "@/lib/learn/glossary";
 import { lessonLinks } from "@/lib/learn/links";
-import { factsChecked, lessonBody, lessonSections } from "@/lib/learn/blocks";
+import { factsChecked, factsCheckedMonth, lessonBody, lessonSections } from "@/lib/learn/blocks";
 import { cheatSheetFigureCount, cheatSheetHref } from "@/lib/learn/cheatsheet";
 import { readPiece } from "@/lib/learn/content";
 import { exerciseOffer, lessonDescription, lessonPromise, splitAfterFirstSection } from "@/lib/learn/landing";
 import { BRAND } from "@/lib/brand";
+import { breadcrumbNode, JsonLd, lessonNode, organizationNode } from "@/lib/seo/json-ld";
+import { lessonHeading, lessonTitle } from "@/lib/seo/search-titles";
 import { canPlayClips, courseLock, exerciseLock, getViewer } from "@/lib/learn/gate";
 import { getProgress, recordVisit } from "@/lib/learn/progress";
 import { FREE_LESSON_COOKIE, lessonReadLock } from "@/lib/learn/lesson-meter";
@@ -37,15 +39,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!course || !found) return { title: "Lesson" };
   const raw = readPiece(course.id, "lessons", found.lesson.slug);
   const description = lessonDescription(raw ? lessonBody(raw).body : "", `Lesson ${found.lesson.number} of ${course.title}.`);
-  const title = `${found.lesson.title} | ${course.title}`;
+  const heading = lessonHeading(course, found.lesson);
   const path = `/university/${course.id}/lessons/${found.lesson.slug}`;
   // The link card X shows when David sends this lesson: title, the key idea, and the image beside this file.
   return {
-    title,
+    title: { absolute: lessonTitle(course, found.lesson) },
     description,
     alternates: { canonical: path },
-    openGraph: { type: "article", title: found.lesson.title, description, url: path, siteName: BRAND.name },
-    twitter: { card: "summary_large_image", title: found.lesson.title, description },
+    openGraph: { type: "article", title: heading, description, url: path, siteName: BRAND.name },
+    twitter: { card: "summary_large_image", title: heading, description },
   };
 }
 
@@ -62,6 +64,7 @@ export default async function LessonPage({ params }: PageProps) {
   const raw = readPiece(course.id, "lessons", lesson.slug);
   if (!raw) notFound();
   const { body } = lessonBody(raw);
+  const heading = lessonHeading(course, lesson);
   const checked = factsChecked(raw);
   const level = lessonLevel(course, lesson);
   const needs = lessonLinks(raw, "needs");
@@ -129,7 +132,7 @@ export default async function LessonPage({ params }: PageProps) {
       exercisesOpen={exLock === "open"}
       sections={lessonSections(body)}
       eyebrow={`Module ${moduleOf.number} · Lesson ${lesson.number}${level === "core" ? "" : ` · ${LEVEL_LABEL[level]}`}`}
-      title={lesson.title}
+      title={heading}
       minutes={lesson.minutes}
       prev={prev ? { href: `/university/${course.id}/lessons/${prev.slug}`, label: prev.title } : null}
       next={nextLink}
@@ -139,6 +142,24 @@ export default async function LessonPage({ params }: PageProps) {
       promise={outsider ? lessonPromise(body, lesson.minutes) : null}
       hideBreadcrumbOnPhone={outsider}
     >
+      <JsonLd
+        data={[
+          lessonNode({
+            course,
+            path: href,
+            name: heading,
+            description: lessonDescription(body, `Lesson ${lesson.number} of ${course.title}.`),
+            minutes: lesson.minutes,
+            checked: factsCheckedMonth(raw),
+          }),
+          organizationNode(),
+          breadcrumbNode([
+            { name: "University", path: "/university" },
+            { name: course.title, path: `/university/${course.id}` },
+            { name: heading, path: href },
+          ]),
+        ]}
+      />
       <FunnelBeacon step="lesson_view" courseId={course.id} lessonSlug={lesson.slug} />
       {!viewer.email && !viewer.reader && !freeLesson ? <FreeLessonMarker lesson={thisKey} /> : null}
       {level === "advanced" ? (

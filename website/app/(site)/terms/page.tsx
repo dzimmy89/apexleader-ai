@@ -4,6 +4,8 @@ import { termsSections } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
+  description: "The terms for using FromAItoBusiness lessons and private coaching.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

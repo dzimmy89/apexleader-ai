@@ -8,7 +8,10 @@ import { ProgressBar } from "@/components/learn/ProgressBar";
 import { ButtonLink, Chip, Panel } from "@/components/system";
 import { allLessons, courseLevel, exerciseKey, getCourse, getStage, lessonKey, lessonLevel, LEVEL_LABEL, quizKey, PASSING_QUIZ_SCORE } from "@/lib/learn/catalog";
 import { courseLock, getViewer } from "@/lib/learn/gate";
+import { clip } from "@/lib/learn/landing";
 import { getProgress } from "@/lib/learn/progress";
+import { breadcrumbNode, courseNode, JsonLd, organizationNode } from "@/lib/seo/json-ld";
+import { brandedTitle } from "@/lib/seo/search-titles";
 import { cn } from "@/lib/utils";
 
 interface PageProps {
@@ -23,7 +26,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { courseId } = await params;
   const course = getCourse(courseId);
   if (!course) return { title: "Course" };
-  return { title: course.title, description: course.description, alternates: { canonical: `/university/${course.id}` } };
+  return {
+    title: { absolute: brandedTitle(course.title) },
+    description: clip(course.description, 160),
+    alternates: { canonical: `/university/${course.id}` },
+  };
 }
 
 /* Sans meta inside a lesson row: duration and the exercise link. */
@@ -44,6 +51,16 @@ export default async function CoursePage({ params }: PageProps) {
 
   return (
     <section className="px-6 py-[var(--space-section)]">
+      <JsonLd
+        data={[
+          courseNode(course),
+          organizationNode(),
+          breadcrumbNode([
+            { name: "University", path: "/university" },
+            { name: course.title, path: `/university/${course.id}` },
+          ]),
+        ]}
+      />
       <div className="mx-auto max-w-4xl">
         <nav
           aria-label="Breadcrumb"

@@ -13,6 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Welcome",
   description: "Your coaching payment is in. Next steps to sign your agreement and book your first session.",
+  robots: { index: false },
 };
 
 interface SuccessPageProps {

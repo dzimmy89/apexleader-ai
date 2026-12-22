@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { PORTFOLIO } from "@/content/portfolio";
 import { allLessons, getCoursesInOrder } from "@/lib/learn/catalog";
+import { factsCheckedMonth } from "@/lib/learn/blocks";
+import { readPiece } from "@/lib/learn/content";
 import { getPaths } from "@/lib/learn/paths";
 import { absoluteUrl } from "@/lib/seo/site-url";
 
@@ -10,6 +12,7 @@ const CORE_PATHS = [
   "/university",
   "/coaching",
   "/plan",
+  "/course",
   "/coaching/pay",
   "/portfolio",
   "/privacy",
@@ -28,6 +31,25 @@ export function sitemapPaths(): string[] {
   return [...CORE_PATHS, ...PORTFOLIO.map((b) => `/portfolio/${b.slug}`), ...universityPaths()];
 }
 
+/** The months we really know: when each lesson's facts were checked, and the newest in each course. */
+function lastModified(): Map<string, string> {
+  const dates = new Map<string, string>();
+  for (const course of getCoursesInOrder()) {
+    const coursePath = `/university/${course.id}`;
+    for (const lesson of allLessons(course)) {
+      const month = factsCheckedMonth(readPiece(course.id, "lessons", lesson.slug) ?? "");
+      if (!month) continue;
+      dates.set(`${coursePath}/lessons/${lesson.slug}`, month);
+      if (month > (dates.get(coursePath) ?? "")) dates.set(coursePath, month);
+    }
+  }
+  return dates;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return sitemapPaths().map((path) => ({ url: absoluteUrl(path) }));
+  const dates = lastModified();
+  return sitemapPaths().map((path) => {
+    const lastMod = dates.get(path);
+    return { url: absoluteUrl(path), ...(lastMod ? { lastModified: lastMod } : {}) };
+  });
 }
