@@ -21,3 +21,20 @@ export function trackSalesPage(step: SalesPageStep, props: Record<string, string
     keepalive: true,
   }).catch(() => {});
 }
+
+/** Counts a visit to the email sign-up page (/plan), by the tags on the link that opened it. */
+export function trackEmailPageVisit() {
+  if (typeof window === "undefined") return;
+  const params = new URLSearchParams(window.location.search);
+  void fetch("/api/sales-page/event", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      page: "email",
+      step: "visit",
+      source: params.get("utm_source") ?? "",
+      campaign: params.get("utm_campaign") ?? "",
+    }),
+    keepalive: true,
+  }).catch(() => {});
+}

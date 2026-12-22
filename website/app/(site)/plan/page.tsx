@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { EmailPageVisit } from "@/components/EmailPageVisit";
 import { Check } from "lucide-react";
 import { LoginForm } from "@/components/learn/LoginForm";
 import { PageHeader } from "@/components/system";
@@ -34,6 +35,7 @@ export default async function PlanPage() {
   if (await getAccountEmail()) redirect(START_PATH);
   return (
     <section className="px-6 py-[var(--space-section)]">
+      <EmailPageVisit />
       <div className="mx-auto max-w-md">
         <PageHeader
           eyebrow="Free · 8 short lessons · no code"
