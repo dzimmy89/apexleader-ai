@@ -60,7 +60,7 @@ export default function AiToolPricesPage() {
           {TOOL_PRICES.map((tool) => (
             <div key={tool.tool}>
               <h2 className="text-[length:var(--text-h2)] text-[var(--color-text)]">
-                {tool.tool} <span className="serif-em">by {tool.maker}</span>
+                {tool.tool} <span className="serif-em">plans.</span>
               </h2>
               <p className="mt-2 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
                 Source:{" "}
@@ -70,12 +70,12 @@ export default function AiToolPricesPage() {
                 , checked {day(tool.checkedOn)}
               </p>
               <div className="mt-6 overflow-x-auto">
-                <table className="w-full min-w-[40rem] border-collapse text-left font-[family-name:var(--font-ui)] text-[length:var(--text-body)]">
+                <table className="w-full min-w-[44rem] table-fixed border-collapse text-left font-[family-name:var(--font-ui)] text-[length:var(--text-body)]">
                   <thead>
                     <tr className="border-b border-[var(--color-border-muted)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
-                      <th scope="col" className="py-3 pr-6 font-medium">Plan</th>
-                      <th scope="col" className="py-3 pr-6 font-medium">Paying monthly</th>
-                      <th scope="col" className="py-3 pr-6 font-medium">Paying yearly</th>
+                      <th scope="col" className="w-[22%] py-3 pr-6 font-medium">Plan</th>
+                      <th scope="col" className="w-[22%] py-3 pr-6 font-medium">Paying monthly</th>
+                      <th scope="col" className="w-[22%] py-3 pr-6 font-medium">Paying yearly</th>
                       <th scope="col" className="py-3 font-medium">Who it is for</th>
                     </tr>
                   </thead>

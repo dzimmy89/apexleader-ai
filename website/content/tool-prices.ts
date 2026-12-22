@@ -17,7 +17,6 @@ export type ToolPlan = {
 
 export type ToolPricing = {
   tool: string;
-  maker: string;
   sourceLabel: string;
   sourceUrl: string;
   /** YYYY-MM-DD the maker's page was read. */
@@ -28,7 +27,6 @@ export type ToolPricing = {
 export const TOOL_PRICES: readonly ToolPricing[] = [
   {
     tool: "Claude",
-    maker: "Anthropic",
     sourceLabel: "claude.com/pricing",
     sourceUrl: "https://claude.com/pricing",
     checkedOn: "2026-12-22",
@@ -43,7 +41,6 @@ export const TOOL_PRICES: readonly ToolPricing[] = [
   },
   {
     tool: "ChatGPT",
-    maker: "OpenAI",
     sourceLabel: "learn.chatgpt.com/docs/pricing",
     sourceUrl: "https://learn.chatgpt.com/docs/pricing",
     checkedOn: "2026-12-22",
@@ -57,7 +54,6 @@ export const TOOL_PRICES: readonly ToolPricing[] = [
   },
   {
     tool: "Gemini",
-    maker: "Google",
     sourceLabel: "gemini.google/subscriptions",
     sourceUrl: "https://gemini.google/subscriptions/",
     checkedOn: "2026-12-04",
@@ -71,7 +67,6 @@ export const TOOL_PRICES: readonly ToolPricing[] = [
   },
   {
     tool: "Grok",
-    maker: "SpaceXAI",
     sourceLabel: "grok.com/pricing",
     sourceUrl: "https://grok.com/pricing",
     checkedOn: "2026-12-22",
@@ -85,7 +80,6 @@ export const TOOL_PRICES: readonly ToolPricing[] = [
   },
   {
     tool: "GitHub",
-    maker: "GitHub",
     sourceLabel: "github.com/pricing",
     sourceUrl: "https://github.com/pricing",
     checkedOn: "2026-12-06",
