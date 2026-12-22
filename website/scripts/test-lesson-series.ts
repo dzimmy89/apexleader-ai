@@ -138,7 +138,7 @@ describe("series content", () => {
     for (const t of LESSON_TRACK_IDS) {
       for (const s of LESSON_SERIES_SCHEDULE.filter((x) => x.channel === "email")) {
         const e = renderLessonEmail(lessonStepId(t, s.key), { unsubscribeUrl: UNSUB });
-        assert.match(e.html, /href="https:\/\/fromaitobusiness\.com\/coaching\/book"/, `${t} ${s.key} has no booking link`);
+        assert.match(e.html, /href="https:\/\/fromaitobusiness\.com\/start\?utm_source=email&(amp;)?utm_medium=newsletter&(amp;)?utm_campaign=free_call"/, `${t} ${s.key} has no free call link`);
       }
     }
   });
@@ -163,7 +163,7 @@ describe("series content", () => {
     assert.ok(ids.includes("lesson_marketing_e1"));
     assert.ok(!ids.some((id) => parseLessonStepId(id)?.channel === "sms"), "texts are not email templates");
     const r = getTemplate("lesson_default_e4", { email: "a@b.com", unsubscribeUrl: UNSUB });
-    assert.match(r.html, /href="https:\/\/fromaitobusiness\.com\/coaching\/book"/);
+    assert.match(r.html, /href="https:\/\/fromaitobusiness\.com\/start\?utm_source=email&(amp;)?utm_medium=newsletter&(amp;)?utm_campaign=free_call"/);
   });
 });
 

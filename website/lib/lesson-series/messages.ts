@@ -180,8 +180,8 @@ export function renderLessonEmail(stepId: string, ctx: SeriesEmailContext): Seri
   if (!resolved) throw new Error(`No lesson for series ${trackId}`);
   const { course, lesson, next } = resolved;
   const hi = `<p>Hi ${ctx.firstName ? escapeHtml(ctx.firstName) : "there"},</p>`;
-  // Booking links stay bare (no query string), like every other flow email.
-  const discovery = `${getSiteOrigin()}${URLS.coachingDiscovery}`;
+  // The free call goes through the /start page, tagged so its visits count as email.
+  const discovery = `${getSiteOrigin()}/start?utm_source=email&utm_medium=newsletter&utm_campaign=free_call`;
   const nextLesson = next ?? null;
 
   let subject: string;
