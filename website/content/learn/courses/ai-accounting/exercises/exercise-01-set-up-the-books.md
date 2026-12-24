@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 1
 course: ai-accounting
-template: v2
+template: v3
 ---
 
 # Exercise 1: Open the Books and Write Your Back-Office Rules
 
 :::key-concept
-You'll separate business money, choose and set up an accounting app with a Schedule C-shaped category list, and write the access rules every AI helper in this course will follow. You'll finish with working books and a one-page "Back office rules" document.
+At the end your business money is separate from your personal money. You have an accounting app set up with your own list of categories. You also have a one-page set of rules that every AI helper in this course will follow.
 :::
 
-**Time:** 40 minutes · **You'll need:** Your business bank account details (or a plan to open one), a QuickBooks Online or Wave account (free trial or free plan is fine), Claude or ChatGPT · **Builds on:** Lesson 1
+**Time:** 40 minutes · **You'll need:** your business bank account details (or a plan to open one), a QuickBooks Online or Wave account (a free trial or free plan is fine), Claude or ChatGPT · **Builds on:** Lesson 1
 
 :::video
 id: acct-ex1-setup
@@ -59,9 +59,9 @@ after:
 source: Exercise 1
 :::
 
-1. **Make the money decision.** If you don't have a separate business checking account and card, list two banks you'll compare this week and book the time to open one. If you do, write down its name and the last four digits only. Using the sample business (a bookkeeping service for food truck owners)? Pretend it's a single-member LLC with a new business account.
+1. **Make the money decision.** No separate business bank account and card yet? List two banks to compare this week and book the time to open one. If you have one, write down its name and the last four digits only. Using the sample business? Treat it as a new one-owner LLC with a new account.
 
-2. **Choose your app.** Using the comparison table in Lesson 1, pick QuickBooks Online or Wave. Write two sentences on why. If you have an accountant, ask which one they prefer.
+2. **Choose your app.** Use the table in Lesson 1 to pick QuickBooks Online or Wave. Write two sentences on why. If you have an accountant, ask which they prefer.
 
 3. **Create your category list.** Run this in Claude or ChatGPT:
 
@@ -72,15 +72,17 @@ Add income categories and owner equity accounts (owner contribution, owner draw)
 Flag any category with special tax rules so I can ask my accountant. No tax advice, only the mapping and flags.
 ```
 
-Review the list. Merge anything you won't use. Save it as "Chart of accounts" in a `Finance` folder.
+   Read the list. Merge anything you will not use. Save it as `Chart of accounts` in a folder called `Finance`.
 
-4. **Set up the app.** Create the company, enter your start date, and add or rename categories to match your list. Connect the business bank and card through the app's bank connection (on Wave this needs Pro). If you can't connect yet, skip this and note it.
+4. **Set up the app.** Create the company and enter your start date. Add or rename categories to match your list. Connect the business bank and card through the app's bank connection. On Wave this needs Pro. If you cannot connect yet, skip it and make a note.
 
-5. **Write your Back office rules.** Copy the six rules from Lesson 1 into a doc called "Back office rules" in your Finance folder. Add one line naming each helper you plan to use (for example "Claude Cowork: Finance folder only" and "Expense Bot: vendor portals, read and download only").
+   You should see your own categories in the app.
 
-6. **Plan least access.** Look up your app's user roles in its help center. Write down which role you'd give an AI helper or bookkeeper, and confirm it can't pay bills or change bank details.
+5. **Write your rules.** Copy the six rules from Lesson 1 into a doc called `Back office rules` in your Finance folder. Add one line for each helper you plan to use. For example: "Claude: Finance folder only."
 
-7. **Turn on two-factor authentication** for your bank and accounting app, tied to your own phone.
+6. **Plan the lowest access.** Look up your app's user roles in its help pages. Write down the role you would give an AI helper or a bookkeeper. Check that role cannot pay bills or change bank details.
+
+7. **Turn on two-step sign-in.** Do it for your bank and your accounting app, tied to your own phone.
 
 :::figure
 id: route
@@ -118,6 +120,12 @@ steps:
 source: Exercise 1, steps 1 to 7
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The category list is long.** Ask for "no more than 15 categories" and merge the rest into Other.
+- **Your bank will not connect.** Skip it for now. You can upload a bank export in Exercise 2.
+- **You paid for something personal with the business card.** Mark it as an owner draw, not an expense. Then pay the business back.
 
 ## Done when
 
@@ -197,6 +205,8 @@ User role for helpers: limited user, checked: cannot pay bills or change bank de
 Two-factor: on for the bank and QuickBooks, tied to the founder's phone
 Bank feed: connected, read-only
 ```
+
+A patio builder's categories would add Materials, Equipment rental, Subcontractors, Fuel and Dump fees.
 :::
 
 :::coached

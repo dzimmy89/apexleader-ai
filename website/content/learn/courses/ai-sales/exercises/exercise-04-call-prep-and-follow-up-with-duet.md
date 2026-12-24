@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 4
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 4: Run a Full Call Cycle With Duet
 
 :::key-concept
-You'll set up a call-prep routine in Claude Duet, get a brief for a real or practice call, then turn your notes into an approved follow-up email and CRM update. You'll end with a reusable brief format and a follow-up you actually sent.
+At the end you have run one sales call with AI help on both sides of it. Before the call you get a short brief. After it you turn your notes into a follow-up email and a pipeline update, and you approve both.
 :::
 
-**Time:** 30 minutes · **You'll need:** Claude Duet (or regular Claude with Gmail, Calendar and Drive connected if you're still on the waitlist), your Pipeline from Exercise 3 · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** Claude Duet (or regular Claude with Gmail, Calendar and Drive connected), your Pipeline from Exercise 3 · **Builds on:** Lesson 4
 
 :::video
 id: sales-ex4-setup
@@ -59,25 +59,27 @@ after:
 source: Exercise 4
 :::
 
-1. **Pick a call.** Use a real call on your calendar this week. No call yet? Book a 20-minute practice call with a friend who plays a prospect from your Lead list, using a real business name from the sheet.
+1. **Pick a call.** Use a real call on your calendar this week. No call yet? Book 20 minutes with a friend who plays a prospect from your Lead list.
 
-2. **Connect only what's needed.** Make sure your Claude account has calendar, email and the Drive folder with your Pipeline connected (or HubSpot if that's your CRM). Disconnect anything financial you don't need for this.
+2. **Connect only what is needed.** Claude needs your calendar, your email and the Drive folder with your Pipeline. Disconnect anything to do with money.
 
 3. **Teach the routine.** Paste the sales assistant routine from Lesson 4 into your Duet thread. Edit the brief format to fit your business. Keep it to six sections or fewer.
 
-4. **Get the brief.** Wait for Duet to send it before the call, or ask: "Prepare the brief for my [time] call with [name] now." Without Duet, paste the same request into Claude.
+4. **Get the brief.** Wait for Duet to send it before the call. Or ask: "Prepare the brief for my [time] call with [name] now." Without Duet, paste the same request into Claude.
 
-5. **Check the brief.** Click one source link. Confirm the history matches what you remember. Rewrite the "My goal for this call" line if it isn't one specific next step.
+   You should see a one-page brief with the history, three questions and a goal.
+
+5. **Check the brief.** Open one source link. Check the history matches what you remember. Rewrite "My goal for this call" if it is not one clear next step.
 
 6. **Run the call.** Ask your three questions. Agree on one next step with a date.
 
-7. **Send notes within an hour.** Paste five to eight bullet points into the thread and ask for the follow-up email and CRM updates.
+7. **Send notes within an hour.** Paste five to eight bullet points into the thread. Ask for the follow-up email and the pipeline updates.
 
-8. **Approve with edits.** Remove any promise you didn't make. Make sure the next step and date are in the email. Approve the send (or send it yourself), and approve the CRM update.
+8. **Approve with edits.** Remove any promise you did not make. Make sure the next step and date are in the email. Approve the send, or send it yourself. Approve the pipeline update.
 
-9. **Set the watch.** Ask Duet to remind you if your next step slips and to draft a check-in if there's no reply after three business days.
+9. **Set the watch.** Ask Duet to remind you if your next step slips. Ask it to draft a check-in if there is no reply after three business days.
 
-10. **Save the brief format** as a doc called "Call brief format" so you can reuse it anywhere.
+10. **Save the brief format.** Put it in a doc called `Call brief format` so you can reuse it.
 
 :::figure
 id: route
@@ -114,6 +116,12 @@ steps:
 source: Exercise 4, steps 1 to 10
 note: Times are estimates, call not included
 :::
+
+## If you get stuck
+
+- **You want to record the call.** Ask the other person first, out loud, and stop if they say no. Typed notes are enough for this exercise.
+- **The brief is long.** Tell it: "One page. Six sections. Bullets only."
+- **The follow-up promises something you did not say.** Delete the line. Tell Duet to use only what is in your notes.
 
 ## Done when
 
@@ -185,6 +193,8 @@ CALL NOTES (to Duet, 20 minutes after the call)
 **CRM update (approved):** Stage Call booked, note "Oct 20: call, wants monthly P&L, cost concern, partner Sam", next step "Send pricing and sample report", next step date Thursday, Oct 22.
 
 **Watch:** remind the founder Thursday at noon if pricing hasn't gone; draft a check-in if Dana hasn't replied three business days after it does. The brief format is saved as "Call brief format" with six sections.
+
+A patio builder's "call" is often a site visit. The brief would hold the address, the photos they sent and what they asked for.
 :::
 
 :::coached

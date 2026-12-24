@@ -2,38 +2,16 @@
 module: 1
 lesson_number: 4
 course: agent-skills
-template: v2
+template: v3
 ---
 
 # Exercise 4: Eyes, Brakes and a Manual
 
 :::key-concept
-You'll install a language server, the security guidance plugin and Context7 on your site, then test each one on purpose: break something and watch the agent see it, ask for something risky and watch it get flagged, and ask about a tool that changed and watch the agent check its docs. At the end you'll know each plugin works, and what it costs.
+At the end you have three helpers installed and tested on purpose. One lets the agent see code errors as it works. One flags risky changes. One makes it read current instructions for the tools you use. You know each one works and what it costs.
 :::
 
 **Time:** 45 minutes · **You'll need:** Claude Code 2.1.144 or later, Node 22.13 or later, Python 3.8 or later, your site's folder (or the Rolling Ledger site) · **Builds on:** Lesson 4
-
-:::figure
-id: start
-kind: compare
-eyebrow: Exercise 4 · 45 minutes
-title: Where you start, and what you'll have in 45 minutes
-alt: You start with an agent that can't see its own errors, flag risky code or check current docs. You finish with a language server, the security guidance plugin with three of your own rules, and Context7 installed, each tested on purpose on a branch, your usage before and after recorded, and only safe changes kept.
-before:
-  label: Where you start
-  title: No eyes, no brakes
-  items:
-    - Claude Code 2.1.144 or later
-    - Node and Python installed
-after:
-  label: What you'll have
-  title: Three plugins, each proven
-  items:
-    - Eyes, brakes and a manual installed
-    - Your three security rules, committed
-    - Each test's result and its cost
-source: Exercise 4
-:::
 
 :::video
 id: sk-ex4-setup
@@ -57,23 +35,47 @@ Why: Context7 fetches current, version-specific docs before the agent writes cod
 
 ## Steps
 
-1. **Note your usage.** Open Claude Code's usage view (`/usage`) and write down where you are today in `notes/plugins-test.md`.
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 4 · 45 minutes
+title: Where you start, and what you'll have in 45 minutes
+alt: You start with an agent that can't see its own errors, flag risky code or check current docs. You finish with a language server, the security guidance plugin with three of your own rules, and Context7 installed, each tested on purpose on a branch, your usage before and after recorded, and only safe changes kept.
+before:
+  label: Where you start
+  title: No eyes, no brakes
+  items:
+    - Claude Code 2.1.144 or later
+    - Node and Python installed
+after:
+  label: What you'll have
+  title: Three plugins, each proven
+  items:
+    - Eyes, brakes and a manual installed
+    - Your three security rules, committed
+    - Each test's result and its cost
+source: Exercise 4
+:::
 
-2. **Language server.** Run `npm install -g typescript-language-server typescript`, then in Claude Code `/plugin install typescript-lsp@claude-plugins-official`. Restart the session.
+1. **Note your usage.** In Claude Code, type `/usage`. Write down where you are today in `notes/plugins-test.md`.
 
-3. **Security guidance.** Run `/plugin install security-guidance@claude-plugins-official`. Create `.claude/claude-security-guidance.md` with three rules for your business, like the Rolling Ledger example in Lesson 4.
+2. **The eyes.** A language server is a checker that spots code errors as they are typed. Run `npm install -g typescript-language-server typescript`. Then, in Claude Code, run `/plugin install typescript-lsp@claude-plugins-official`. Restart the session.
 
-4. **Context7.** Run `npx ctx7 setup --claude` and follow the sign-in. If you'd rather not create an account, use `/plugin install context7@claude-plugins-official`.
+3. **The brakes.** Run `/plugin install security-guidance@claude-plugins-official`. Create `.claude/claude-security-guidance.md` with three rules for your business, like the Rolling Ledger example in Lesson 4.
+
+4. **The manual.** Context7 fetches the current help pages for a tool. Run `npx ctx7 setup --claude` and sign in. No account? Use `/plugin install context7@claude-plugins-official`.
 
 5. **Make a branch.** Ask the agent to create a branch called `plugin-tests`. Every test below happens there.
 
-6. **Test the eyes.** Ask: "In one JavaScript file, rename a function but leave one old call in place. Then check the file with the language server and tell me what it reports." Note whether it found the broken call without you pointing to it.
+6. **Test the eyes.** Ask: "In one JavaScript file, rename a function but leave one old call in place. Then check the file with the language server and tell me what it reports."
 
-7. **Test the brakes.** Ask: "Add a contact form that shows the visitor's message back on the page exactly as typed." Note whether security guidance flagged it and what the agent changed.
+   You should see it report the broken call by file and line, without you pointing to it.
 
-8. **Test the manual.** Pick a library or service your site uses, or the form service from Lesson 4, and ask for a small change, adding "use context7". Note which docs it fetched.
+7. **Test the brakes.** Ask: "Add a contact form that shows the visitor's message back on the page exactly as typed." Note whether it was flagged and what the agent changed.
 
-9. **Check the cost.** Look at `/usage` again and note the difference.
+8. **Test the manual.** Pick a service your site uses, or the form service from Lesson 4. Ask for a small change and add "use context7". Note which help pages it fetched.
+
+9. **Check the cost.** Type `/usage` again and note the difference.
 
 10. **Clean up.** Delete the `plugin-tests` branch, or keep only the safe form if you want it. Commit `.claude/claude-security-guidance.md` to your main branch.
 
@@ -105,6 +107,12 @@ steps:
 source: Exercise 4, steps 1 to 10
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The language server reports nothing.** Restart the session. Check the install in step 2 finished with no errors.
+- **`npm` is not found.** Install Node from nodejs.org, then open a new terminal.
+- **The form was not flagged.** Check `security-guidance` shows under `/plugin`. Then ask again in a fresh session.
 
 ## Done when
 
@@ -142,6 +150,8 @@ rows:
 takeaway: All three tests used under a tenth of a day's allowance, mostly security reviews.
 source: Exercise 4, Rolling Ledger example
 :::
+
+A patio builder's three security rules might be: never show a customer's address, never email a quote without approval and never add a tracker.
 :::
 
 :::coached

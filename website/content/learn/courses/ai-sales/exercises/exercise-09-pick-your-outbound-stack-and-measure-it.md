@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 9
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 9: Your Outbound One-Pager and First Scorecard
 
 :::key-concept
-You'll write a one-page outbound plan that gives every channel a tool, a sender, a cap and a stop rule, add a Source field to your CRM, and produce your first Friday scorecard from the logs in Exercises 7 and 8. At the end you have the sales numbers your Capstone operating rhythm will run on.
+At the end you have a one-page plan for reaching new customers. Each channel has a tool, a sender, a daily limit and a rule for when to stop. You also have your first Friday scorecard, built from your own logs.
 :::
 
-**Time:** 35 minutes · **You'll need:** Your Lead list workbook (Outreach queue and Test log tabs), your CRM from Exercise 3, Duet or a Claude Project with access to the sheet · **Builds on:** Lesson 9
+**Time:** 35 minutes · **You'll need:** your Lead list file (Outreach queue and Test log tabs), your Pipeline from Exercise 3, Duet or a Claude Project that can read the sheet · **Builds on:** Lesson 9
 
 :::video
 id: sales-ex9-setup
@@ -59,19 +59,21 @@ after:
 source: Exercise 9
 :::
 
-1. **Write the plan.** Create a doc called "Outbound plan" with a table: Channel, Tool, Who sends, Daily cap, Lead source, Stop rule. Fill one row for each channel you'll run in the next 30 days. Leave out any channel you won't run.
+1. **Write the plan.** Create a doc called `Outbound plan` with a table: Channel, Tool, Who sends, Daily cap, Lead source, Stop rule. Fill one row for each channel you will run in the next 30 days. Leave out the rest.
 
-2. **Check for overlap.** Compare the lead lists in Origami and Explee with each other and with your Do not contact tab. Remove any lead that appears in two cold channels.
+2. **Check for overlap.** Compare the lead lists in Origami and Explee with each other and with your Do not contact tab. Remove any lead that shows up in two cold channels.
 
-3. **Add the Source field.** In your CRM, add a Source field with these values: Origami email, Origami LinkedIn, Explee, Sales Bot, X, Inbound. Fill it for every existing lead from this module.
+3. **Add a Source field.** In your Pipeline, add a Source column with these values: Origami email, Origami LinkedIn, Explee, Sales Bot, X, Inbound. Fill it for every lead so far.
 
-4. **Tag your links.** Rewrite the link in step 1 of your Origami sequence with UTM tags (`utm_source=origami&utm_medium=email&utm_campaign=` plus your play name). Do the same for any link in Explee's template.
+4. **Tag your links.** A UTM tag is a short label on the end of a link that shows where a click came from. Add `utm_source=origami&utm_medium=email&utm_campaign=` plus your play name to the link in step 1 of your Origami sequence. Do the same for any link in Explee's template.
 
 5. **Build the Scorecard tab.** Add columns: Week, Channel, Sent, Replies, Positive replies, Opt-outs or complaints, Calls booked, Spend, Cost per positive reply. Fill this week's rows from your Outreach queue and Test log.
 
-6. **Get the Friday summary.** Give Duet or your Claude Project the Friday prompt from Lesson 9. Paste its answer under the scorecard. Check one of its numbers against the sheet.
+   You should see one row per channel for this week.
 
-7. **Give each channel a verdict.** Next to each channel, write Keep, Fix (with the one thing you'll change) or Stop.
+6. **Get the Friday summary.** Give Duet or your Claude Project the Friday request from Lesson 9. Paste its answer under the scorecard. Check one of its numbers against the sheet.
+
+7. **Judge each channel.** Next to each one write Keep, Fix (with the one thing you will change) or Stop.
 
 :::figure
 id: route
@@ -108,6 +110,12 @@ steps:
 source: Exercise 9, steps 1 to 7
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **You only ran one channel.** That is fine. Write a one-row plan and a one-row scorecard.
+- **The summary's numbers do not match the sheet.** Trust the sheet. Tell the helper which cell range to read and ask again.
+- **Two businesses share one LinkedIn account.** Give LinkedIn to one business only in the plan.
 
 ## Done when
 
@@ -176,6 +184,8 @@ note: Example numbers
 | Nov 9 | X | 10 | 2 | 1 | 0 | 0 | $0 | $0 |
 
 **Agent summary (checked):** personal email produced the most positive replies per hour of the founder's time; no channel hit its stop rule; test a shorter first line in Origami step 1. **Verdicts:** Origami Keep, Sales Bot Keep, X Keep, Explee Fix (audience: trucks with a review in the last 90 days).
+
+A patio builder's plan might have two rows: emails to pool builders, and replies to quote requests from the website.
 :::
 
 :::coached

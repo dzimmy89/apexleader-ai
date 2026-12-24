@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 4
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 4: Build Your Trust Checklist and Publish an Author Page
 
 :::key-concept
-You'll check every trust signal your business has today, fix your business details everywhere, set up a business listing if you're eligible, send your first honest review requests, and publish an author page. At the end, search engines and assistants have consistent, checkable evidence that you're real.
+At the end search engines and AI assistants can check that your business is real. Your details match everywhere. You have a business listing if you qualify. Your first honest review requests are out. And your site has a page about you.
 :::
 
-**Time:** 40 minutes · **You'll need:** your site's repository, Claude or another writing assistant, a list of 5 recent happy customers, links to your official profiles · **Builds on:** Lesson 4
+**Time:** 40 minutes · **You'll need:** your site's project, Claude or another writing assistant, a list of 5 recent happy customers, links to your official profiles · **Builds on:** Lesson 4
 
 :::video
 id: gf-ex4-setup
@@ -58,19 +58,21 @@ Why: Trust signals only work if they're true and checkable. A vague or false cla
 
 ## Steps
 
-1. **Write your one version.** In a doc called `Business Details`, write the exact name, a one-line description, website, email, phone, address if shown, and founder name and title.
+1. **Write your one version.** In a doc called `Business Details`, write the exact name, a one-line description, website, email, phone, address if you show one and the owner's name and title.
 
-2. **Find your profiles.** Ask Claude or Grok to search for your business name and list every profile and directory page with the details each shows. Add any you know of that it missed.
+2. **Find your profiles.** Ask Claude or Grok to search for your business name and list every profile and directory page, with the details each shows. Add any it missed.
 
-3. **Fix the differences.** Update every profile you control to match your one version. List the ones you don't control, such as an old directory listing, and note how to request a change.
+   You should see a list with the differences easy to spot.
 
-4. **Business listing.** If you meet customers in person or travel to them, create or claim your Google Business Profile and add Bing Places. If you're online only, write "Not eligible: online only" in your checklist and move on.
+3. **Fix the differences.** Update every profile you control to match your one version. List the ones you do not control and note how to ask for a change.
 
-5. **Send five review requests.** Use the review prompt from Lesson 4 to draft a message for each of five recent happy customers. Send them yourself from your own email, with the review link for the platform your buyers check.
+4. **Claim your listing.** Do you meet customers in person or travel to them? Create or claim your Google Business Profile and add Bing Places. Online only? Write "Not eligible: online only" and move on.
 
-6. **Write a fact sheet.** In a doc, list the facts about you: years in the field, roles, numbers you can prove, notable clients you're allowed to name, why you started the business, and links to your official profiles.
+5. **Send five review requests.** Use the review request from Lesson 4 to draft a message for each of five recent happy customers. Send them yourself from your own email, with the link to the review site your buyers check.
 
-7. **Draft the author page.** Give Claude the fact sheet and ask:
+6. **Write a fact sheet.** List the facts about you: years in the trade, roles, numbers you can prove, clients you may name, why you started and links to your official profiles.
+
+7. **Draft the page.** Give Claude the fact sheet and ask:
 
    ```text
    Write an author and about page from this fact sheet only. Sections: who I am,
@@ -79,9 +81,11 @@ Why: Trust signals only work if they're true and checkable. A vague or false cla
    List anything you'd want me to confirm.
    ```
 
-8. **Make it true.** Remove or fix anything you can't prove. Add a real photo.
+8. **Make it true.** Remove or fix anything you cannot prove. Add a real photo.
 
-9. **Publish it.** Ask your builder agent to add the page, link it from the site footer and from every article's author line, and add Person structured data that matches the page. Review the pull request and merge.
+9. **Publish it.** Ask your AI builder to add the page, link it from the footer and from each article's author line, and add matching structured data. Review the pull request and merge.
+
+   You should see the page live, linked from your footer.
 
 :::figure
 id: route
@@ -117,6 +121,12 @@ steps:
 source: Exercise 4, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **A directory will not let you edit.** Look for "claim this business" or "suggest an edit". Note it and move on.
+- **The draft says "trusted by hundreds".** Delete it unless you can prove it. Use a real number or none.
+- **You dislike asking for reviews.** Ask only the five who thanked you. Keep it to two lines.
 
 ## Done when
 
@@ -162,6 +172,10 @@ takeaway: "Business listing: not eligible, because Rolling Ledger is sold online
 source: Exercise 4, example result
 note: Example numbers
 :::
+
+A patio builder qualifies for a Google Business Profile as a business that travels to customers. For most local trades it is the single most useful listing.
+
+A patio builder qualifies for a Google Business Profile as a business that travels to customers. For most local trades it is the single most useful listing.
 :::
 
 :::coached

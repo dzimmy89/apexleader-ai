@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 6
 course: build-product-and-site
-template: v2
+template: v3
 ---
 
 # Exercise 6: Four Versions, One Merge
 
 :::key-concept
-You'll connect Paper to your agent, have it draw four genuinely different versions of one screen on your site, all on brand, then merge the best parts of two into a fifth and check it at phone width. At the end you'll have a chosen frame ready for review in Lesson 8.
+At the end you have one chosen design for a screen on your site. Your AI builder draws four truly different versions in a design app called Paper, all in your brand. You combine the best parts of two into a fifth and check it at phone width. It is ready for review in Lesson 8.
 :::
 
-**Time:** 50 minutes · **You'll need:** Paper Desktop, Claude Code, Codex or Grok Build, your design system skill from the Agent Skills course · **Builds on:** Lesson 6
+**Time:** 50 minutes · **You'll need:** Paper Desktop, your AI builder, your design system skill from the Agent Skills course · **Builds on:** Lesson 6
 
 :::figure
 id: start
@@ -58,23 +58,27 @@ Why: The desktop app runs the MCP server, and the agent's reads and writes go to
 
 ## Steps
 
-1. **Install Paper.** Download Paper Desktop, open it and create a file named after your screen, like `pricing-page`.
+1. **Install Paper.** Download Paper Desktop and open it. Create a file named after your screen, such as `pricing-page`.
 
-2. **Connect your agent.** Use the MCP panel's **Add to** button, or the Lesson 6 commands. Restart the agent and confirm Paper is listed (`/mcp` in Claude Code).
+2. **Connect your builder.** In Paper, use the **Add to** button on the MCP panel. MCP is the standard that lets an AI use another app. Restart your builder.
 
-3. **Check your design system skill** is installed in the agent. If you skipped the Agent Skills course, write a short one now with your colours and fonts.
+    You should see Paper listed when you type `/mcp` in Claude Code.
 
-4. **Pick one screen** you'd like to improve, and gather its real content: headings, prices, button text.
+3. **Check your design skill.** It holds your colours and fonts. If you skipped the Agent Skills course, write a short one now.
 
-5. **Write four directions.** One line each, as different as Lesson 6's A to D. Save them in `design/four-versions.md`.
+4. **Pick one screen.** Gather its real content: headings, prices, button text.
 
-6. **Ask for the four versions** with the Lesson 6 prompt, changed for your screen. Ask the agent to screenshot each and say which it would pick and why.
+5. **Write four directions.** One line each, and as different as Lesson 6's A to D. Save them in `design/four-versions.md`.
 
-7. **Pick parts.** Write one merge sentence naming what to take from which version. Ask for version E next to the others.
+6. **Ask for the four versions.** Use the Lesson 6 request, changed for your screen. Ask the builder to screenshot each and say which it would pick and why.
 
-8. **Check at phone width.** Ask for a 390-wide copy of E. Note anything that breaks and ask for fixes.
+    You should see four frames side by side in Paper.
 
-9. **Note what you chose and why** in `design/four-versions.md`.
+7. **Pick parts.** Write one sentence that names what to take from which version. Ask for version E next to the others.
+
+8. **Check at phone width.** Ask for a copy of E that is 390 wide. Note anything that breaks and ask for fixes.
+
+9. **Write down what you chose and why** in `design/four-versions.md`.
 
 :::figure
 id: route
@@ -103,6 +107,12 @@ steps:
 source: Exercise 6, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The builder cannot draw.** Paper must be open with your file showing. Open it and try again.
+- **The four versions look alike.** Your directions are too close. Make each one about a different idea, not a different colour.
+- **Paper says you are out of free calls.** Wait for the reset or upgrade for a month.
 
 ## Done when
 
@@ -149,6 +159,8 @@ items:
     tone: bad
 source: Exercise 6, Rolling Ledger example
 :::
+
+A patio builder could do this for the "Request an estimate" screen: one version led by a photo, one by a short form, one by a map of the service area and one by three steps.
 :::
 
 :::coached

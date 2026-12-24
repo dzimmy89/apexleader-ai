@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 5
 course: ai-accounting
-template: v2
+template: v3
 ---
 
 # Exercise 5: Assemble Your Year-End Tax Packet
 
 :::key-concept
-You'll build a tax folder, a contractor and W-9 tracker, a tax calendar, and an agent-assembled draft packet with a "Questions for my accountant" document. You'll finish with everything your accountant needs except the facts only you can supply. This is general information, not tax advice.
+At the end you have a tax folder with your reports, a contractor tracker, a tax calendar and a list of questions for your accountant. Claude puts the draft together. You add the facts only you know. This is general information, not tax advice.
 :::
 
-**Time:** 35 minutes · **You'll need:** Claude Cowork with your Finance folder, a year-to-date Profit and Loss export from your accounting app (or the sample data from earlier exercises), your calendar · **Builds on:** Lesson 5
+**Time:** 35 minutes · **You'll need:** the Claude desktop app with your Finance folder, a year-to-date Profit and Loss export from your accounting app (or the sample data from earlier exercises), your calendar · **Builds on:** Lesson 5
 
 :::video
 id: acct-ex5-setup
@@ -59,11 +59,11 @@ after:
 source: Exercise 5. General information, not tax advice
 :::
 
-1. **Create the folders:** `Finance/Tax/2026 packet`, `Finance/Tax/W-9` (private), and `Finance/Reports`.
+1. **Create the folders.** Make `Finance/Tax/2026 packet`, `Finance/Tax/W-9` (keep this one private) and `Finance/Reports`.
 
-2. **Export reports.** From QuickBooks or Wave, export a year-to-date Profit and Loss and Balance Sheet as PDF into `Finance/Reports`. Using the sample business? Ask Claude to build a simple sample P&L from your Expense log and AR files.
+2. **Export reports.** From QuickBooks or Wave, export a year-to-date Profit and Loss and a Balance Sheet as PDF into `Finance/Reports`. Using the sample business? Ask Claude to build a simple sample Profit and Loss from your Expense log and AR files.
 
-3. **Run the contractor check.** Use the W-9 prompt from Lesson 5 in Cowork. Review the list. For anyone flagged, write yourself a task to request a W-9 (don't let the agent contact them).
+3. **Run the contractor check.** A W-9 is the form a US contractor gives you with their tax details. Use the W-9 request from Lesson 5 in Claude. Read the list. For anyone flagged, write yourself a task to ask for a W-9. Do not let Claude contact them.
 
 4. **Build your tax calendar.** Ask Claude:
 
@@ -73,15 +73,17 @@ List the general federal tax dates I should have on my calendar for the next 12 
 Mark each as "confirm with my accountant." Don't include state dates you're unsure of; tell me to ask instead.
 ```
 
-Add each date to your calendar with a one-week-ahead reminder, labeled "confirm with accountant."
+   Add each date to your calendar with a reminder one week ahead. Label each "confirm with accountant".
 
-5. **Assemble the packet.** Run the year-end packet prompt from Lesson 5 in Cowork. Review Summary.xlsx: do income and expense totals match your P&L?
+5. **Assemble the packet.** Run the year-end packet request from Lesson 5 in Claude.
 
-6. **Fill your blanks.** Open "Questions for my accountant" and add the facts only you know: home office square footage, business mileage, health insurance premiums, retirement contributions. Write "none" where it doesn't apply.
+   You should see `Summary.xlsx` and a "Questions for my accountant" doc in the packet folder. Check that the income and expense totals match your Profit and Loss.
 
-7. **Add your own questions.** Run the "explain Schedule SE" prompt from Lesson 5 and add two or three questions you want answered.
+6. **Fill your blanks.** Open "Questions for my accountant". Add the facts only you know: home office size, business miles, health insurance costs and retirement savings. Write "none" where it does not apply.
 
-8. **Check privacy.** Make sure no SSNs, full account numbers or W-9 contents are in the packet or in any chat. Plan to share it through your accountant's secure portal.
+7. **Add your own questions.** Run the "explain Schedule SE" request from Lesson 5. Add two or three questions you want answered.
+
+8. **Check privacy.** Make sure no Social Security numbers, full account numbers or W-9 contents are in the packet or in any chat. Plan to share it through your accountant's secure portal.
 
 :::figure
 id: route
@@ -118,6 +120,12 @@ steps:
 source: Exercise 5, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The totals do not match your Profit and Loss.** Check the date range on both. Then look for a category that was left out.
+- **A contractor has no W-9.** Ask them for one yourself, and ask your accountant what to file.
+- **You are not in the US.** Keep the folders and the questions list. Ask your accountant for your country's dates and forms.
 
 ## Done when
 
@@ -185,6 +193,8 @@ retirement contributions none.
 Privacy check: no SSNs, tax IDs, W-9 contents or full account numbers. Shared through
 the accountant's secure portal.
 ```
+
+A patio builder who pays helpers or other crews should expect several rows in the contractor tracker.
 :::
 
 :::coached

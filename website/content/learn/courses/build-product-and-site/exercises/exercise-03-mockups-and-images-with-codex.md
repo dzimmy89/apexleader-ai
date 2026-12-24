@@ -2,13 +2,12 @@
 module: 1
 lesson_number: 3
 course: build-product-and-site
-template: v2
+template: v3
 ---
 
 # Exercise 3: Mock Up the Look and Make Your Site Images
-
 :::key-concept
-You'll use Codex to generate three hero mockups, pick one, and then produce the real image set for your page: hero image, 1200 x 630 social share image, section icons and a favicon. At the end they're compressed, wired into your page with alt text, and the page matches your chosen mockup.
+At the end your page has its real images. You make three mockups of the top of the page, pick one and then make the set: a main image, a share image for social media, section icons and a small tab icon. They are shrunk for the web, described in words for screen readers and placed on your page.
 :::
 
 **Time:** 30 minutes · **You'll need:** the Codex app signed in with a ChatGPT plan that includes image generation (or ChatGPT Images or Gemini as a fallback), your project folder from Exercise 2 · **Builds on:** Lesson 3
@@ -48,9 +47,9 @@ Why: Recognizable people and real logos create legal and trust problems. A gener
 
 ## Steps
 
-1. **Open your project in Codex.** Start a Codex session on your site folder. Create a `mockups` folder for drafts. (In Exercise 4 you'll keep it out of GitHub, since drafts don't belong on the live site.)
+1. **Open your project in Codex.** Start a session on your site folder. Make a folder called `mockups` for drafts.
 
-2. **Generate three directions.** Paste:
+2. **Ask for three directions.** Paste:
 
     ```text
     Read SPEC.md and content/hero.md.
@@ -61,9 +60,13 @@ Why: Recognizable people and real logos create legal and trust problems. A gener
     Use the exact headline and button text from hero.md. Save to /mockups.
     ```
 
-3. **Choose and refine.** Pick one. Give two rounds of specific feedback (layout, button size, image crop). Save the final as `/mockups/hero-final.png`. Write one line in SPEC.md under Rules: "Visual target: /mockups/hero-final.png".
+    You should see three pictures in the `mockups` folder.
 
-4. **Make the real assets.** Paste, adjusting the scene to your business:
+3. **Pick one and refine it.** Give two rounds of exact feedback on layout, button size or image crop. Save the final as `/mockups/hero-final.png`.
+
+4. **Record the choice.** Add one line under Rules in SPEC.md: "Visual target: /mockups/hero-final.png".
+
+5. **Make the real images.** Paste this, with the scene changed to fit your business:
 
     ```text
     Create these images for the site, matching the style of /mockups/hero-final.png:
@@ -76,9 +79,11 @@ Why: Recognizable people and real logos create legal and trust problems. A gener
     Report every file and its size.
     ```
 
-5. **Inspect each image yourself.** Zoom in on og.png and check every letter. Check hands and faces in the hero. Regenerate anything with errors. If og.png text keeps coming out wrong, ask for a version with no text.
+    You should see a list of every file and its size.
 
-6. **Wire them in.** Paste:
+6. **Check each image yourself.** Zoom in on og.png and read every letter. Look at hands and faces in the main image. Make again anything with errors. If the text keeps coming out wrong, ask for a version with no text.
+
+7. **Place them on the page.** Paste:
 
     ```text
     Add the hero, icons and favicon to index.html. Write short, descriptive alt text
@@ -88,7 +93,7 @@ Why: Recognizable people and real logos create legal and trust problems. A gener
     from /mockups/hero-final.png.
     ```
 
-7. **Close the gap.** Fix any differences that matter. Leave the rest.
+8. **Close the gap.** Fix the differences that matter. Leave the rest.
 
 :::figure
 id: route
@@ -114,6 +119,12 @@ steps:
 source: Exercise 3, steps 1 to 7
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **Your plan cannot make images.** Use ChatGPT Images or Gemini for the pictures. Save them into the same folders.
+- **A file is too big.** Ask "Shrink it to under 250 KB without a visible drop in quality."
+- **The image shows a real brand or person.** Do not use it. Ask again and say "no logos, no real people".
 
 ## Done when
 
@@ -154,3 +165,4 @@ takeaway: Decorative icons and favicons can skip alt text. Meaningful images can
 source: Exercise 3, sample report
 :::
 
+A patio builder should use real job photos for the main image where they can. Generated pictures of patios you did not build would mislead a customer.

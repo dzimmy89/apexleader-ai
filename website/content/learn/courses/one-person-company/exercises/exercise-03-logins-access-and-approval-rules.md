@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 3
 course: one-person-company
-template: v2
+template: v3
 ---
 
 # Exercise 3: Write Your Access and Approval Policy
 
 :::key-concept
-You'll produce a one-page Access and Approval Policy: which logins each agent gets, at what level, and the exact approval rule you'll enter into each product's controls. You'll also clean up one risky connection in your real accounts.
+At the end you have a one-page Access and Approval Policy. It says which logins each AI helper gets, how much it may do and what needs your yes. You also clean up one risky connection in your real accounts.
 :::
 
-**Time:** 30 minutes · **You'll need:** Your Delegation Map and Stack Decision, admin access to your email and one business app (invoicing, CRM or calendar) · **Builds on:** Lesson 3
+**Time:** 30 minutes · **You'll need:** Your Delegation Map and Stack Decision, and the sign-in for your email and one business app, such as invoicing or your calendar · **Builds on:** Lesson 3
 
 :::figure
 id: start
@@ -84,13 +84,20 @@ action: "Then write the level for each app: read, draft or act."
 source: Exercise 3, steps 1 and 2
 :::
 
-1. **Inventory your apps.** List every app your first agent job needs (from Exercise 1). For each, note whether it has an official connector in your chosen tool, whether it allows a second user with limited rights, or neither.
+1. **List your apps.** Write every app your first AI job needs, from Exercise 1.
 
-2. **Choose the access method** for each app, in this order: official connector, separate limited user (for example ops@yourbusiness.com), or "I log in myself through the secure handoff". Write the access level: read, draft or act.
+2. **Choose how the AI gets in.** For each app, pick the first that works:
+   - an official connector, which is a built-in link between the AI and the app
+   - a separate user with limited rights, such as ops@yourbusiness.com
+   - "I log in myself" through the product's secure screen
 
-3. **Clean one thing now.** Open your email account's security or connected-apps page. Remove any app you no longer use. Confirm two-factor authentication is on for your main email.
+3. **Set the level.** Next to each app write read, draft or act.
 
-4. **Write the approval rule.** Paste this into an AI chat, fill in the brackets, and ask it to tighten your wording:
+4. **Clean one thing now.** Open your email account's security page. Find the list of connected apps. Remove any you no longer use. Check that two-step sign-in is on for your main email.
+
+   You should see a shorter list of connected apps.
+
+5. **Write the approval rule.** Paste this into an AI chat and fill in the brackets:
 
 ```text
 Help me write an approval rule for my AI agent. Business: [business].
@@ -102,15 +109,17 @@ Rules I require: anything sent outside the business or posted publicly is
 Keep it under 150 words, plain language.
 ```
 
-5. **Translate to product controls.** Under the rule, write how you'll enter it in your chosen product:
-   - Claude Duet: built-in approvals for send, pay, sign, delete; which connectors you'll enable; leave Link and Shop Pay disconnected.
+   You should see a rule with four parts: Do alone, Ask me first, Hand to me and Never.
+
+6. **Match it to your product.** Under the rule, write how you will enter it:
+   - Claude Duet: built-in approvals for send, pay, sign and delete. Note which connectors you will turn on. Leave Link and Shop Pay off.
    - Dots: one **Custom rule** per line, using "Ask before taking action" or "Hand off to you".
-   - Grok Bot: **Ask first** rules in Settings, General, Auto-review; prefer **Allow once**.
+   - Grok Bot: **Ask first** rules in Settings, General, Auto-review. Prefer **Allow once**.
    - Chat or desktop tools: paste the rule into the project or custom instructions.
 
-6. **Write your off switch.** One line per tool: how to pause it, how to disconnect its apps, and where its scheduled tasks live.
+7. **Write your off switch.** One line per tool: how to pause it, how to disconnect its apps and where its scheduled jobs live.
 
-7. **Save** as "Access and Approval Policy" next to your Delegation Map.
+8. **Save it** as "Access and Approval Policy" next to your Delegation Map.
 
 :::figure
 id: route
@@ -146,17 +155,23 @@ source: Exercise 3, steps 1 to 7
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **An app has no connector and no second user.** Choose "I log in myself". The AI does not get that password.
+- **You are unsure of a level.** Start at read. Raise it later when you trust the work.
+- **You cannot find connected apps.** Search your email provider's help for "third-party access".
+
 ## Done when
 
-- [ ] Every app the agent needs has an access method and level, and none uses your main password
-- [ ] The approval rule has all four sections and puts money in "Never"
-- [ ] You have mapped the rule to your product's actual controls
-- [ ] You removed at least one unused connection and confirmed two-factor on your main email
+- [ ] Every app has a way in and a level, and none uses your main password
+- [ ] The approval rule has all four parts and puts money in "Never"
+- [ ] You matched the rule to your product's real controls
+- [ ] You removed one unused connection and checked two-step sign-in on your main email
 - [ ] Your off-switch steps are written down
 
 :::example
 title: See an example result
-Here is an Access and Approval Policy for the billing assistant from the sample business's first brief. The user name is an example.
+Here is the policy for the billing assistant from the sample business's first brief. The user name is an example.
 
 :::video
 id: opc-ex3-reveal
@@ -190,7 +205,7 @@ note: Example user names
 | Gmail | Claude's official Gmail connector | Draft |
 | Bank | Not connected | Never |
 
-**Cleaned up:** removed an old social-scheduling app from the Google account and confirmed two-factor is on.
+**Cleaned up:** removed an old social-scheduling app from the Google account and confirmed two-step sign-in is on.
 
 ```text
 APPROVAL RULE for Billing assistant
@@ -209,6 +224,8 @@ OFF SWITCH
 Claude: disconnect Gmail in Claude's connector settings.
 Invoicing app: remove the billing-agent user.
 ```
+
+A patio builder's policy would look much the same: the quoting app at read, email at draft and the bank never connected.
 :::
 
 :::coached

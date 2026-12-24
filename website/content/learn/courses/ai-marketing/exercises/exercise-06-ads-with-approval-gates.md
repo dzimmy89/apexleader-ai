@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 6
 course: ai-marketing
-template: v2
+template: v3
 ---
 
 # Exercise 6: Set Up a Capped Test Campaign With Three Gates
 
 :::key-concept
-You'll set a hard spending ceiling, give your agent read-only access, and have it draft a two-week test campaign brief you approve. At the end you'll have a capped campaign ready to launch on your click (or a fully prepared brief if you're not spending yet) and a daily ads check in place.
+At the end you have a small ad test that cannot overspend. You set a hard limit first. Your AI helper can look at the ad account but cannot change it. It drafts a two-week plan that you approve, and a daily check is in place. The ads start only when you click.
 :::
 
-**Time:** 35 minutes · **You'll need:** an ad account on Meta, Google Ads or X (creating one is free), your Offer Facts page from Exercise 4, your Marketing Bot or another agent · **Builds on:** Lesson 6
+**Time:** 35 minutes · **You'll need:** an ad account on Meta, Google Ads or X (making one is free), your Offer Facts page from Exercise 4, your Marketing Bot or another AI helper · **Builds on:** Lesson 6
 
 :::video
 id: mkt-ex6-setup
@@ -59,13 +59,18 @@ after:
 source: Exercise 6
 :::
 
-1. **Pick one platform.** Choose where your customers spend time. Rolling Ledger would likely test Meta (Instagram, where food trucks post menus and specials) or Google Search ("bookkeeping for food truck owners").
+1. **Pick one platform.** Choose where your customers spend time.
 
-2. **Set the ceiling first.** Decide the amount you'd accept losing while you learn. Set it as a hard limit: on Meta, the account spending limit (Billing and payments) or a campaign spending limit; on X, a campaign total budget; on Google, a daily budget that keeps the monthly maximum (about 30.4 times daily) inside your number. Write the number at the top of a new doc called `Ads Plan`.
+2. **Set the limit first.** Decide what you can accept losing while you learn. Write that number at the top of a new doc called `Ads Plan`. Then set it as a hard limit:
+   - Meta: the account spending limit under Billing and payments
+   - X: a campaign total budget
+   - Google: a daily budget, where a month's worst case is about 30.4 times the daily figure
 
-3. **Add the agent read-only.** Invite your agent's separate email with a read-only or view-performance role. Do not give billing access. Add Ask first or Custom Rules for enabling campaigns, changing budgets or bids, and billing.
+   You should see the limit saved in the ad account.
 
-4. **Draft the brief.** Ask your agent (or Claude, with your Offer Facts attached):
+3. **Add the helper as read-only.** Invite its separate email with a view-only role. No billing access. Add rules that it must ask before turning ads on, changing budgets or touching billing.
+
+4. **Draft the plan.** Ask your helper, or Claude with Offer Facts attached:
 
    ```text
    Draft a two-week test campaign brief for [platform]. Goal: [signups or calls].
@@ -75,13 +80,13 @@ source: Exercise 6
    wording that could break ad policies.
    ```
 
-5. **Approve the claims.** Check every claim against Offer Facts. Cut anything unsupported. Pick two headlines and two body texts to test.
+5. **Approve the claims.** Check every claim against Offer Facts. Cut anything you cannot back up. Pick two headlines and two body texts to test.
 
-6. **Build it paused.** Create the campaign yourself (or have an agent with a create role build it paused). Confirm the budget and cap match `Ads Plan`. If you're not spending yet, stop here with the brief and caps ready.
+6. **Build it paused.** Create the campaign yourself and leave it off. Check the budget and limit match `Ads Plan`. Not spending yet? Stop here with the plan ready.
 
-7. **Write the daily check.** Give the agent the daily ads check from Lesson 6, with your own numbers for target cost per result and the "RECOMMEND PAUSE" rules. Ask it to save this as a skill and schedule it daily.
+7. **Write the daily check.** Give the helper the daily ads check from Lesson 6 with your own target numbers. Ask it to save the check as a skill and run it daily.
 
-8. **Launch on your click.** When ready, turn the campaign on yourself. Note the date in `Ads Plan`.
+8. **Launch on your click.** When you are ready, turn the campaign on yourself. Note the date in `Ads Plan`.
 
 :::figure
 id: route
@@ -118,6 +123,12 @@ steps:
 source: Exercise 6, steps 1 to 8
 note: Not spending yet? Stop after building it paused
 :::
+
+## If you get stuck
+
+- **You cannot find a hard limit.** On Google there is none for the account. Keep the daily budget low enough that 30 days stays inside your number.
+- **The helper wants edit access to pause bad ads.** Say no. It recommends a pause. You click it.
+- **You do not know what to spend.** Start with what one new customer is worth to you, and no more.
 
 ## Done when
 
@@ -179,6 +190,8 @@ Ask first: enabling campaigns, changing budgets or bids, billing
 | Body: "Guaranteed savings or your money back." | Cut | No such guarantee in Offer Facts |
 
 **Daily check:** 9:00 AM, read-only. RECOMMEND PAUSE if spend is over $24 in a day, or cost per call is over $80 for two days running. Saved as a skill and scheduled daily. The campaign was built paused, and the founder turned it on herself on Monday, November 16.
+
+A patio builder would likely test Google Search for "paver patio" plus the town, limited to their service area.
 :::
 
 :::coached

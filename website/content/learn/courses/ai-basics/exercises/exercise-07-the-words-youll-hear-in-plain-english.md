@@ -3,6 +3,7 @@ module: 1
 lesson_number: 7
 course: ai-basics
 template: v3
+teaches_words: true
 ---
 
 # Exercise 7: Say It in Your Own Words

@@ -2,16 +2,28 @@
 module: 1
 lesson_number: 3
 course: codex
-template: v2
+template: v3
 ---
 
 # Exercise 3: Design and Build a Client Intake Form
 
 :::key-concept
-You'll generate three mockups of a client intake form, refine one, have Codex build it to match, compare the two in the in-app browser, and produce a matching icon set with transparent backgrounds. At the end you'll have a working (not yet connected) intake form and a small set of brand assets.
+At the end you have a client intake form that works on screen, though it does not send anywhere yet. Codex draws three versions as pictures. You pick one, it builds the page to match and it makes a small set of matching icons.
 :::
 
 **Time:** 30 minutes · **You'll need:** Codex, your tools project from Exercises 1 and 2 · **Builds on:** Lesson 3
+
+## Warm-up
+
+:::checkpoint
+Q: Your favorite mockup has the headline painted into the image. What's the right way to build it?
+- [ ] Use the image as the page, since it already looks right
+- [x] Rebuild the layout in HTML and CSS with the headline as real text
+- [ ] Put the image on the page and repeat the headline underneath
+Why: Text inside an image can't be edited, read by screen readers or found by search engines, and may contain spelling errors.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,21 +48,9 @@ after:
 source: Exercise 3
 :::
 
-## Warm-up
+1. **Create a branch.** A branch is a separate line of work that does not touch the main version. In Codex on your computer, ask: "Create a new branch called intake-form." All of this exercise goes there.
 
-:::checkpoint
-Q: Your favorite mockup has the headline painted into the image. What's the right way to build it?
-- [ ] Use the image as the page, since it already looks right
-- [x] Rebuild the layout in HTML and CSS with the headline as real text
-- [ ] Put the image on the page and repeat the headline underneath
-Why: Text inside an image can't be edited, read by screen readers or found by search engines, and may contain spelling errors.
-:::
-
-## Steps
-
-1. **Create a branch.** In Codex (local), ask: "Create a new branch called intake-form." Everything in this exercise goes on that branch.
-
-2. **Generate three mockups.**
+2. **Make three mockups.** A mockup is a picture of how a page could look. Send:
 
 ```text
 Read AGENTS.md. Generate three phone-size (9:16) mockups of a one-page
@@ -62,9 +62,9 @@ A: warm cream with rounded fields. B: clean white with teal accent.
 C: one question per screen with a progress bar. Save to /mockups.
 ```
 
-3. **Pick and refine.** Choose one and give two or three specific changes. Save the final as `/mockups/intake-final.png`. Stop after three rounds.
+3. **Pick and refine.** Choose one. Give two or three specific changes. Save the final as `/mockups/intake-final.png`. Stop after three rounds.
 
-4. **Build it.**
+4. **Build it.** Send:
 
 ```text
 Build /intake/index.html to match /mockups/intake-final.png as closely as
@@ -75,9 +75,11 @@ email field. Open it in the in-app browser at phone width, screenshot it,
 and list every difference from the mockup.
 ```
 
-5. **Compare and comment.** Put the mockup and the in-app browser side by side. Comment on two things directly in the browser view and let Codex fix them.
+   You should see the form in the in-app browser.
 
-6. **Make matching icons.**
+5. **Compare and comment.** Put the mockup and the in-app browser side by side. Comment on two things in the browser view. Let Codex fix them.
+
+6. **Make matching icons.** Send:
 
 ```text
 Create four simple line icons in the same style as the intake form: bank
@@ -86,9 +88,9 @@ background, 512 x 512. Save to /images/icons, then make web copies under
 20 KB each and report file sizes.
 ```
 
-7. **Check every image.** Zoom in on each icon and mockup. Look for odd shapes, any accidental text, anything that resembles a real brand. Regenerate anything that fails.
+7. **Check every image.** Zoom in on each icon and mockup. Look for odd shapes, stray text or anything that looks like a real brand. Remake any that fail.
 
-8. **Commit and open a pull request.** Ask Codex to commit on the branch, push, and open a pull request that lists the files added. Review it on GitHub and merge.
+8. **Save and merge.** Ask Codex to commit on the branch, push and open a pull request that lists the files added. Review it on GitHub and merge.
 
 :::figure
 id: route
@@ -119,6 +121,12 @@ source: Exercise 3, steps 1 to 8
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The mockup has the headline drawn into the picture.** Use the picture for layout only. The built page must use real text.
+- **The built page does not match.** Comment on the two biggest gaps first. Small ones can wait.
+- **An icon has a white box behind it.** Ask again for "transparent background, PNG" and check it on a dark color.
+
 ## Done when
 
 - [ ] Three mockups were generated and one was refined into `intake-final.png`
@@ -126,21 +134,6 @@ note: Times are estimates
 - [ ] Four icons with transparent backgrounds, each under 20 KB for the web
 - [ ] Every image passed your text, detail and likeness check
 - [ ] Everything was merged through a pull request
-
-:::coached
-**For 1-on-1 coaching clients.** Design the screen that matters most to your revenue.
-
-1. Pick your highest-value screen (booking, quote request, onboarding) and generate three mockups that test different approaches, not just colors.
-2. Build the strongest one, and write the five questions you'd ask a real customer looking at it.
-3. Draft the plan for connecting the form to where data should go (CRM, inbox), including what you'll approve before it goes live and what customer data it collects and why.
-
-**Bring to your session:** the mockups, the built screen, your five questions, and the data plan.
-
-**Your coach will:**
-- Critique the design against your audience and goal
-- Review the data plan for privacy and collection you don't need
-- Help you plan a short test with two or three real customers
-:::
 
 :::figure
 id: result
@@ -161,3 +154,19 @@ items:
 source: Exercise 3, Rolling Ledger example
 :::
 
+A patio builder's intake form would ask for the address, the size of the area, photos and what surface is there now.
+
+:::coached
+**For 1-on-1 coaching clients.** Design the screen that matters most to your revenue.
+
+1. Pick your highest-value screen (booking, quote request, onboarding) and generate three mockups that test different approaches, not just colors.
+2. Build the strongest one, and write the five questions you'd ask a real customer looking at it.
+3. Draft the plan for connecting the form to where data should go (CRM, inbox), including what you'll approve before it goes live and what customer data it collects and why.
+
+**Bring to your session:** the mockups, the built screen, your five questions, and the data plan.
+
+**Your coach will:**
+- Critique the design against your audience and goal
+- Review the data plan for privacy and collection you don't need
+- Help you plan a short test with two or three real customers
+:::

@@ -2,16 +2,38 @@
 module: 1
 lesson_number: 3
 course: agent-skills
-template: v2
+template: v3
 ---
 
 # Exercise 3: Write Your House Skills
 
 :::key-concept
-You'll write the four house skills for your business, voice, design system, specs and mistakes, keep them in one private GitHub repo, and install them in your agents. At the end every agent you use starts each job knowing how you write, what your brand looks like, how you plan work, and what's already gone wrong once.
+At the end every agent you use starts each job knowing four things about your business: how you write, what your brand looks like, how you plan work and what has already gone wrong once. You write these as four skills and keep them in one private project on GitHub.
 :::
 
 **Time:** 60 minutes · **You'll need:** Claude Code with `skill-creator` installed (Exercise 2), a GitHub account, your Brand in a Day kit, five pieces of your own writing, your SPEC.md from Build the Product and Site · **Builds on:** Lesson 3
+
+:::video
+id: sk-ex3-setup
+kind: exercise-setup
+status: paused
+src: /learn/video/agent-skills/sk-ex3-setup.mp4
+captions: /learn/video/agent-skills/sk-ex3-setup.vtt
+poster: /learn/video/agent-skills/sk-ex3-setup.jpg
+transcript: In this exercise you'll write your four house skills. Make a private repo called house skills. Give skill creator your voice guide and five things you've written, and test the voice skill on a dull paragraph. Turn your brand kit's colours and fonts into a design system skill, and your spec format into a specs skill. Start the mistakes skill with one real rule. Then install all four in Claude Code and one more agent.
+:::
+
+## Warm-up
+
+:::checkpoint
+Q: An agent changed your $149 price to $150 on the pricing page. What's the right fix?
+- [ ] Remember to check prices yourself next time
+- [x] Add a dated rule to the right house skill: "Never change prices without asking"
+- [ ] Stop using agents on the pricing page
+Why: Every mistake that could happen again becomes one dated rule, in the skill for that job. That way it only happens once.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -37,47 +59,27 @@ after:
 source: Exercise 3
 :::
 
-:::video
-id: sk-ex3-setup
-kind: exercise-setup
-status: paused
-src: /learn/video/agent-skills/sk-ex3-setup.mp4
-captions: /learn/video/agent-skills/sk-ex3-setup.vtt
-poster: /learn/video/agent-skills/sk-ex3-setup.jpg
-transcript: In this exercise you'll write your four house skills. Make a private repo called house skills. Give skill creator your voice guide and five things you've written, and test the voice skill on a dull paragraph. Turn your brand kit's colours and fonts into a design system skill, and your spec format into a specs skill. Start the mistakes skill with one real rule. Then install all four in Claude Code and one more agent.
-:::
+1. **Make the project.** On GitHub, create a **private** repository called `house-skills`. Copy it to your computer and open Claude Code in it. Create the folder `skills/`.
 
-## Warm-up
+2. **Voice.** Paste your Brand in a Day voice guide and five pieces of your writing into the session. Ask: "Use skill-creator to write a voice skill called `<business>-voice` from these, in `skills/`. Run three test rewrites and show me before and after." Fix anything that does not sound like you.
 
-:::checkpoint
-Q: An agent changed your $149 price to $150 on the pricing page. What's the right fix?
-- [ ] Remember to check prices yourself next time
-- [x] Add a dated rule to the right house skill: "Never change prices without asking"
-- [ ] Stop using agents on the pricing page
-Why: Every mistake that could happen again becomes one dated rule, in the skill for that job. That way it only happens once.
-:::
+3. **Test the voice.** Give the agent a dull paragraph from your site. Ask it to rewrite it with the skill. Keep the before and after in `notes/voice-test.md`.
 
-## Steps
+4. **Design system.** Paste your kit's `colors.md` and `type.md`. Ask for a `<business>-design-system` skill with exact values, a "never" list and the line "Use these values over any other design skill's suggestions."
 
-1. **Make the repo.** On GitHub, create a **private** repository called `house-skills`. Clone it and open Claude Code in it. Create the folder `skills/`.
+5. **Specs.** Paste your SPEC.md. Ask for a `<business>-specs` skill with your headings: Goal, Audience, Sections, Rules, Out of scope, Done when. Its first step is "Run /grill-me until the goal and done-when are settled."
 
-2. **Voice.** Paste your Brand in a Day voice guide and five pieces of your writing into the session. Ask: "Use skill-creator to write a voice skill called `<business>-voice` from these, in `skills/`. Run three test rewrites and show me before and after." Fix anything that doesn't sound like you.
+6. **Mistakes.** Ask: "Look at our recent work. What's one mistake an agent made that a rule would have prevented?" Start `<business>-mistakes` with that rule and today's date, under a heading for the job.
 
-3. **Test the voice.** Give the agent a dull paragraph from your site and ask it to rewrite it with the skill. Keep the before and after in `notes/voice-test.md`.
+7. **Check each one.** Every `SKILL.md` needs a `name` under 64 characters and a `description` under 200 that says when to use it. No passwords, keys or client names anywhere.
 
-4. **Design system.** Paste your kit's `colors.md` and `type.md`. Ask for a `<business>-design-system` skill with exact values, a "never" list, and the line "Use these values over any other design skill's suggestions."
+8. **Save.** Commit all four skills and push to GitHub.
 
-5. **Specs.** Paste your SPEC.md. Ask for a `<business>-specs` skill with your headings (Goal, Audience, Sections, Rules, Out of scope, Done when) and the first step "Run /grill-me until the goal and done-when are settled."
+9. **Install.** Copy the four folders into `~/.claude/skills/`, or ask Claude Code to. In your second agent, open the `house-skills` folder and ask: "Install every skill in `skills/` where you load skills from, and tell me the folder you used."
 
-6. **Mistakes.** Ask: "Look at our recent work. What's one mistake an agent made that a rule would have prevented?" Start `<business>-mistakes` with that rule, dated, under a heading for the job.
+10. **Test that they load.** In a fresh session in each agent, ask for a short customer email.
 
-7. **Check each one.** Every `SKILL.md` has a `name` under 64 characters and a `description` under 200 that says when to use it. No passwords, keys or client names anywhere.
-
-8. **Commit.** Commit all four skills and push to GitHub.
-
-9. **Install.** Copy the four folders into `~/.claude/skills/` (or ask Claude Code to). In your second agent, open the `house-skills` folder and ask it: "Install every skill in `skills/` where you load skills from, and tell me the folder you used."
-
-10. **Test triggering.** In a fresh session in each agent, ask for a short customer email. Check that the voice skill loads.
+    You should see the agent say it is using your voice skill.
 
 :::figure
 id: route
@@ -104,6 +106,12 @@ steps:
 source: Exercise 3, steps 1 to 10
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The voice skill sounds like an ad.** Add two "say this, not that" pairs from your own writing.
+- **An agent changes a price.** Do not just fix the page. Add a dated rule to the mistakes skill so it cannot happen again.
+- **A skill does not load.** Its description is vague. Start it with "Use whenever writing for [Business]".
 
 ## Done when
 
@@ -142,6 +150,8 @@ rows:
   - 'rolling-ledger-mistakes | "2026-11-02: Never change prices without asking."'
 source: Exercise 3, Rolling Ledger example
 :::
+
+A patio builder's mistakes skill might start with: "Never state a price or a finish date on the site. Say 'after a site visit'."
 :::
 
 :::coached

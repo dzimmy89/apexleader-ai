@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 4
 course: ai-marketing
-template: v2
+template: v3
 ---
 
 # Exercise 4: Set Up a Launch Kit and Its Weekly Sweep
 
 :::key-concept
-You'll gather your launch assets in one folder, write the Offer Facts page they all follow, and run your first consistency sweep with a Dot (or ChatGPT as a fallback). At the end you'll have a clean launch kit and a change list you approved line by line.
+At the end everything that describes your offer sits in one folder, with one page of Offer Facts they all must match. An AI helper has compared every item against that page and given you a list of fixes, which you approved line by line.
 :::
 
-**Time:** 30 minutes · **You'll need:** ChatGPT with Dots (Plus, rolling out since December 2026, or Pro or Business; plain ChatGPT or Claude works for the manual version), Google Drive or a ChatGPT Space, your website · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** ChatGPT with Dots (on Plus, Pro or Business), or plain ChatGPT or Claude for the manual version, Google Drive, your website · **Builds on:** Lesson 4
 
 :::video
 id: mkt-ex4-setup
@@ -59,17 +59,17 @@ after:
 source: Exercise 4
 :::
 
-1. **Make the folder.** Create `Launch Kit` in Google Drive or a ChatGPT Space. Add every asset that describes your offer: one-pager, sales email templates, FAQ, partner blurb, and links to your homepage and pricing page. Using Rolling Ledger? Ask Claude to draft a one-pager, two sales emails and an FAQ first, then add them.
+1. **Make the folder.** Create `Launch Kit` in Google Drive. Add everything that describes your offer: a one-page summary, sales emails, an FAQ, and links to your home and pricing pages.
 
-2. **Write Offer Facts.** Create a page called `Offer Facts`, dated today, with: name, who it's for, plans and prices, what's included, what's not, guarantee, three main features, launch date, key links. Keep it under one page.
+2. **Write Offer Facts.** Make a page called `Offer Facts`, dated today. List the name, who it is for, prices, what is included, what is not, any guarantee, three main features and key links. Keep it to one page.
 
-3. **Plant a change.** To test the sweep, change one fact in Offer Facts (for example, add an annual plan at a discount) without updating any other asset.
+3. **Plant a change.** To test the sweep, change one fact in Offer Facts and nowhere else. For example, add a yearly plan.
 
-4. **Create the Dot.** Name it `Launch Dot`. Connect only the Launch Kit folder (and your site repo, with pull-request permission, if you have one). In Settings, add Custom Rules: never send email or messages to anyone but you, never publish or merge, never delete files, ask before editing any original document.
+4. **Create the Dot.** Name it `Launch Dot`. Connect only the Launch Kit folder. In Settings, add Custom Rules: never email or message anyone but you, never publish, never delete files, ask before editing any original.
 
-5. **Give it the job.** Paste the job from Lesson 4. No Dots access? Paste the same prompt into ChatGPT or Claude and attach the files manually.
+5. **Give it the job.** Paste the job from Lesson 4. No Dots? Paste the same request into ChatGPT or Claude and attach the files.
 
-6. **Run the sweep.** Ask:
+6. **Run the sweep:**
 
    ```text
    Run the launch-kit sweep now. Compare every asset with Offer Facts. Return a
@@ -77,9 +77,11 @@ source: Exercise 4
    guarantee and legal-claim changes HIGH. Then wait for my approval.
    ```
 
-7. **Approve line by line.** Reply with which lines to approve, reject or rewrite. Ask the Dot to create marked-up draft copies (not edit originals) and, if connected, one pull request for your site.
+   You should see a table that shows each item, its current wording and the fix.
 
-8. **Check its work.** Confirm it caught your planted change everywhere. Spot-check two "current text" quotes against the real assets. Open Activity View and confirm it touched only the Launch Kit and repo. Then replace the originals yourself and merge the pull request if it's right.
+7. **Approve line by line.** Reply with which lines to approve, reject or rewrite. Ask for marked-up copies, not edits to the originals.
+
+8. **Check its work.** Did it catch your planted change everywhere? Check two of its quotes against the real files. Then replace the originals yourself.
 
 :::figure
 id: route
@@ -116,6 +118,12 @@ steps:
 source: Exercise 4, steps 1 to 8
 note: No Dots? Run it by hand in ChatGPT or Claude
 :::
+
+## If you get stuck
+
+- **The sweep missed the planted change.** A file is not in the folder, or the Dot cannot open it. Check the folder and run it again.
+- **The Dot edited an original.** Restore the file from Drive's version history. Then add the "ask before editing" rule.
+- **Offer Facts runs past a page.** Cut it. If you cannot say the offer on one page, a customer cannot follow it either.
 
 ## Done when
 
@@ -183,6 +191,8 @@ Links: rollingledger.com/pricing, rollingledger.com/start
 | 6 | One-pager | 60-minute onboarding call | 45-minute onboarding call | Included | Normal |
 
 **Founder's reply:** approve 1, 2, 3, 4, 6. Rewrite 5: "$149 a month, or $1,490 a year billed yearly." The Dot made two marked-up drafts (one-pager, sales email) and one pull request covering the homepage, pricing page and FAQ. Both spot-checked quotes were exact, and Activity View showed only the Launch Kit and the repo. The founder merged the pull request, replaced the originals, and created the annual price in Stripe herself.
+
+A patio builder's Offer Facts might list: services, service area, warranty, how estimates work and the phone number. The sweep catches the old phone number on a flyer.
 :::
 
 :::coached

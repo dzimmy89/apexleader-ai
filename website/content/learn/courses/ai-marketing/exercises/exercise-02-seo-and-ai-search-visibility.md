@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 2
 course: ai-marketing
-template: v2
+template: v3
 ---
 
 # Exercise 2: Run an AI-Visibility Audit and Publish One Answer Page
 
 :::key-concept
-You'll check whether AI assistants can find and cite your business, log where you stand today, and draft your first answer page. At the end you'll have a visibility log you can repeat monthly and one page ready for your approval.
+At the end you know whether AI assistants can find your business and name it. You have a log of where you stand today, which you can repeat each month. You also have your first answer page drafted and waiting for your approval.
 :::
 
-**Time:** 35 minutes · **You'll need:** access to ChatGPT, Gemini, Claude and Perplexity (free tiers are fine), your website or a draft site, your content calendar from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 35 minutes · **You'll need:** ChatGPT, Gemini, Claude and Perplexity (free plans are fine), your website or a draft site, your content calendar from Exercise 1 · **Builds on:** Lesson 2
 
 :::video
 id: mkt-ex2-setup
@@ -59,7 +59,7 @@ after:
 source: Exercise 2
 :::
 
-1. **Write your five buyer questions.** Pull them from your inbox, sales calls or customer interviews. No business yet? Use Rolling Ledger questions such as "What bookkeeping software do food truck owners use?" and "Can a food truck owner deduct their truck?"
+1. **Write five buyer questions.** Take them from your inbox, sales calls or talks with customers.
 
 2. **Ask the assistants.** For each question, ask ChatGPT, Gemini, Claude and Perplexity:
 
@@ -68,9 +68,11 @@ source: Exercise 2
    Question: [buyer question]. Answer normally and list the sources you used.
    ```
 
-3. **Log the results.** Add a tab called `AI Visibility` to your calendar sheet with columns: Date | Assistant | Question | We were mentioned (Y/N) | We were linked (Y/N) | Who was cited instead | Notes. Fill one row per assistant per question (20 rows).
+3. **Log the results.** Add a tab called `AI Visibility` to your calendar sheet: Date | Assistant | Question | We were mentioned (Y/N) | We were linked (Y/N) | Who was cited instead | Notes. Fill one row for each assistant and question.
 
-4. **Check your crawlers.** Open `yoursite.com/robots.txt` in a browser. If you have a builder agent (Claude Code, Grok Build or Codex) connected to your site repo, ask it:
+   You should have 20 rows.
+
+4. **Check who may read your site.** Open `yoursite.com/robots.txt` in a browser. That file tells search and AI programs what they may read. If you have an AI builder linked to your site, ask it:
 
    ```text
    Read robots.txt and our hosting or CDN bot settings. For Googlebot, Google-Extended,
@@ -78,9 +80,9 @@ source: Exercise 2
    report allowed or blocked. Change nothing. Propose the edit you recommend.
    ```
 
-   Write down your decision on training crawlers (allow or block) and why.
+   Write down whether you will let AI companies train on your pages, and why.
 
-5. **Pick your first answer page.** Choose the question where competitors or directories were cited and you weren't. Draft it:
+5. **Pick your first answer page.** Choose the question where others were named and you were not. Draft it:
 
    ```text
    Draft an answer page for: "[question]". Structure: the question as the H1, a
@@ -90,11 +92,11 @@ source: Exercise 2
    to confirm. Flag anything that should be reviewed by an accountant or lawyer.
    ```
 
-6. **Make it true.** Fill every fact the draft asked for. Remove anything you can't source.
+6. **Make it true.** Fill in every fact the draft asks for. Remove anything you cannot back up.
 
-7. **Plan the mentions.** From your log, list three outside sources assistants cited (directories, review sites, publications). Write one sentence on how you'll get listed or mentioned in each.
+7. **Plan three mentions.** From your log, list three outside sites the assistants cited. Write one sentence on how you will get listed on each.
 
-8. **Schedule it.** Add the answer page and three repurposed posts to your content calendar as `draft`.
+8. **Schedule it.** Add the answer page and three posts made from it to your calendar as `draft`.
 
 :::figure
 id: route
@@ -130,6 +132,12 @@ steps:
 source: Exercise 2, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **No assistant mentions you.** That is the usual starting point for a small business. The log is your "before" picture.
+- **You have no robots.txt file.** That means nothing is blocked. Note "no file" and move on.
+- **The draft page is vague.** Add a real number, a real job and a real place.
 
 ## Done when
 
@@ -204,6 +212,8 @@ OUTREACH TARGETS
 3. Reddit food truck thread: answer the cash-sales question as myself, disclosed.
 Calendar: answer page + 3 repurposed LinkedIn posts added, all draft.
 ```
+
+A patio builder's questions should carry the town: "Who builds paver patios in [town]?" Local questions are where a small firm can show up.
 :::
 
 :::coached

@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 3
 course: claude-code
-template: v2
+template: v3
 ---
 
 # Exercise 3: Ship a Pricing Page with a Working Savings Calculator
 
 :::key-concept
-You'll build the Pricing page you planned in Exercise 2, including an interactive calculator with tests that prove the math, and check it like a customer on phone and desktop. At the end your site has a real, tested feature and a list of placeholders you need to fill in.
+At the end your site has the Pricing page you planned, with a working calculator on it. Tests prove the maths is right. You have checked the page on a phone and a desktop, and you have a list of blanks you still need to fill in.
 :::
 
 **Time:** 45 minutes · **You'll need:** Claude Code, your website project with CLAUDE.md and PLAN-pricing.md from Exercise 2 · **Builds on:** Lesson 3
@@ -48,8 +48,9 @@ Why: A runnable check lets Claude iterate until the result is right, instead of 
 
 ## Steps
 
-1. Open the project in Claude Code. Choose **Accept edits** (Edit automatically) or **Manual** mode for this first feature.
-2. Build step 1:
+1. **Open the project.** Choose **Manual** mode for this first feature.
+
+2. **Build the page:**
 
 ```text
 Read CLAUDE.md and PLAN-pricing.md. Build step 1 only: the Pricing page
@@ -57,8 +58,9 @@ structure and copy with placeholder prices, and a nav link from the home page.
 Stop when done and summarize what changed in plain English.
 ```
 
-3. Open the page in your browser. Give at least two pieces of specific feedback on copy or layout.
-4. Build step 2, the calculator, with checks. Use the sample (bookkeeping hours vs flat fee) or adapt it to your business (for example, "cost of a missed booking" or "hours saved per week"):
+3. **Look at it.** Open the page in your browser. Give two exact notes on the words or layout.
+
+4. **Build the calculator, with checks.** Use the sample (bookkeeping hours against a flat fee) or your own, such as "hours saved a week":
 
 ```text
 Build the calculator on the Pricing page in plain JavaScript.
@@ -73,18 +75,26 @@ Write a small test file for these cases, run it, fix any failures,
 and show me the test output.
 ```
 
-5. Read the test output. Then try the calculator yourself with the same numbers and two numbers of your own.
-6. Check mobile:
+   You should see test results that list each case as passed.
+
+5. **Try it yourself.** Type the same numbers into the calculator, then two of your own.
+
+6. **Check it on a phone's width:**
 
 ```text
 Check the Pricing page at 375px wide. List anything that overflows, overlaps,
 or has text under 16px, then fix it and tell me what you changed.
 ```
 
-7. Practice recovery: ask for a change you don't like (for example "make the page dark purple"), then use Esc twice or `/rewind` to restore the code to the checkpoint before it.
-8. Review all changes: open the diff view in the desktop app, or ask "List every file you changed in this task and why." Confirm nothing unexpected was added (tracking, new libraries, changed prices).
-9. Run the finish prompt from Lesson 3 and save the list of placeholders it gives you.
-10. Run `/clear` to end the task.
+7. **Practise undo.** Ask for a change you will not like, such as "make the page dark purple". Then press Esc twice, or type `/rewind`, and go back to the point before it.
+
+   You should see the page as it was.
+
+8. **Review every change.** Open the changes view, or ask "List every file you changed in this task and why." Check nothing was added that you did not ask for.
+
+9. **Get your list of blanks.** Run the finish request from Lesson 3. Save the list it gives you.
+
+10. **End the job.** Type `/clear`.
 
 :::figure
 id: route
@@ -118,12 +128,18 @@ source: Exercise 3, steps 1 to 10
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **A test fails.** Ask "Explain the failing test in plain words. Fix the code, not the test."
+- **The calculator gives a wrong answer.** Give Claude one worked example with the right answer and ask it to add that as a test.
+- **Rewind is not offered.** Ask "Undo the last change and show me the file list."
+
 ## Done when
 
 - [ ] The Pricing page exists, is linked from the home page and reads well on a phone
-- [ ] The calculator passes tests for your known cases, and you saw the test output
+- [ ] The calculator passes tests for your known cases, and you saw the results
 - [ ] You used rewind or undo at least once
-- [ ] You reviewed every changed file and have a written list of placeholders to fill in
+- [ ] You reviewed every changed file and have a written list of blanks to fill in
 
 :::coached
 **For 1-on-1 coaching clients.** Build a feature your real business needs:
@@ -167,3 +183,4 @@ notes:
 source: Exercise 3, Rolling Ledger example
 :::
 
+A patio builder's calculator might turn square feet and paver type into a rough materials list, with no price shown.

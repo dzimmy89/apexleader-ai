@@ -2,16 +2,39 @@
 module: 1
 lesson_number: 3
 course: agent-build-line
-template: v2
+template: v3
+teaches_words: true
 ---
 
 # Exercise 3: Build the Line, Then Ship One Change Down It
 
 :::key-concept
-You'll put your site on Vercel with separate keys for previews and production, connect the GitHub MCP server with a one-repository token, and deny the agent the merge button. Then you'll send one small change down the line: the agent opens the pull request, Vercel builds the preview, and you review it on your phone and merge it yourself.
+At the end you have a build line. The agent opens a pull request. Vercel, the service that hosts your site, builds a preview of it. You check the preview on your phone and merge it yourself. The agent cannot press the merge button.
 :::
 
-**Time:** 60 minutes · **You'll need:** A free Vercel account, your GitHub repo, Claude Code, your dev Supabase project and Stripe sandbox · **Builds on:** Lesson 3
+**Time:** 60 minutes · **You'll need:** a free Vercel account, your project on GitHub, Claude Code, your practice Supabase project and Stripe sandbox · **Builds on:** Lesson 3
+
+:::video
+id: bl-ex3-setup
+kind: exercise-setup
+status: paused
+src: /learn/video/agent-build-line/bl-ex3-setup.mp4
+captions: /learn/video/agent-build-line/bl-ex3-setup.vtt
+poster: /learn/video/agent-build-line/bl-ex3-setup.jpg
+transcript: In this exercise you'll build the line and use it once. Import your repo to Vercel, set dev and sandbox keys for previews, connect the GitHub MCP server with a token for one repo, and deny the merge tool. Then ask the agent for one small change. When the preview link appears, test it on your phone, ask the agent to merge, watch it get refused, and merge it yourself.
+:::
+
+## Warm-up
+
+:::checkpoint
+Q: Which Stripe key goes in Vercel's Preview environment?
+- [ ] The live secret key
+- [x] The sandbox key
+- [ ] No key; previews don't need one
+Why: Previews run unreviewed changes, so they get sandbox keys that can't charge a real card.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,47 +59,27 @@ after:
 source: Exercise 3
 :::
 
-:::video
-id: bl-ex3-setup
-kind: exercise-setup
-status: paused
-src: /learn/video/agent-build-line/bl-ex3-setup.mp4
-captions: /learn/video/agent-build-line/bl-ex3-setup.vtt
-poster: /learn/video/agent-build-line/bl-ex3-setup.jpg
-transcript: In this exercise you'll build the line and use it once. Import your repo to Vercel, set dev and sandbox keys for previews, connect the GitHub MCP server with a token for one repo, and deny the merge tool. Then ask the agent for one small change. When the preview link appears, test it on your phone, ask the agent to merge, watch it get refused, and merge it yourself.
-:::
+1. **Import to Vercel.** Sign in with GitHub and add a new project. Give Vercel access to this one project only.
 
-## Warm-up
-
-:::checkpoint
-Q: Which Stripe key goes in Vercel's Preview environment?
-- [ ] The live secret key
-- [x] The sandbox key
-- [ ] No key; previews don't need one
-Why: Previews run unreviewed changes, so they get sandbox keys that can't charge a real card.
-:::
-
-## Steps
-
-1. **Import to Vercel.** Sign in with GitHub, add a new project, and give Vercel access to only this repository.
-
-2. **Set environment variables.** For **Preview**: your dev Supabase values and Stripe sandbox keys. For **Production**: leave live keys empty for now if you're not live yet. Note what's where in `notes/build-line.md`.
+2. **Set environment variables.** These are the settings and keys your site reads when it runs. For **Preview**, enter your practice Supabase values and Stripe sandbox keys. For **Production**, leave live keys empty if you are not live yet. Note what is where in `notes/build-line.md`.
 
 3. **Protect previews.** Turn on deployment protection for previews in the project's settings.
 
-4. **Make a fine-grained token.** One repository; Contents, Pull requests and Issues read and write; Actions and Commit statuses read. 90-day expiry. Save it in your password manager.
+4. **Make a limited token.** A token is a password made for a program. On GitHub, create a fine-grained token for one repository. Allow read and write on Contents, Pull requests and Issues. Allow read on Actions and Commit statuses. Set it to expire in 90 days. Save it in your password manager.
 
-5. **Connect GitHub MCP.** Put the token in `GITHUB_PAT` in your terminal and run the `claude mcp add-json github ...` command from Lesson 3.
+5. **Connect GitHub.** Put the token in `GITHUB_PAT` in your terminal. Run the `claude mcp add-json github ...` command from Lesson 3.
 
-6. **Deny merging.** Add `mcp__github__merge_pull_request` to `permissions.deny` in `.claude/settings.json` and commit it.
+6. **Block merging.** Add `mcp__github__merge_pull_request` to `permissions.deny` in `.claude/settings.json`. Commit it.
 
 7. **Protect main.** On GitHub, add a branch rule for `main` that requires a pull request before merging.
 
 8. **Ship one change.** Ask: "Add the date of the next payment to the portal home page. Open a pull request when it's done."
 
-9. **Review the preview.** When Vercel posts the link, open it on your phone, sign in as a test owner, and check the change.
+9. **Review the preview.** When Vercel posts the link, open it on your phone. Sign in as a test owner.
 
-10. **Try to let the agent merge.** Ask it to merge. Note the refusal. Then merge it yourself on GitHub.
+   You should see the next payment date on the home page.
+
+10. **Ask the agent to merge.** It should refuse. Note what it says. Then merge it yourself on GitHub.
 
 :::figure
 id: route
@@ -106,6 +109,12 @@ steps:
 source: Exercise 3, steps 1 to 10
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The preview shows an error page.** A Preview setting is missing. Compare the list in Vercel with `notes/build-line.md`.
+- **The agent merges anyway.** The deny rule is misspelled or not committed. Fix it and test again.
+- **No preview link appears.** Check Vercel has access to this project under its GitHub settings.
 
 ## Done when
 
@@ -150,6 +159,8 @@ items:
     tone: ok
 source: Exercise 3, Rolling Ledger example
 :::
+
+A patio builder's first change down the line might be: "Add our warranty line under the quote button."
 :::
 
 :::coached

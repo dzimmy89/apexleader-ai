@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 2
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 2: Build a Question Bank and a Topic Map
 
 :::key-concept
-You'll collect at least 40 real buyer questions with sources, mark rough demand, and group them into a topic map. At the end you'll have the list of pages your site needs, in order, which Module 2 turns into content.
+At the end you have a list of at least 40 real questions buyers ask, each with where it came from. You have grouped them into topics. That gives you the list of pages your site needs, in order.
 :::
 
 **Time:** 45 minutes · **You'll need:** your inbox, Search Console from Exercise 1, Grok or Claude, a Google Ads account for Keyword Planner (free, optional) · **Builds on:** Lesson 2
@@ -60,25 +60,29 @@ Why: The bank holds real questions only. A question with no source may be invent
 
 ## Steps
 
-1. **Create the sheet.** In your marketing sheet, add a `Question Bank` tab with columns: Question | Source link | Date | Stage (problem, comparison, purchase) | Demand (High, Some, Unknown) | Topic | Target page.
+1. **Create the sheet.** In your marketing sheet, add a `Question Bank` tab with these columns: Question | Source link | Date | Stage (problem, comparison, purchase) | Demand (High, Some, Unknown) | Topic | Target page.
 
-2. **Inbox and calls (10 minutes).** Copy every question prospects and customers asked you in the last three months. Use "email" or "call notes" as the source.
+2. **Inbox and calls (10 minutes).** Copy every question customers asked you in the last three months. Put "email" or "call notes" as the source.
 
-3. **Search Console (5 minutes).** In Performance → Queries, add a filter for queries containing `how`, `what`, `can` or `does`. Copy the questions. New site with no data? Skip this step.
+3. **Search Console (5 minutes).** In Performance → Queries, filter for searches that contain `how`, `what`, `can` or `does`. Copy the questions. New site with no data? Skip this step.
 
-4. **People Also Ask (5 minutes).** Search Google for your three main topics and open the question boxes. Copy the questions and the search you used as the source.
+4. **People Also Ask (5 minutes).** Search Google for your three main topics. Open the question boxes and copy the questions.
 
-5. **Reddit, X and forums (10 minutes).** Paste the search prompt from Lesson 2 into Grok or Claude Research. Open three of the links yourself to check them. Delete any row whose link doesn't show the question.
+5. **Reddit, X and forums (10 minutes).** Paste the search request from Lesson 2 into Grok or Claude. Open three of the links yourself. Delete any row whose link does not show the question.
 
-6. **Competitor reviews (5 minutes).** Read ten 2- and 3-star reviews of tools or services your buyers use today. Turn each complaint into the question behind it, such as "Is there bookkeeping software that handles tips?"
+6. **Competitor reviews (5 minutes).** Read ten 2-star and 3-star reviews of what your buyers use today. Turn each complaint into the question behind it.
 
-7. **Mark demand.** Use Search Console impressions, Keyword Planner ranges or People Also Ask to mark each question High, Some or Unknown.
+   You should have 40 rows or more by now.
 
-8. **Group with Claude.** Paste the bank into Claude with the grouping prompt from Lesson 2. Copy the result into a `Topic Map` tab: Topic | Main question | Supporting questions | Main page URL (planned) | Priority.
+7. **Mark demand.** Use Search Console, Keyword Planner or People Also Ask to mark each question High, Some or Unknown.
 
-9. **Check the groups.** Merge any two topics that would need the same page. Split any topic whose main page would try to answer two different jobs.
+8. **Group them.** Paste the list into Claude with the grouping request from Lesson 2. Copy the result into a `Topic Map` tab: Topic | Main question | Supporting questions | Main page (planned) | Priority.
 
-10. **Pick a first topic.** Set priority 1 on the topic with the most purchase-stage questions and some demand. That's the page Module 2 builds first.
+   You should see five to eight topics.
+
+9. **Check the groups.** Merge two topics that would need the same page. Split a topic that tries to do two jobs.
+
+10. **Pick a first topic.** Give priority 1 to the topic with the most purchase-stage questions and some demand.
 
 :::figure
 id: route
@@ -111,6 +115,12 @@ steps:
 source: Exercise 2, steps 1 to 10
 note: Collecting times are from the steps, the rest are estimates
 :::
+
+## If you get stuck
+
+- **You have fewer than 40.** Text three customers: "What did you want to know before you hired us?"
+- **The AI gives a question with no link.** Delete it. A question with no source may be made up.
+- **Every topic looks like priority 1.** Pick the one closest to a sale.
 
 ## Done when
 
@@ -161,6 +171,10 @@ takeaway: 58 questions collected, 43 kept after removing duplicates and two Grok
 source: Exercise 2, example result
 note: Example business
 :::
+
+A patio builder's bank would fill fast: "How long does a paver patio last?", "Pavers or concrete?", "Do I need a permit?", "How soon can I park on a new driveway?"
+
+A patio builder's bank would fill fast: "How long does a paver patio last?", "Pavers or concrete?", "Do I need a permit?", "How soon can I park on a new driveway?"
 :::
 
 :::coached

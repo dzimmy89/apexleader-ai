@@ -1,17 +1,17 @@
 ---
-module: 3
+module: 1
 lesson_number: 10
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 10: Publish a Comparison Page and an Original-Data Page
 
 :::key-concept
-You'll build two citable pages: an honest comparison for a question buyers ask assistants, and a short page of original data from your own business. At the end you'll have the two formats small businesses get cited for most, both checked cell by cell.
+At the end you have two pages that AI assistants like to quote. One is an honest comparison that answers a question buyers ask. The other is a short page built on a number from your own business. You check both fact by fact.
 :::
 
-**Time:** 45 minutes · **You'll need:** your question bank and topic map, Claude, vendor pricing and feature pages for the options you compare, a number from your own business you can share, your builder agent · **Builds on:** Lesson 10
+**Time:** 45 minutes · **You'll need:** your question bank and topic map, Claude, the pricing and feature pages of the options you compare, a number from your own business you can share, your AI builder · **Builds on:** Lesson 10
 
 :::video
 id: gf-ex10-setup
@@ -59,23 +59,27 @@ Why: Every cell must be verifiable. A wrong fact about a competitor costs more t
 
 ## Steps
 
-1. **Pick the comparison.** Choose a comparison-stage question from your question bank, such as "X or Y?" or "best X for Y".
+1. **Pick the comparison.** Choose a question from your bank such as "X or Y?" or "best X for Y".
 
-2. **Pick the attributes.** List the 4 to 6 things buyers decide on, from your question bank and sales calls.
+2. **Pick what to compare.** List the 4 to 6 things buyers decide on.
 
 3. **Gather sources.** Open each option's pricing and feature pages. Copy the relevant text into a doc with each link.
 
-4. **Build the table.** Paste the sources into Claude with the comparison prompt from Lesson 10.
+4. **Build the table.** Paste the sources into Claude with the comparison request from Lesson 10.
 
-5. **Check every cell.** Compare each cell against the vendor's page yourself. Fix anything wrong. Add the date checked.
+   You should see a table with one row per option.
 
-6. **Write the page.** Ask Claude to write the page around the table using the citable-page shape from Lesson 10: question H1, answer first, one sub-question per section, verdict by buyer type, author and date. Fill any `[NEED]` markers yourself.
+5. **Check every cell.** Compare each cell with the source page yourself. Fix anything wrong. Add the date you checked.
 
-7. **Pick your data.** Choose one number from your business you can share: a before-and-after, a median, a count. Check you have the right to publish it and that no customer can be identified.
+6. **Write the page.** Ask Claude to write the page around the table, using the shape from Lesson 10: the question as the heading, the answer first, a verdict for each type of buyer, your name and the date. Fill any `[NEED]` markers yourself.
 
-8. **Write the data page.** Headline number first, then what it covers (how many customers or cases, which dates), the method in two sentences, a simple table or chart in HTML, and what it means for the reader.
+7. **Pick your number.** Choose one number from your business you can share: a before-and-after, a typical figure, a count. Check you have the right to publish it and that no customer can be identified.
 
-9. **Publish both.** Ask your builder agent to publish both pages with Article markup, link them from your pillar page, and open a pull request. Review and merge, then request indexing.
+8. **Write the data page.** Lead with the number. Then say what it covers, how you got it in two sentences, a simple table and what it means for the reader.
+
+9. **Publish both.** Ask your builder to publish both pages, link them from your main page and open a pull request. Review and merge. Then request indexing.
+
+   You should see both pages live.
 
 :::figure
 id: route
@@ -111,6 +115,12 @@ steps:
 source: Exercise 10, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **You cannot find a competitor's price.** Write "not published" in the cell with the date. Never guess.
+- **The comparison reads like an advert.** Add one case where the other option is the better choice.
+- **You have no number to share.** Count something simple: jobs done last year, or typical days from quote to start.
 
 ## Done when
 
@@ -156,6 +166,8 @@ takeaway: The verdict recommends a competitor for large multi-truck fleets. Fair
 source: Exercise 10, example result
 note: Example numbers
 :::
+
+A patio builder could compare pavers, stamped concrete and gravel on cost, life and upkeep. The data page could be "How long our last 40 patios took, by size."
 :::
 
 :::coached

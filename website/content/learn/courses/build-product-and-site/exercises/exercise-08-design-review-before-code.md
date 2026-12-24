@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 8
 course: build-product-and-site
-template: v2
+template: v3
 ---
 
 # Exercise 8: Review It, Then Build It
 
 :::key-concept
-You'll take version E from Exercise 6 through the ten-point check, get a critique from a fresh agent, fix the frame on the canvas, write a handoff note, and have the agent build it. Then you'll run the same ten checks on the preview.
+At the end the design you chose in Exercise 6 is built and live. You run a ten-point check on it and get a second opinion from a fresh AI session. You fix the design, write a short handoff note and have your AI builder build it. Then you run the same ten checks on the built page.
 :::
 
-**Time:** 60 minutes · **You'll need:** Your Paper frame from Exercise 6, your agent with the `frontend-design`, design system and voice skills, your repo with preview links · **Builds on:** Lesson 8
+**Time:** 60 minutes · **You'll need:** Your Paper frame from Exercise 6, your AI builder with the `frontend-design`, design system and voice skills, your project with preview links · **Builds on:** Lesson 8
 
 :::figure
 id: start
@@ -58,21 +58,25 @@ Why: Body text needs at least 4.5 to 1 against its background. Large text can go
 
 ## Steps
 
-1. **Write the goal.** One sentence, like "A truck owner on a phone understands the price and starts in under ten seconds." Put it at the top of `design/review.md`.
+1. **Write the goal.** One sentence, such as "A truck owner on a phone understands the price and starts in under ten seconds." Put it at the top of `design/review.md`.
 
-2. **Run the ten-point check** from Lesson 8 on version E at 1440 and 390 wide. Ask the agent to measure contrast for every text and background pair. Mark each check pass or fail.
+2. **Run the ten-point check** from Lesson 8 on version E, at 1440 and 390 wide. Ask the builder to measure contrast for every pair of text and background. Contrast is how well text stands out. Mark each check pass or fail.
 
-3. **Get a fresh critique.** Start a new agent session with only the goal and two screenshots, using the Lesson 8 prompt. Paste its five points into `design/review.md`.
+3. **Get a fresh opinion.** Start a new session with only the goal and two screenshots. Use the Lesson 8 request.
 
-4. **Decide.** For each point: accept or skip, with a reason.
+    You should see five points. Paste them into `design/review.md`.
 
-5. **Fix on the canvas.** In the original session, have the drawing agent fix the failed checks and accepted points in Paper. Re-run the failed checks.
+4. **Decide.** For each point, write accept or skip, with a reason.
+
+5. **Fix the design.** In the first session, have the builder fix the failed checks and accepted points in Paper. Run the failed checks again.
 
 6. **Write the handoff note** in the Lesson 8 format: frame names, decisions, out of scope, done when.
 
-7. **Build it.** Ask the agent to read the frames from Paper and build the screen from the handoff note, then open a pull request.
+7. **Build it.** Ask the builder to read the frames from Paper, build the screen from the note and open a pull request.
 
-8. **Check the preview.** Open the preview next to the frames, at both widths, and run the ten checks again. Send back anything that drifted.
+    You should see a pull request with a preview link.
+
+8. **Check the preview.** Open it next to the frames at both widths. Run the ten checks again. Send back anything that drifted.
 
 9. **Merge** when the preview passes.
 
@@ -104,6 +108,12 @@ steps:
 source: Exercise 8, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The fresh opinion repeats what you know.** Good. Two reviews agreeing means those points are real. Fix them first.
+- **The built page drifts from the design.** Name the exact frame and the exact difference. Ask for that fix only.
+- **There is no preview link.** Open the page from your computer and run the checks there.
 
 ## Done when
 
@@ -142,6 +152,8 @@ items:
     label: Preview checks passed
 source: Exercise 8, Rolling Ledger example
 :::
+
+A patio builder's goal might be: "A homeowner on a phone can ask for an estimate in under a minute."
 :::
 
 :::coached

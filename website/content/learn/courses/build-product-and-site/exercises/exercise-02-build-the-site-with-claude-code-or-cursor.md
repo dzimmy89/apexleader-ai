@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 2
 course: build-product-and-site
-template: v2
+template: v3
 ---
 
 # Exercise 2: Build Version 1 of Your Landing Page
 
 :::key-concept
-You'll have a coding agent build your landing page from SPEC.md on your own computer, using plan mode first and screenshots as proof. At the end you have a working index.html and styles.css that pass your own "Done when" checks.
+At the end you have a working landing page on your own computer, built by an AI builder from your SPEC.md. It planned first, then built, then showed you screenshots as proof. The page passes your own "Done when" checks.
 :::
 
-**Time:** 45 minutes · **You'll need:** Claude Code (Claude Pro or higher, or a Console account) or Grok Build (free plan works to start), your project folder from Exercise 1 · **Builds on:** Lesson 2
+**Time:** 45 minutes · **You'll need:** Claude Code (Claude Pro or higher), your project folder from Exercise 1 · **Builds on:** Lesson 2
 
 :::figure
 id: start
@@ -48,11 +48,9 @@ Why: A long session full of failed attempts confuses the agent. A fresh session 
 
 ## Steps
 
-1. **Install and open your tool.**
-    - Claude Code: run the installer from the quickstart (macOS or Linux: `curl -fsSL https://claude.ai/install.sh | bash`; Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`), check with `claude --version`, then `cd` into your project folder and run `claude`. Or use the Code tab in the Claude desktop app and choose your folder.
-    - Grok Build: install, sign in, **Open Folder**, then open Agent with Cmd+I or Ctrl+I.
+1. **Open your folder.** In the Claude desktop app, click **Code** and choose your project folder. Lesson 2 names other builders you can use the same way.
 
-2. **Write the rules file.** Ask the agent:
+2. **Write the rules file.** Ask:
 
     ```text
     Create AGENTS.md in this folder with these rules, word for word:
@@ -66,9 +64,11 @@ Why: A long session full of failed attempts confuses the agent. A fresh session 
     - Tell me which files you changed.
     ```
 
-    In Claude Code, also create a CLAUDE.md containing the single line `@AGENTS.md` so Claude Code loads the same rules.
+    Then ask for a second file called CLAUDE.md that holds the single line `@AGENTS.md`. Claude Code reads that file, so it loads the same rules.
 
-3. **Plan.** Press Shift+Tab until you're in plan mode, then paste:
+    You should see AGENTS.md and CLAUDE.md in your folder.
+
+3. **Switch to plan mode.** Press Shift+Tab until it says plan mode. In plan mode nothing is built. Then paste:
 
     ```text
     Read SPEC.md, AGENTS.md and everything in /content.
@@ -76,11 +76,11 @@ Why: A long session full of failed attempts confuses the agent. A fresh session 
     "Done when" item. List every assumption and every [TODO]. Don't build yet.
     ```
 
-    Edit SPEC.md to resolve each assumption you disagree with. Ask for a revised plan if needed.
+4. **Settle the guesses.** Edit SPEC.md wherever you disagree with a guess. Ask for a new plan if you need one.
 
-4. **Build.** Approve the plan (or switch out of plan mode) and let the agent create the page.
+5. **Build.** Approve the plan and let Claude make the page.
 
-5. **Verify with evidence.** Paste:
+6. **Ask for proof.** Paste:
 
     ```text
     Preview index.html locally. Take screenshots at 375px and 1280px.
@@ -88,9 +88,11 @@ Why: A long session full of failed attempts confuses the agent. A fresh session 
     Fix failures, then show me the final screenshots and the list of [TODO]s.
     ```
 
-6. **Review like an owner.** Open the page in your own browser and on your phone (the agent can tell you how to open the local file). Write one batch of feedback, numbered, tied to SPEC.md, and send it. Re-verify.
+    You should see screenshots at two widths and a pass or fail for each "Done when" line.
 
-7. **Close the [TODO]s.** Write any missing copy in /content yourself, then ask the agent to update the page from it.
+7. **Review like an owner.** Open the page in your own browser and on your phone. Write one numbered list of feedback and send it. Ask for proof again.
+
+8. **Close the [TODO]s.** Write any missing words in /content yourself. Then ask Claude to update the page from them.
 
 :::figure
 id: route
@@ -121,6 +123,12 @@ steps:
 source: Exercise 2, steps 1 to 7
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **Claude builds before you approve.** You are not in plan mode. Press Shift+Tab and ask again.
+- **You fix the same thing three times.** Stop. Put the rule in SPEC.md, start a new session and ask again.
+- **You cannot open the page on your phone.** Ask Claude: "How do I view this page on my phone from my computer?"
 
 ## Done when
 
@@ -162,3 +170,4 @@ takeaway: A fail with a screenshot beats "looks great." Fix it, then re-run.
 source: Exercise 2, sample report
 :::
 
+A patio builder's proof list might include: "Phone number is tappable on a phone" and "Request an estimate button shows without scrolling".

@@ -2,16 +2,38 @@
 module: 1
 lesson_number: 5
 course: agent-build-line
-template: v2
+template: v3
 ---
 
 # Exercise 5: Measure Before You Keep It
 
 :::key-concept
-You'll run one real job three times from the same starting point: plain, with Graphify, and with Graphify plus Headroom. You'll compare the usage and the quality of each result, and decide from your own numbers which tools stay.
+At the end you know from your own numbers whether two cost-saving tools earn their place. You run one real job three times from the same start: plain, with Graphify, and with Graphify plus Headroom. You compare usage and quality, then decide.
 :::
 
-**Time:** 60 minutes · **You'll need:** Claude Code, Python 3.10 or later, `uv`, your repo · **Builds on:** Lesson 5
+**Time:** 60 minutes · **You'll need:** Claude Code, Python 3.10 or later, `uv`, your project · **Builds on:** Lesson 5
+
+:::video
+id: bl-ex5-setup
+kind: exercise-setup
+status: paused
+src: /learn/video/agent-build-line/bl-ex5-setup.mp4
+captions: /learn/video/agent-build-line/bl-ex5-setup.vtt
+poster: /learn/video/agent-build-line/bl-ex5-setup.jpg
+transcript: In this exercise you'll test two tools on your own project instead of trusting their numbers. Pick one job you do often. Run it plain and note the usage. Build a Graphify map and run it again. Wrap Claude Code with Headroom and run it a third time. Compare the usage and the results, then decide what stays.
+:::
+
+## Warm-up
+
+:::checkpoint
+Q: What makes this a fair test?
+- [ ] Running a different job each time
+- [x] The same job, from the same starting point, with the quality of each result checked
+- [ ] Running each one at a different time of day
+Why: Only the tool should change between runs. And a cheaper result that's worse isn't a saving.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,45 +58,25 @@ after:
 source: Exercise 5
 :::
 
-:::video
-id: bl-ex5-setup
-kind: exercise-setup
-status: paused
-src: /learn/video/agent-build-line/bl-ex5-setup.mp4
-captions: /learn/video/agent-build-line/bl-ex5-setup.vtt
-poster: /learn/video/agent-build-line/bl-ex5-setup.jpg
-transcript: In this exercise you'll test two tools on your own project instead of trusting their numbers. Pick one job you do often. Run it plain and note the usage. Build a Graphify map and run it again. Wrap Claude Code with Headroom and run it a third time. Compare the usage and the results, then decide what stays.
-:::
+1. **Pick the job.** Choose something you do often, like "add a field to the receipts form and update its tests". Write it in `notes/token-test.md`.
 
-## Warm-up
+2. **Run 1: plain.** Make a branch called `token-plain` from `main`. Type `/usage` and note it. Run the job in a new Claude Code session. Note `/usage` again.
 
-:::checkpoint
-Q: What makes this a fair test?
-- [ ] Running a different job each time
-- [x] The same job, from the same starting point, with the quality of each result checked
-- [ ] Running each one at a different time of day
-Why: Only the tool should change between runs. And a cheaper result that's worse isn't a saving.
-:::
+3. **Install Graphify.** Graphify makes a map of your project so the agent opens fewer files. Run `pip install graphifyy && graphify install`, or `pipx install graphifyy`. Back on `main`, run `/graphify .` and open `GRAPH_REPORT.md`. Add `graphify-out/` to `.gitignore`.
 
-## Steps
+4. **Run 2: with Graphify.** Make a branch called `token-graph` from `main`. Start a new session. Add to your request: "Use the graph in graphify-out to find your way around before opening files." Note the usage.
 
-1. **Pick the job.** Something you do often, like "add a field to the receipts form and update its tests." Write it in `notes/token-test.md`.
+5. **Install Headroom.** Headroom trims long output before the agent reads it. Run `uv tool install --python 3.13 "headroom-ai[all]"`, then `headroom doctor`.
 
-2. **Run 1: plain.** Make a branch `token-plain` from `main`. Note `/usage`, run the job in a new Claude Code session, note `/usage` again.
+6. **Run 3: both.** Make a branch called `token-both` from `main`. Start with `headroom wrap claude`. Run the same request as run 2. Note the usage and what `headroom savings` shows.
 
-3. **Install Graphify.** `pip install graphifyy && graphify install` (or `pipx install graphifyy`). Back on `main`, run `/graphify .` and open `GRAPH_REPORT.md`. Add `graphify-out/` to `.gitignore`.
+   You should now have three usage numbers for the same job.
 
-4. **Run 2: with Graphify.** Make a branch `token-graph` from `main`, start a new session, and add to your request: "Use the graph in graphify-out to find your way around before opening files." Note the usage.
+7. **Compare quality.** Do all three branches pass the tests? Is one clearly worse? Note it.
 
-5. **Install Headroom.** `uv tool install --python 3.13 "headroom-ai[all]"`, then `headroom doctor`.
+8. **Decide.** Keep a tool only if it saved a fifth or more and did not make the result worse. Write your decision and the date.
 
-6. **Run 3: Graphify plus Headroom.** Make a branch `token-both` from `main`, start with `headroom wrap claude`, and run the same request as run 2. Note the usage and `headroom savings`.
-
-7. **Compare quality.** Do all three branches pass the tests? Is any one clearly worse? Note it.
-
-8. **Decide.** Keep a tool only if it saved a fifth or more without making the result worse. Write your decision and the date.
-
-9. **Clean up.** Delete the three test branches. If you're dropping Headroom, run `headroom unwrap claude`.
+9. **Clean up.** Delete the three test branches. If you are dropping Headroom, run `headroom unwrap claude`.
 
 :::figure
 id: route
@@ -104,6 +106,12 @@ steps:
 source: Exercise 5, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The runs are not comparable.** Each one must start from `main` in a new session with the same request. Redo the one that did not.
+- **`pip` or `uv` is not found.** Ask Claude Code: "Install Python and uv on this computer and show me each command first."
+- **The savings are small.** That is a fair result on a small project. Drop the tool and test again when the project grows.
 
 ## Done when
 
@@ -141,6 +149,8 @@ rows:
 takeaway: All three passed the tests. Retest in three months as the project grows.
 source: Exercise 5, Rolling Ledger example
 :::
+
+A patio builder with a ten-page site may find neither tool is worth it yet. That is a good answer too.
 :::
 
 :::coached

@@ -2,16 +2,28 @@
 module: 1
 lesson_number: 2
 course: cursor
-template: v2
+template: v3
 ---
 
 # Exercise 2: Build the Page With a Small Agent Team
 
 :::key-concept
-You'll build the first version of your site from `SPEC.md` with one agent, then run parallel agents in separate worktrees for independent jobs, and race several attempts at the hero section with `/best-of-n`. At the end you'll have a working one-page site and a feel for supervising more than one agent.
+At the end you have a working one-page site built from `SPEC.md`. One agent builds the first version. Then two agents work at the same time on separate jobs. Last, several agents each try the top section and you keep the best one.
 :::
 
 **Time:** 35 minutes · **You'll need:** Grok Build, your project folder with `SPEC.md` from Exercise 1 · **Builds on:** Lesson 2
+
+## Warm-up
+
+:::checkpoint
+Q: Which pair of tasks is safe to run as parallel agents?
+- [ ] Rewrite the hero section, and restyle the hero section's button
+- [x] Write content/faq.md from your notes, and compress every image in /images
+- [ ] Rename index.html, and add a new section to index.html
+Why: Parallel agents work best when each touches different files. The other pairs edit the same file and will collide.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,21 +48,9 @@ after:
 source: Exercise 2
 :::
 
-## Warm-up
+1. **Turn on version history.** Git is the tool that saves versions of a project. If your folder does not use it yet, ask the agent: "Initialize a git repository here and commit SPEC.md with the message 'Add site spec'."
 
-:::checkpoint
-Q: Which pair of tasks is safe to run as parallel agents?
-- [ ] Rewrite the hero section, and restyle the hero section's button
-- [x] Write content/faq.md from your notes, and compress every image in /images
-- [ ] Rename index.html, and add a new section to index.html
-Why: Parallel agents work best when each touches different files. The other pairs edit the same file and will collide.
-:::
-
-## Steps
-
-1. **Make it a Git repository.** If your folder isn't one yet, ask Agent: "Initialize a git repository here and commit SPEC.md with the message 'Add site spec'." Worktrees need Git.
-
-2. **Build version one with a single agent.** Use the brief structure from the lesson:
+2. **Build version one with a single agent.** Use the brief shape from the lesson:
 
 ```text
 Goal: Build the one-page site described in SPEC.md.
@@ -63,11 +63,13 @@ and 1280px wide, and you've shown me screenshots of both.
 Commit when done with a clear message. Ask before anything outside this.
 ```
 
-3. **Steer once.** While it works, queue one message (press Enter) such as "Make the call-to-action button say 'Book a 15-minute call'." Watch it pick that up after the current step.
+3. **Steer once.** While it works, type one more message and press Enter. For example: "Make the call-to-action button say 'Book a 15-minute call'." It picks that up after its current step.
 
-4. **Review.** Read the diff and screenshots. Open `index.html` in your browser. Ask for one fix if something's off, then make sure it's committed.
+4. **Review.** Read the diff and the screenshots. Open `index.html` in your browser.
 
-5. **Run two agents in parallel.** In the Agents Window, start two agents, each in its own worktree:
+   You should see your one-page site. Ask for one fix if something is off. Then make sure the work is saved as a commit.
+
+5. **Run two agents at once.** A worktree is a separate copy of the project, so two agents do not trip over each other. In the Agents Window, start two agents, each in its own worktree:
 
 ```text
 Agent A: Write content/faq.md with six short questions and answers a
@@ -81,9 +83,9 @@ placeholders, button contrast, link text. List problems and fix them in
 index.html and styles.css only. Don't change any wording.
 ```
 
-6. **Bring results in one at a time.** Review Agent B's diff first and bring it into your main folder (in the Agents Window, or with `/apply-worktree` in the Editor). Then review Agent A's file and bring it in. Commit.
+6. **Bring the results in one at a time.** Review Agent B's diff first. Bring it into your main folder from the Agents Window, or with `/apply-worktree` in the Editor. Then do the same for Agent A's file. Commit.
 
-7. **Race the hero.** In the Editor's agent input:
+7. **Race the top section.** In the Editor's agent box, paste:
 
 ```text
 /best-of-n Redesign the hero section of index.html to feel warm and
@@ -91,9 +93,9 @@ trustworthy for independent food truck owners. Keep the exact headline and
 button text. Follow SPEC.md. Plain HTML and CSS only.
 ```
 
-Use models your plan includes. Open each result in the browser at phone width, pick one, apply it with `/apply-worktree`, and delete the others with `/delete-worktree`.
+   Use models your plan includes. Open each result in the browser at phone width. Pick one and apply it with `/apply-worktree`. Delete the others with `/delete-worktree`.
 
-8. **Clean up.** Ask: "Run git worktree list and tell me if any worktrees are left over." Delete leftovers you don't need.
+8. **Clean up.** Ask: "Run git worktree list and tell me if any worktrees are left over." Delete the ones you do not need.
 
 :::figure
 id: route
@@ -124,27 +126,18 @@ source: Exercise 2, steps 1 to 8
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The worktree option is missing.** The folder is not using Git yet. Do step 1 again.
+- **Two results change the same file and clash.** Apply one. Ask the other agent to redo its work on top of the new version.
+- **The race uses more credits than you expected.** Run it with two models, not four.
+
 ## Done when
 
 - [ ] A working `index.html` and `styles.css` built from `SPEC.md` are committed
 - [ ] Two parallel agents finished separate jobs in separate worktrees, and both results are in your main folder
 - [ ] You compared at least two `/best-of-n` hero versions and kept one
 - [ ] No stray worktrees are left
-
-:::coached
-**For 1-on-1 coaching clients.** Run a real sprint with an agent team.
-
-1. Break your real spec into five to eight tasks and mark which can run in parallel (different files) and which must be sequential.
-2. Run one batch of two or three parallel agents on your real project, timing how long each review takes you.
-3. Use `/best-of-n` on the one design decision you've been stuck on, and write two sentences on why you picked the winner.
-
-**Bring to your session:** your task breakdown, the review times, and the best-of-n results.
-
-**Your coach will:**
-- Check your task split for hidden file collisions
-- Help you set a sustainable number of parallel agents for your review capacity
-- Review the chosen design against your audience
-:::
 
 :::figure
 id: result
@@ -161,3 +154,19 @@ rows:
 source: Exercise 2, Rolling Ledger example
 :::
 
+A patio builder could have one agent write the FAQ about pavers and drainage while a second checks the page reads well on a phone.
+
+:::coached
+**For 1-on-1 coaching clients.** Run a real sprint with an agent team.
+
+1. Break your real spec into five to eight tasks and mark which can run in parallel (different files) and which must be sequential.
+2. Run one batch of two or three parallel agents on your real project, timing how long each review takes you.
+3. Use `/best-of-n` on the one design decision you've been stuck on, and write two sentences on why you picked the winner.
+
+**Bring to your session:** your task breakdown, the review times, and the best-of-n results.
+
+**Your coach will:**
+- Check your task split for hidden file collisions
+- Help you set a sustainable number of parallel agents for your review capacity
+- Review the chosen design against your audience
+:::

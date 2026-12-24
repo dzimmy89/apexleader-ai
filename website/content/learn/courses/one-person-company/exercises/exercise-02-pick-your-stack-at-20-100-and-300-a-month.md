@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 2
 course: one-person-company
-template: v2
+template: v3
 ---
 
 # Exercise 2: Choose and Price Your Stack
 
 :::key-concept
-You'll pick a real AI stack for your budget tier, check every plan's current price, region and usage limits on the vendor pages, and end with a one-page Stack Decision you can act on today.
+At the end you have a one-page Stack Decision. A stack is the set of AI plans you pay for. You pick plans that fit your budget, check each price and rule on the company's own page, and write down what you will buy today.
 :::
 
 **Time:** 30 minutes · **You'll need:** Your Delegation Map from Exercise 1, a browser, any AI chat · **Builds on:** Lesson 2
@@ -59,11 +59,11 @@ after:
 source: Exercise 2
 :::
 
-1. **Pick your tier.** Write down your honest monthly AI budget: $20, $100 or $300. If unsure, start at $20. You can move up after a month of real use.
+1. **Pick your budget.** Write down what you can honestly spend on AI each month: $20, $100 or $300. If unsure, start at $20. You can move up after a month of real use.
 
-2. **List your jobs.** From your Delegation Map, copy the top three jobs by minutes from the two agent piles.
+2. **List your jobs.** From your Delegation Map, copy the three jobs with the most minutes from the two agent piles.
 
-3. **Draft the stack.** Use the Lesson 2 shapes for your tier. Then run this prompt:
+3. **Draft the stack.** Use the Lesson 2 shapes for your budget. Then send this request:
 
 ```text
 I run [business, or "Rolling Ledger", a bookkeeping service for food truck owners].
@@ -75,12 +75,14 @@ List any overlaps where I pay twice for the same job.
 Do not state prices. List the pricing and eligibility pages I must check.
 ```
 
-4. **Verify on vendor pages.** For each plan in your stack, open the vendor's pricing page and help center and note: current monthly price, your region's eligibility, whether there's a waitlist, and how usage limits work. Useful starting points:
-   - Claude Duet eligibility: support.claude.com, "Get started with Claude Duet"
-   - Dots eligibility: help.openai.com, "Getting started with your dot"
-   - Grok Bot plans: docs.x.ai, Grok Bot FAQ, and x.ai/news/grok-bot-more-plans
+   You should see a table that matches each job to a tool, with any gaps and overlaps.
 
-5. **Total it.** Add the verified prices. If you are over your line, drop the specialist with the fewest job minutes.
+4. **Check each plan on its own page.** Open the pricing page and the help page for each plan. Note four things: the monthly price, whether your country is covered, whether there is a waitlist and how usage limits work. Good places to start:
+   - Claude Duet: support.claude.com, "Get started with Claude Duet"
+   - Dots: help.openai.com, "Getting started with your dot"
+   - Grok Bot: docs.x.ai, Grok Bot FAQ, and x.ai/news/grok-bot-more-plans
+
+5. **Add it up.** Total the prices you checked. If you are over budget, drop the extra tool that covers the fewest minutes.
 
 6. **Write your Stack Decision** in your Delegation Map doc:
 
@@ -94,7 +96,7 @@ Monthly total (verified on vendor pages): $___
 Review date (90 days): ______
 ```
 
-7. **Sign up for your main office only.** Leave specialists until you have used the main one for a week.
+7. **Sign up for your main plan only.** Leave the extras until you have used the main one for a week.
 
 :::figure
 id: route
@@ -127,17 +129,23 @@ source: Exercise 2, steps 1 to 7
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **A product is not offered in your country.** Write "not yet" and move on. Do not pay and hope.
+- **Two tools do the same job.** Keep the one that covers more of your three jobs. Drop the other.
+- **The AI quoted a price.** Ignore it. Prices change. Use the company's page.
+
 ## Done when
 
-- [ ] Your top three jobs each map to one tool, with gaps noted
-- [ ] Every plan's price, region and limits were checked on the vendor's own page
-- [ ] The verified total is at or under your budget line
+- [ ] Your top three jobs each match one tool, with gaps noted
+- [ ] You checked every plan's price, country rules and limits on the company's own page
+- [ ] The checked total is at or under your budget
 - [ ] No two plans cover the same job
-- [ ] Your Stack Decision is saved with a 90-day review date
+- [ ] Your Stack Decision is saved with a review date 90 days out
 
 :::example
 title: See an example result
-Here is a Stack Decision for the sample business, Rolling Ledger, using the top jobs from its example Delegation Map. Prices are examples; check the vendor pages for yours.
+Here is a Stack Decision for the sample business, Rolling Ledger. It uses the top jobs from the example Delegation Map. Prices are examples. Check the company pages for yours.
 
 :::video
 id: opc-ex2-reveal
@@ -190,6 +198,8 @@ Always-on agent: Claude Duet waitlist (eligibility checked: yes, US account on C
 Monthly total (verified on vendor pages): about $20, example only
 Review date (90 days): 90 days from today
 ```
+
+A patio builder on a $20 budget would likely land in the same place: one chat plan for quotes, reminder texts and review requests.
 :::
 
 :::coached

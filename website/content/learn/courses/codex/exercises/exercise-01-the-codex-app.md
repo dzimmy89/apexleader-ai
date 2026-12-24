@@ -2,16 +2,28 @@
 module: 1
 lesson_number: 1
 course: codex
-template: v2
+template: v3
 ---
 
 # Exercise 1: Build Your First Internal Tool With Codex
 
 :::key-concept
-You'll set up a Codex project with an `AGENTS.md` brief, then have Codex build a one-file price quote calculator, test it in the in-app browser, and commit it. At the end you'll have a working tool you can use on sales calls and a project folder ready for the rest of the course.
+At the end you have a working price quote calculator you can use on sales calls. Codex builds it as one file from your pricing rules. You check the math, ask for one visual change and save a version.
 :::
 
-**Time:** 25 minutes · **You'll need:** The ChatGPT desktop app with Codex, a ChatGPT plan that includes Codex, your pricing (or the sample below) · **Builds on:** Lesson 1
+**Time:** 25 minutes · **You'll need:** the ChatGPT desktop app with Codex, a ChatGPT plan that includes Codex, your pricing (or the sample below) · **Builds on:** Lesson 1
+
+## Warm-up
+
+:::checkpoint
+Q: Where should Codex's standing rules for your business live?
+- [ ] In a long first message you paste at the start of every chat
+- [x] In an `AGENTS.md` file in the project folder
+- [ ] In Codex's memory, so you never have to write them down
+Why: `AGENTS.md` is read by every Codex task in that project, travels with the folder, and is also read by other coding agents like Grok Build and Copilot.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,23 +48,11 @@ after:
 source: Exercise 1
 :::
 
-## Warm-up
+1. **Install and sign in.** Install the ChatGPT desktop app, sign in and switch to Codex. Open settings and find the **Usage** panel. That is where you check your credits.
 
-:::checkpoint
-Q: Where should Codex's standing rules for your business live?
-- [ ] In a long first message you paste at the start of every chat
-- [x] In an `AGENTS.md` file in the project folder
-- [ ] In Codex's memory, so you never have to write them down
-Why: `AGENTS.md` is read by every Codex task in that project, travels with the folder, and is also read by other coding agents like Grok Build and Copilot.
-:::
+2. **Create the project folder.** Make an empty folder called `<yourbusiness>-tools`. Add it as a project. No business yet? Use **Rolling Ledger**, monthly bookkeeping for independent food truck owners.
 
-## Steps
-
-1. **Install and sign in.** Install the ChatGPT desktop app, sign in, and switch to Codex. Open settings and find the **Usage** panel so you know where to check credits.
-
-2. **Create the project folder.** Make a folder called `<yourbusiness>-tools` with nothing else in it, and add it as a project. If you don't have a business settled, use **Rolling Ledger**, a monthly bookkeeping service for independent food truck owners.
-
-3. **Add your pricing rules.** Create `pricing-rules.md` in the folder. Use your own, or this sample:
+3. **Add your pricing rules.** Create `pricing-rules.md` in the folder. Use your own rules, or this sample:
 
 ```text
 # Rolling Ledger pricing (sample)
@@ -63,7 +63,7 @@ Why: `AGENTS.md` is read by every Codex task in that project, travels with the f
 - Catch-up bookkeeping: quoted separately, not in this calculator
 ```
 
-4. **Write AGENTS.md with Codex.** Send:
+4. **Write AGENTS.md with Codex.** This file holds the standing rules for the project. Send:
 
 ```text
 Write AGENTS.md for this project. Include: a two-line summary of Rolling
@@ -74,9 +74,9 @@ submit data to outside services"; "explain every change in plain English".
 Show me the file before saving.
 ```
 
-Edit anything that doesn't sound like you, then let it save.
+   Edit anything that does not sound like you. Then let it save.
 
-5. **Build the calculator.**
+5. **Build the calculator.** Send:
 
 ```text
 Build quote-calculator.html as a single file using pricing-rules.md.
@@ -87,9 +87,11 @@ separately. Open it in the in-app browser and test these three cases:
 Show me the results next to what pricing-rules.md says they should be.
 ```
 
-6. **Check the math yourself.** Work out one of the three cases by hand. If anything's off, tell Codex which rule it got wrong.
+   You should see the calculator open in the in-app browser with three test cases.
 
-7. **Comment in the browser.** Use the in-app browser to comment on one visual detail ("make the total larger and bold") and confirm Codex applies it.
+6. **Check the math yourself.** Work out one of the three cases by hand. If it is off, tell Codex which rule it got wrong.
+
+7. **Comment in the browser.** Use the in-app browser to comment on one visual detail, such as "make the total larger and bold". Check Codex applies it.
 
 8. **Save a version.** Ask: "Make this folder a git repository and commit everything with a clear message. Don't push anywhere yet."
 
@@ -122,6 +124,12 @@ source: Exercise 1, steps 1 to 8
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **A total is wrong.** Name the rule and the right answer: "Extra accounts are $25 each, so this case is $199."
+- **Codex made several files.** Say: "One file only, quote-calculator.html. Remove the others."
+- **You cannot find Codex in the app.** Update the app. Check your plan includes Codex on the Usage panel.
+
 ## Done when
 
 - [ ] Your tools project folder has `AGENTS.md`, `pricing-rules.md` and `quote-calculator.html`
@@ -129,21 +137,6 @@ note: Times are estimates
 - [ ] You made one change by commenting in the in-app browser
 - [ ] The folder is a Git repository with at least one commit
 - [ ] You know where the Usage panel is
-
-:::coached
-**For 1-on-1 coaching clients.** Build the tool your sales calls actually need.
-
-1. Write your real pricing rules, including edge cases you usually handle in your head.
-2. Have Codex build the calculator, then generate ten test cases from the rules and check every result.
-3. Ask Codex to add a "copy quote summary" button that produces a short, plain text summary you can paste into an email you send yourself.
-
-**Bring to your session:** your pricing rules, the calculator, and the ten test cases with any mismatches.
-
-**Your coach will:**
-- Review your pricing logic for gaps and confusing tiers
-- Check the calculator against tricky cases
-- Help you decide where the tool should live and who can use it
-:::
 
 :::figure
 id: result
@@ -160,3 +153,19 @@ takeaway: Work one out by hand. If it differs, tell Codex which rule it got wron
 source: Exercise 1, sample pricing rules
 :::
 
+A patio builder could build a rough estimator: square feet times a material rate, plus base prep. Label it "estimate only, final price after site visit".
+
+:::coached
+**For 1-on-1 coaching clients.** Build the tool your sales calls actually need.
+
+1. Write your real pricing rules, including edge cases you usually handle in your head.
+2. Have Codex build the calculator, then generate ten test cases from the rules and check every result.
+3. Ask Codex to add a "copy quote summary" button that produces a short, plain text summary you can paste into an email you send yourself.
+
+**Bring to your session:** your pricing rules, the calculator, and the ten test cases with any mismatches.
+
+**Your coach will:**
+- Review your pricing logic for gaps and confusing tiers
+- Check the calculator against tricky cases
+- Help you decide where the tool should live and who can use it
+:::

@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 5
 course: claude-for-founders
-template: v2
+template: v3
 ---
 
 # Exercise 5: Hand Cowork a Real Filing Job and a Weekly Brief
 
 :::key-concept
-You'll give Cowork a messy working folder and get back a clean, renamed, sorted folder with an index spreadsheet and a themes report, then schedule a weekly draft-only inbox brief. At the end you have an organized folder system and an automated Monday briefing.
+At the end a messy folder on your computer is clean. The files are renamed and sorted, with a spreadsheet that lists them and a short report. You also have a brief of your inbox that runs every Monday and only drafts.
 :::
 
-**Time:** 30 minutes · **You'll need:** A paid Claude plan (Pro, Max or Ultra), the Claude Desktop app, 10 to 20 non-sensitive business files, Gmail connected from Exercise 3 · **Builds on:** Lesson 5
+**Time:** 30 minutes · **You'll need:** A paid Claude plan (Pro, Max or Ultra), the Claude Desktop app, 10 to 20 business files with nothing sensitive in them, Gmail connected from Exercise 3 · **Builds on:** Lesson 5
 
 :::figure
 id: start
@@ -48,10 +48,15 @@ Why: Manual lets you see and approve every step on a new folder. Move to Auto on
 
 ## Steps
 
-1. Create a folder called "Cowork Inbox." Copy in 10 to 20 non-sensitive files: drafts, notes, screenshots, call notes, marketing ideas. No bank statements, IDs, passwords or client personal data. If you're using the sample business, ask Claude in a normal chat to generate ten short sample documents for Rolling Ledger (call notes, a flyer draft, a vendor quote) and save them there.
-2. Back up the folder (copy it somewhere else) before you start.
-3. Open the Claude Desktop app and connect the "Cowork Inbox" folder. If you see Chat and Cowork options, choose Cowork. Set the mode to **Manual**.
-4. Add folder instructions:
+1. **Make the folder.** Call it "Cowork Inbox". Copy in 10 to 20 files: drafts, notes, screenshots, call notes. No bank statements, IDs, passwords or client details.
+
+2. **Back it up.** Copy the whole folder somewhere else before you start.
+
+3. **Connect the folder.** Open the Claude Desktop app and connect "Cowork Inbox". If you see Chat and Cowork, choose Cowork. Set the mode to **Manual**.
+
+   You should see the folder name in the app.
+
+4. **Add folder instructions:**
 
 ```text
 Working files for my business. Name files YYYY-MM-DD_source_topic in lowercase
@@ -59,7 +64,7 @@ with hyphens. Never delete. Move anything unclear to /Unsure. Reports go in
 /Reports as .docx. Spreadsheets go in /Reports as .xlsx.
 ```
 
-5. Give the task:
+5. **Give the job:**
 
 ```text
 Rename every file in this folder using the folder naming rule. Sort them into
@@ -69,9 +74,13 @@ one page on the recurring themes across these files and 3 suggested next actions
 Do not delete anything. Show me your plan before you start.
 ```
 
-6. Review the plan, correct anything off, then approve steps as they come. Deny at least one step you'd do differently and tell Claude why.
-7. Check the result: open index.xlsx and themes.docx, spot-check five renamed files, and look in /Unsure.
-8. Schedule the Monday brief. Type `/schedule` or open **Scheduled** in the sidebar:
+   You should see a plan before anything moves.
+
+6. **Review the plan.** Correct anything that looks off. Approve steps as they come. Deny at least one step and tell Claude why.
+
+7. **Check the result.** Open index.xlsx and themes.docx. Spot-check five renamed files. Look in /Unsure.
+
+8. **Schedule the Monday brief.** Type `/schedule` or open **Scheduled** in the sidebar. Then send:
 
 ```text
 Every Monday at 8am: search my Gmail for customer or prospect emails from the
@@ -79,7 +88,9 @@ last 7 days that I haven't replied to. Write a one-page brief: who, what they
 need, urgency, and a suggested reply. Draft only. Do not send, label or delete.
 ```
 
-9. Run the scheduled task once on demand to confirm it works, and read the output.
+9. **Run it once now.** Start the scheduled job by hand and read what it makes.
+
+   You should see a short brief and drafts, with nothing sent.
 
 :::figure
 id: route
@@ -116,9 +127,15 @@ source: Exercise 5, steps 1 to 9
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **Claude wants to delete a file.** Deny it. The folder rule says never delete. Ask it to move the file to /Unsure.
+- **A file got the wrong name.** Tell Claude the right date or topic. It will rename it.
+- **The Monday brief did not run.** Scheduled jobs that use a folder need the Claude app open. Leave it open on Monday morning.
+
 ## Done when
 
-- [ ] The folder is sorted into subfolders with consistent file names and nothing deleted
+- [ ] The folder is sorted into subfolders with tidy file names and nothing deleted
 - [ ] index.xlsx and themes.docx exist in /Reports and match the files
 - [ ] You approved and denied at least one action in Manual mode
 - [ ] A weekly draft-only inbox brief is scheduled and has run once
@@ -162,3 +179,4 @@ source: Exercise 5, steps 5 to 7
 note: Illustrative example
 :::
 
+A patio builder could point Cowork at a folder of job photos and supplier quotes, sorted by customer and date.

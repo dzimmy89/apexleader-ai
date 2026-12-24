@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 4
 course: build-product-and-site
-template: v2
+template: v3
 ---
 
 # Exercise 4: Put Your Site in GitHub and Ship One Change by Pull Request
 
 :::key-concept
-You'll publish your site folder to a GitHub repository with a safe .gitignore, add "agents never merge" to your rules, and run one full change through a branch and pull request that you review and merge yourself.
+At the end your site folder is saved on GitHub with a list of files that must never be uploaded. Your rules say AI builders never approve their own work. And you have run one real change through a pull request that you reviewed and approved yourself.
 :::
 
-**Time:** 30 minutes · **You'll need:** a GitHub account with two-factor authentication on, your coding agent (Claude Code, Grok Build or Codex), your project folder from Exercise 3 · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** a GitHub account with two-factor authentication on, your AI builder, your project folder from Exercise 3 · **Builds on:** Lesson 4
 
 :::figure
 id: start
@@ -48,9 +48,9 @@ Why: Once pushed, a key stays in the history and may already be copied. Rotating
 
 ## Steps
 
-1. **Secure your account.** On github.com, confirm two-factor authentication is on (Settings, Password and authentication). If you plan to let the agent use the `gh` tool, install it when the agent asks and log in yourself in the browser.
+1. **Secure your account.** On github.com, open Settings, then Password and authentication. Check two-factor authentication is on.
 
-2. **Create the repository.** Paste into your coding agent:
+2. **Put the folder on GitHub.** Paste into your builder:
 
     ```text
     Turn this folder into a git repository and publish it to GitHub as a new
@@ -63,9 +63,11 @@ Why: Once pushed, a key stays in the history and may already be copied. Rotating
     Use the gh tool. If I need to log in, stop and tell me.
     ```
 
-    Read the file list. Approve only if it's what you expect. (Prefer GitHub Desktop? Use **Add an existing repository**, then **Publish repository**, and check the file list in the Changes tab yourself.)
+    You should see a list of files, and the builder waiting for your OK.
 
-3. **Add the approval rules.** Ask the agent to add these lines to AGENTS.md, on a branch, via a pull request:
+3. **Read the list.** Approve only if it is what you expect. If the builder asks you to log in to GitHub, do that yourself in the browser.
+
+4. **Add the approval rules.** Ask the builder to add these lines to AGENTS.md, on a branch, through a pull request. A branch is a draft copy. A pull request sets a change out for your review:
 
     ```text
     - Never commit directly to main. Always work on a branch and open a pull request.
@@ -73,9 +75,11 @@ Why: Once pushed, a key stays in the history and may already be copied. Rotating
     - Every pull request includes a summary, screenshots and the list of files changed.
     ```
 
-4. **Review and merge that pull request yourself.** Open it on github.com, read **Files changed**, then click **Merge pull request**. You've just used the approval gate for the first time.
+5. **Approve it yourself.** Open the pull request on github.com. Read **Files changed**. Click **Merge pull request**.
 
-5. **Ship one real change.** Pick a small improvement from your [TODO]s or feedback list (for example tightening the FAQ). Paste:
+    You should see the three new lines in AGENTS.md on GitHub.
+
+6. **Ship one real change.** Pick a small fix from your [TODO]s. Paste:
 
     ```text
     On a new branch, make this change: [your change].
@@ -85,9 +89,9 @@ Why: Once pushed, a key stays in the history and may already be copied. Rotating
     Don't merge.
     ```
 
-6. **Review it like an owner.** Check the summary, scan Files changed for surprises (new scripts, deleted blocks, .gitignore edits), look at the screenshots. Leave at least one comment asking for a tweak, have the agent address it on the same branch, then merge.
+7. **Review it like an owner.** Read the summary. Scan Files changed for surprises. Look at the screenshots. Leave one comment asking for a tweak. When the builder has fixed it, merge.
 
-7. **Practice undo.** On the merged pull request, find the **Revert** button but don't click it. Or ask your agent: "How would I undo the last merge if I needed to?" Note the answer in a file called `RUNBOOK.md` in the repo (via a pull request, of course).
+8. **Learn the undo.** On the merged pull request, find the **Revert** button. Do not click it. Write where it is in a file called `RUNBOOK.md`, added through a pull request.
 
 :::figure
 id: route
@@ -116,6 +120,12 @@ steps:
 source: Exercise 4, steps 1 to 7
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The file list includes something private.** Say no. Ask the builder to add it to .gitignore, the list of files that stay off GitHub, and show the list again.
+- **The builder merged its own pull request.** Check the three rules are in AGENTS.md. Lesson 4 shows how to lock the main copy.
+- **You prefer buttons to commands.** Use GitHub Desktop: **Add an existing repository**, then **Publish repository**.
 
 ## Done when
 
@@ -158,3 +168,4 @@ notes:
 source: Exercise 4, step 3
 :::
 
+A patio builder's first real change might be adding the service area to the footer.

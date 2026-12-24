@@ -2,38 +2,16 @@
 module: 1
 lesson_number: 3
 course: t3-code
-template: v2
+template: v3
 ---
 
 # Exercise 3: The Before and After
 
 :::key-concept
-You'll do the same small job on your site twice: once the messy way, in a long thread with corrections typed as chat, and once with the habits from Lesson 3. Then you'll compare tokens, turns and results. At the end you'll have your own evidence for which habits matter, written into your project's brief.
+At the end you have your own numbers on which working habits save time and tokens. You do the same small job twice. First the messy way, in a long thread full of corrections. Then with the habits from Lesson 3. You compare and write your top three habits into your project brief.
 :::
 
-**Time:** 40 minutes · **You'll need:** T3 Code with at least one agent, your site's repository, an existing thread with a few messages in it (any earlier job works) · **Builds on:** Lesson 3
-
-:::figure
-id: start
-kind: compare
-eyebrow: Exercise 3 · 40 minutes
-title: Where you start, and what you'll have in 40 minutes
-alt: You start with an old thread full of messages and habits you haven't measured. You finish with the same FAQ job done twice, a two-row table comparing messages, tokens, minutes and quality, a saved t3.json setup script, only the clean second round's changes kept, and your top three habits written into AGENTS.md.
-before:
-  label: Where you start
-  title: Habits you haven't measured
-  items:
-    - An old thread with several messages
-    - T3 Code and one agent
-after:
-  label: What you'll have
-  title: Your own evidence
-  items:
-    - A before-and-after table
-    - t3.json saved
-    - Your top three habits in AGENTS.md
-source: Exercise 3
-:::
+**Time:** 40 minutes · **You'll need:** T3 Code with at least one agent, your site's project, an existing thread with a few messages in it · **Builds on:** Lesson 3
 
 :::video
 id: t3-ex3-setup
@@ -57,15 +35,37 @@ Why: Every turn carries the conversation so far. Caching makes repeated parts ch
 
 ## Steps
 
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 3 · 40 minutes
+title: Where you start, and what you'll have in 40 minutes
+alt: You start with an old thread full of messages and habits you haven't measured. You finish with the same FAQ job done twice, a two-row table comparing messages, tokens, minutes and quality, a saved t3.json setup script, only the clean second round's changes kept, and your top three habits written into AGENTS.md.
+before:
+  label: Where you start
+  title: Habits you haven't measured
+  items:
+    - An old thread with several messages
+    - T3 Code and one agent
+after:
+  label: What you'll have
+  title: Your own evidence
+  items:
+    - A before-and-after table
+    - t3.json saved
+    - Your top three habits in AGENTS.md
+source: Exercise 3
+:::
+
 1. **Pick the job.** Add an FAQ section to your home page with four questions. For Rolling Ledger, use: "What does monthly bookkeeping include?", "Do I need to switch banks?", "How do I send receipts?", "What if I'm behind on my books?"
 
-2. **Round 1, the messy way.** Open an existing thread that already has several messages in it, on the current checkout. Send: "Add an FAQ section to the home page." Fix everything by typing corrections in the chat ("no, put it below pricing", "undo the font change"). Stop when it looks right, or after eight messages.
+2. **Round 1, the messy way.** Open a thread that already has several messages, on the current checkout. Send: "Add an FAQ section to the home page." Fix everything by typing corrections, such as "no, put it below pricing". Stop when it looks right, or after eight messages.
 
-3. **Record Round 1.** Write down the number of messages you sent, the tokens the thread used (from the thread or the Usage page), the minutes it took, and a quality score from 1 to 5. Then throw the changes away (discard the working tree changes or revert to before the job).
+3. **Record Round 1.** Write down four numbers: messages you sent, tokens the thread used, minutes it took and a quality score from 1 to 5. Then throw the changes away by reverting to before the job.
 
-4. **Write a setup script.** Ask an agent in a fresh thread: "Write a t3.json for this project with defaultThreadEnvMode set to worktree, an install script that runs on worktree creation, and a preview script. Use the schema at https://t3.codes/schema/t3.json." Review it and save it.
+4. **Write a setup script.** In a fresh thread, ask: "Write a t3.json for this project with defaultThreadEnvMode set to worktree, an install script that runs on worktree creation, and a preview script. Use the schema at https://t3.codes/schema/t3.json." Review it and save it.
 
-5. **Round 2, with the habits.** Start a **new** thread in a **new worktree** and send one brief:
+5. **Round 2, with the habits.** Save the four questions and short answers to `notes/faq.md`. Start a **new** thread in a **new worktree** and send one brief:
 
 ```text
 Goal: Add an FAQ section to index.html with the four questions in
@@ -75,15 +75,15 @@ fonts and colours. No new scripts.
 Done when: It looks right at 375px and 1280px, with screenshots.
 ```
 
-(Save the four questions and short answers to `notes/faq.md` first.)
+   You should see the FAQ below pricing, with nothing else changed.
 
-6. **Fix with the tools, not the chat.** If something goes wrong, use **Revert to this message** and send a clearer prompt. For small fixes, comment on the line in the diff. Put any side question in a side chat.
+6. **Fix with the tools.** If something goes wrong, use **Revert to this message** and send a clearer request. For small fixes, comment on the line in the diff. Put any side question in a side chat.
 
-7. **Record Round 2.** Same four numbers: messages, tokens, minutes, quality.
+7. **Record Round 2.** The same four numbers: messages, tokens, minutes, quality.
 
 8. **Compare.** Put both rounds in a two-row table in `notes/before-after.md`.
 
-9. **Write your habits down.** Add your top three habits to `AGENTS.md` under "How I work with agents", based on what your numbers showed.
+9. **Write your habits down.** Add your top three habits to `AGENTS.md` under "How I work with agents". Base them on your numbers.
 
 :::figure
 id: route
@@ -113,6 +113,12 @@ steps:
 source: Exercise 3, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **Round 2 costs more than Round 1.** That can happen on a tiny job. Note it. The gap shows on longer work.
+- **You cannot throw away Round 1.** Ask the agent: "Discard all uncommitted changes in this folder."
+- **The setup script fails.** Paste the error to the agent and ask it to fix `t3.json`.
 
 ## Done when
 
@@ -151,6 +157,8 @@ takeaway: "Top three habits: one job per thread, revert instead of undo, brief w
 note: Example run. Your numbers will differ.
 source: Exercise 3, Rolling Ledger example
 :::
+
+A patio builder could run the same test with "add a warranty section below the gallery".
 :::
 
 :::coached

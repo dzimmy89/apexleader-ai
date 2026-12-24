@@ -2,38 +2,16 @@
 module: 1
 lesson_number: 2
 course: agent-skills
-template: v2
+template: v3
 ---
 
 # Exercise 2: Grill It, Design It, Keep It
 
 :::key-concept
-You'll take one small idea for your site through all three starter skills: `/grill-me` turns it into a clear plan, `frontend-design` turns the plan into one screen with a point of view, and `skill-creator` turns what worked into a skill you'll reuse. At the end you'll have a plan, a screen in its own branch, and your first home-made skill.
+At the end you have taken one small idea through three starter skills. `/grill-me` asks you questions until the idea is a clear plan. `frontend-design` turns the plan into one screen. `skill-creator` saves what worked as a skill of your own.
 :::
 
 **Time:** 50 minutes · **You'll need:** Claude Code installed and signed in, your site's folder (or the Rolling Ledger site), one small idea for the site · **Builds on:** Lesson 2
-
-:::figure
-id: start
-kind: compare
-eyebrow: Exercise 2 · 50 minutes
-title: Where you start, and what you'll have in 50 minutes
-alt: You start with Claude Code and one small idea for your site in a single sentence. You finish with a one-page plan from a grilling session with your question counts, one screen built on its own branch with the generic AI tells removed, and a new-page skill that starts every future page with a grilling session, with nothing changed on main.
-before:
-  label: Where you start
-  title: One sentence
-  items:
-    - Claude Code, your site
-    - '"A page to book a free 15-minute call"'
-after:
-  label: What you'll have
-  title: A plan, a screen and a skill
-  items:
-    - A one-page plan from /grill-me
-    - A screen on its own branch, no tells
-    - A new-page skill you can reuse
-source: Exercise 2
-:::
 
 :::video
 id: sk-ex2-setup
@@ -57,15 +35,37 @@ Why: "Yes" accepts the recommended answer. When you disagree, say what you want 
 
 ## Steps
 
-1. **Install the three skills.** In a terminal, `claude plugin install mattpocock-skills@claude-plugins-official`. Then in a Claude Code session, `/plugin install frontend-design@claude-plugins-official` and `/plugin install skill-creator@claude-plugins-official`. Run `/setup-matt-pocock-skills` once in your project.
+:::figure
+id: start
+kind: compare
+eyebrow: Exercise 2 · 50 minutes
+title: Where you start, and what you'll have in 50 minutes
+alt: You start with Claude Code and one small idea for your site in a single sentence. You finish with a one-page plan from a grilling session with your question counts, one screen built on its own branch with the generic AI tells removed, and a new-page skill that starts every future page with a grilling session, with nothing changed on main.
+before:
+  label: Where you start
+  title: One sentence
+  items:
+    - Claude Code, your site
+    - '"A page to book a free 15-minute call"'
+after:
+  label: What you'll have
+  title: A plan, a screen and a skill
+  items:
+    - A one-page plan from /grill-me
+    - A screen on its own branch, no tells
+    - A new-page skill you can reuse
+source: Exercise 2
+:::
 
-2. **Write one sentence.** Pick one small change, for example: "A page where a food truck owner can book a free 15-minute call."
+1. **Install the three skills.** In a terminal, run `claude plugin install mattpocock-skills@claude-plugins-official`. Then, inside Claude Code, run `/plugin install frontend-design@claude-plugins-official` and `/plugin install skill-creator@claude-plugins-official`. Run `/setup-matt-pocock-skills` once in your project.
 
-3. **Get grilled.** Send `/grill-me` followed by your sentence. Answer every round. Reply "yes" when you agree with a recommended answer. Stop when the agent says nothing is left open.
+2. **Write one sentence.** Pick one small change. For example: "A page where a food truck owner can book a free 15-minute call."
 
-4. **Save the plan.** Ask: "Write what we agreed as `notes/booking-page-plan.md`, under one page." Read it and fix anything that's wrong.
+3. **Get grilled.** Send `/grill-me` followed by your sentence. Answer every round. Reply "yes" when you agree with a suggested answer. Stop when the agent says nothing is left open.
 
-5. **Count the questions.** At the bottom of the plan, write how many questions the agent asked and how many you hadn't thought about.
+4. **Save the plan.** Ask: "Write what we agreed as `notes/booking-page-plan.md`, under one page." Read it and fix anything wrong.
+
+5. **Count the questions.** At the bottom of the plan, write how many questions the agent asked and how many you had not thought about.
 
 6. **Build one screen.** Ask Claude Code to make a new branch and build the screen from the plan:
 
@@ -75,13 +75,15 @@ brand kit, build the page in notes/booking-page-plan.md. Ground the design in
 a food truck owner's world, not a generic software page. Show me the plan first.
 ```
 
-Approve the plan, let it build, and open the page in your browser.
+   Approve the plan and let it build.
 
-7. **Check for the tells.** List any of the generic signs from Lesson 2 you can still see (a highlighted headline word, all-caps labels, numbered cards that aren't steps, an entrance animation on every section). Ask the agent to fix them.
+   You should see the new page when you open it in your browser.
+
+7. **Check for the tells.** Look for the generic signs from Lesson 2: one highlighted word in the headline, labels in all capitals, numbered cards that are not steps, a fade-in on every section. Ask the agent to fix any you see.
 
 8. **Make it a skill.** Ask: "Use skill-creator to turn how we planned and built this page into a skill called `new-page`, so next time I can say 'new page for X' and you follow the same steps. Skip the evals for now." Read the `SKILL.md` it writes.
 
-9. **Test the skill.** Start a fresh session and say "new page for our FAQ." Check that it starts by grilling you.
+9. **Test the skill.** Start a fresh session and say "new page for our FAQ". Check it starts by asking you questions.
 
 :::figure
 id: route
@@ -109,6 +111,12 @@ steps:
 source: Exercise 2, steps 1 to 9
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **`/grill-me` is not found.** Run `/setup-matt-pocock-skills` in the project. Then start a new session.
+- **The questions never end.** Say: "Three more questions at most. Then write the plan."
+- **The new skill does not start.** Open its `SKILL.md`. Make the description begin with "Use when the user asks for a new page".
 
 ## Done when
 
@@ -151,6 +159,8 @@ items:
 takeaway: The new-page skill's first step is "Run /grill-me until the goal and done-when are settled."
 source: Exercise 2, Rolling Ledger example
 :::
+
+A patio builder's idea might be "a page that shows our last ten jobs by town". The questions would cover photos, owner permission and order.
 :::
 
 :::coached

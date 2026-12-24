@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 1
 course: claude-for-founders
-template: v2
+template: v3
 ---
 
 # Exercise 1: Write Your Founder Brief and Train Claude's Memory
 
 :::key-concept
-You'll write a one-page founder brief, use it to produce a real piece of customer-facing copy, and set up Claude's memory so it knows your business going forward. At the end you have a reusable brief, a cold email draft, and a clean memory you have checked yourself.
+At the end you have three things. A one-page founder brief you can reuse. A first email to a customer, written from that brief. And a memory in Claude that holds your business facts, which you have checked yourself.
 :::
 
 **Time:** 25 minutes · **You'll need:** A Claude account (Free is fine), one business file such as a price list or notes · **Builds on:** Lesson 1
@@ -47,8 +47,9 @@ Why: A brief with role, context, task and output gives Claude what it needs with
 
 ## Steps
 
-1. Pick your business. If you don't have one finalized, use the sample: Rolling Ledger, monthly bookkeeping for independent food trucks.
-2. Open a new chat in Claude (memory on) and paste this prompt:
+1. **Pick your business.** Use your own. If you do not have one yet, use the sample: Rolling Ledger, monthly bookkeeping for food trucks.
+
+2. **Get interviewed.** Open a new chat in Claude and paste this:
 
 ```text
 I'm a solo founder. Interview me to write a one-page FOUNDER BRIEF I can reuse
@@ -58,9 +59,15 @@ and rules you must never break. Then write the brief in under 200 words using
 short labeled lines.
 ```
 
-3. Answer the questions. Then ask for one revision: "Tighten the customer line so it names a specific type of owner and a specific pain."
-4. Save the final brief in a document on your computer called `founder-brief.md` or a note you can find again.
-5. Attach one real file (a price list, call notes, or a competitor's page saved as PDF) and run:
+3. **Answer the questions.** Short answers are fine.
+
+   You should see a brief of under 200 words in short labeled lines.
+
+4. **Ask for one fix.** Type: "Tighten the customer line so it names a specific type of owner and a specific pain."
+
+5. **Save the brief.** Put it in a note or a document called `founder-brief.md`, where you can find it again.
+
+6. **Write an email from it.** Attach one real file, such as a price list or call notes. Then send:
 
 ```text
 Using my founder brief above and the attached file, write a first-touch cold email
@@ -68,16 +75,24 @@ to my ideal customer. Under 120 words, one call to action, two subject lines.
 Then list any facts you assumed that are not in the brief or file.
 ```
 
-6. Fix any wrong assumptions Claude listed by replying with the correct facts. Keep the final email.
-7. Tell Claude what to remember:
+   You should see a short email, two subject lines and a list of facts Claude assumed.
+
+7. **Fix the assumptions.** Reply with the correct facts. Keep the final email.
+
+8. **Tell Claude what to remember:**
 
 ```text
 Please remember these facts about my business for future chats: [paste the
 Business, Customer, Offer and Voice lines from the brief].
 ```
 
-8. Open Settings > Memory, look under Topics, and confirm the facts are there. Edit anything that is wrong and delete anything stale or personal you don't want used.
-9. Start an incognito chat (ghost icon) and ask "What do you know about my business?" Note that it knows nothing. Then start a normal new chat and ask the same question.
+9. **Check the memory.** Open Settings > Memory and look under Topics. Fix anything wrong. Delete anything stale or personal.
+
+   You should see your business facts listed.
+
+10. **Compare two chats.** Start an incognito chat (the ghost icon) and ask "What do you know about my business?" Then ask the same in a normal new chat.
+
+    You should see that the incognito chat knows nothing and the normal chat knows your facts.
 
 :::figure
 id: route
@@ -111,12 +126,18 @@ source: Exercise 1, steps 1 to 9
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The brief is too long.** Say "Cut it to 150 words and keep the labels."
+- **Memory shows nothing.** Check that memory is switched on in Settings. Then repeat step 8.
+- **The email invents a fact.** Tell Claude the true fact, or say "Remove anything not in the brief or the file."
+
 ## Done when
 
 - [ ] You have a saved founder brief under 200 words
-- [ ] You have a cold email draft with no invented facts
-- [ ] Settings > Memory shows your business facts and nothing you didn't want saved
-- [ ] You have seen the difference between an incognito chat and a normal chat
+- [ ] You have an email draft with no invented facts
+- [ ] Settings > Memory shows your business facts and nothing you did not want saved
+- [ ] You have seen how an incognito chat differs from a normal chat
 
 :::coached
 **For 1-on-1 coaching clients.** Do this on your real business, and push it further:
@@ -157,3 +178,4 @@ source: Exercise 1, step 9
 note: Rolling Ledger example
 :::
 
+A patio builder's brief might name the customer as "homeowners in two named neighbourhoods who want a paver patio before summer".

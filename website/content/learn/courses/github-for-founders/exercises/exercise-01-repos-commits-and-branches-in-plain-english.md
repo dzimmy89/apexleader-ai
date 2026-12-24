@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 1
 course: github-for-founders
-template: v2
+template: v3
 ---
 
 # Exercise 1: Set Up Your Company's Code Home
 
 :::key-concept
-You'll create a secure GitHub account and a private "playbook" repository with house rules for every agent, then make commits on `main` and on a branch. At the end you'll have the home base every later exercise builds on, and you'll have read your own history like a manager.
+At the end you have a secure GitHub account and a private project called your playbook. It holds house rules for every AI builder. You have saved one change to the main copy and one to a draft copy, and you have read your own history like a manager.
 :::
 
 **Time:** 25 minutes · **You'll need:** A GitHub account (free), an authenticator app or passkey, a password manager · **Builds on:** Lesson 1
@@ -48,13 +48,15 @@ Why: `main` is the live version. Branches keep drafts separate until you approve
 
 ## Steps
 
-1. **Secure the account.** Sign in to github.com. Go to Settings, then Password and authentication, and turn on two-factor authentication. Save the recovery codes in your password manager. If you don't have an account yet, create one with your business email first.
+1. **Secure the account.** Sign in to github.com. Go to Settings, then Password and authentication. Turn on two-factor authentication. Save the recovery codes in your password manager.
 
-2. **Pick your business.** Use your own. If you don't have one settled yet, use the sample business for this course: **Rolling Ledger**, a monthly bookkeeping service for independent food truck owners.
+2. **Pick your business.** Use your own, or the sample: **Rolling Ledger**, monthly bookkeeping for food truck owners.
 
-3. **Create the playbook repo.** Click **+**, then **New repository**. Name it `<yourbusiness>-playbook` (for example `rolling-ledger-playbook`). Choose **Private**. Tick **Add a README file**. Create it.
+3. **Create the playbook.** Click **+**, then **New repository**. A repository, or repo, is a project folder on GitHub. Name it `<yourbusiness>-playbook`. Choose **Private**. Tick **Add a README file**. Create it.
 
-4. **Write the house rules on `main`.** Edit the README (pencil icon) and replace its contents with this, adjusted to your business:
+   You should see a new project with one file, README.
+
+4. **Write the house rules.** Click the pencil icon on the README. Replace the text with this, changed to fit your business:
 
 ```text
 # Rolling Ledger playbook
@@ -74,9 +76,9 @@ Owner and approver: [your name]. Agents prepare, the founder approves.
 - /notes   decisions and specs
 ```
 
-Commit it to `main` with the message `Add house rules for agents`.
+5. **Save it.** A saved change is called a commit. Commit to `main`, the main copy, with the message `Add house rules for agents`.
 
-5. **Make a draft on a branch.** Click **Add file**, then **Create new file**. Name it `notes/decisions.md` and add:
+6. **Make a draft on a branch.** A branch is a separate draft copy. Click **Add file**, then **Create new file**. Name it `notes/decisions.md` and add:
 
 ```text
 # Decisions log
@@ -85,13 +87,15 @@ Commit it to `main` with the message `Add house rules for agents`.
 - [today's date] Rule: every change goes through a pull request.
 ```
 
-At the commit step, choose **Create a new branch for this commit**, name it `add-decisions-log`, and commit. If GitHub offers to open a pull request, close that page for now. You'll do pull requests in Exercise 2.
+7. **Save it to a new branch.** At the commit step, choose **Create a new branch for this commit**. Name it `add-decisions-log`. If GitHub offers to open a pull request, close that page for now.
 
-6. **Prove the branch is separate.** Use the branch dropdown to switch between `main` and `add-decisions-log`. Confirm `notes/decisions.md` exists only on the branch.
+8. **Prove the branch is separate.** Use the branch dropdown to switch between `main` and `add-decisions-log`.
 
-7. **Read your history.** On `main`, click the commits link. Open your house-rules commit and find the green lines. Then open the **branches** view and see your draft branch listed.
+   You should see `notes/decisions.md` only on the branch.
 
-8. **Check app access.** Go to Settings, then Applications. Look at **Authorized OAuth Apps** and **Installed GitHub Apps**. Remove anything you don't recognize. This is where you'll later scope Grok Build, Codex and Copilot to selected repos only.
+9. **Read your history.** On `main`, click the commits link. Open your house-rules commit and find the green lines. Green means added.
+
+10. **Check app access.** Go to Settings, then Applications. Look at **Authorized OAuth Apps** and **Installed GitHub Apps**. Remove anything you do not recognise.
 
 :::figure
 id: route
@@ -123,13 +127,19 @@ source: Exercise 1, steps 1 to 8
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **You cannot find two-factor authentication.** Click your photo at the top right, then Settings. It is under Password and authentication.
+- **The file went to `main` by mistake.** That is fine for practice. Make one more small file and choose the new-branch option this time.
+- **You see no green lines.** You are looking at the file, not the commit. Click the commits link first.
+
 ## Done when
 
 - [ ] Two-factor authentication is on and recovery codes are stored safely
-- [ ] A private playbook repo exists with house rules in the README on `main`
-- [ ] An `add-decisions-log` branch holds a file that `main` doesn't have
+- [ ] A private playbook exists with house rules in the README on `main`
+- [ ] An `add-decisions-log` branch holds a file that `main` does not have
 - [ ] You can open a commit and point to added and removed lines
-- [ ] You've reviewed Applications and removed anything unfamiliar
+- [ ] You reviewed Applications and removed anything unfamiliar
 
 :::coached
 **For 1-on-1 coaching clients.** Set this up for your real business, with structure for the next six months.
@@ -168,3 +178,4 @@ after:
 source: Exercise 1, Rolling Ledger example
 :::
 
+A patio builder's house rules might add: "Never change a price. Never publish a customer's address or photo without their OK."

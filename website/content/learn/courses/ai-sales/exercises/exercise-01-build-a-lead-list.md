@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 1
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 1: Build Your First 25-Prospect Lead List
 
 :::key-concept
-You'll write a one-page customer profile and turn it into a Google Sheet of 25 scored, sourced prospects. Every later exercise in this course (outreach, CRM, call prep, proposals) runs on this sheet.
+At the end you have a one-page customer profile and a Google Sheet of 25 possible customers. Each one has a score and a link that shows where the facts came from. Every later exercise in this course runs on this sheet.
 :::
 
-**Time:** 40 minutes · **You'll need:** A Google account, an AI assistant with web search (Claude, ChatGPT or Gemini) · **Builds on:** Lesson 1
+**Time:** 40 minutes · **You'll need:** a Google account, an AI assistant with web search (Claude, ChatGPT or Gemini) · **Builds on:** Lesson 1
 
 :::video
 id: sales-ex1-setup
@@ -59,17 +59,17 @@ after:
 source: Exercise 1
 :::
 
-1. **Pick your business.** Use your own, or the sample business for this course: a monthly bookkeeping service for independent food truck owners, run by one founder. Write one sentence at the top of a new Google Doc called "ICP": "I help [who] with [problem] so they can [outcome]."
+1. **Pick your business.** Use your own, or the sample for this course: Rolling Ledger, monthly bookkeeping for food truck owners. Make a Google Doc called `ICP`. That is short for ideal customer profile. At the top write: "I help [who] with [problem] so they can [outcome]."
 
-2. **Fill in the five-part profile** under that sentence: Who, Where, Size signal, Pain signal, Disqualifier. Add a "Why now" line with two or three recent events that make a prospect more likely to buy.
+2. **Fill in the profile.** Under that line add five parts: Who, Where, Size signal, Pain signal and Disqualifier. Add a "Why now" line with two or three recent events that make someone more likely to buy.
 
-3. **Create the sheet.** Make a Google Sheet called "Lead list" with these columns in row 1:
+3. **Create the sheet.** Make a Google Sheet called `Lead list`. Put these columns in row 1:
 
 ```text
 Business name | City | Website | Contact email or form URL | Contact name | Why-now signal | Source URLs | Fit (1-3) | Signal (0-2) | Score | Status | Date added
 ```
 
-4. **Run the research prompt.** Paste this into your AI assistant, filling in your profile:
+4. **Run the research.** Paste this into your AI assistant with your profile filled in:
 
 ```text
 You are my sales research assistant. Find 30 businesses that match this profile.
@@ -85,19 +85,21 @@ Rules:
 - Keep franchises or disqualified businesses in the table with "EXCLUDE" in the Why-now column.
 ```
 
-5. **Paste and spot-check.** Paste the table into your sheet. Open the source links for five random rows. Fix or mark "unknown" anything that doesn't match. If two or more of the five are wrong, tighten your prompt (for example, "only list a contact email if it appears on the business's own contact page") and rerun.
+   You should see a table of about 30 businesses with a source link in each row.
 
-6. **Score.** Fill Fit and Signal for each row by hand, or try Gemini's AI function in the Fit column if your plan includes it:
+5. **Paste and spot-check.** Paste the table into your sheet. Open the source links for five random rows. Fix what is wrong, or mark it "unknown". If two or more of the five are wrong, add a rule such as "only list an email that appears on the business's own contact page". Then run it again.
+
+6. **Score each row.** Fill Fit and Signal by hand. Or try the AI function in Google Sheets, if your plan has it:
 
 ```text
 =AI("Rate fit from 1 (poor) to 3 (strong) for [your offer] based on this row. Reply with the number only.", A2:F2)
 ```
 
-Set Score to `=H2+I2` and fill down. Override any AI score you disagree with.
+   Set Score to `=H2+I2` and fill it down. Change any score you disagree with.
 
-7. **Trim to 25.** Delete EXCLUDE rows, sort by Score, keep the top 25. Set Status to "New" and fill Date added.
+7. **Trim to 25.** Delete the EXCLUDE rows. Sort by Score and keep the top 25. Set Status to "New" and fill in Date added.
 
-8. **Add a "Do not contact" tab.** Leave it empty for now. Your Sales Bot will check it before every draft from Exercise 2 on.
+8. **Add a "Do not contact" tab.** Leave it empty for now. Your Sales Bot checks it before every draft from Exercise 2 on.
 
 :::figure
 id: route
@@ -131,6 +133,12 @@ steps:
 source: Exercise 1, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **The assistant makes up emails.** Tell it to list an email only when it can link to the page that shows it. A contact form link is fine.
+- **You get big chains, not small firms.** Add them to your Disqualifier line and run it again.
+- **Fewer than 25 good rows.** Widen Where by one city or region. Do not loosen Who.
 
 ## Done when
 
@@ -204,6 +212,8 @@ note: Example numbers, made-up businesses
 | **Kept** | **25, Status New, 4 using a contact form** |
 
 The "Do not contact" tab is in place and empty, ready for Exercise 2.
+
+A patio builder's list might be homeowners' groups, pool companies and builders in their county, with "new pool permit" as the why-now signal.
 :::
 
 :::coached

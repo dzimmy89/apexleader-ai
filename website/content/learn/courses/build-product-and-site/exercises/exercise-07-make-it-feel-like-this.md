@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 7
 course: build-product-and-site
-template: v2
+template: v3
 ---
 
 # Exercise 7: A Reference Folder and One Brief
 
 :::key-concept
-You'll collect six references, at least three from outside the web, mark one to three qualities on each, and use three of them to brief your agent on one screen. You'll also file one annotated bug report on your own site.
+At the end you have a folder of six reference pictures, at least three from outside the web. Each is marked with the one to three things you like about it. You use three of them to brief your AI builder on one screen. You also send one marked-up bug report on your own site.
 :::
 
-**Time:** 45 minutes · **You'll need:** CleanShot X on a Mac (or Snipping Tool or ShareX on Windows), your phone's camera, your agent with the design system skill, Paper from Exercise 6 · **Builds on:** Lesson 7
+**Time:** 45 minutes · **You'll need:** CleanShot X on a Mac (or Snipping Tool or ShareX on Windows), your phone's camera, your AI builder with the design system skill, Paper from Exercise 6 · **Builds on:** Lesson 7
 
 :::figure
 id: start
@@ -58,21 +58,25 @@ Why: References are for a quality, like spacing or how numbers line up. Layout, 
 
 ## Steps
 
-1. **Make the folder.** Create `design/references/` in your repo.
+1. **Make the folder.** Create `design/references/` in your project.
 
-2. **Collect six references.** At least three from your business's world: a menu, a receipt, a sign, a form, packaging. Photograph or capture each.
+2. **Collect six references.** Take at least three from your business's own world: a menu, a receipt, a sign, a form, a package. Photograph or capture each.
 
-3. **Mark each one.** Open each in CleanShot (or your tool), add one to three arrows with short notes, and blur anything private.
+3. **Mark each one.** Open it in your capture tool. Add one to three arrows with short notes. Blur anything private.
 
-4. **Name them by purpose**, like `numbers-right-aligned.png`. List them with their marks in `design/references/README.md`.
+4. **Name them by purpose,** such as `numbers-right-aligned.png`. List them with their notes in `design/references/README.md`.
 
-5. **Pick one screen** and three references that fit it.
+5. **Pick one screen** and the three references that fit it.
 
-6. **Brief the agent** with the Lesson 7 prompt: the three references, what to take from each, "design-system skill wins," "don't copy layout, words or images," and "draw it in Paper first."
+6. **Brief the builder.** Use the Lesson 7 request. Name the three references and what to take from each. Add "design-system skill wins", "don't copy layout, words or images" and "draw it in Paper first".
 
-7. **Compare.** Put the Paper frame next to the references. Did it take the qualities you marked? Is it still clearly your brand? Note it in the README.
+    You should see a new frame in Paper.
 
-8. **File one bug.** Capture a real problem on your own site, mark it with one arrow and what you expected, blur anything private, and hand it to the agent with "Fix this and show me a screenshot at 390 wide." Open a pull request for the fix.
+7. **Compare.** Put the frame next to the references. Did it take the things you marked? Is it still clearly your brand? Note the answer in the README.
+
+8. **Send one bug.** Capture a real problem on your own site. Mark it with one arrow and what you expected. Blur anything private. Hand it to the builder with "Fix this and show me a screenshot at 390 wide."
+
+    You should see a pull request with the fix.
 
 :::figure
 id: route
@@ -100,6 +104,12 @@ steps:
 source: Exercise 7, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **You have only web pages as references.** Walk around your shop or van. Photograph a sign, a form and a receipt.
+- **The frame copies a reference too closely.** Say again: "Take only the things I marked. Our design-system skill wins."
+- **Your notes are vague.** Swap "I like this" for what exactly: "big total at the top", "amounts lined up on the right".
 
 ## Done when
 
@@ -137,6 +147,8 @@ rows:
 takeaway: Three qualities borrowed, and it still looks like Rolling Ledger.
 source: Exercise 7, Rolling Ledger example
 :::
+
+A patio builder's references might be a paver sample board, a supplier's price sheet, a yard sign and a hand-drawn site plan.
 :::
 
 :::coached

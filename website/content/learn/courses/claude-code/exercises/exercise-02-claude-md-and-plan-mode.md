@@ -2,13 +2,13 @@
 module: 1
 lesson_number: 2
 course: claude-code
-template: v2
+template: v3
 ---
 
 # Exercise 2: Write Your Project Rulebook and Plan the Pricing Page
 
 :::key-concept
-You'll give your website project a CLAUDE.md rulebook and use plan mode to produce an approved plan for a Pricing page. At the end you have a short, tested CLAUDE.md and a written plan saved in your project, ready to build in Exercise 3.
+At the end your website project has a rulebook, a file called CLAUDE.md that Claude reads every time. You also have a written plan for a Pricing page, saved in the project and ready to build in Exercise 3.
 :::
 
 **Time:** 30 minutes · **You'll need:** Claude Code installed, your website folder from Exercise 1, your founder brief · **Builds on:** Lesson 2
@@ -47,9 +47,11 @@ Why: Plan mode blocks edits until you approve the plan, so you can review the ap
 
 ## Steps
 
-1. Open your website project in Claude Code (terminal: `cd` into the folder and run `claude`; desktop: Code tab, **Local**, open the folder).
-2. Run `/init`. Read the CLAUDE.md it creates.
-3. Edit it into a rulebook. Ask Claude:
+1. **Open your project.** In the Code tab, choose **Local** and open your website folder.
+
+2. **Make the rulebook.** Type `/init`. Read the CLAUDE.md file it makes.
+
+3. **Rewrite it for you.** Send:
 
 ```text
 Rewrite CLAUDE.md for a non-developer founder. Keep it under 60 lines. Sections:
@@ -60,10 +62,19 @@ third-party scripts without asking; never put secrets or personal data in files;
 mobile first; do not commit or push unless I ask.
 ```
 
-4. Read the result. Delete any line that would not change Claude's behavior. Run `/context` and confirm CLAUDE.md is listed under Memory files.
-5. Test the rulebook. Start a fresh session (`/clear` or a new session) and ask: "Add a testimonials section to the home page." Claude should refuse to invent quotes or ask you for real ones. If it doesn't, sharpen the rule.
-6. Switch to plan mode (Shift+Tab in the terminal, or **Plan** in the mode selector).
-7. Ask for the plan:
+4. **Trim it.** Delete any line that would not change what Claude does.
+
+5. **Check it loads.** Type `/context`.
+
+   You should see CLAUDE.md listed under Memory files.
+
+6. **Test a rule.** Start a new session and ask: "Add a testimonials section to the home page."
+
+   You should see Claude refuse to invent quotes, or ask you for real ones. If it invents them, make the rule sharper.
+
+7. **Switch to plan mode.** Pick **Plan** in the mode selector. In plan mode Claude writes a plan and changes nothing.
+
+8. **Ask for the plan:**
 
 ```text
 Plan a Pricing page for this site. Three plans with placeholder prices, what's
@@ -73,8 +84,11 @@ the page sections in order, how it links from the home page, and the decisions y
 need from me. Don't write code yet.
 ```
 
-8. Review the plan. Reply with at least two changes (for example "leave the home page layout alone" or "FAQ answers under 40 words"). Choose **No, keep planning** until it's right.
-9. When it's right, leave plan mode without approving the build: press Shift+Tab until you're in Manual mode (or pick **Manual** in the mode selector). Then ask: "Save the plan you just wrote to PLAN-pricing.md. Don't change any other file." Approve that one file write. You'll build the page in Exercise 3.
+9. **Push back twice.** Reply with at least two changes, such as "leave the home page layout alone". Choose **No, keep planning** until it is right.
+
+10. **Save the plan, do not build.** Pick **Manual** in the mode selector. Then ask: "Save the plan you just wrote to PLAN-pricing.md. Don't change any other file." Approve that one file.
+
+    You should see PLAN-pricing.md in your folder.
 
 :::figure
 id: route
@@ -108,11 +122,17 @@ source: Exercise 2, steps 1 to 9
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **CLAUDE.md is not in `/context`.** The file must sit in the top of the project folder. Ask Claude to move it there.
+- **Claude starts building in plan mode.** Check the mode selector says Plan. If it does not, switch and ask again.
+- **The plan is too big.** Say "Cut this to three steps I can check one at a time."
+
 ## Done when
 
-- [ ] CLAUDE.md is under 60 lines, specific, and shows up in `/context`
-- [ ] A fresh session followed at least one of your rules without being reminded
-- [ ] You revised the plan at least twice before accepting it
+- [ ] CLAUDE.md is under 60 lines and shows up in `/context`
+- [ ] A new session followed one of your rules without a reminder
+- [ ] You changed the plan at least twice before accepting it
 - [ ] PLAN-pricing.md is saved in the project folder
 
 :::coached
@@ -152,3 +172,4 @@ source: Exercise 2, step 5
 note: Rolling Ledger example
 :::
 
+A patio builder's rulebook might say: "Never state a price. Never promise a start date. Name the real paver."

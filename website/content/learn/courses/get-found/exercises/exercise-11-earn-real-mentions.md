@@ -1,17 +1,17 @@
 ---
-module: 3
+module: 1
 lesson_number: 11
 course: get-found
-template: v2
+template: v3
 ---
 
 # Exercise 11: Build a 90-Day Mention Plan and Send Three Pitches
 
 :::key-concept
-You'll find the outside sources assistants cite for your buyers' questions, build a 90-day mention plan across five channels, and send your first three pitches or listings. At the end you'll have a target list, a plan on your calendar and three real requests out.
+At the end you know which outside websites AI assistants quote when buyers ask your questions. You have a 90-day plan to get named on them and three real requests already sent.
 :::
 
-**Time:** 45 minutes · **You'll need:** ChatGPT, Gemini, Perplexity, Claude and Copilot (free tiers are fine), your question bank, your Business Details doc from Exercise 4, your data page from Exercise 10 · **Builds on:** Lesson 11
+**Time:** 45 minutes · **You'll need:** ChatGPT, Gemini, Perplexity, Claude and Copilot (free plans are fine), your question bank, your Business Details doc from Exercise 4, your data page from Exercise 10 · **Builds on:** Lesson 11
 
 :::video
 id: gf-ex11-setup
@@ -59,25 +59,27 @@ Why: Mentions only work if they're honest and disclosed. Agents can draft; you c
 
 ## Steps
 
-1. **Pick five questions.** Choose your five most important buyer questions from the question bank, at least two at the comparison or purchase stage.
+1. **Pick five questions.** Take your five most important buyer questions. At least two should be near a purchase.
 
-2. **Ask five assistants.** Run the source prompt from Lesson 11 in ChatGPT (search on), Gemini, Perplexity, Claude (web search on) and Copilot for each question. That's 25 answers.
+2. **Ask five assistants.** Run the source request from Lesson 11 in ChatGPT, Gemini, Perplexity, Claude and Copilot for each question, with web search on. That makes 25 answers.
 
 3. **Log the sources.** Add a `Mention Sources` tab: Question | Assistant | Source cited | Type (review, directory, publication, podcast or video, community, competitor) | Link | Mentions us (Y/N).
 
-4. **Group and rank.** Ask Claude to count how often each source and each type appears. Copy the top 10 sources into a `Targets` list.
+4. **Group and rank.** Ask Claude to count how often each source and each type appears. Copy the top 10 into a `Targets` list.
 
-5. **Build the plan.** Add a `Mention Plan` tab with 13 weeks and the five channels from Lesson 11. Put each target in a week, using the cadences from the lesson.
+   You should see which few sites come up again and again.
 
-6. **Check your description.** Make sure every listing and pitch will use your one-version description from Exercise 4.
+5. **Build the plan.** Add a `Mention Plan` tab with 13 weeks and the five channels from Lesson 11. Put each target in a week.
 
-7. **Send request 1: a listing.** Apply to the directory or association listing that came up most.
+6. **Check your description.** Every listing and pitch must use your one-version description from Exercise 4.
 
-8. **Send request 2: a pitch.** Use the pitch prompt from Lesson 11 for the newsletter or podcast that came up most, built around your data page or one specific idea. Read it, check the piece you mention is real, and send it yourself.
+7. **Send request 1: a listing.** Apply to the directory or association that came up most.
 
-9. **Send request 3: your choice.** Another pitch, a review request round, or one helpful, disclosed community answer.
+8. **Send request 2: a pitch.** Use the pitch request from Lesson 11 for the newsletter or podcast that came up most. Build it on your data page or one clear idea. Read it, check that anything you mention is real and send it yourself.
 
-10. **Put it on the calendar.** Add the plan's weekly tasks to your calendar, and a reminder at week 13 to re-run the source hunt.
+9. **Send request 3: your choice.** Another pitch, a round of review requests or one helpful answer in a community, where you say who you are.
+
+10. **Put it on the calendar.** Add the weekly tasks, and a reminder at week 13 to repeat the source hunt.
 
 :::figure
 id: route
@@ -113,6 +115,12 @@ steps:
 source: Exercise 11, steps 1 to 10
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **Assistants cite no sources.** Turn web search on, or ask "List the sources you used with links."
+- **Every source is a big national site.** Add your town or trade to the question. Local sources will show up.
+- **You feel pushy pitching.** Lead with something useful to their readers, such as your data page.
 
 ## Done when
 
@@ -162,6 +170,8 @@ takeaway: 31 sources cited, and Rolling Ledger named in none. That's the startin
 source: Exercise 11, example result
 note: Example numbers
 :::
+
+A patio builder's sources tend to be local: the town's home-services lists, a supplier's "find a contractor" page and neighbourhood groups.
 :::
 
 :::coached

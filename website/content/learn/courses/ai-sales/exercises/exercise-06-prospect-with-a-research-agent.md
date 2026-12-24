@@ -1,17 +1,17 @@
 ---
-module: 2
+module: 1
 lesson_number: 6
 course: ai-sales
-template: v2
+template: v3
 ---
 
 # Exercise 6: Run Your First Origami Play
 
 :::key-concept
-You'll turn your ICP into a saved Origami prompt, run one signal play, check the sources, and move the 20 best rows into your Lead list with the source tool recorded. At the end your Lead list has a second, faster source that feeds everything else in this module.
+At the end your Lead list has a second, faster source. You write one saved search in Origami, check where its facts come from and move the 20 best rows into your sheet, with the tool's name on each row.
 :::
 
-**Time:** 40 minutes · **You'll need:** Your ICP doc and Lead list sheet from Exercise 1, an Origami account (a paid plan is needed for contact details and export) · **Builds on:** Lesson 6
+**Time:** 40 minutes · **You'll need:** your ICP doc and Lead list sheet from Exercise 1, an Origami account (a paid plan is needed for contact details and export) · **Builds on:** Lesson 6
 
 :::video
 id: sales-ex6-setup
@@ -59,21 +59,23 @@ after:
 source: Exercise 6
 :::
 
-1. **Write the prompt.** In your ICP doc, add a section called "Origami prompt" with four parts: Find (who and where), Include (size), Signal (one "why now" event with a time window), Exclude (your disqualifiers). Use the Lesson 6 example as a model. Ask for a source link for each fact.
+1. **Write the search.** In your ICP doc, add a part called "Origami prompt". Give it four lines: Find (who and where), Include (size), Signal (one "why now" event and a time window) and Exclude (your disqualifiers). Ask for a source link for each fact. Use the Lesson 6 example as a model.
 
-2. **Create a workspace.** In Origami, start a new search or workspace named "Rolling Ledger: hiring signal" (or your own business and signal). Paste the prompt.
+2. **Create a workspace.** In Origami, start a new search named "Rolling Ledger: hiring signal", or your own business and signal. Paste your search.
 
-3. **Read the first 10 rows.** Before fetching more, count how many of the first 10 are wrong fits. If more than two are, add what went wrong to Exclude and rerun. Note how many reruns you needed.
+3. **Read the first 10 rows.** Count the wrong fits. More than two? Add what went wrong to Exclude and run it again. Note how many tries it took.
 
-4. **Pull 30 matches.** Let it return up to 30 businesses. Don't request phone numbers.
+4. **Pull 30 matches.** Let it return up to 30 businesses. Do not ask for phone numbers.
 
-5. **Prune, then enrich.** Delete franchises, chains, restaurant groups and anything else your profile rules out. Then request emails for the rows you kept. Write down the credits or plan usage shown before and after.
+5. **Trim, then get emails.** Delete chains, groups and anything your profile rules out. Then ask for emails for the rows you kept. Write down the credits shown before and after.
 
-6. **Spot-check five.** Pick five rows at random. For each, open the source link and confirm (a) the signal is real and within your time window, and (b) the email appears on the business's own site or listing. Record Pass or Fail in a new column.
+6. **Spot-check five.** Pick five rows at random. Open the source link for each. Check the signal is real and recent. Check the email shows on the business's own site or listing. Put Pass or Fail in a new column.
 
-7. **Import the keepers.** Export to CSV. Copy the matching columns into your Lead list. Add two columns: **Source tool** ("Origami") and **Play** ("hiring signal"). Check every row against your Do not contact tab.
+7. **Bring in the keepers.** Export to CSV, a plain file a sheet can open. Copy the matching columns into your Lead list. Add two columns: **Source tool** ("Origami") and **Play** ("hiring signal"). Check each row against your Do not contact tab.
 
-8. **Score.** Apply the Lesson 1 formula (Fit 1 to 3, plus Signal 0 to 2). Keep the top 20 and set their Status to "New."
+   You should see the new rows in your Lead list with both columns filled.
+
+8. **Score.** Use the Lesson 1 scoring: Fit 1 to 3, plus Signal 0 to 2. Keep the top 20 and set Status to "New".
 
 :::figure
 id: route
@@ -107,6 +109,12 @@ steps:
 source: Exercise 6, steps 1 to 8
 note: Times are estimates
 :::
+
+## If you get stuck
+
+- **Most rows are wrong fits.** Your Find line is too wide. Name the kind of business and the city.
+- **Two or more spot-checks fail.** Do not import. Tighten the Signal line with a time window and run it again.
+- **You are on the free plan.** Do steps 1 to 4 to learn the tool. Copy the names by hand and find the contact pages yourself.
 
 ## Done when
 
@@ -180,6 +188,8 @@ Exclude: franchises, restaurant groups, catering companies, chains with more tha
 | Cost | 21 email lookups, inside the Starter plan's monthly allowance |
 
 No row holds a home address, a personal cell number or family names.
+
+A patio builder's signal might be "pool builder that posted a new job in the last 30 days" in their county.
 :::
 
 :::coached

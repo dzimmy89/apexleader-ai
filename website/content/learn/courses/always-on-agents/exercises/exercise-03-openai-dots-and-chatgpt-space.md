@@ -2,16 +2,28 @@
 module: 1
 lesson_number: 3
 course: always-on-agents
-template: v2
+template: v3
 ---
 
 # Exercise 3: Write Your Dot's Rulebook and First Space Page
 
 :::key-concept
-You'll write a complete Custom rules set for a dot, decide which plugins it gets, and build a "Weekly Pipeline" page in ChatGPT Space that refreshes on a schedule. If you don't have a dot yet, you'll still finish with a ready-to-paste rulebook and a page plan.
+At the end your dot, the always-on helper in ChatGPT, has a full set of rules and only the apps it needs. It keeps a "Weekly Pipeline" page fresh every Monday. No dot yet? You finish with the rules and the page request ready to paste.
 :::
 
-**Time:** 30 minutes · **You'll need:** ChatGPT Plus, Pro or Business with a dot (full path) or any ChatGPT plan (planning path), your Job Spec from Exercise 1 · **Builds on:** Lesson 3
+**Time:** 30 minutes · **You'll need:** ChatGPT Plus, Pro or Business with a dot (any ChatGPT plan for the planning path), your Job Spec from Exercise 1 · **Builds on:** Lesson 3
+
+## Warm-up
+
+:::checkpoint
+Q: You want your dot to draft invoices but never send them without you. Which rule behavior fits sending invoices?
+- [ ] Take action without asking
+- [ ] Take action when you say so, then ask it to draft
+- [x] Ask before taking action
+Why: Invoices leave the business and involve money, so every send needs your approval. Asking for drafts does not authorize sending.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,23 +48,11 @@ after:
 source: Exercise 3
 :::
 
-## Warm-up
+1. **Check if you have dots.** Dots are reaching ChatGPT Plus from December 2, 2026. They come with Pro, Business Premium, Business Standard and Enterprise, for adults in supported regions. On Plus and cannot see it yet? Use step 8 for now. If you have it, create your dot in the ChatGPT app or on the web. Name it after its role.
 
-:::checkpoint
-Q: You want your dot to draft invoices but never send them without you. Which rule behavior fits sending invoices?
-- [ ] Take action without asking
-- [ ] Take action when you say so, then ask it to draft
-- [x] Ask before taking action
-Why: Invoices leave the business and involve money, so every send needs your approval. Asking for drafts does not authorize sending.
-:::
+2. **Pick plugins.** A plugin connects the dot to one of your apps. From your Job Spec, list the apps the dot needs. Connect only those. On mobile: profile, then **Customize > Plugins**. Read what each one may do before you connect it. No banking, payroll or payment plugins.
 
-## Steps
-
-1. **Check eligibility.** Dots are rolling out to ChatGPT Plus (from December 2, 2026) and are included with Pro, Business Premium, Business Standard and Enterprise, for adults 18+ in supported regions. If you're on Plus and don't see it yet, use the planning path for now. If you are eligible, create your dot in the ChatGPT app or desktop web and name it after its role.
-
-2. **Pick plugins.** From your Job Spec, list the apps the dot needs. Connect only those (on mobile: profile, **Customize > Plugins**). Review each plugin's permissions before connecting. No banking, payroll or payment plugins.
-
-3. **Write your rulebook.** Fill in one line per rule, using the four behaviors:
+3. **Write your rulebook.** Fill in one line per rule under the four behaviors:
 
 ```text
 TAKE ACTION WITHOUT ASKING:
@@ -69,7 +69,7 @@ HAND OFF TO ME:
 - Signing in, accepting terms, signing documents
 ```
 
-4. **Enter the rules** (desktop and web: **Settings > Personalization > Custom rules**; mobile: **Customize > Custom rules**). Select **Add**, describe the action, choose the behavior, save. Read the default rules already listed.
+4. **Enter the rules.** On desktop and web: **Settings > Personalization > Custom rules**. On mobile: **Customize > Custom rules**. Select **Add**, describe the action, choose the behavior and save. Read the default rules already listed.
 
 5. **Build the Space page.** In ChatGPT Space, create a page and mention your dot:
 
@@ -79,11 +79,13 @@ and calendar, list this week's new leads and booked calls in a table:
 name, source, last contact, next step. Do not contact anyone.
 ```
 
-6. **Schedule the refresh.** In chat, ask: "Set up a scheduled task to refresh my Weekly Pipeline page every Monday at 8 a.m." Then open **Scheduled** in the dot's profile, check the timing and destination, and confirm after the first real run.
+   You should see a page called "Weekly Pipeline" with this week's items.
 
-7. **Find your off switches.** Locate **Pause** in the profile's ••• menu, the **Activity** list, and **Scheduled**. Write one line each on what they stop.
+6. **Schedule the refresh.** In chat, ask: "Set up a scheduled task to refresh my Weekly Pipeline page every Monday at 8 a.m." Open **Scheduled** in the dot's profile. Check the time and the page. Check again after the first real run.
 
-8. **Planning path.** No dot yet? Save the rulebook and the page prompt. In a regular ChatGPT project, paste the rulebook into the project instructions and run the page prompt manually.
+7. **Find your off switches.** Find **Pause** in the profile's ••• menu, the **Activity** list and **Scheduled**. Write one line on what each one stops.
+
+8. **Planning path.** No dot yet? Save the rulebook and the page request. In a regular ChatGPT project, paste the rulebook into the project instructions and run the page request by hand.
 
 :::figure
 id: route
@@ -114,6 +116,12 @@ source: Exercise 3, steps 1 to 8
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **The dot sent something without asking.** Pause it. Move "send" to the Ask first group. Then read Activity to see what went out.
+- **The page is empty.** The dot cannot see your email or calendar. Check the plugins in step 2.
+- **You cannot find Custom rules.** Update the app. On mobile it sits under Customize, not Settings.
+
 ## Done when
 
 - [ ] Every rule uses one of the four behaviors, and sends, shares and deletes are "Ask before"
@@ -121,21 +129,6 @@ note: Times are estimates
 - [ ] Only the plugins your Job Spec needs are connected, with no payment tools
 - [ ] The Weekly Pipeline page exists (or is fully planned) with a verified schedule
 - [ ] You know what Pause does not stop, and where to stop scheduled runs
-
-:::coached
-**For 1-on-1 coaching clients.** Put the dot to work with your real pipeline.
-
-1. Run the Weekly Pipeline page for two Mondays and compare it to your own records.
-2. Add one project the dot moves forward between your conversations (for example, updating a proposal template as your offer changes), with a gate before anything is shared.
-3. If you work with a contractor, decide what they may see in Space and test sharing with view-only access.
-
-**Bring to your session:** the rulebook, two weeks of the page, and notes on any surprises in Activity.
-
-**Your coach will:**
-- Check your rules for gaps and conflicts
-- Review the page for accuracy against your records
-- Help you decide whether a dot or another agent owns this job long term
-:::
 
 :::figure
 id: result
@@ -152,3 +145,19 @@ rows:
 source: Exercise 3, step 7
 :::
 
+A patio builder's page might be "This Week's Jobs": each job, its address, the crew and whether materials are ordered.
+
+:::coached
+**For 1-on-1 coaching clients.** Put the dot to work with your real pipeline.
+
+1. Run the Weekly Pipeline page for two Mondays and compare it to your own records.
+2. Add one project the dot moves forward between your conversations (for example, updating a proposal template as your offer changes), with a gate before anything is shared.
+3. If you work with a contractor, decide what they may see in Space and test sharing with view-only access.
+
+**Bring to your session:** the rulebook, two weeks of the page, and notes on any surprises in Activity.
+
+**Your coach will:**
+- Check your rules for gaps and conflicts
+- Review the page for accuracy against your records
+- Help you decide whether a dot or another agent owns this job long term
+:::

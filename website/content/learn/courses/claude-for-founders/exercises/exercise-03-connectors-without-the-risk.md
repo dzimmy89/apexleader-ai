@@ -2,16 +2,16 @@
 module: 1
 lesson_number: 3
 course: claude-for-founders
-template: v2
+template: v3
 ---
 
 # Exercise 3: Connect Your Workspace and Write the Access Policy
 
 :::key-concept
-You'll connect Gmail, Google Calendar and Google Drive with safe permissions, write a one-page connector access policy for your business, and run a real inbox triage. At the end you have a working, locked-down setup and a policy you will reuse for every future agent.
+At the end Claude is linked to your Gmail, Google Calendar and Google Drive with safe settings. You have a one-page policy that says what Claude may and may not do there. And you have sorted a real inbox with its help.
 :::
 
-**Time:** 25 minutes · **You'll need:** A Claude account, a business Google account (or a fresh Google account for the sample business), your Company HQ Project · **Builds on:** Lesson 3
+**Time:** 25 minutes · **You'll need:** A Claude account, a business Google account (or a new one for practice), your Company HQ Project · **Builds on:** Lesson 3
 
 :::figure
 id: start
@@ -48,10 +48,18 @@ Why: Anything that leaves the business needs a human click. Needs approval keeps
 
 ## Steps
 
-1. Decide which Google account to connect. Use your business account. If you're using the Rolling Ledger sample, create a new free Google account just for practice and send it a few test emails.
-2. In a chat inside your Company HQ Project, click **+**, hover over **Connectors**, and connect Gmail, Google Calendar and Google Drive. Sign in through Google's own screen.
-3. Open **Customize > Connectors** and set tool permissions: reads and drafts to always allow; send, create event, update event and upload to needs approval; delete, trash and external share to blocked.
-4. Ask Claude to write your policy:
+1. **Pick the Google account.** Use your business account. If you are using the sample business, make a new free Google account for practice and send it a few test emails.
+
+2. **Connect.** In a chat inside Company HQ, click **+**, hover over **Connectors** and connect Gmail, Google Calendar and Google Drive. A connector is a built-in link between Claude and another app. Sign in on Google's own screen.
+
+   You should see the three connectors listed as connected.
+
+3. **Set permissions.** Open **Customize > Connectors**. Set:
+   - reading and drafting: always allow
+   - send, create event, update event and upload: needs approval
+   - delete, trash and external share: blocked
+
+4. **Ask for your policy:**
 
 ```text
 Write a one-page CONNECTOR ACCESS POLICY for my business. Use these rules:
@@ -61,17 +69,24 @@ no tool may move money, monthly review of connected apps. Add a short section
 called "Red flags" listing signs of prompt injection. Plain language.
 ```
 
-5. Review it, edit anything that does not fit your business, and save it as a knowledge file in Company HQ.
-6. Run an inbox triage (read only):
+5. **Review and save it.** Change anything that does not fit your business. Save it as a file in Company HQ.
+
+6. **Sort your inbox.** This only reads. Send:
 
 ```text
 Search my Gmail for emails from the last 7 days that need a reply from me.
 Make a table: sender, topic, urgency, suggested next step. Do not draft or send.
 ```
 
-7. Pick one email and ask Claude to draft a reply. Confirm it saves as a draft or asks for approval before sending. Edit it and send it yourself, or discard it.
-8. Ask Claude to propose two focus blocks on next week's calendar. Approve one and deny the other, so you have seen both paths.
-9. Write down in your policy file the date you will next review connectors.
+   You should see a table of emails that need a reply from you.
+
+7. **Draft one reply.** Pick one email and ask Claude to draft a reply. Check that it saves as a draft or asks before sending. Send it yourself, or delete it.
+
+8. **Try yes and no.** Ask Claude to suggest two focus blocks on next week's calendar. Approve one and deny the other.
+
+   You should see one new event on your calendar, not two.
+
+9. **Set a review date.** Write in your policy the date you will next check your connectors.
 
 :::figure
 id: route
@@ -109,12 +124,18 @@ source: Exercise 3, steps 1 to 9
 note: Times are estimates
 :::
 
+## If you get stuck
+
+- **A connector will not connect.** Sign out of other Google accounts in your browser and try again.
+- **Claude sent without asking.** Go back to step 3. Send must be set to needs approval.
+- **The inbox table is empty.** Widen it: say "last 14 days".
+
 ## Done when
 
 - [ ] Gmail, Calendar and Drive are connected through a business or practice account
-- [ ] Send, create and change tools need approval; delete and external share are blocked
-- [ ] Your connector access policy is saved in Company HQ knowledge
-- [ ] You ran a read-only triage and approved or denied at least one write action yourself
+- [ ] Send, create and change need approval. Delete and external share are blocked
+- [ ] Your connector access policy is saved in Company HQ
+- [ ] You ran a read-only inbox sort and approved or denied at least one action yourself
 
 :::coached
 **For 1-on-1 coaching clients.** Extend the policy to your whole stack:
@@ -149,3 +170,4 @@ takeaway: Any write you didn't ask for, especially to someone new, gets Deny and
 source: Exercise 3, step 8
 :::
 
+A patio builder would use the same settings. The inbox sort would surface quote requests that have waited more than a day.

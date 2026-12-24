@@ -2,16 +2,28 @@
 module: 1
 lesson_number: 2
 course: validate-the-idea
-template: v2
+template: v3
 ---
 
 # Exercise 2: Run Five Interviews and Score Your Assumptions
 
 :::key-concept
-You'll write a Mom Test style script, book and run at least five customer interviews, and use AI to synthesize the transcripts. At the end you'll have Part 2 of your Validated Offer Doc: evidence for or against each of your top three assumptions, with real quotes.
+At the end you have Part 2 of your Validated Offer Doc. It shows what five real people told you, in their own words, and whether each of your top three guesses held up.
 :::
 
-**Time:** 45 minutes · **You'll need:** Your Validated Offer Doc, an AI chat, a way to record and transcribe calls (Google Meet note-taking on an eligible plan, a phone recorder, or a transcription app), a notebook tool such as Gemini Notebook · **Builds on:** Lesson 2
+**Time:** 45 minutes · **You'll need:** your Validated Offer Doc, an AI chat, a way to record calls and turn them into text (Google Meet notes, a phone recorder or a transcription app), a notebook tool such as Gemini Notebook · **Builds on:** Lesson 2
+
+## Warm-up
+
+:::checkpoint
+Q: Which question passes The Mom Test?
+- [ ] "Would you pay $150 a month for monthly bookkeeping?"
+- [ ] "Do you think a bookkeeping service for food truck owners is a good idea?"
+- [x] "Tell me about the last time you did your books. How long did it take?"
+Why: It asks about a specific past event, not an opinion about your idea or a promise about the future.
+:::
+
+## Steps
 
 :::figure
 id: start
@@ -36,23 +48,13 @@ after:
 source: Exercise 2
 :::
 
-The 45 minutes covers prep and synthesis. Book the interviews themselves over the next week.
+The 45 minutes covers the prep and the write-up. Hold the interviews over the next week.
 
-## Warm-up
+1. **Write the script.** The Mom Test is a rule for interviews: ask about what people did, not whether they like your idea. In an AI chat, paste your top three guesses from Part 1 and use the script request from Lesson 2. Then ask: "Which of these questions would a strict Mom Test reviewer reject? Fix them." Save the script in Part 2.
 
-:::checkpoint
-Q: Which question passes The Mom Test?
-- [ ] "Would you pay $150 a month for monthly bookkeeping?"
-- [ ] "Do you think a bookkeeping service for food truck owners is a good idea?"
-- [x] "Tell me about the last time you did your books. How long did it take?"
-Why: It asks about a specific past event, not an opinion about your idea or a promise about the future.
-:::
+2. **List 15 people.** They must have the problem now. Start with people you know, then groups (read their rules), then local visits or direct messages. Track them in a sheet: name, where found, contacted, booked.
 
-## Steps
-
-1. **Write the script.** In an AI chat, paste your top three assumptions from Part 1 and use the script prompt from Lesson 2. Then ask: "Which of these questions would a strict Mom Test reviewer reject? Fix them." Save the final script in Part 2.
-2. **Build a list of 15 people** who have the problem now: warm intros first, then communities (read the rules), then local walk-ins or direct messages. Track them in a simple sheet: name, where found, contacted, booked.
-3. **Draft outreach with AI, send it yourself:**
+3. **Draft the invite with AI and send it yourself:**
 
 ```text
 Write a 70-word message asking [type of person] for a 20-minute call about how they handle [problem].
@@ -60,10 +62,13 @@ Make clear I'm researching, not selling. Offer [small thank-you]. Plain and frie
 Also write a 40-word version for a community post that follows typical "no self-promotion" rules.
 ```
 
-4. **Run at least five interviews.** Ask permission to record at the start. Stick to the script, follow the energy, and end by asking for an intro to someone else.
-5. **Write three surprises** within five minutes of each call.
-6. **Prepare transcripts.** Remove last names, phone numbers and anything sensitive. Add all transcripts and your surprise notes to one notebook.
-7. **Synthesize:**
+4. **Hold at least five interviews.** Ask to record at the start. Follow the script. End by asking who else you should talk to.
+
+5. **Write three surprises.** Do it within five minutes of each call.
+
+6. **Prepare the transcripts.** A transcript is the written record of a call. Remove last names, phone numbers and anything private. Add them all, with your surprise notes, to one notebook.
+
+7. **Pull it together:**
 
 ```text
 Using only these interview transcripts:
@@ -74,7 +79,9 @@ Using only these interview transcripts:
 4. Who has already paid for a solution, and how much?
 ```
 
-8. **Check the quotes** against the transcripts, then paste the table, verdicts and best quotes into Part 2. Add a line: "What I'd change about the idea based on this."
+   You should see a table with a row for each person and a verdict on each guess.
+
+8. **Check the quotes.** Compare each quote with the transcript. Paste the table, verdicts and best quotes into Part 2. Add one line: "What I'd change about the idea based on this."
 
 :::figure
 id: route
@@ -98,6 +105,12 @@ steps:
 source: Exercise 2, steps 1 to 8
 :::
 
+## If you get stuck
+
+- **Nobody replies.** Send ten more invites and shorten the ask to 15 minutes.
+- **People praise the idea.** Praise is not evidence. Ask: "When did you last deal with this, and what did you do?"
+- **A quote is not in the transcript.** Delete it. Use only words the person said.
+
 ## Done when
 
 - [ ] Part 2 holds your final Mom Test script
@@ -105,21 +118,6 @@ source: Exercise 2, steps 1 to 8
 - [ ] Part 2 has a synthesis table and a verdict on each top-three assumption with quotes
 - [ ] You've noted who already pays for a solution and how much
 - [ ] You've written what you'd change about the idea
-
-:::coached
-**For 1-on-1 coaching clients.** Raise the bar on evidence:
-
-1. Run eight to ten interviews and include at least two people who chose a competitor or "do it yourself."
-2. Score each interview on commitment: none, intro given, follow-up booked, wants to buy.
-3. Rewrite your top three assumptions based on what you learned and mark which still need evidence.
-
-**Bring to your session:** Part 2, two raw transcripts (anonymized), and your commitment scores.
-
-**Your coach will:**
-- Listen for leading questions and missed follow-ups in your transcripts
-- Check whether your verdicts match the evidence or your hopes
-- Help you decide: go to offer, adjust the idea, or change customer
-:::
 
 :::figure
 id: result
@@ -136,3 +134,19 @@ takeaway: Sam has already paid. That's the strongest signal on the page.
 source: Exercise 2, sample synthesis
 :::
 
+A patio builder could ask five past customers how they picked a contractor and what nearly stopped them.
+
+:::coached
+**For 1-on-1 coaching clients.** Raise the bar on evidence:
+
+1. Run eight to ten interviews and include at least two people who chose a competitor or "do it yourself."
+2. Score each interview on commitment: none, intro given, follow-up booked, wants to buy.
+3. Rewrite your top three assumptions based on what you learned and mark which still need evidence.
+
+**Bring to your session:** Part 2, two raw transcripts (anonymized), and your commitment scores.
+
+**Your coach will:**
+- Listen for leading questions and missed follow-ups in your transcripts
+- Check whether your verdicts match the evidence or your hopes
+- Help you decide: go to offer, adjust the idea, or change customer
+:::
