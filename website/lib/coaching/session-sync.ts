@@ -1,7 +1,7 @@
 import { google, type calendar_v3 } from "googleapis";
 import { SENDER_EMAIL } from "@/lib/env";
 import { getDb } from "@/lib/firebase-admin";
-import { coachReadCalendarIds } from "@/lib/coaching/coach-calendars";
+import { EXTRA_ACCOUNT_SCOPES, coachExtraAccounts, coachReadCalendarIds } from "@/lib/coaching/coach-calendars";
 import type { CoachingSessionDoc, SessionStatus } from "@/lib/coaching/sessions";
 
 /**
@@ -15,7 +15,9 @@ import type { CoachingSessionDoc, SessionStatus } from "@/lib/coaching/sessions"
  * Moving the event moves the session, deleting or declining it cancels the
  * session, and a session whose end has passed is marked completed. Runs from
  * the cron and from Sessions → "Sync calendar". Uses the calendar scope the
- * site already has.
+ * site already has. Calls hosted from a mailbox on another Workspace
+ * (COACH_EXTRA_ACCOUNTS, set in the deploy workflow) are read from that
+ * mailbox's primary calendar the same way, once its Workspace has delegation.
  */
 export const COACHING_SESSIONS = "coaching_sessions";
 export const MIN_SESSION_MINS = 30;
@@ -40,6 +42,10 @@ export interface CoachEvent {
   attendees: Array<{ email: string; responseStatus: string }>;
   meetUrl: string | null;
   attachments: CoachEventAttachment[];
+  /** Organizer's email: the Meet recording lands in the organizer's Drive. */
+  organizer?: string | null;
+  /** The mailbox whose calendar the event was read from; unset means hello@. */
+  account?: string;
 }
 
 export type SyncedSession = CoachingSessionDoc & {
@@ -77,6 +83,7 @@ export function toCoachEvent(e: calendar_v3.Schema$Event): CoachEvent | null {
       .filter((a) => a.email)
       .map((a) => ({ email: String(a.email).trim().toLowerCase(), responseStatus: a.responseStatus || "needsAction" })),
     meetUrl,
+    organizer: e.organizer?.email ? String(e.organizer.email).trim().toLowerCase() : null,
     attachments: (e.attachments || [])
       .filter((a) => a.fileId)
       .map((a) => ({
@@ -272,8 +279,40 @@ export function mergeCalendarEvents(lists: CoachEvent[][]): CoachEvent[] {
   return [...byId.values()];
 }
 
-/** Events on every coach calendar between two instants, deleted ones included. */
-export async function listCoachEvents(timeMin: Date, timeMax: Date): Promise<CoachEvent[]> {
+async function listCalendar(
+  calendar: calendar_v3.Calendar,
+  calendarId: string,
+  timeMin: Date,
+  timeMax: Date,
+  account?: string
+): Promise<CoachEvent[]> {
+  const events: CoachEvent[] = [];
+  let pageToken: string | undefined;
+  do {
+    const res = await calendar.events.list({
+      calendarId,
+      timeMin: timeMin.toISOString(),
+      timeMax: timeMax.toISOString(),
+      singleEvents: true,
+      showDeleted: true,
+      maxResults: 2500,
+      pageToken,
+    });
+    for (const item of res.data.items || []) {
+      const event = toCoachEvent(item);
+      if (event) events.push(account ? { ...event, account } : event);
+    }
+    pageToken = res.data.nextPageToken || undefined;
+  } while (pageToken);
+  return events;
+}
+
+/**
+ * Events on every coach calendar between two instants, deleted ones included.
+ * A mailbox on another Workspace that can't be read yet is skipped and its
+ * reason added to `errors`, so hello@'s calendar still syncs.
+ */
+export async function listCoachEvents(timeMin: Date, timeMax: Date, errors: string[] = []): Promise<CoachEvent[]> {
   const credentials = calendarCredentials();
   if (!credentials) throw new Error("GOOGLE_SERVICE_ACCOUNT_KEY is not set");
   const auth = new google.auth.GoogleAuth({
@@ -284,37 +323,41 @@ export async function listCoachEvents(timeMin: Date, timeMax: Date): Promise<Coa
   const calendar = google.calendar({ version: "v3", auth });
   const lists: CoachEvent[][] = [];
   for (const calendarId of coachReadCalendarIds()) {
-    const events: CoachEvent[] = [];
-    let pageToken: string | undefined;
-    do {
-      const res = await calendar.events.list({
-        calendarId,
-        timeMin: timeMin.toISOString(),
-        timeMax: timeMax.toISOString(),
-        singleEvents: true,
-        showDeleted: true,
-        maxResults: 2500,
-        pageToken,
+    lists.push(await listCalendar(calendar, calendarId, timeMin, timeMax));
+  }
+  for (const account of coachExtraAccounts()) {
+    try {
+      const extraAuth = new google.auth.GoogleAuth({
+        credentials,
+        scopes: EXTRA_ACCOUNT_SCOPES,
+        clientOptions: { subject: account },
       });
-      for (const item of res.data.items || []) {
-        const event = toCoachEvent(item);
-        if (event) events.push(event);
-      }
-      pageToken = res.data.nextPageToken || undefined;
-    } while (pageToken);
-    lists.push(events);
+      const extra = google.calendar({ version: "v3", auth: extraAuth });
+      lists.push(await listCalendar(extra, "primary", timeMin, timeMax, account));
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      console.error(`[session-sync] can't read ${account}'s calendar`, message);
+      errors.push(`${account}: ${message.slice(0, 160)}`);
+    }
   }
   return mergeCalendarEvents(lists);
 }
 
 export interface RecordingFinder {
   (args: { event: CoachEvent; session: SyncedSession; clientName: string }): Promise<
-    { fileId: string; title: string } | null
+    { fileId: string; title: string; owner?: string } | null
   >;
 }
 
 export interface RecordingPublisher {
-  (args: { session: SyncedSession; fileId: string; clientName: string; sessionNumber: number }): Promise<string>;
+  (args: {
+    session: SyncedSession;
+    fileId: string;
+    clientName: string;
+    sessionNumber: number;
+    /** The mailbox whose Drive holds the video; unset means hello@. */
+    owner?: string;
+  }): Promise<string>;
 }
 
 export interface SyncResult {
@@ -326,17 +369,22 @@ export interface SyncResult {
   clients: number;
   recordings: number;
   recordingError: string | null;
+  /** Mailboxes on other Workspaces that could not be read, with the reason. */
+  accountErrors: string[];
 }
 
-/** How far back a finished session is still checked for its recording. */
-const RECORDING_LOOKBACK_MS = 3 * 24 * 60 * 60 * 1000;
+/**
+ * How far back a finished session is still checked for its recording. Two
+ * weeks, so a mailbox connected a few days late still gets its recent calls.
+ */
+const RECORDING_LOOKBACK_MS = 14 * 24 * 60 * 60 * 1000;
 /** Google can take a while to process a recording, so do not check too eagerly. */
 const RECORDING_RECHECK_MS = 20 * 60 * 1000;
 
 export async function syncCoachingCalendar(
   opts: {
     now?: Date;
-    listEvents?: (timeMin: Date, timeMax: Date) => Promise<CoachEvent[]>;
+    listEvents?: (timeMin: Date, timeMax: Date, errors: string[]) => Promise<CoachEvent[]>;
     findRecording?: RecordingFinder;
     publishRecording?: RecordingPublisher;
   } = {}
@@ -363,7 +411,8 @@ export async function syncCoachingCalendar(
   }
 
   const listEvents = opts.listEvents || listCoachEvents;
-  const events = await listEvents(new Date(nowMs - LOOKBACK_MS), new Date(nowMs + LOOKAHEAD_MS));
+  const accountErrors: string[] = [];
+  const events = await listEvents(new Date(nowMs - LOOKBACK_MS), new Date(nowMs + LOOKAHEAD_MS), accountErrors);
   const eventById = new Map<string, CoachEvent>();
   const touched = new Set<string>();
   const result: SyncResult = {
@@ -375,6 +424,7 @@ export async function syncCoachingCalendar(
     clients: 0,
     recordings: 0,
     recordingError: null,
+    accountErrors,
   };
 
   for (const event of events) {
@@ -425,6 +475,9 @@ export async function syncCoachingCalendar(
       list.push(s);
       byClient.set(s.clientId, list);
     }
+    // Drive access missing is the same for every call in one mailbox, so a
+    // mailbox that fails once is skipped for the rest of this run.
+    const failedAccounts = new Set<string>();
     for (const s of sessions) {
       if (s.status !== "completed" || s.ignored || s.recordingFileId || !s.calendarEventId) continue;
       const endMs = Date.parse(s.scheduledAt) + (Number(s.durationMins) || 60) * 60000;
@@ -432,6 +485,8 @@ export async function syncCoachingCalendar(
       if (s.recordingCheckedAt && nowMs - Date.parse(s.recordingCheckedAt) < RECORDING_RECHECK_MS) continue;
       const event = eventById.get(s.calendarEventId);
       if (!event) continue;
+      const account = event.account || coach;
+      if (failedAccounts.has(account)) continue;
       const clientName = clientNames.get(s.clientId) || "";
       try {
         const found = await opts.findRecording({ event, session: s, clientName });
@@ -443,7 +498,13 @@ export async function syncCoachingCalendar(
           .filter((x) => !x.ignored && (x.status === "completed" || x.status === "no-show"))
           .sort((a, b) => (a.scheduledAt < b.scheduledAt ? -1 : 1));
         const sessionNumber = Math.max(1, done.findIndex((x) => x.id === s.id) + 1);
-        const fileId = await opts.publishRecording({ session: s, fileId: found.fileId, clientName, sessionNumber });
+        const fileId = await opts.publishRecording({
+          session: s,
+          fileId: found.fileId,
+          clientName,
+          sessionNumber,
+          ...(found.owner ? { owner: found.owner } : {}),
+        });
         await db
           .collection(COACHING_SESSIONS)
           .doc(s.id)
@@ -451,9 +512,9 @@ export async function syncCoachingCalendar(
         s.recordingFileId = fileId;
         result.recordings += 1;
       } catch (e) {
-        result.recordingError = e instanceof Error ? e.message : String(e);
-        // Drive access missing is the same for every session; stop after the first.
-        break;
+        const message = e instanceof Error ? e.message : String(e);
+        result.recordingError = account === coach ? message : `${account}: ${message}`;
+        failedAccounts.add(account);
       }
     }
   }

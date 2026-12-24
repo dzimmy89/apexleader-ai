@@ -56,7 +56,7 @@ async function processFlows(request: NextRequest) {
       findRecording: findMeetRecording,
       publishRecording: publishMeetRecording,
     });
-    calendarSync = `created ${sync.created}, updated ${sync.updated}, recordings ${sync.recordings}`;
+    calendarSync = `created ${sync.created}, updated ${sync.updated}, recordings ${sync.recordings}${sync.recordingError ? `, recording error: ${sync.recordingError.slice(0, 160)}` : ""}${sync.accountErrors.length ? `, not read: ${sync.accountErrors.join("; ").slice(0, 200)}` : ""}`;
   } catch (e) {
     console.error("[process-flows] calendar sync", e);
   }

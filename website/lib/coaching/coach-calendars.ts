@@ -37,3 +37,34 @@ export function coachBusyCalendarIds(): string[] {
     .filter(Boolean);
   return [...new Set([...coachReadCalendarIds(), ...extra])];
 }
+
+/**
+ * Mailboxes on other Google Workspaces that also host coaching calls, from
+ * COACH_EXTRA_ACCOUNTS (comma separated, set in the deploy workflow).
+ *
+ * Domain-wide delegation is per Workspace, so the site's service account
+ * reaches these only after that Workspace's admin adds the same client ID
+ * with EXTRA_ACCOUNT_SCOPES. The sync then reads each one's primary calendar
+ * and finds Meet recordings in its Drive, exactly as it does for hello@.
+ */
+export const EXTRA_ACCOUNT_SCOPES = [
+  "https://www.googleapis.com/auth/calendar.readonly",
+  "https://www.googleapis.com/auth/drive.readonly",
+];
+
+export function coachExtraAccounts(): string[] {
+  const own = SENDER_EMAIL.trim().toLowerCase();
+  return [
+    ...new Set(
+      (process.env.COACH_EXTRA_ACCOUNTS || "")
+        .split(",")
+        .map((id) => id.trim().toLowerCase())
+        .filter((id) => id.includes("@") && id !== own)
+    ),
+  ];
+}
+
+/** Every mailbox whose Drive may hold a coaching recording: hello@ first. */
+export function coachRecordingAccounts(): string[] {
+  return [SENDER_EMAIL.trim().toLowerCase(), ...coachExtraAccounts()];
+}

@@ -64,6 +64,11 @@ function auth() {
   return new google.auth.GoogleAuth({ credentials: credentials(), scopes: DRIVE_SCOPES, clientOptions: { subject: SENDER_EMAIL } });
 }
 
+/** The service account acting as another mailbox, with only the scopes given. */
+export function workspaceAuthAs(subject: string, scopes: string[]) {
+  return new google.auth.GoogleAuth({ credentials: credentials(), scopes, clientOptions: { subject } });
+}
+
 /** Turn Google's auth failures into the one instruction David needs. */
 function rethrow(e: unknown): never {
   const message = e instanceof Error ? e.message : String(e);

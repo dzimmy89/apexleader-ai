@@ -28,7 +28,7 @@ interface SessionRow {
 
 interface SyncState {
   lastRunAt?: string;
-  lastResult?: { created?: number; updated?: number; recordings?: number; recordingError?: string | null };
+  lastResult?: { created?: number; updated?: number; recordings?: number; recordingError?: string | null; accountErrors?: string[] };
 }
 
 export default function AdminSessionsPage() {
@@ -61,7 +61,7 @@ export default function AdminSessionsPage() {
       const res = await fetch("/api/admin/coaching/sessions/sync", { method: "POST" });
       const body = (await res.json().catch(() => ({}))) as {
         error?: string;
-        result?: { created: number; updated: number; recordings: number; recordingError: string | null };
+        result?: { created: number; updated: number; recordings: number; recordingError: string | null; accountErrors?: string[] };
       };
       if (!res.ok || !body.result) {
         toast.error(body.error || "Could not read the calendar");
@@ -70,6 +70,7 @@ export default function AdminSessionsPage() {
       const r = body.result;
       toast.success(`Calendar read: ${r.created} new, ${r.updated} changed, ${r.recordings} recordings added.`);
       if (r.recordingError) toast.message(r.recordingError);
+      for (const err of r.accountErrors || []) toast.message(`Calendar not read: ${err}`);
       await Promise.all([load(), loadSyncState()]);
     } finally {
       setSyncing(false);
@@ -105,6 +106,7 @@ export default function AdminSessionsPage() {
           ? `Calendar last read ${new Date(syncState.lastRunAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}. It is read again every 30 minutes.`
           : "The calendar has not been read yet. It is read every 30 minutes, or press Sync calendar."}
         {syncState?.lastResult?.recordingError ? ` Recordings: ${syncState.lastResult.recordingError}` : ""}
+        {syncState?.lastResult?.accountErrors?.length ? ` Not read: ${syncState.lastResult.accountErrors.join("; ")}` : ""}
       </p>
       {adding ? (
         <AddSessionForm
