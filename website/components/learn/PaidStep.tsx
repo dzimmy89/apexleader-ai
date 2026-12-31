@@ -112,7 +112,7 @@ export async function PaidStep({
                 href="/coaching"
                 className="mt-3 inline-block font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)] underline"
               >
-                How coaching works
+                How 1-on-1 AI coaching works
               </Link>
             </div>
           ) : (
@@ -121,7 +121,7 @@ export async function PaidStep({
                 Book a free call
               </Link>
               <Link href="/coaching" className="btn btn-secondary">
-                How coaching works
+                How 1-on-1 AI coaching works
               </Link>
             </div>
           )}

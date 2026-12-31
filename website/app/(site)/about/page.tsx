@@ -208,7 +208,18 @@ export default function AboutPage() {
             </h2>
             <p className="mt-4 max-w-xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] text-[var(--color-text-muted)]">
               Thirty minutes on your business, free. You leave with a written one-page AI plan,
-              whether or not you hire me.
+              whether or not you hire me.{" "}
+              <Link href="/start" className="font-semibold text-[var(--color-text)] underline decoration-[var(--color-accent)] underline-offset-4">
+                See what happens on the free call
+              </Link>
+              .
+            </p>
+            <p className="mt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+              Writing about AI for small businesses, or looking for a podcast guest? See the{" "}
+              <Link href="/press" className="underline underline-offset-4">
+                press and guests page
+              </Link>
+              .
             </p>
           </div>
           <div className="sheet rounded-[18px] p-6 md:p-8">

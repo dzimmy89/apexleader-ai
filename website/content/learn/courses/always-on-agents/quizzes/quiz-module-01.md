@@ -20,14 +20,14 @@ A client emails at 9 a.m. and your Claude Duet flags it around noon. What is the
 ## Question 2
 You are a US founder on Claude Pro. Which statement about Claude Duet is accurate as of December 2026?
 
-- A) It is generally available to all Claude plans worldwide
+- A) It is included in every Claude plan, even the free one
 - B) It costs a separate monthly fee
-- C) It is a research preview by waitlist, and its background checks use your normal Claude limits
-- D) It lets you pick a cheaper model to save usage
+- C) It comes with paid plans, with no waitlist, and its background checks use your normal Claude limits
+- D) Its morning brief does not count toward your limits
 
 **Answer:** C
 
-**Explanation:** Duet is a research preview for Pro, Max and Ultra accounts in five countries, admitted in waves or by invite, and the brief and checks count toward your usage limits.
+**Explanation:** Duet comes with Pro, Max, Ultra and Team plans in 153 countries at no extra charge, and the brief and checks count toward your weekly limit.
 
 ---
 

@@ -61,7 +61,7 @@ source: Exercise 4
 
 1. **Draw the frame.** Put "Founder (you): approves anything external or about money" at the top. Under it, five boxes: Chief of Staff, Sales and Customers, Marketing and Content, Finance Assistant, Product and Website.
 
-2. **Fill boxes from your stack.** Using your Stack Decision, put a tool in each box you can fill today. Leave the rest as "Me for now" or "Open". If you use the sample Rolling Ledger business, a $20 stack might look like: Chief of Staff = Claude Duet (if admitted) or "Open"; Finance Assistant = Claude chat with a receipts project; Product and Website = free GitHub plus your main chat tool; the rest "Me for now".
+2. **Fill boxes from your stack.** Using your Stack Decision, put a tool in each box you can fill today. Leave the rest as "Me for now" or "Open". If you use the sample Rolling Ledger business, a $20 stack might look like: Chief of Staff = Claude Duet or "Open"; Finance Assistant = Claude chat with a receipts project; Product and Website = free GitHub plus your main chat tool; the rest "Me for now".
 
 3. **Write role cards** for each filled box, six lines each:
 
@@ -163,7 +163,7 @@ id: result
 kind: org
 eyebrow: Example result · Rolling Ledger
 title: Two boxes filled, three waiting, one owner per job
-alt: Example Rolling Ledger org chart. The founder approves anything external or about money. The chief of staff is open until the Duet waitlist admits the account. Sales and marketing are the founder for now, with marketing the next hire for Instagram posts. The finance assistant is a Claude Pro project that drafts only. Product and website is free GitHub plus Claude Pro.
+alt: Example Rolling Ledger org chart. The founder approves anything external or about money. The chief of staff is open until Duet is set up. Sales and marketing are the founder for now, with marketing the next hire for Instagram posts. The finance assistant is a Claude Pro project that drafts only. Product and website is free GitHub plus Claude Pro.
 top:
   title: Founder
   text: Approves anything external or about money. Friday review, 15 minutes
@@ -171,7 +171,7 @@ top:
 nodes:
   - role: Chief of staff
     name: Open
-    text: Claude Duet, once the waitlist admits the account
+    text: Claude Duet, once it is set up
     gate: Waiting
     tone: muted
   - role: Sales and customers
@@ -198,7 +198,7 @@ source: Exercise 4, example result
 
 | Box | Tool | Status |
 |---|---|---|
-| Chief of Staff | Claude Duet, once admitted from the waitlist | Open |
+| Chief of Staff | Claude Duet, once it is set up | Open |
 | Sales and Customers | - | Me for now |
 | Marketing and Content | - | Me for now, next hire (Instagram posts, 45 min a week) |
 | Finance Assistant | Claude Pro, a Rolling Ledger project | Filled |

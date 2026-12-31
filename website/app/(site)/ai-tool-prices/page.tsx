@@ -11,6 +11,13 @@ export const metadata: Metadata = {
     "What Claude, ChatGPT, Gemini, Grok and GitHub cost each month, plan by plan, copied from each maker's own pricing page with the date it was checked.",
 };
 
+/** The free course that teaches a tool, shown under its table. */
+const LESSONS_FOR: Record<string, { href: string; label: string } | undefined> = {
+  Claude: { href: "/university/claude-for-founders", label: "Claude lessons for business owners" },
+  Gemini: { href: "/university/google-gemini", label: "Gemini and NotebookLM lessons" },
+  GitHub: { href: "/university/github-for-founders", label: "GitHub lessons for business owners" },
+};
+
 function day(iso: string): string {
   const [year, month, date] = iso.split("-").map(Number);
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -40,6 +47,16 @@ export default function AiToolPricesPage() {
         <p className="mt-6 max-w-2xl text-[length:var(--text-lead)] leading-[1.6] text-[var(--color-text-muted)]">
           Every price below is copied from the maker&apos;s own pricing page, in US dollars before tax, with the day
           we read it. Prices change often, so follow the source link before you buy.
+        </p>
+        <p className="mt-4 max-w-2xl font-[family-name:var(--font-ui)] text-[length:var(--text-body)] leading-[1.6] text-[var(--color-text-muted)]">
+          Not sure what you need? This free lesson helps you choose{" "}
+          <Link
+            href="/university/one-person-company/lessons/lesson-02-pick-your-stack-at-20-100-and-300-a-month"
+            className="underline underline-offset-4"
+          >
+            which tools to buy at $20, $100 and $300 a month
+          </Link>
+          .
         </p>
       </section>
 
@@ -91,6 +108,14 @@ export default function AiToolPricesPage() {
                   </tbody>
                 </table>
               </div>
+              {LESSONS_FOR[tool.tool] ? (
+                <p className="mt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+                  Learn to use it:{" "}
+                  <Link href={LESSONS_FOR[tool.tool]!.href} className="underline underline-offset-4">
+                    {LESSONS_FOR[tool.tool]!.label}
+                  </Link>
+                </p>
+              ) : null}
             </div>
           ))}
         </div>

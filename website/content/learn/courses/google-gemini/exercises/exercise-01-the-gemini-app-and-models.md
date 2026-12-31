@@ -40,17 +40,17 @@ source: Exercise 1
 
 :::checkpoint
 Q: Which model should you start with for a routine job like rewriting a customer email?
-- [ ] Gemini 4 Argon, always, because it's the best
-- [x] Flash, then move up only if the answer is weak
+- [ ] The strongest one, always, because it's the best
+- [x] Helium, then move up only if the answer is weak
 - [ ] It doesn't matter; all models give the same answer
-Why: Flash handles everyday work well and uses less of your allowance. Save Argon for hard or high-stakes work.
+Why: Helium handles everyday work well and uses less of your allowance. Save Neon for hard or high-stakes work.
 :::
 
 ## Steps
 
 1. **Pick your business.** If you don't have an idea yet, use the sample business for this course: "Rolling Ledger," monthly bookkeeping for independent food truck owners in the US.
-2. **Check your plan.** In the Gemini app, open the model menu by the prompt box and write down which models you see. Compare with the [Google AI plans page](https://gemini.google/subscriptions/). Note whether you have Pro and Gemini 4 Argon.
-3. **Draft your business profile.** Start a new chat on Flash and paste:
+2. **Check your plan.** In the Gemini app, open the model menu by the prompt box and write down which models you see. Compare with the [Google AI plans page](https://gemini.google/subscriptions/). Note whether you have Helium and Neon. On the free plan you will see no menu, because Auto picks for you.
+3. **Draft your business profile.** Start a new chat on Helium (or Auto) and paste:
 
 ```text
 Interview me to write a business profile for my AI assistant.
@@ -61,7 +61,7 @@ After the last answer, write a profile under 200 words in second person ("You ar
 4. **Save it.** Copy the profile into a new Google Doc named "Business Profile." This is your source of truth.
 5. **Add it to Customize.** Open Customize in the left menu of the Gemini app and add the profile so Gemini uses it in every chat. If you don't see Customize yet, keep the Doc and attach it to chats for now.
 6. **Connect apps on purpose.** In the same area, connect Gmail and Drive only if you'll use them in this course. Write one line in your Doc listing what you connected and why.
-7. **Run a model test.** Paste the same prompt into a Flash chat and an Argon chat:
+7. **Run a model test.** Paste the same prompt into a Helium chat and a Neon chat. On AI Plus, compare Helium on low and on high. On the free plan, run it once and note the answer:
 
 ```text
 Using my business profile, write the three questions a skeptical first-time customer would ask before buying, and a short, honest answer to each.
@@ -74,7 +74,7 @@ id: route
 kind: flow
 eyebrow: Exercise 1 · route map
 title: Your 25 minutes, step by step
-alt: Check which models your plan shows. Let Gemini interview you with eight questions and write a profile under 200 words. Save it as a Business Profile Doc and add it to Customize. Connect only the apps you'll use and note why. Then run the same customer-questions prompt on Flash and Pro or Argon, and compare them in a small table.
+alt: Check which models your plan shows. Let Gemini interview you with eight questions and write a profile under 200 words. Save it as a Business Profile Doc and add it to Customize. Connect only the apps you'll use and note why. Then run the same customer-questions prompt on Helium and Neon, and compare them in a small table.
 steps:
   - title: Check your plan
     time: 3 min
@@ -88,7 +88,7 @@ steps:
   - title: Connect apps on purpose
     time: 3 min
     who: you
-  - title: Flash vs Argon, same prompt
+  - title: Helium vs Neon, same prompt
     text: Compare in a table
     time: 7 min
 source: Exercise 1, steps 1 to 8
@@ -100,7 +100,7 @@ note: Times are estimates
 - [ ] You have a "Business Profile" Google Doc under 200 words
 - [ ] The profile is in Customize, or you've noted it isn't available yet on your account
 - [ ] You've listed which apps you connected and why
-- [ ] You've compared two models on the same prompt and picked a default
+- [ ] You've compared two answers to the same prompt and picked a default
 
 :::coached
 **For 1-on-1 coaching clients.** Do this on your real business, then push it further:
@@ -122,12 +122,12 @@ id: result
 kind: table
 eyebrow: What step 8 looks like
 title: A model comparison for Rolling Ledger
-alt: A sample comparison table for Rolling Ledger. Flash answered the three skeptical customer questions fast and plainly but gave a generic answer on pricing. Argon tied its answers to the profile, such as food truck receipts and seasonal cash flow, but ran longer. The pick for this job is Flash, with Pro for pricing or contract questions. Your own results will differ.
+alt: A sample comparison table for Rolling Ledger. Helium answered the three skeptical customer questions fast and plainly but gave a generic answer on pricing. Neon tied its answers to the profile, such as food truck receipts and seasonal cash flow, but ran longer. The pick for this job is Helium, with Neon for pricing or contract questions. Your own results will differ.
 columns: Model | Did well | Got wrong | Use for
 rows:
-  - Flash | Fast, plain answers | Generic on pricing | Default
-  - Argon | Tied to food truck receipts | Ran long | Pricing, contracts
-takeaway: Start on Flash. Step up when the answer is thin.
+  - Helium | Fast, plain answers | Generic on pricing | Default
+  - Neon | Tied to food truck receipts | Ran long | Pricing, contracts
+takeaway: Start on Helium. Step up when the answer is thin.
 source: Exercise 1, sample result
 :::
 

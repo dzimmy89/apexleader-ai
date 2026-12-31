@@ -6,14 +6,14 @@ Checks that you can pick the right Google AI tool, plan and safety setup for rea
 ## Question 1
 You're on the free Gemini plan in December 2026 and want Gemini to help with a complex pricing analysis. What should you know first?
 
-- A) Free users get Gemini 4 Argon with lower limits
-- B) Free users get only Flash-Lite, so test the task on Argon with a paid plan before judging Gemini
+- A) Free users can pick any model, with lower limits
+- B) Free users get Auto only, so test the task on Neon with a paid plan before judging Gemini
 - C) Free users can't use Gemini at all anymore
 - D) The model you pick doesn't change the answer
 
 **Answer:** B
 
-**Explanation:** Since October 9, 2026 the free plan is limited to Flash-Lite; Pro and Gemini 4 Argon come with Google AI Pro and Ultra.
+**Explanation:** The free plan has no model menu, so Gemini chooses for you. Neon comes with Google AI Pro and Ultra.
 
 ---
 
@@ -92,7 +92,7 @@ A Workspace-based founder wants an agent that has its own email, calendar and Dr
 
 - A) Persistent agent coworkers in Google's Gemini agent for work, announced October 8, 2026 under Gemini Enterprise
 - B) Gemini Notebook Audio Overviews
-- C) The Gemini app's Flash-Lite model
+- C) The Gemini app's lightest model
 - D) Gemini for Windows
 
 **Answer:** A

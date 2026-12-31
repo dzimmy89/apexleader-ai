@@ -19,7 +19,7 @@ id: map
 kind: lessonmap
 eyebrow: Google Gemini · Lesson 1 of 5
 title: From a generic chatbot to a junior teammate who knows your account
-alt: Google changed which models each plan gets in October 2026, so it's easy to judge Gemini on the wrong model or overpay. The lesson picks a plan, matches the model to the job from Flash-Lite to Gemini 4 Argon, teaches Gemini your business through Customize, connected apps and attached files, and writes prompts that get usable first drafts. You finish with a teammate that knows your work.
+alt: Google changed which models each plan gets in late 2026, so it's easy to judge Gemini on the wrong model or overpay. The lesson picks a plan, matches the model to the job from Helium to Neon, teaches Gemini your business through Customize, connected apps and attached files, and writes prompts that get usable first drafts. You finish with a teammate that knows your work.
 start:
   title: A generic chatbot
   text: The wrong model, or the wrong plan.
@@ -27,7 +27,7 @@ steps:
   - title: Pick the plan
     text: AI Pro for most founders
   - title: Pick the model
-    text: Start on Flash, step up
+    text: Start on Helium, step up
   - title: Teach it your business
     text: Customize, apps, real files
 end:
@@ -39,7 +39,7 @@ source: Google Gemini, Lesson 1
 ## What you'll be able to do
 
 - Choose the right Gemini plan for a one-person business without overpaying
-- Pick the right model for a job: Flash-Lite, Flash, Gemini 4 Argon or Gemini 4 Carbon
+- Pick the right model for a job: Helium, Neon or Carbon
 - Set up the app so it knows your business and connects to the apps you use
 - Write requests that get a usable first draft
 
@@ -56,7 +56,7 @@ A **model** is one version of the AI. Bigger ones think harder and use more of y
 
 If you already run your business on Gmail, Drive and Google Calendar, Gemini sits closest to your work. It can read the email you are stuck on, the proposal in your Drive and the meeting on your calendar.
 
-In October 2026 Google changed which models each plan gets. The free version you tried last spring may not be what you get today.
+Google changed which models each plan gets in October 2026, and brought in new ones in November and December. The free version you tried last spring is not what you get today.
 
 Knowing the lineup stops you judging the tool on the wrong model, or paying for a plan you do not need.
 
@@ -66,10 +66,10 @@ Google sells Gemini two ways. Personal plans go with a normal Google account. Bu
 
 | Plan | What it's good for | Models in the Gemini app (Dec 2026) |
 |---|---|---|
-| Free | Trying it out | Flash-Lite only (Flash and the Pro models removed for free users from October 9, 2026) |
-| Google AI Plus | Light daily use, Daily Brief | Flash-Lite and Flash |
-| Google AI Pro | Most solo founders | Flash-Lite, Flash and Gemini 4 Argon (3.1 Pro was removed from the app on November 10, 2026) |
-| Google AI Ultra ($100 or $200 a month) | Heavy agent and video use | Everything, including Gemini 4 Carbon and the Gemini Spark agent (US), with the highest limits |
+| Free | Trying it out | Auto only. Gemini picks a light model or Helium for each request |
+| Google AI Plus | Light daily use, Daily Brief | You can pick Helium |
+| Google AI Pro | Most solo founders | Helium and Neon (Neon replaced Argon in November 2026) |
+| Google AI Ultra ($100 or $200 a month) | Heavy agent and video use | Everything, including Carbon and the Gemini Spark agent (US), with the highest limits |
 | Google Workspace business plans | Your business email and files | Gemini built into Gmail, Docs, Sheets and the Gemini app, with business data protections |
 
 Prices change often. Check the [Google AI plans page](https://gemini.google/subscriptions/) before you buy.
@@ -81,16 +81,16 @@ id: plans
 kind: table
 eyebrow: The plans in plain terms
 title: Which Gemini plan gets which models, December 2026
-alt: Free gets Flash-Lite only, since Flash and Pro were removed for free users from October 9, 2026. Google AI Plus adds Flash. Google AI Pro, right for most solo founders, adds Gemini 4 Argon. Ultra adds Gemini 4 Carbon. Workspace business plans build Gemini into Gmail, Docs and Sheets with business data protections. Start on AI Pro, then move to Workspace with customer data.
+alt: The free plan has Auto only, where Gemini picks a light model or Helium for each request. Google AI Plus lets you pick Helium. Google AI Pro, right for most solo founders, adds Neon. Ultra adds Carbon. Workspace business plans build Gemini into Gmail, Docs and Sheets with business data protections. Start on AI Pro, then move to Workspace with customer data.
 columns: Plan | Models in the app | Good for
 rows:
-  - Free | Flash-Lite only | Trying it out
-  - Google AI Plus | Flash-Lite, Flash | Light daily use
-  - Google AI Pro | Adds Gemini 4 Argon | Most solo founders
-  - Google AI Ultra | Adds Gemini 4 Carbon, highest limits | Heavy agent and video use
+  - Free | Auto only, Gemini picks | Trying it out
+  - Google AI Plus | Pick Helium | Light daily use
+  - Google AI Pro | Adds Neon | Most solo founders
+  - Google AI Ultra | Adds Carbon, highest limits | Heavy agent and video use
   - Workspace business | Built into Gmail, Docs, Sheets | Customer data, your domain
 takeaway: AI Pro while you explore, a Workspace plan once you hold customer data.
-source: Lesson 1, Google AI plans page, December 2026
+source: Lesson 1, 9to5Google and Notebookcheck, December 2026
 :::
 
 Heavier models and longer jobs use more of your allowance. Higher plans have higher limits.
@@ -100,37 +100,35 @@ Heavier models and longer jobs use more of your allowance. Higher plans have hig
 1. Open [gemini.google.com](https://gemini.google.com), or the Gemini app on your phone or computer.
 2. Find the model menu by the typing box.
 
-You should see the models your plan includes.
+You should see the models your plan includes. On the free plan there is no menu, because Auto chooses for you.
 
-- **Flash-Lite.** Quick answers, rewording and simple lookups. Light on your allowance.
-- **Flash.** Your everyday workhorse. Summaries, drafts and reading a few documents.
-- **Gemini 4 Argon.** Labelled "Code & analysis". On AI Pro and Ultra. For harder thinking and long jobs, such as pricing decisions or comparing contracts.
-- **Gemini 4 Carbon.** Labelled "Most complex work". On AI Ultra only. Most one-person businesses will not need it.
+- **Helium.** Your everyday workhorse since December 18, 2026. Summaries, drafts and reading a few documents.
+- **Neon.** On AI Pro and Ultra. For harder thinking and long jobs, such as pricing decisions or comparing contracts.
+- **Carbon.** On AI Ultra only. Most one-person businesses will not need it.
 
-Google has said it is adding low, medium and high effort settings. If you see them, start at medium.
+Helium also has a thinking level: low, medium or high. It starts on low. Try medium when an answer feels thin.
 
-Here is a simple rule. Start on Flash. If the answer is thin or wrong, run the same request on Argon and compare. You will soon learn which jobs need the bigger model.
+Google renames its models often. If the names in your menu differ, look for the everyday one and the stronger one.
+
+Here is a simple rule. Start on Helium. If the answer is thin or wrong, run the same request on Neon and compare. You will soon learn which jobs need the bigger model.
 
 :::figure
 id: models
 kind: bars
 eyebrow: Pick the right model
-title: Start on Flash, step up when it's thin
-alt: Four Gemini models from lightest to strongest. Flash-Lite handles quick answers and rewording cheaply. Flash, currently 3.6, is the everyday workhorse for summaries and drafts. Gemini 4 Argon handles harder reasoning like pricing and contracts and long multi-step work. Gemini 4 Carbon, on AI Ultra only, is for the hardest jobs and uses the most allowance. Start on Flash and rerun on Argon if shallow.
+title: Start on Helium, step up when it's thin
+alt: Three Gemini models from everyday to strongest. Helium is the everyday workhorse for summaries and drafts. Neon handles harder reasoning like pricing and contracts and long multi-step work. Carbon, on AI Ultra only, is for the hardest jobs and uses the most allowance. Start on Helium and rerun on Neon if the answer is shallow.
 unit: relative depth
 items:
-  - label: Flash-Lite, quick rewording
+  - label: Helium, everyday drafts
     value: 1
-    display: Light
-  - label: Flash, everyday drafts
-    value: 2
     display: Start here
     tone: ok
-  - label: Gemini 4 Argon, pricing and contracts
-    value: 3
+  - label: Neon, pricing and contracts
+    value: 2
     display: Harder
-  - label: Gemini 4 Carbon, hardest jobs (Ultra)
-    value: 4
+  - label: Carbon, hardest jobs (Ultra)
+    value: 3
     display: Most careful
 note: Heavier models use more of your allowance
 source: Lesson 1, Pick the right model
@@ -238,7 +236,7 @@ Two more habits help.
 - **Ask it to check itself.** "List any claims in this draft I should verify before sending."
 
 :::try-it
-Open Gemini, pick Flash and paste: "Ask me five questions about my business, one at a time, then write a 100-word business profile I can paste into Customize." Answer the questions and save the profile.
+Open Gemini, pick Helium if you have the menu, and paste: "Ask me five questions about my business, one at a time, then write a 100-word business profile I can paste into Customize." Answer the questions and save the profile.
 :::
 
 ## Where Gemini lives
@@ -256,22 +254,22 @@ Treat any AI chat as a half-public space. Do not paste passwords, full card numb
 
 ## If it goes wrong
 
-- **You only see Flash-Lite.** You are on the free plan. That is all it includes now.
+- **You see no model menu.** You are on the free plan. Auto picks the model for you.
 - **Answers feel generic.** Your profile is missing. Check Customize, and attach the real file.
 - **You cannot find Customize.** Update the app. Menus move, so check the release notes in Go deeper.
-- **You ran out of allowance.** Use Flash for everyday jobs and save Argon for hard ones.
+- **You ran out of allowance.** Use Helium for everyday jobs and save Neon for hard ones.
 
 :::checkpoint
 Q: You're on the free plan and Gemini gives you a shallow answer on a pricing question. What's the best next step?
 - [ ] Assume Gemini can't do pricing and switch tools for good
-- [x] Recognize free users only get Flash-Lite now, and test the same prompt on Argon with a paid plan or trial
+- [x] Recognize the free plan picks the model for you, and test the same prompt on Neon with a paid plan or trial
 - [ ] Rewrite the prompt in all caps so it takes the task more seriously
-Why: Since October 2026 free users get only Flash-Lite. Judge Gemini on the model that fits the task before deciding it can't help.
+Why: Free users get Auto only, and it may use a light model. Judge Gemini on the model that fits the task before deciding it can't help.
 :::
 
 :::takeaways
-- Your plan decides your models. Free is Flash-Lite only. AI Pro adds Flash and Gemini 4 Argon.
-- Start on Flash. Move up to Argon when the work is hard or the stakes are high.
+- Your plan decides your models. Free is Auto only. Plus lets you pick Helium. AI Pro adds Neon.
+- Start on Helium. Move up to Neon when the work is hard or the stakes are high.
 - Put a business profile in Customize and attach real files.
 - Keep secrets and private customer data out of chats.
 :::
@@ -280,6 +278,7 @@ Why: Since October 2026 free users get only Flash-Lite. Judge Gemini on the mode
 
 - [Google AI plans](https://gemini.google/subscriptions/) - current plans, limits and what each includes
 - [Gemini Apps release notes](https://gemini.google/release-notes/) - dated list of new models and features
-- [Gemini 4 Argon is now available in the Gemini app](https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/) - Google's October 13, 2026 announcement
+- [Gemini Helium](https://9to5google.com/2026/12/18/gemini-helium/) - 9to5Google, December 18, 2026
+- [What free and AI Plus users get](https://www.notebookcheck.net/Gemini-Helium-replaces-Hydrogen-What-free-and-AI-Plus-users-get.1483508.0.html) - Notebookcheck, December 19, 2026
 - [Gemini 4 Carbon comes to the Gemini app](https://9to5google.com/2026/11/10/gemini-app-4-carbon/) - 9to5Google, November 10, 2026
 - [Gemini app limiting what models free and AI Plus users can access](https://9to5google.com/2026/10/03/gemini-model-limits-oct-26/) - 9to5Google on the October 2026 changes

@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PORTFOLIO } from "@/content/portfolio";
 import { allLessons, getCoursesInOrder } from "@/lib/learn/catalog";
-import { factsCheckedMonth } from "@/lib/learn/blocks";
-import { readPiece } from "@/lib/learn/content";
+import { lessonUpdated } from "@/lib/learn/lesson-dates";
 import { getPaths } from "@/lib/learn/paths";
 import { absoluteUrl } from "@/lib/seo/site-url";
 
@@ -34,16 +33,16 @@ export function sitemapPaths(): string[] {
   return [...CORE_PATHS, ...PORTFOLIO.map((b) => `/portfolio/${b.slug}`), ...universityPaths()];
 }
 
-/** The months we really know: when each lesson's facts were checked, and the newest in each course. */
+/** The days we really know: when each lesson's text last changed, and the newest in each course. */
 function lastModified(): Map<string, string> {
   const dates = new Map<string, string>();
   for (const course of getCoursesInOrder()) {
     const coursePath = `/university/${course.id}`;
     for (const lesson of allLessons(course)) {
-      const month = factsCheckedMonth(readPiece(course.id, "lessons", lesson.slug) ?? "");
-      if (!month) continue;
-      dates.set(`${coursePath}/lessons/${lesson.slug}`, month);
-      if (month > (dates.get(coursePath) ?? "")) dates.set(coursePath, month);
+      const day = lessonUpdated(course.id, lesson.slug);
+      if (!day) continue;
+      dates.set(`${coursePath}/lessons/${lesson.slug}`, day);
+      if (day > (dates.get(coursePath) ?? "")) dates.set(coursePath, day);
     }
   }
   return dates;

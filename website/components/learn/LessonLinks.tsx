@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { glossaryHref, type GlossaryTerm } from "@/lib/learn/glossary";
 import type { LessonLink } from "@/lib/learn/links";
+import type { LearnPath } from "@/lib/learn/paths";
+import { lessonHeading } from "@/lib/seo/search-titles";
 
 const UI = "font-[family-name:var(--font-ui)] text-[length:var(--text-small)]";
 
@@ -14,7 +16,7 @@ export function BeforeThisLesson({ items }: { items: LessonLink[] }) {
         <span key={item.href}>
           {i > 0 ? " · " : ""}
           <Link href={item.href} className="underline underline-offset-2 hover:text-[var(--color-accent)]">
-            {item.lesson.title}
+            {lessonHeading(item.course, item.lesson)}
           </Link>{" "}
           ({item.lesson.minutes} min)
         </span>
@@ -52,6 +54,25 @@ export function LessonWords({ terms }: { terms: GlossaryTerm[] }) {
   );
 }
 
+/** The goal paths this lesson is a step on, so a reader can follow the whole route. */
+export function OnPaths({ items }: { items: { path: LearnPath; step: number }[] }) {
+  if (!items.length) return null;
+  return (
+    <p className={`mt-14 ${UI} text-[var(--color-text-muted)]`}>
+      <span className="font-semibold text-[var(--color-text)]">Part of a path: </span>
+      {items.map(({ path, step }, i) => (
+        <span key={path.id}>
+          {i > 0 ? " · " : ""}
+          <Link href={`/university/paths/${path.id}`} className="underline underline-offset-2 hover:text-[var(--color-accent)]">
+            {path.title}
+          </Link>{" "}
+          (step {step} of {path.steps.length})
+        </span>
+      ))}
+    </p>
+  );
+}
+
 /** Lessons in other courses that go with this one. */
 export function WorksWellWith({ items }: { items: LessonLink[] }) {
   if (!items.length) return null;
@@ -65,7 +86,7 @@ export function WorksWellWith({ items }: { items: LessonLink[] }) {
           <li key={item.href}>
             <Link href={item.href} className={`group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3 ${UI}`}>
               <span className="min-w-0">
-                <span className="block font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)]">{item.lesson.title}</span>
+                <span className="block font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)]">{lessonHeading(item.course, item.lesson)}</span>
                 <span className="text-[var(--color-text-muted)]">
                   {item.course.title} · {item.lesson.number}
                 </span>

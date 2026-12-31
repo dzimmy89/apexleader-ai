@@ -22,12 +22,12 @@ Which statement about Grok Build in December 2026 is accurate?
 
 - A) Grok Build is owned by OpenAI and only runs GPT models
 - B) The Plus tier includes cloud agents and Bugbot
-- C) SpaceX owns Grok Build, which was called Cursor until November 30, 2026, and OpenAI has said it will stop supplying its models to it
+- C) SpaceX owns Grok Build, which was called Cursor until November 30, 2026, and OpenAI agreed in December to keep its models in it
 - D) Grok Build removed the classic editor in version 3
 
 **Answer:** C
 
-**Explanation:** SpaceX bought Anysphere, the maker of Cursor, in a deal announced in June 2026 and renamed the app Grok Build on November 30. OpenAI said it would withdraw its models; the editor is still available alongside the Agents Window.
+**Explanation:** SpaceX bought Anysphere, the maker of Cursor, in a deal announced in June 2026 and renamed the app Grok Build on November 30. OpenAI had planned to withdraw its models, then agreed on December 2 to keep them there; the editor is still available alongside the Agents Window.
 
 ---
 

@@ -102,7 +102,7 @@ During the monthly access audit you find your Grok Bot computer is still logged 
 ---
 
 ## Question 8
-Claude Duet is new and still a research preview. Which habit protects you most from its known limits?
+Claude Duet is still new. Which habit protects you most from its known limits?
 
 - A) Trust its urgency ranking without checking
 - B) Use it only on weekends

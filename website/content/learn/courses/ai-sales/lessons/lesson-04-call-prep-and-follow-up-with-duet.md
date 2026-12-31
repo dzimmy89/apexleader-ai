@@ -60,7 +60,7 @@ You need:
 
 - A Claude Pro plan or higher, with Gmail, Google Calendar and Google Drive connected
 - Your Pipeline tab from Lesson 3
-- Duet access, if you have it. It is still an early release with a waitlist. No Duet yet? Every request in this lesson works in a normal Claude chat. You just start it yourself.
+- Claude Duet. It comes with paid Claude plans in most countries, with no waitlist. No Duet in your country yet? Every request in this lesson works in a normal Claude chat. You just start it yourself.
 - About 30 minutes
 
 ## Why this matters
@@ -73,30 +73,30 @@ Neither takes skill. Both take time you do not have on a busy day. Duet is built
 
 This is what Anthropic had confirmed as of December 2026.
 
-- Duet is its own product, on claude.ai and as a phone app.
-- Access is by waitlist or invite, for Pro, Max and Ultra plans in the US, India, Indonesia, Brazil and Japan.
+- Duet is its own product, on claude.ai and as an app for iPhone, Android and Mac.
+- It comes with Pro, Max, Ultra and Team plans in 153 countries, with no waitlist. The UK, Switzerland and the EEA are not supported yet.
 - It sends a short morning brief and checks your connected apps every few hours.
 - It uses what your Claude account already has connected.
 - It runs online, so your computer can be off.
 - It asks before it sends a message, makes a payment, signs a document or deletes a file.
 - Its checks count toward your plan's allowance.
 
-It is an early release. Details will change, so check Anthropic's Duet page.
+Details will change, so check Anthropic's Duet page.
 
 :::figure
 id: duet
 kind: stats
 track: sales
 eyebrow: Meet Claude Duet
-title: What is confirmed at launch
-alt: Claude Duet launched on October 21, 2026, as a research preview. Access is by waitlist or invite for Claude Pro, Max and Ultra subscribers in five countries, including the United States. It sends a morning brief and checks your connected apps every few hours, running in the cloud so your computer can be off. It asks before sending, paying, signing or deleting, and background checks count toward your plan's usage.
+title: What is confirmed, December 2026
+alt: Claude Duet launched on October 21, 2026, and is now open without a waitlist to Claude Pro, Max, Ultra and Team subscribers in 153 countries, including the United States. It sends a morning brief and checks your connected apps every few hours, running in the cloud so your computer can be off. It asks before sending, paying, signing or deleting, and background checks count toward your plan's usage.
 items:
   - value: Oct 21, 2026
-    label: Research preview
-    note: Web and an iOS app
-  - value: US Pro, Max
-    label: Waitlist access
-    note: Not off it yet? Same prompts in Claude or Cowork.
+    label: Launched
+    note: Web, iPhone, Android and Mac
+  - value: Paid plans
+    label: No waitlist
+    note: Not in your country yet? Same prompts in Claude or Cowork.
   - value: Every few hours
     label: Checks your apps
     note: In the cloud, so your computer can be off
@@ -104,8 +104,8 @@ items:
     label: Before sends, payments, signatures, deletes
     key: true
 takeaway: Background checks count toward your Claude plan's usage limits.
-source: MacRumors, Oct 21, 2026
-asof: October 2026
+source: Anthropic help center
+asof: December 2026
 :::
 
 ## Step 1: Connect only what calls need
@@ -353,5 +353,5 @@ Why: Follow-ups should only confirm what you actually agreed. Fix the draft befo
 ## Go deeper
 
 - [Anthropic launches Claude Duet (MacRumors)](https://www.macrumors.com/2026/10/21/anthropic-claude-duet/) - what it does and how it asks for approval
-- [Claude Cowork overview](https://claude.com/cowork) - another way to get timed prep while you wait for Duet
+- [Claude Cowork overview](https://claude.com/cowork) - another way to get timed prep if you do not have Duet
 - [HubSpot connector for Claude](https://ecosystem.hubspot.com/marketplace/listing/hubspot-connector-for-claude) - link a full CRM to your Claude account

@@ -86,7 +86,7 @@ Because it works on its own, it needs three things a chat does not.
 2. **Rules.** You tell it what it may do alone and what needs your yes. The safe rule to start: it may read and draft. It may not send, pay or delete.
 3. **A weekly look.** Ten minutes to see what it did and fix what it got wrong.
 
-It also needs a paid plan from Claude, ChatGPT or Grok. Some of these are still being rolled out and have a waiting list. The next lessons cover each one.
+It also needs a paid plan from Claude, ChatGPT or Grok. Not every one is open in every country or on every plan yet. The next lessons cover each one.
 
 ## The five questions
 

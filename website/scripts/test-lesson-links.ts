@@ -7,7 +7,7 @@ import { describe, it } from "node:test";
 import { allLessons, courseLevel, getCourse, getCoursesInOrder, getPlannerConfig, lessonLevel } from "../lib/learn/catalog";
 import { readPiece } from "../lib/learn/content";
 import { glossaryTerms, termsInLesson } from "../lib/learn/glossary";
-import { lessonLinks, lessonRefs, resolveLessonRef } from "../lib/learn/links";
+import { lessonLinks, lessonPairs, lessonRefs, MAX_PAIRS, resolveLessonRef } from "../lib/learn/links";
 import { getPaths, pathSteps } from "../lib/learn/paths";
 import { buildCourseList, clampInputs } from "../lib/coaching/syllabus";
 import { sitemapPaths } from "../app/sitemap";
@@ -48,6 +48,17 @@ describe("needs: and pairs: links", () => {
       }
     }
     assert.ok(total >= 40, `expected the first pairings to be in place, found ${total} links`);
+  });
+
+  it("pairs run both ways, stay short, and leave no lesson without a link from another course", () => {
+    const linked = new Set<string>();
+    for (const { course, lesson } of everyLesson()) {
+      const pairs = lessonPairs(course.id, lesson);
+      assert.ok(pairs.length <= MAX_PAIRS, `${course.id}/${lesson.number} shows ${pairs.length} pairs`);
+      for (const p of pairs) if (p.course.id !== course.id) linked.add(p.ref);
+    }
+    const alone = everyLesson().map(({ course, lesson }) => `${course.id}/${lesson.number}`).filter((ref) => !linked.has(ref));
+    assert.deepEqual(alone, []);
   });
 
   it("a lesson never needs a lesson that comes later in an advanced course", () => {

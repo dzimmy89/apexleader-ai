@@ -5,7 +5,7 @@ course: ai-marketing
 template: v3
 checked: 2026-12
 needs: always-on-agents/3, ai-marketing/1
-pairs: github-for-founders/2
+pairs: github-for-founders/2, get-found/10
 ---
 
 # Lesson 4: Keep Launch Materials Current With Dots

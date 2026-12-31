@@ -70,7 +70,7 @@ It also means work happens when you are not looking. So learn how the machine wo
 | Memory | Context that builds over time | Uses your Claude memory, skills and past chats | Learns preferences from feedback | Context builds per Bot; shared files carry between Bots |
 | Triggers | What starts work | Morning brief; checks every few hours; your requests | Your requests, scheduled tasks, proactive research | Your requests, routines on a schedule, triggers, other Bots |
 | Approvals | Where it stops for you | Before send, pay, sign, delete | Custom rules plus automatic action review | Auto-review with Ask first and Allow automatically rules |
-| Channel | Where you talk to it | Duet app on iOS and Android, and claude.ai | ChatGPT app, web, Slack, Teams | Desktop and mobile apps; Slack and Microsoft Teams for team plans |
+| Channel | Where you talk to it | Duet app on iPhone, Android and Mac, and claude.ai | ChatGPT app, web, Slack, Teams | Desktop and mobile apps; Slack and Microsoft Teams for team plans |
 
 Notice the pattern. The names differ, but every product has a computer, access, memory, triggers, approvals and a channel.
 
@@ -183,14 +183,14 @@ source: Lesson 1, How it works when you are away
 - **Mistakes.** Every maker says so. Anthropic says Duet "might misread a thread or miscalibrate what's urgent." OpenAI says dots "can still make mistakes."
 - **Usage.** Background work uses your allowance. Duet's brief and checks count toward your Claude limits. Grok Bot has a weekly allowance. Dots on ChatGPT Plus have a raised daily limit for now, which OpenAI says may go down.
 - **Stopping is not undoing.** Pausing or deleting an agent does not take back emails sent or records changed.
-- **Still early.** Claude Duet is a preview. Grok Bot became version 1.0 on November 11, 2026. Dots reached ChatGPT Plus on December 2, 2026. Features change fast on all three.
+- **Still early.** Claude Duet dropped its waitlist in December 2026. Grok Bot became version 1.0 on November 11, 2026. Dots reached ChatGPT Plus on December 2, 2026. Features change fast on all three.
 
 :::figure
 id: limits
 kind: checklist
 eyebrow: The limits to plan around
 title: Four things to expect before you trust one
-alt: Plan for four limits. Every vendor says its agent makes mistakes, such as misreading a thread or misjudging urgency. Background work uses your plan's limits. Stopping an agent doesn't undo emails sent or records changed. And all three are early. Duet is a research preview, Grok Bot reached version 1.0 in November 2026, and dots are still rolling out.
+alt: Plan for four limits. Every vendor says its agent makes mistakes, such as misreading a thread or misjudging urgency. Background work uses your plan's limits. Stopping an agent doesn't undo emails sent or records changed. And all three are early. Duet dropped its waitlist in December 2026, Grok Bot reached version 1.0 in November 2026, and dots are still rolling out.
 items:
   - status: ask
     title: Mistakes

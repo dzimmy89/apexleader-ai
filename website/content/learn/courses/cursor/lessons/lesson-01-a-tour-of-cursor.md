@@ -66,8 +66,8 @@ A few facts shape how you use it today.
 - **New owner and new name.** SpaceX bought the company behind Cursor in August 2026. On November 30, 2026, it renamed the app Grok Build. The app works the way it did. Older guides and videos still say Cursor.
 - **One subscription.** Grok Build now comes with the same subscription as Grok. The tiers are Free, Plus at $8, Premium at $30, Super at $100 and Ultra at $200 a month. Cloud agents start at Premium. Check [grok.com/pricing](https://grok.com/pricing) before you pick.
 - **Other companies' AI costs extra.** Claude and other outside models are billed at their makers' list prices, from credit you buy in advance.
-- **OpenAI is leaving.** OpenAI said in August 2026 that it would stop supplying its models. The cutoff was delayed past November 12. As of early December, neither company has said where it stands. Do not plan around GPT models here. Use OpenAI's own Codex for those.
-- **Keep it updated.** Desktop versions older than 3.18 stop working on December 14, 2026.
+- **OpenAI is staying.** OpenAI planned to stop supplying its models. On December 2, 2026, it [signed a new agreement](https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/) to keep them in Grok Build. They are not on the Free or Plus plans. From Premium up, you pay list price from prepaid credit. If you already pay for ChatGPT, OpenAI's own Codex may cost you less.
+- **Keep it updated.** Desktop versions older than 3.18 stopped working on December 14, 2026.
 
 None of this changes the core skill. You brief an agent, it works and you review.
 
@@ -76,7 +76,7 @@ id: year
 kind: timeline
 eyebrow: Grok Build in 2026
 title: The changes that shape how you use Grok Build today
-alt: In April 2026 Cursor 3 rebuilt the app around parallel agents. In August SpaceX finished buying the maker of Cursor. On October 12 the app joined one subscription with Grok, with Free, Plus, Premium, Super and Ultra tiers. On November 12 the date OpenAI proposed for ending its supply of models passed with an extension. On November 30 the app was renamed Grok Build.
+alt: In April 2026 Cursor 3 rebuilt the app around parallel agents. In August SpaceX finished buying the maker of Cursor. On October 12 the app joined one subscription with Grok, with Free, Plus, Premium, Super and Ultra tiers. On November 12 OpenAI's planned cutoff was put off. On November 30 the app was renamed Grok Build. On December 2 OpenAI agreed to stay.
 items:
   - when: Apr 2
     title: Cursor 3
@@ -89,11 +89,13 @@ items:
     text: Free, Plus, Premium, Super, Ultra. Plus is Grok only.
   - when: Nov 12
     title: OpenAI cutoff delayed
-    text: Still unsettled in early December. Use Codex for GPT.
-    tone: bad
+    text: Talks went on past the date
   - when: Nov 30
     title: Renamed Grok Build
     text: Same app, new name. Old guides still say Cursor.
+  - when: Dec 2
+    title: OpenAI models stay
+    text: New agreement. Billed on top of your plan.
 takeaway: Plan names change. Brief, work, review does not.
 source: Lesson 1, Grok Build in December 2026. grok.com/pricing
 :::
@@ -257,7 +259,7 @@ Open Grok Build and open any folder with a few documents in it. Press Cmd+I or C
 
 ## If it goes wrong
 
-- **The app says it is out of date.** Update it. Versions older than 3.18 stop working on December 14, 2026.
+- **The app says it is out of date.** Update it. Versions older than 3.18 stopped working on December 14, 2026.
 - **You cannot find Plan Mode.** Click in the agent's typing box first. Then press Shift+Tab until it says Plan.
 - **The agent started building before you approved.** You were not in Plan Mode. Use Revert and start again.
 - **A guide tells you to open Cursor.** It is the same app under its old name.
@@ -272,7 +274,7 @@ Why: Plan Mode makes the agent research and propose before writing code, so you 
 
 :::takeaways
 - Grok Build is the new name for Cursor. The Agents Window manages many agents. The Editor is one click away.
-- It comes with the Grok subscription. Outside models cost extra, and OpenAI's are on the way out.
+- It comes with the Grok subscription. Outside models, including OpenAI's, cost extra.
 - Plan first with Shift+Tab. Then build, read the changes and use Revert when needed.
 - Keep Auto-review or a strict Allowlist. Never use Run Everything near private data.
 :::

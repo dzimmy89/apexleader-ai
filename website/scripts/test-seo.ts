@@ -36,7 +36,7 @@ describe("sitemap", () => {
     const entries = sitemap();
     assert.ok(entries.some((e) => e.url.endsWith("/course")));
     assert.ok(entries.some((e) => e.url.includes("/lessons/") && e.lastModified));
-    for (const e of entries.filter((x) => x.lastModified)) assert.match(String(e.lastModified), /^\d{4}-\d{2}$/);
+    for (const e of entries.filter((x) => x.lastModified)) assert.match(String(e.lastModified), /^\d{4}-\d{2}-\d{2}$/);
   });
 
   it("reads the month only from front matter", () => {

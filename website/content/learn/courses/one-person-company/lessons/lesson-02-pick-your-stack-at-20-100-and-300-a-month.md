@@ -62,7 +62,7 @@ You need:
 - A list of any AI plans you pay for now. Check your card statement.
 - About 12 minutes
 
-Nothing to buy during the lesson. Prices here were checked in December 2026. They change, so look at the maker's own pricing page before you pay.
+Nothing to buy during the lesson. Prices here were checked in December 2026. They change, so see [what each AI tool costs right now](/ai-tool-prices), then look at the maker's own pricing page before you pay.
 
 ## Why this matters
 
@@ -98,18 +98,18 @@ You met always-on agents in Lesson 1. Each one comes inside a plan. You don't bu
 
 - **A dot** comes with ChatGPT Plus ($20), Pro and Business. It is still being switched on for Plus accounts, so check yours.
 - **Grok Bot** comes with The X Subscription from Premium ($30) up.
-- **Claude Duet** comes with Claude Pro, Max and Ultra. It is a preview with a waiting list, in the US, India, Indonesia, Brazil and Japan.
+- **Claude Duet** comes with Claude Pro, Max, Ultra and Team. There is no waitlist. It is not open in the UK, Switzerland or the EEA yet.
 
 :::figure
 id: always-on
 kind: table
 eyebrow: Always-on agents · as of December 2026
 title: Which plan gets you which always-on agent
-alt: Grok Bot is included with The X Subscription from Premium ($30) up, with weekly usage. Claude Duet is included with Claude Pro, Max and Ultra, but only by waitlist or invite in five countries, and uses your Claude limits. OpenAI dots are included with ChatGPT Plus (rolling out from December 2, 2026), Pro and Business.
+alt: Grok Bot is included with The X Subscription from Premium ($30) up, with weekly usage. Claude Duet is included with Claude Pro, Max, Ultra and Team in 153 countries, not yet the UK, Switzerland or the EEA, and uses your Claude limits. OpenAI dots are included with ChatGPT Plus (rolling out from December 2, 2026), Pro and Business.
 columns: Agent | Included with | The catch
 rows:
   - Grok Bot | The X Subscription, Premium ($30) and up | Weekly usage shared with Grok and Grok Build
-  - Claude Duet | Claude Pro, Max and Ultra | Research preview, waitlist, five countries, uses your Claude limits
+  - Claude Duet | Claude Pro, Max, Ultra and Team | Not in the UK, Switzerland or EEA yet, uses your Claude limits
   - OpenAI dots | ChatGPT Plus, Pro and Business | Still rolling out on Plus
 action: Check the vendor's own pricing and eligibility page before you pay. Plans changed several times in 2026.
 source: Lesson 2, The tool families
@@ -158,7 +158,7 @@ question: Start from your top recurring jobs, then your budget
 options:
   - name: Around $20
     when: you're validating an idea, writing offers and building a simple site
-    text: One entry plan (Claude Pro, ChatGPT Plus or Google's entry plan), free GitHub, and the always-on agent that comes with it, a dot on ChatGPT Plus or the Duet waitlist on Claude Pro
+    text: One entry plan (Claude Pro, ChatGPT Plus or Google's entry plan), free GitHub, and the always-on agent that comes with it, a dot on ChatGPT Plus or Duet on Claude Pro
     pick: true
   - name: Around $100
     when: you have first customers and need a working site and one agent on a routine
@@ -261,5 +261,5 @@ Why: The second option covers the website and the weekly routine and leaves room
 - [Claude pricing](https://claude.com/pricing) - Free, Pro, Max and Ultra
 - [The X Subscription](https://grok.com/pricing) - plans that include Grok Bot and Grok Build
 - [T3 Code](https://t3.codes/) - a free app that runs Claude Code, Codex and Grok Build from one window
-- [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) - plans, countries and the waiting list
+- [Get started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) - plans and countries
 - [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) - which plans and countries have it

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { allLessons, getCourse, getStage, type LearnCourse, type LearnLesson } from "@/lib/learn/catalog";
+import { lessonHeading } from "@/lib/seo/search-titles";
 
 interface Related {
   href: string;
@@ -20,7 +21,7 @@ export function relatedLessons(course: LearnCourse, current: LearnLesson, count 
   const index = lessons.findIndex((l) => l.slug === current.slug);
   for (const l of lessons.slice(index + 1)) {
     if (out.length >= count) break;
-    out.push({ href: `/university/${course.id}/lessons/${l.slug}`, label: `${course.title} · ${l.number}`, title: l.title, minutes: l.minutes });
+    out.push({ href: `/university/${course.id}/lessons/${l.slug}`, label: `${course.title} · ${l.number}`, title: lessonHeading(course, l), minutes: l.minutes });
   }
   const stage = getStage(course.stageId);
   if (stage) {
@@ -30,7 +31,7 @@ export function relatedLessons(course: LearnCourse, current: LearnLesson, count 
       const other = getCourse(id);
       const first = other ? allLessons(other)[0] : undefined;
       if (!other || !first) continue;
-      out.push({ href: `/university/${other.id}/lessons/${first.slug}`, label: `${other.title} · ${first.number}`, title: first.title, minutes: first.minutes });
+      out.push({ href: `/university/${other.id}/lessons/${first.slug}`, label: `${other.title} · ${first.number}`, title: lessonHeading(other, first), minutes: first.minutes });
     }
   }
   return out.slice(0, count);

@@ -11,7 +11,7 @@ template: v2
 You'll set up a call-prep routine in Claude Duet, get a brief for a real or practice call, then turn your notes into an approved follow-up email and CRM update. You'll end with a reusable brief format and a follow-up you actually sent.
 :::
 
-**Time:** 30 minutes · **You'll need:** Claude Duet (or regular Claude with Gmail, Calendar and Drive connected if you're still on the waitlist), your Pipeline from Exercise 3 · **Builds on:** Lesson 4
+**Time:** 30 minutes · **You'll need:** Claude Duet (or regular Claude with Gmail, Calendar and Drive connected if Duet isn't in your country yet), your Pipeline from Exercise 3 · **Builds on:** Lesson 4
 
 :::video
 id: sales-ex4-setup

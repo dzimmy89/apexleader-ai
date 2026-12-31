@@ -71,7 +71,7 @@ Human companies solved this long ago with a weekly meeting and a scorecard. Your
 | Tuesday to Thursday | Daily brief, approvals, short check-ins (Lesson 2) | You and Duet |
 | Friday afternoon | Review, fix and scale (Lesson 3) | You |
 
-Claude Duet is Anthropic's assistant that sends you a morning brief. As of December 2026 it is an early preview. It is open to Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan, by waitlist or invite.
+Claude Duet is Anthropic's assistant that sends you a morning brief. It comes with Pro, Max, Ultra and Team plans in 153 countries, with no waitlist. The UK, Switzerland and the EEA are not supported yet.
 
 No Duet yet? The rhythm still works. A scheduled job in Claude, a Dot or Gemini can write the same summary from the same reports place. The rhythm matters more than the tool.
 

@@ -5,7 +5,7 @@ course: ai-sales
 template: v3
 checked: 2026-12
 needs: ai-sales/0
-pairs: validate-the-idea/1, google-gemini/3
+pairs: validate-the-idea/1, google-gemini/3, get-found/11
 ---
 
 # Lesson 1: Build a Lead List

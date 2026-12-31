@@ -34,14 +34,14 @@ Which description best matches an always-on agent such as Claude Duet, OpenAI do
 ## Question 3
 You are in the US with a Claude Pro plan and want Claude Duet. What is true in December 2026?
 
-- A) Duet is a research preview for Pro, Max and Ultra, admitted from a waitlist or by invite, and its background checks count toward your Claude limits
-- B) Duet is generally available to every Claude plan worldwide
+- A) Duet comes with your Pro plan, with no waitlist, and its background checks count toward your Claude limits
+- B) Duet is included in every Claude plan, even the free one
 - C) Duet is only for Team and Enterprise plans
 - D) Duet costs a separate fee on top of Pro
 
 **Answer:** A
 
-**Explanation:** Anthropic's help center lists Pro, Max and Ultra, five countries including the US, waitlist or invite access, and shared usage limits during the preview.
+**Explanation:** Anthropic's help center lists Pro, Max, Ultra and Team, 153 countries including the US, no waitlist there, and shared usage limits.
 
 ---
 

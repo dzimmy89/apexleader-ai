@@ -79,10 +79,10 @@ export function lessonNode(lesson: {
   name: string;
   description: string;
   minutes: number;
-  /** "2026-12", the month its facts were checked, or null. */
-  checked: string | null;
+  /** "2026-12-31", the day its text last changed, or null. */
+  updated: string | null;
 }): JsonLdNode {
-  const { course, path, name, description, minutes, checked } = lesson;
+  const { course, path, name, description, minutes, updated } = lesson;
   return {
     "@type": ["LearningResource", "Article"],
     "@id": `${absoluteUrl(path)}#lesson`,
@@ -96,7 +96,7 @@ export function lessonNode(lesson: {
     isPartOf: { "@type": "Course", "@id": `${absoluteUrl(`/university/${course.id}`)}#course`, name: course.title },
     author: { "@id": ORGANIZATION_ID },
     publisher: { "@id": ORGANIZATION_ID },
-    ...(checked ? { dateModified: checked } : {}),
+    ...(updated ? { dateModified: updated } : {}),
   };
 }
 

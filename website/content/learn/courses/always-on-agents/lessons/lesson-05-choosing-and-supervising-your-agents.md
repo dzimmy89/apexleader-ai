@@ -64,12 +64,12 @@ Supervising is cheap. Cleaning up after a wrong email to fifty clients is not.
 | | Claude Duet | OpenAI dots | Grok Bot |
 |---|---|---|---|
 | Launched | Oct 21, 2026 | Sep 29, 2026 | Aug 11, 2026 |
-| Status (Dec 2026) | Research preview, waitlist or invite | Generally available; reaching Plus from Dec 2 | Version 1.0 since Nov 11 |
-| Plans | Claude Pro, Max, Ultra (US, India, Indonesia, Brazil, Japan) | ChatGPT Plus, Pro, Business, Enterprise | The X Subscription from Premium ($30) up |
+| Status (Dec 2026) | Open, no waitlist in supported countries | Generally available; reaching Plus from Dec 2 | Version 1.0 since Nov 11 |
+| Plans | Claude Pro, Max, Ultra, Team (153 countries, not UK, Switzerland or EEA) | ChatGPT Plus, Pro, Business, Enterprise | The X Subscription from Premium ($30) up |
 | Best at | Chief of staff: brief, triage, follow-ups, forecasts | Ongoing projects in ChatGPT, Slack, Teams and Space pages | Repeating routines inside web apps with no connector |
 | App access | 6,000+ connectors and plugins, cloud browser | 4,000+ apps via plugins, own cloud computer | Connectors and computer use on a shared cloud computer |
-| Approval control | Asks before send, pay, sign, delete | Custom rules (4 behaviors) plus action review | Auto-review: Ask first, Allow automatically; Allow once |
-| Can you watch it work? | Not yet | Yes, open its computer, Take over | Yes, Take over or Take control |
+| Approval control | Asks before important actions; standing rules in Settings | Custom rules (4 behaviors) plus action review | Auto-review: Ask first, Allow automatically; Allow once |
+| Can you watch it work? | You can take control of its cloud browser | Yes, open its computer, Take over | Yes, Take over or Take control |
 | Several agents? | One Duet | First dot included; more planned | Several Bots in parallel |
 
 ## Step 1: Choose one agent for one job
@@ -81,10 +81,10 @@ id: choose
 kind: table
 eyebrow: Choosing
 title: Which agent fits which job
-alt: Claude Duet, a research preview on Claude Pro, Max or Ultra, is best as a chief of staff for briefs, triage and follow-ups, but you can't watch it work yet. OpenAI dots, now on ChatGPT Plus too, suit ongoing projects in ChatGPT, Slack and Space. Grok Bot suits repeating routines in web apps with no connector.
+alt: Claude Duet, on paid Claude plans, is best as a chief of staff for briefs, triage and follow-ups, and you can take control of its browser. OpenAI dots, now on ChatGPT Plus too, suit ongoing projects in ChatGPT, Slack and Space. Grok Bot suits repeating routines in web apps with no connector.
 columns: Agent | Best at | Watch it work?
 rows:
-  - Claude Duet | Chief of staff, inbox and calendar | no
+  - Claude Duet | Chief of staff, inbox and calendar | yes
   - OpenAI dots | Ongoing projects, Slack, Space pages | yes
   - Grok Bot | Routines in web apps with no connector | yes
 takeaway: Main office in Claude, Duet. In ChatGPT, a dot. Portal chores, Grok Bot.
@@ -92,7 +92,7 @@ source: Lesson 5, Choosing
 :::
 
 1. **Where does your work live?** If you mostly work in Claude, start with Duet. If you mostly work in ChatGPT, start with a dot. If your pain is repeat chores on websites, start with Grok Bot.
-2. **Can you get it?** Region, plan and waitlist come first. Duet is open in five countries only. Dots on Plus are still arriving, so check your account.
+2. **Can you get it?** Region and plan come first. Duet is not open in the UK, Switzerland or the EEA yet. Dots on Plus are still arriving, so check your account.
 3. **What starts the job?** Inbox and calendar jobs suit Duet. Project and team-chat work suits a dot. Scheduled chores on websites suit a Bot.
 
 To get a second opinion, paste this into your AI assistant:

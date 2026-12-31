@@ -178,7 +178,7 @@ alt: A role card for a chief of staff names the role, the tool, the job, the acc
 file: role card
 code: |
   ROLE: Chief of Staff
-  TOOL: Claude Duet (research preview, Claude Pro)
+  TOOL: Claude Duet (Claude Pro)
   JOB: Daily morning brief; flag client emails waiting over 24 hours; [1]
        draft replies and calendar holds.
   ACCESS: Gmail and Google Calendar via Claude connectors. No payments. [2]

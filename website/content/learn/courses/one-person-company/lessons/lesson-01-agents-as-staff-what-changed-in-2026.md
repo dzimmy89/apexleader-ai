@@ -94,14 +94,14 @@ Three always-on agents came out in 2026. You don't need to know their history. Y
 |---|---|---|
 | Grok Bot | SpaceXAI | The X Subscription, from the $30 Premium plan |
 | A dot | OpenAI | ChatGPT Plus ($20), Pro and Business |
-| Claude Duet | Anthropic | Claude Pro, Max and Ultra, by waiting list, in five countries |
+| Claude Duet | Anthropic | Claude Pro, Max, Ultra and Team, in 153 countries (not the UK, Switzerland or EEA yet) |
 
 :::figure
 id: launches
 kind: timeline
 eyebrow: What changed in 2026
 title: Four months that made AI staff possible
-alt: In June 2026 SpaceX agreed to buy the company behind Cursor, which is now called Grok Build. Grok Bot entered beta on August 11. OpenAI dots launched on September 29. Claude Duet was announced on October 21 as a research preview. Three always-on agents arrived in about ten weeks, and by December Grok Bot had left beta and dots had reached the $20 Plus plan.
+alt: In June 2026 SpaceX agreed to buy the company behind Cursor, which is now called Grok Build. Grok Bot entered beta on August 11. OpenAI dots launched on September 29. Claude Duet was announced on October 21 and dropped its waitlist in December. Three always-on agents arrived in about ten weeks, and by December Grok Bot had left beta and dots had reached the $20 Plus plan.
 items:
   - when: June
     title: SpaceX agrees to buy the maker of Cursor, now Grok Build
@@ -114,7 +114,7 @@ items:
     text: Always-on agent in ChatGPT, now reaching Plus as well as Pro and Business
   - when: Oct 21
     title: Claude Duet announced
-    text: Research preview by waitlist. Morning brief, asks before it sends, pays, signs or deletes
+    text: Open without a waitlist since December. Morning brief, asks before it sends, pays, signs or deletes
     you: true
 takeaway: Three always-on agents arrived in about ten weeks, and all three are still changing fast.
 source: Lesson 1, Three kinds of AI help

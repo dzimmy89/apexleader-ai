@@ -5,7 +5,7 @@ course: ai-marketing
 template: v3
 checked: 2026-12
 needs: ai-marketing/1
-pairs: get-found/0, get-found/9
+pairs: get-found/0, get-found/9, get-found/7
 ---
 
 # Lesson 2: SEO and AI-Search Visibility

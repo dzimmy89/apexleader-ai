@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
 import { CheatSheetLink } from "@/components/learn/CheatSheetLink";
@@ -10,11 +11,13 @@ import { MarkComplete } from "@/components/learn/MarkComplete";
 import { PaidStep } from "@/components/learn/PaidStep";
 import { PieceLayout } from "@/components/learn/PieceLayout";
 import { RelatedLessons, relatedLessons } from "@/components/learn/RelatedLessons";
-import { BeforeThisLesson, LessonWords, WorksWellWith } from "@/components/learn/LessonLinks";
+import { BeforeThisLesson, LessonWords, OnPaths, WorksWellWith } from "@/components/learn/LessonLinks";
 import { findLesson, getCourse, lessonByLegacySlug, lessonKey, lessonLevel, LEVEL_LABEL } from "@/lib/learn/catalog";
 import { termsInLesson } from "@/lib/learn/glossary";
-import { lessonLinks } from "@/lib/learn/links";
-import { factsChecked, factsCheckedMonth, lessonBody, lessonSections } from "@/lib/learn/blocks";
+import { lessonUpdated } from "@/lib/learn/lesson-dates";
+import { lessonLinks, lessonPairs } from "@/lib/learn/links";
+import { pathsWithLesson } from "@/lib/learn/paths";
+import { factsChecked, lessonBody, lessonSections } from "@/lib/learn/blocks";
 import { cheatSheetFigureCount, cheatSheetHref } from "@/lib/learn/cheatsheet";
 import { readPiece } from "@/lib/learn/content";
 import { exerciseOffer, lessonDescription, lessonPromise, splitAfterFirstSection } from "@/lib/learn/landing";
@@ -68,7 +71,8 @@ export default async function LessonPage({ params }: PageProps) {
   const checked = factsChecked(raw);
   const level = lessonLevel(course, lesson);
   const needs = lessonLinks(raw, "needs");
-  const pairs = lessonLinks(raw, "pairs");
+  const pairs = lessonPairs(course.id, lesson);
+  const onPaths = pathsWithLesson(course.id, lesson.number);
   const words = termsInLesson(body);
   const figureCount = cheatSheetFigureCount(body);
 
@@ -150,7 +154,7 @@ export default async function LessonPage({ params }: PageProps) {
             name: heading,
             description: lessonDescription(body, `Lesson ${lesson.number} of ${course.title}.`),
             minutes: lesson.minutes,
-            checked: factsCheckedMonth(raw),
+            updated: lessonUpdated(course.id, lesson.slug),
           }),
           organizationNode(),
           breadcrumbNode([
@@ -179,7 +183,11 @@ export default async function LessonPage({ params }: PageProps) {
       ) : null}
       {checked && !readLocked ? (
         <p className="mt-10 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
-          Tools, plans and prices in this lesson were checked in {checked}. They change often, so confirm on the maker&apos;s own page before you buy.
+          Tools, plans and prices in this lesson were checked in {checked}. They change often, so see the{" "}
+          <Link href="/ai-tool-prices" className="underline underline-offset-2 hover:text-[var(--color-accent)]">
+            current AI tool prices
+          </Link>{" "}
+          and confirm on the maker&apos;s own page before you buy.
         </p>
       ) : null}
       {figureCount && !readLocked ? (
@@ -207,6 +215,7 @@ export default async function LessonPage({ params }: PageProps) {
         />
       ) : null}
       {gated ? <GateBar label={`Exercise ${lesson.number} · ${lesson.exerciseMinutes ? `${lesson.exerciseMinutes} min · ` : ""}free`} /> : null}
+      <OnPaths items={onPaths} />
       <WorksWellWith items={pairs} />
       {isClient ? null : (
         <>

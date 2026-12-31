@@ -36,3 +36,12 @@ export function pathSteps(path: LearnPath): (LessonLink & { why: string })[] {
 export function pathMinutes(path: LearnPath): number {
   return pathSteps(path).reduce((n, s) => n + s.lesson.minutes, 0);
 }
+
+/** The paths a lesson is a step on, with its place in each. */
+export function pathsWithLesson(courseId: string, lessonNumber: number): { path: LearnPath; step: number }[] {
+  const ref = `${courseId}/${lessonNumber}`;
+  return PATHS.flatMap((path) => {
+    const index = path.steps.findIndex((s) => s.ref === ref);
+    return index < 0 ? [] : [{ path, step: index + 1 }];
+  });
+}

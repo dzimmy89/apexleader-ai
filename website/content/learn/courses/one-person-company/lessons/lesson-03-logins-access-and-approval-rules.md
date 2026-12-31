@@ -196,7 +196,7 @@ Then put it into the product. Each one has a place for it.
 
 | Product | Where the rule goes |
 |---|---|
-| Claude Duet | It asks before it sends, pays, signs or deletes. You can't turn that off. |
+| Claude Duet | It asks before important steps such as sends and payments. Standing rules are in **Settings > Rules**. Leave sends and payments on ask. |
 | OpenAI dots | **Custom rules**. Choose "ask before taking action" for anything a customer will see. |
 | Grok Bot | **Auto-review**. Set customer messages and anything public to **Ask first**. |
 

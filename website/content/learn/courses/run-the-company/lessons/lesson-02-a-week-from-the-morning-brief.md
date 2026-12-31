@@ -61,7 +61,7 @@ You stay the founder. The agents stay staff.
 
 ## How Duet works, briefly
 
-- **It is a preview.** Duet launched on October 21, 2026. By December 2026 it was open to Pro, Max and Ultra subscribers in the US, India, Indonesia, Brazil and Japan. Team and Enterprise plans were not included at launch.
+- **It is still new.** Duet launched on October 21, 2026. It now comes with Pro, Max, Ultra and Team plans in 153 countries, with no waitlist. The UK, Switzerland and the EEA are not supported yet.
 - **Setup is light.** Duet uses what is already set up in your Claude account. You talk to it in one ongoing chat, by text or voice.
 - **It works online.** It has its own computer and browser, so your laptop can be closed.
 - **It asks first** before it sends a message, makes a payment, signs a document or deletes a file. Anthropic says Duet does not see your passwords.

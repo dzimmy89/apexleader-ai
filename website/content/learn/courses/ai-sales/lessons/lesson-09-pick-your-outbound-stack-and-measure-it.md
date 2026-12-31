@@ -5,7 +5,7 @@ course: ai-sales
 template: v3
 checked: 2026-12
 needs: ai-sales/3, ai-sales/7
-pairs: ai-marketing/6, ai-accounting/5
+pairs: ai-marketing/6, ai-accounting/5, get-found/12
 ---
 
 # Lesson 9: Pick Your Outbound Stack and Measure It

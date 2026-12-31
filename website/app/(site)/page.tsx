@@ -12,7 +12,9 @@ import { PORTFOLIO } from "@/content/portfolio";
 import { URLS } from "@/content/site";
 import { BRAND } from "@/lib/brand";
 import { getPackages, planNote } from "@/lib/coaching/packages";
+import { resolveLessonRef, type LessonLink } from "@/lib/learn/links";
 import { JsonLd, faqNode } from "@/lib/seo/json-ld";
+import { lessonHeading } from "@/lib/seo/search-titles";
 
 // Prices come from the live coaching packages (Firestore), so the page is
 // rendered on request; the build has no database credentials.
@@ -72,6 +74,16 @@ const CALL_STEPS = [
 
 const PROOF_SLUGS = ["the-node", "we-like-food", "omnifolio", "zins"];
 
+/** Course id and lesson number, so a link survives a title change. */
+const STARTER_LESSONS = [
+  "ai-basics/2",
+  "claude-for-founders/5",
+  "one-person-company/2",
+  "ai-accounting/0",
+  "ai-accounting/3",
+  "ai-accounting/4",
+];
+
 const HOME_FAQ = [
   {
     question: "Do I need to be technical?",
@@ -112,6 +124,8 @@ export default async function HomePage() {
   const proof = PROOF_SLUGS.map((slug) => PORTFOLIO.find((b) => b.slug === slug)).filter(
     (b): b is NonNullable<typeof b> => Boolean(b)
   );
+
+  const starters = STARTER_LESSONS.map(resolveLessonRef).filter((l): l is LessonLink => l !== null);
 
   return (
     <>
@@ -425,6 +439,35 @@ export default async function HomePage() {
             </Link>
           </p>
         </div>
+      </section>
+
+      {/* Six free lessons, named by the job they do. */}
+      <section className="mx-auto max-w-6xl border-t border-[var(--color-border)] px-6 py-[var(--space-section)]">
+        <h2 className="text-[length:var(--text-h2)] text-[var(--color-text)]">
+          Free lessons owners <span className="serif-em">start with</span>
+        </h2>
+        <ul className="mt-8 grid gap-x-12 md:grid-cols-2">
+          {starters.map((l) => (
+            <li key={l.href} className="border-t border-[var(--color-border)]">
+              <Link
+                href={l.href}
+                className="group flex min-h-[44px] items-baseline justify-between gap-6 py-4 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)]"
+              >
+                <span className="font-semibold text-[var(--color-text)] group-hover:text-[var(--color-accent)]">
+                  {lessonHeading(l.course, l.lesson)}
+                </span>
+                <span className="shrink-0 text-[length:var(--text-small)] text-[var(--color-text-faint)]">{l.lesson.minutes} min</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 font-[family-name:var(--font-ui)] text-[length:var(--text-ui)] text-[var(--color-text-muted)]">
+          Choosing a tool first? See{" "}
+          <Link href="/ai-tool-prices" className="font-semibold text-[var(--color-text)] underline decoration-[var(--color-accent)] underline-offset-4">
+            what the main AI tools cost this month
+          </Link>
+          .
+        </p>
       </section>
 
       {/* Questions */}

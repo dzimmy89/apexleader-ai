@@ -60,7 +60,7 @@ on a research preview, beta or waitlist. Make sure no job has two agents.
 2. **Make the assignment table:**
 
 ```text
-JOB | AGENT | STATUS (live / waitlist / planned) | APPS | GATE | OWNER CHECK
+JOB | AGENT | STATUS (live / not available yet / planned) | APPS | GATE | OWNER CHECK
 ```
 
 3. **Write the daily check** (two minutes, every morning):
@@ -153,10 +153,10 @@ id: result
 kind: table
 eyebrow: What step 2 looks like
 title: Rolling Ledger's assignment table
-alt: A sample assignment table for Rolling Ledger. The morning brief and client follow-ups go to Claude Duet, on the waitlist, gated so nothing sends without approval. The weekly pipeline page goes to an OpenAI dot, planned. The Monday invoice export goes to a Grok Bot named Ops-Billing, live with read-only access. Monthly tax prep stays with a chat tool and the founder.
+alt: A sample assignment table for Rolling Ledger. The morning brief and client follow-ups go to Claude Duet, planned, gated so nothing sends without approval. The weekly pipeline page goes to an OpenAI dot, planned. The Monday invoice export goes to a Grok Bot named Ops-Billing, live with read-only access. Monthly tax prep stays with a chat tool and the founder.
 columns: Job | Agent | Status
 rows:
-  - Morning brief, follow-ups | Claude Duet | Waitlist
+  - Morning brief, follow-ups | Claude Duet | Planned
   - Weekly Pipeline page | OpenAI dot | Planned
   - Monday invoice export | Grok Bot, Ops-Billing | Live, read-only
   - Tax prep | Chat tool, founder | Not an agent job

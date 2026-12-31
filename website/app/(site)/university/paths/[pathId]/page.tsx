@@ -5,6 +5,7 @@ import { CTAButton } from "@/components/CTAButton";
 import { Chip, PageHeader } from "@/components/system";
 import { URLS } from "@/content/site";
 import { LEVEL_LABEL, lessonLevel } from "@/lib/learn/catalog";
+import { lessonHeading } from "@/lib/seo/search-titles";
 import { getPath, getPaths, pathMinutes, pathSteps } from "@/lib/learn/paths";
 
 interface PageProps {
@@ -53,7 +54,7 @@ export default async function PathPage({ params }: PageProps) {
                   <span className="mono-label w-6 shrink-0 pt-1 tabular-nums">{i + 1}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[1.125rem] font-medium leading-snug text-[var(--color-text)] group-hover:text-[var(--color-accent)]">
-                      {step.lesson.title}
+                      {lessonHeading(step.course, step.lesson)}
                     </span>
                     <span className="mt-1 block leading-relaxed text-[var(--color-text-muted)]">{step.why}</span>
                     <span className="mt-2 flex flex-wrap items-center gap-2 font-[family-name:var(--font-ui)] text-[length:var(--text-caption)] text-[var(--color-text-muted)]">
@@ -78,6 +79,13 @@ export default async function PathPage({ params }: PageProps) {
             Book a free call
           </CTAButton>
         </div>
+        <p className="mt-4 font-[family-name:var(--font-ui)] text-[length:var(--text-small)] text-[var(--color-text-muted)]">
+          Want help doing this in your own business? See how{" "}
+          <Link href="/coaching" className="underline underline-offset-2 hover:text-[var(--color-accent)]">
+            AI coaching for small business owners
+          </Link>{" "}
+          works.
+        </p>
         <div className="mt-14">
           <p className="section-eyebrow">Other paths</p>
           <ul className="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border-strong)] font-[family-name:var(--font-ui)] text-[length:var(--text-small)]">

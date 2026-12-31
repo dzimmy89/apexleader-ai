@@ -28,9 +28,9 @@ transcript: One budget line, three jobs, and a stack that has to fit under it. H
 :::checkpoint
 Q: You live in the UK and want an always-on agent this month. Which is the safer first check?
 - [ ] Buy ChatGPT Pro and assume dots will appear
-- [ ] Join the Claude Duet waitlist and assume you'll get in
-- [x] Check each product's region and plan rules first: dots are still rolling out on ChatGPT Plus, Duet's preview is open in only five countries, and Grok Bot needs The X Subscription's Premium plan or higher
-Why: Regions and waitlists decide access more than price does. Read the eligibility page before paying.
+- [ ] Buy Claude Pro and assume Duet comes with it in every country
+- [x] Check each product's region and plan rules first: dots are still rolling out on ChatGPT Plus, Duet is not open in the UK yet, and Grok Bot needs The X Subscription's Premium plan or higher
+Why: Your region decides access more than price does. Read the eligibility page before paying.
 :::
 
 ## Steps
@@ -154,7 +154,7 @@ id: result
 kind: bars
 eyebrow: Example result · Rolling Ledger
 title: One $20 plan covers all three top jobs
-alt: Rolling Ledger's top three jobs, invoice reminders at 75 minutes a week, Instagram posts at 45 and sorting receipts at 40, all go to one main office, Claude Pro, on the 20 dollar tier. That is 160 minutes a week with no overlaps. Posting stays manual and the Duet waitlist is joined.
+alt: Rolling Ledger's top three jobs, invoice reminders at 75 minutes a week, Instagram posts at 45 and sorting receipts at 40, all go to one main office, Claude Pro, on the 20 dollar tier. That is 160 minutes a week with no overlaps. Posting stays manual and Duet is the always-on agent.
 unit: min a week
 items:
   - label: Overdue-invoice reminders
@@ -168,7 +168,7 @@ items:
     value: 40
     note: Claude Pro, in a project
     tone: ok
-takeaway: 160 minutes a week, one plan, zero overlaps. The always-on agent is the Duet waitlist, after checking the account is in a Duet country.
+takeaway: 160 minutes a week, one plan, zero overlaps. The always-on agent is Duet, after checking the plan is billed in a supported country.
 source: Exercise 2, example result
 note: Example numbers. Check prices on vendor pages
 :::
@@ -186,7 +186,7 @@ STACK DECISION (example)
 Tier: $20
 Main office: Claude Pro (why: all three top jobs are writing and sorting)
 Specialist(s): none yet (job it covers: -)
-Always-on agent: Claude Duet waitlist (eligibility checked: yes, US account on Claude Pro)
+Always-on agent: Claude Duet (eligibility checked: yes, US account on Claude Pro)
 Monthly total (verified on vendor pages): about $20, example only
 Review date (90 days): 90 days from today
 ```

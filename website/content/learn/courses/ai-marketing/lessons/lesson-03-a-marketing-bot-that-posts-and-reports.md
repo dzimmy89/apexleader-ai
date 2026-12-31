@@ -5,7 +5,7 @@ course: ai-marketing
 template: v3
 checked: 2026-12
 needs: always-on-agents/4, ai-marketing/1
-pairs: always-on-agents/0
+pairs: always-on-agents/0, get-found/8
 ---
 
 # Lesson 3: A Marketing Bot That Posts and Reports
