@@ -59,6 +59,7 @@ export interface CaptureSignatureResult {
   ok: boolean;
   signatureId?: string;
   clientId?: string;
+  packageName?: string;
   signedPdfUrl?: string;
   error?: string;
 }
@@ -282,6 +283,7 @@ export async function captureSignature(
     ok: true,
     signatureId: lookup.signatureId,
     clientId: lookup.clientId,
+    packageName: lookup.packageName,
     signedPdfUrl,
   };
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSignatureByToken, captureSignature } from "@/lib/coaching/signatures";
+import { sendAgreementSignedNotice } from "@/lib/coaching/signed-notice";
 
 interface RouteContext {
   params: Promise<{ token: string }>;
@@ -63,6 +64,13 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 400 });
   }
+
+  // Tell the owner. The signature is saved either way.
+  await sendAgreementSignedNotice({
+    clientEmail: result.clientId || "",
+    signerName: typedName,
+    packageName: result.packageName || "",
+  });
 
   return NextResponse.json(result);
 }
