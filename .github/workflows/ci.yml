@@ -112,6 +112,7 @@ jobs:
           npx tsx scripts/test-lesson-links.ts
           npx tsx scripts/test-lesson-readability.ts
           npx tsx scripts/test-portfolio.ts
+          npx tsx scripts/test-books.ts
           npx tsx scripts/test-stripe-webhook.ts
           npx tsx scripts/test-client-payments.ts
           npx tsx scripts/test-private-packages.ts

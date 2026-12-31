@@ -1,0 +1,342 @@
+[
+  {
+    "chapter": 2,
+    "title": "Set Up Claude in 10 Minutes",
+    "prompts": [
+      {
+        "title": "Step 3: Ask one real question",
+        "note": "Type a real question from your work. Here is one you can copy and change:",
+        "text": "I run a small business that [what you do] in [your town].\nWrite a short, friendly text message to remind a customer\nabout their appointment tomorrow at 9am."
+      },
+      {
+        "title": "Five good first questions",
+        "note": "Not sure what to ask next? Try one of these this week, each in its own new chat. They match the five kinds of work the tool does well, from Chapter 1. Change the parts in brackets.",
+        "text": "Write a short, friendly email to a customer thanking them\nfor their business. I run [your business] in [your town]."
+      },
+      {
+        "title": "Five good first questions",
+        "note": "Not sure what to ask next? Try one of these this week, each in its own new chat. They match the five kinds of work the tool does well, from Chapter 1. Change the parts in brackets.",
+        "text": "Make this shorter and friendlier. Fix the spelling:\n[paste something you wrote]"
+      },
+      {
+        "title": "Five good first questions",
+        "note": "Not sure what to ask next? Try one of these this week, each in its own new chat. They match the five kinds of work the tool does well, from Chapter 1. Change the parts in brackets.",
+        "text": "Explain this letter in plain words. What does it want me to do,\nand by when? [paste the letter, with any account numbers removed]"
+      },
+      {
+        "title": "Five good first questions",
+        "note": "Not sure what to ask next? Try one of these this week, each in its own new chat. They match the five kinds of work the tool does well, from Chapter 1. Change the parts in brackets.",
+        "text": "Sum up this email thread in three points, then tell me\nwhat I still need to answer: [paste the thread]"
+      },
+      {
+        "title": "Five good first questions",
+        "note": "Not sure what to ask next? Try one of these this week, each in its own new chat. They match the five kinds of work the tool does well, from Chapter 1. Change the parts in brackets.",
+        "text": "Sort this list of jobs into a table by day and by type:\n[paste your list]"
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "Brief It Like a New Hire",
+    "prompts": [
+      {
+        "title": "The four parts",
+        "note": "Here is the same request as plain text you can copy and change:",
+        "text": "Write a follow-up email to a customer who got my quote last week.\nI run Rolling Ledger. We do monthly books for food trucks.\nThe customer is Dana, who owns one taco truck.\nThe quote was $149 a month. She has not replied.\nHere is how I normally write, so match it:\n\"Hi Sam, quick note to say your March books are done.\"\nKeep it under 120 words. End with one clear next step."
+      },
+      {
+        "title": "The four parts",
+        "note": "Written out in full, the contractor's request might look like this. The bracketed parts are where real facts go.",
+        "text": "Write a follow-up email to a homeowner who got my quote last Tuesday.\nI build paver patios and retaining walls in [your area].\nThe customer is [name]. The quote was for a 400 square foot paver patio,\n[total from my price sheet]. They have not replied.\nHere is how I normally write, so match it:\n\"[paste one line from an email you sent a customer]\"\nKeep it under 120 words. End with one clear next step."
+      },
+      {
+        "title": "A fill-in template",
+        "note": "Copy this into your notes. Use it for any job until the four parts become a habit.",
+        "text": "Job: Write a [text / email / list] to [who will read it] about [what].\nBackground: I run [business], we [what you do] in [where].\nThe customer is [name]. [What happened, the price, the date.]\nExample: Here is how I normally write, so match it: \"[your words]\"\nShape: Keep it under [number] words. [Any form, such as one clear next step.]\nIf you don't know something, ask me."
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "Give It Your Paperwork",
+    "prompts": [
+      {
+        "title": "Step by step: a receipt",
+        "note": "Here is a version you can copy that also tells Claude what to do when it can't read something:",
+        "text": "Put these in a table with columns for date, store, total\nand type of cost. If you can't read something, write UNSURE."
+      },
+      {
+        "title": "Step by step: a long document",
+        "note": "Type your question. Be clear about what you want:",
+        "text": "This is a contract from a supplier.\nSum it up in plain words, in five points.\nThen list anything I must do, with the date for each.\nThen list anything that could cost me money."
+      },
+      {
+        "title": "Step by step: a spreadsheet",
+        "note": "Ask a clear question, and say what shape you want back:",
+        "text": "This is my list of invoices. Which customers owe me money,\nand how much? Put it in a table, largest amount first.\nThen give me the total owed."
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "title": "Check Its Work",
+    "prompts": [
+      {
+        "title": "Three ways to check",
+        "note": "Here is the sorting request in a form you can copy:",
+        "text": "List every fact in this draft. Mark each one as\ngiven by me or added by you."
+      },
+      {
+        "title": "Three ways to check",
+        "note": "And here is the safety line to add to the end of every request you save:",
+        "text": "If you don't know something, say so and ask me."
+      },
+      {
+        "title": "Build the check into your requests",
+        "note": "You can also make Claude do part of the check for you, before you even read the draft. Add these lines to any request where facts matter:",
+        "text": "Use only the facts I give you. Do not add any.\nIf you don't know something, say so and ask me.\nAfter the draft, list any facts you assumed."
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "title": "Three Wins This Week",
+    "prompts": [
+      {
+        "title": "Win 1: Answer a customer",
+        "note": "Use a new chat. Copy this, and fill in the parts in brackets.",
+        "text": "A customer sent me this message:\n\"[paste their message]\"\n\nAbout my business: [what you do, where, one line].\nWhat I want to tell them: [your answer, in your own rough words].\nWrite a reply in a friendly, plain voice. Under 100 words.\nIf you don't know something, leave a blank for me to fill in."
+      },
+      {
+        "title": "Win 2: Write up a quote",
+        "note": "Rough notes are fine. Type them the way you would say them.",
+        "text": "Turn these notes into a quote I can email.\nCustomer: [name]. Job: [what they want].\nMy notes: [sizes, materials, price for each part, total].\nStart date: [when]. The price is good for 30 days.\nUse short lines and a clear total at the end.\nDo not change any of my numbers."
+      },
+      {
+        "title": "Win 3: Plan your week",
+        "note": "On Sunday night or Monday morning, start a new chat.",
+        "text": "Here is everything on my plate this week:\n[paste or type your list, in any order]\n\nI work [your hours]. Jobs on site: [days and times].\nMake a plan for each day. Put the three most important\nthings first. Tell me what can wait until next week."
+      },
+      {
+        "title": "The contractor's versions",
+        "note": "Here is how a hardscape contractor might fill in the three requests. Notice that the facts change, but the shape of each request stays the same.",
+        "text": "A customer sent me this message:\n\"Can you start before the holidays?\"\n\nAbout my business: I build paver patios and retaining walls in [area].\nWhat I want to tell them: [the week we have open, and what it\ntakes to hold the slot, in my own rough words].\nWrite a reply in a friendly, plain voice. Under 100 words.\nIf you don't know something, leave a blank for me to fill in."
+      },
+      {
+        "title": "The contractor's versions",
+        "note": "Here is how a hardscape contractor might fill in the three requests. Notice that the facts change, but the shape of each request stays the same.",
+        "text": "Turn these notes into a quote I can email.\nCustomer: [name]. Job: paver patio and seat wall.\nMy notes: [patio size, wall length, materials, price for each part, total].\nStart date: [when]. The price is good for 30 days.\nUse short lines and a clear total at the end.\nDo not change any of my numbers."
+      },
+      {
+        "title": "The contractor's versions",
+        "note": "Here is how a hardscape contractor might fill in the three requests. Notice that the facts change, but the shape of each request stays the same.",
+        "text": "Here is everything on my plate this week:\n[two installs, three estimates, supplier order, invoices to send]\n\nI work 7am to 5pm. Jobs on site: [days and times].\nRain is forecast [day], so plan office work for that day.\nMake a plan for each day. Put the three most important\nthings first. Tell me what can wait until next week."
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "title": "Your Founder Brief and Claude's Memory",
+    "prompts": [
+      {
+        "title": "Build a prompt like a brief",
+        "note": "Here is a weak prompt and a strong one for the same job.",
+        "text": "Write a cold email for my business.",
+        "label": "The weak version"
+      },
+      {
+        "title": "Build a prompt like a brief",
+        "note": "Here is a weak prompt and a strong one for the same job.",
+        "text": "Act as a copywriter for small service businesses.\n\nBackground: I run Rolling Ledger, a monthly bookkeeping service for\nfood trucks. Owners are busy, work with their hands all day, and hate\npaperwork. Most have a card reader and a shoebox of receipts.\nOur offer is flat-fee monthly books plus a one-page profit report.\n\nTask: Write a first email to a food truck owner who has never heard of us.\n\nOutput: Under 120 words. Plain words. One clear next step: reply \"yes\"\nfor a free 15-minute books check. Give me two subject lines.",
+        "label": "The strong version"
+      },
+      {
+        "title": "Work from your files",
+        "note": "Say what to do with it.",
+        "text": "Attached is a list of my last 90 days of sales. Find my three best-selling\nservices by revenue. Flag anything that looks like a pricing mistake.\nGive me a short table and three plain-English points."
+      },
+      {
+        "title": "Put it together: your founder brief",
+        "note": "The quickest win is a founder brief: a short block of facts you paste at the start of important chats. Keep it under a page. In Chapter 9 you will store it so you never paste it again.",
+        "text": "FOUNDER BRIEF\nBusiness: Rolling Ledger, monthly bookkeeping for food trucks.\nCustomer: food truck owner-operators, 1 to 5 staff.\nOffer: flat monthly fee, books closed by the 10th, one-page profit report.\nVoice: plain, warm, practical. No accounting jargon. Short sentences.\nGoals this quarter: 10 paying clients, a simple website, a referral scheme.\nRules: never promise a tax result. Tax questions go to a licensed CPA."
+      },
+      {
+        "title": "The interview request",
+        "note": "Here is the request the worksheet uses. Paste it into a new chat with memory on.",
+        "text": "I'm a solo founder. Interview me to write a one-page FOUNDER BRIEF I can reuse\nat the start of important chats. Ask me one question at a time, up to 8 questions,\ncovering: business, customer, offer, pricing model, voice, goals this quarter,\nand rules you must never break. Then write the brief in under 200 words using\nshort labeled lines."
+      },
+      {
+        "title": "The interview request",
+        "note": "Then, with the brief and one real file:",
+        "text": "Using my founder brief above and the attached file, write a first-touch cold email\nto my ideal customer. Under 120 words, one call to action, two subject lines.\nThen list any facts you assumed that are not in the brief or file."
+      },
+      {
+        "title": "The interview request",
+        "note": "Finally, tell Claude what to keep:",
+        "text": "Please remember these facts about my business for future chats: [paste the\nBusiness, Customer, Offer and Voice lines from the brief]."
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "title": "Projects: Your Business Brain",
+    "prompts": [
+      {
+        "title": "Make your first Project",
+        "note": "Now test it. Type:",
+        "text": "Based only on what is in this Project, who are my customers\nand what do I charge?"
+      },
+      {
+        "title": "Write instructions that steer",
+        "note": "Project instructions are the most useful 300 words you will write this month. Make them specific.",
+        "text": "You are the chief of staff for Rolling Ledger, a monthly bookkeeping\nservice for food trucks.\n\nAlways:\n- Read the founder brief and price list in this Project before answering.\n- Write in our voice: plain, warm, practical, short sentences, no jargon.\n- When you recommend something, give one clear pick and the main downside.\n- Flag anything you are not sure about and say what would confirm it.\n\nNever:\n- Give tax or legal advice. Say \"check with a CPA\" or \"check with a lawyer\".\n- Make up customer quotes, numbers or results.\n- Write anything that commits money without the label DRAFT FOR MY APPROVAL.\n\nDefault output: short answer first, then details. Use tables to compare."
+      },
+      {
+        "title": "Choose the right files",
+        "note": "You do not have to write all of these by hand. Claude can draft them from your founder brief. Here is a request you can use in a normal chat:",
+        "text": "Using my founder brief below, draft three short documents, each under one page:\n1) OFFER AND PRICING: what we sell, who it's for, price, what's included and excluded.\n2) BRAND VOICE: 6 rules for how we write, plus 2 short examples and 2 \"never write like this\" examples.\n3) CUSTOMER NOTES: the top 8 questions or objections our customer is likely to have.\nMark anything you guessed with [CHECK].\n\n[paste founder brief]"
+      },
+      {
+        "title": "The decision log",
+        "note": "The decision log is the secret weapon. It stops you from arguing the same choices again and again. At the end of an important chat, ask:",
+        "text": "Sum up the decisions we made in this chat as dated bullet points for my\ndecision log. Give the reason for each in one line."
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "title": "Connectors Without the Risk",
+    "prompts": [
+      {
+        "title": "Test it with a read-only job",
+        "note": "Start with a job that only reads. Here is one you can copy:",
+        "text": "Search my Gmail for emails from customers in the last 7 days that I have\nnot answered. For each one, give me: who sent it, what they want, how urgent\nit is (high, medium, low), and a one-line suggested reply.\nDo not draft or send anything yet."
+      },
+      {
+        "title": "Test it with a read-only job",
+        "note": "Then a calendar job:",
+        "text": "Look at my Google Calendar for next week. Find three 45-minute gaps between\n9am and 4pm. Show me the events you would add to protect them, and wait for\nmy approval before you add anything."
+      },
+      {
+        "title": "Write it down: your connector policy",
+        "note": "Rules in your head get forgotten. Rules in a file get followed. Ask Claude to write your policy, then keep it in Company HQ as a knowledge file.",
+        "text": "Write a one-page CONNECTOR ACCESS POLICY for my business. Use these rules:\nbusiness accounts only, OAuth sign-in only, least access per task, reads allowed,\nsends/creates/changes need my approval, deletes and external shares blocked,\nno tool may move money, monthly review of connected apps. Add a short section\ncalled \"Red flags\" listing signs of prompt injection. Plain language."
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "title": "Skills and Artifacts",
+    "prompts": [
+      {
+        "title": "Artifacts: work you can use",
+        "note": "Type:",
+        "text": "Create a Docs artifact: a one-page \"what you get\" sheet for a food truck\nowner who asked what our monthly bookkeeping includes. Use our voice.\nSay what is included, what is not, the price, and three steps to get started."
+      },
+      {
+        "title": "A sales deck in ten minutes",
+        "note": "Here is a bigger artifact. Ask inside Company HQ:",
+        "text": "Create a Slides deck: a 6-slide sales deck for my business aimed at my ideal\ncustomer. Use project knowledge for the offer, price and voice. One idea per slide,\nspeaker notes on each, last slide is the call to action. Don't invent customer\nquotes or results."
+      },
+      {
+        "title": "Skills: write the method down once",
+        "note": "Describe the job the way you would teach it to a new hire:",
+        "text": "Help me make a skill called monthly-client-update.\nIt writes the monthly email to one of my bookkeeping clients.\nI give you: the truck's name, the owner's first name, the month,\nrevenue, expenses, profit, and last month's profit.\nSteps: open with one sentence on whether profit is up or down and by\nhow much. Show revenue, expenses and profit in a small table. Give one\nplain observation and one thing the owner could do this month.\nRules: under 150 words, warm, no jargon, never tax advice.\nLabel it DRAFT FOR MY APPROVAL. Never send it.\nAsk me anything you need, then create the skill."
+      },
+      {
+        "title": "Test the skill",
+        "note": "Try a request that should use it:",
+        "text": "Write this month's update for Maria at Taco Libre. September revenue $18,400,\nexpenses $14,280, profit $4,120. August profit was $3,510."
+      },
+      {
+        "title": "What is inside a skill",
+        "note": "If you want Claude to draft the file for you, use this request:",
+        "text": "Help me write a Claude skill for this recurring task: [describe the task and how\nyou do it today]. Output a SKILL.md with a header containing name (lowercase,\nhyphens) and description (under 200 characters, saying what it does and when to\nuse it). Then sections: Inputs to ask for if missing, Steps, Rules, and one Example.\nInclude a rule that the output is labeled DRAFT FOR MY APPROVAL."
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "title": "A Clerk in Your Folders",
+    "prompts": [
+      {
+        "title": "Your first job: one folder, one finish line",
+        "note": "The best jobs say exactly what should exist at the end. Compare these two.",
+        "text": "Clean up my files.",
+        "label": "The weak version"
+      },
+      {
+        "title": "Your first job: one folder, one finish line",
+        "note": "The best jobs say exactly what should exist at the end. Compare these two.",
+        "text": "In the folder \"Cowork Inbox\", look at every file. Rename each one as\nYYYY-MM-DD_source_topic. Use the date in the document if there is one.\nMove them into folders: Clients, Marketing, Admin, Unsure.\nThen make a spreadsheet called index.xlsx that lists the old name, the\nnew name, the folder and a one-line summary of each file.\nDo not delete anything.",
+        "label": "The strong version"
+      },
+      {
+        "title": "Standing rules for a folder",
+        "note": "Each connected folder can have folder instructions. They are standing rules for any job in that folder.",
+        "text": "This folder holds working files for Rolling Ledger.\n- File names: YYYY-MM-DD_source_topic, lower case, hyphens not spaces.\n- Never delete files. Move anything you're unsure about to /Unsure.\n- Client files go in /Clients/<truck-name>/.\n- Reports go in /Reports/ as Word files."
+      },
+      {
+        "title": "Good clerk jobs",
+        "note": "Once the filing job works, here are two more you can copy and change.",
+        "text": "Read every Word file and PDF in /Customer Calls. Write a two-page report:\nthe top 5 problems customers mention, the top 5 objections, the exact\nphrases they used, and 3 changes to our offer to think about.\nSave it as /Reports/call-themes.docx. Quote only what is in the files."
+      },
+      {
+        "title": "Good clerk jobs",
+        "note": "Once the filing job works, here are two more you can copy and change.",
+        "text": "Combine the sheets in /Leads into one spreadsheet. Remove exact duplicates.\nAdd a column for which file each row came from. Flag rows with no email.\nSave it as /Leads/leads-clean.xlsx. Do not contact anyone."
+      },
+      {
+        "title": "Set a job to repeat",
+        "note": "A good first one:",
+        "text": "Every Monday at 8am: search my Gmail for customer emails from the last\n7 days that I haven't answered. Write a one-page brief: who, what they\nneed, and a suggested reply for each. Draft only. Do not send anything."
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "title": "Research and Your Own Documents",
+    "prompts": [
+      {
+        "title": "Step 1: Write a brief, not a question",
+        "note": "Paste this and change it to fit your decision:",
+        "text": "Research goal: Decide whether to offer monthly bookkeeping to independent food truck owners in the US.\nDecision I'm making: whether to launch, and at what price range.\nWhat I need:\n1. The main competitors serving food truck owners or small mobile food businesses with bookkeeping (name, price, what's included).\n2. Software food truck owners already use for booking and payments, and whether it exports to accounting tools.\n3. Common complaints food truck owners post about money admin (forums, reviews, Reddit, Facebook groups).\n4. Any industry data on the number of food truck businesses in the US, with the source and year.\nConstraints: prefer sources from 2025-2026. Flag anything older than 2024.\nOutput: start with a one-paragraph answer, then a competitor table, then risks, then open questions I should answer by talking to customers."
+      },
+      {
+        "title": "Step 3: Edit the plan before you press start",
+        "note": "Type your changes in plain words, like these:",
+        "text": "Drop the section on the history of the food truck industry.\nAdd a step: find three food-truck-focused business coaches or consultants and what they recommend for bookkeeping.\nFor competitor pricing, only use the competitors' own pricing pages, not review sites."
+      },
+      {
+        "title": "Step 4: Check the report like an editor",
+        "note": "Ask a follow-up. Paste this in the same chat:",
+        "text": "List every number in this report with its source and the date of that source.\nMark any number that came from a source older than 2024, or that you inferred rather than read."
+      },
+      {
+        "title": "Step 2: Ask questions that use the sources",
+        "note": "In the chat panel, paste one of these, changed to fit your files:",
+        "text": "Based only on these sources, what is our refund policy for the monthly package?\nQuote the exact sentence and tell me which document it's in."
+      },
+      {
+        "title": "Step 2: Ask questions that use the sources",
+        "note": "In the chat panel, paste one of these, changed to fit your files:",
+        "text": "Compare the three competitor pricing pages. Make a table: plan name, price, what's included, what's extra.\nIf a source doesn't say, write \"not stated\" rather than guessing."
+      },
+      {
+        "title": "Step 2: Ask questions that use the sources",
+        "note": "In the chat panel, paste one of these, changed to fit your files:",
+        "text": "What questions do customers ask most often across these email exports?\nGroup them into themes and count how many times each theme comes up."
+      },
+      {
+        "title": "Turn gaps into policies",
+        "note": "This is the most useful habit a notebook gives you. Ask it what is missing:",
+        "text": "What would a new customer want to know that none of these sources answer?\nList the top 10 missing answers."
+      },
+      {
+        "title": "Step 3: Make something from the notebook",
+        "note": "Before you create it, add a note on what to focus on. For example:",
+        "text": "Focus on what a new client needs to know in their first month. Keep it under 8 minutes.\nSkip anything about our internal pricing."
+      }
+    ]
+  }
+]

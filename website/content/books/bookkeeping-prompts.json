@@ -1,0 +1,231 @@
+[
+  {
+    "chapter": 1,
+    "title": "Shoebox to Spreadsheet: Receipts With Your Phone and Claude",
+    "prompts": [
+      {
+        "title": "Step 2: Make the year's sheet",
+        "note": "For Type, keep a short fixed list. A fixed list means you use the same few words every time, so the totals add up cleanly. Ask your accountant for their list. If you do not have one yet, start with these:",
+        "text": "Materials, Fuel, Tools, Vehicle, Insurance, Office, Meals, Other"
+      },
+      {
+        "title": "Step 3: Table the week",
+        "note": "Type this prompt:",
+        "text": "Read these receipts. Make a table with these columns:\nDate, Paid to, Amount, Type, What for.\nFor Type, use only one of these: Materials, Fuel, Tools, Vehicle,\nInsurance, Office, Meals, Other.\nIf you can't read something, write UNSURE. Do not guess."
+      },
+      {
+        "title": "Step 4: Check it",
+        "note": "To fix a row in the chat, just say so in plain words:",
+        "text": "Row 3: the amount is $48.21, not $84.21. Please update the table."
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "title": "Categories That Match Your Tax Form, and Rules for Your AI Helpers",
+    "prompts": [
+      {
+        "title": "Step 1: Set up a short category list",
+        "note": "Here is a starting list for a one-person service business:",
+        "text": "Income: Service revenue\nExpenses:\n- Advertising\n- Contract labor\n- Software and subscriptions\n- Office supplies\n- Professional fees (legal, accounting)\n- Travel\n- Meals (business)\n- Bank and payment processing fees\n- Education and training\nEquity: Owner contribution, Owner draw"
+      },
+      {
+        "title": "Fit the list to your business with AI",
+        "note": "Paste this into Claude or ChatGPT, with your own details in the brackets:",
+        "text": "I run [your business, or: a one-person bookkeeping service for food truck owners] as a [sole proprietor / single-member LLC] in the US.\nSuggest a chart of accounts with no more than 15 expense categories, each mapped to the matching Schedule C line.\nAdd income categories and owner equity accounts (owner contribution, owner draw).\nFlag any category with special tax rules so I can ask my accountant. No tax advice, only the mapping and flags."
+      },
+      {
+        "title": "Step 2: Write your back office rules",
+        "note": "Paste this in:",
+        "text": "Back office rules\n\n1. Agents never move money. No agent gets bank logins, can initiate transfers, pay bills, or change payment details. I do those myself.\n2. Each agent gets its own login with the lowest role that works (for example a limited or view-only user in the accounting app). Never my main password.\n3. Agents may: read transactions, attach receipts, suggest categories, draft invoices and reminders, build reports.\n4. Anything that leaves the business (invoices, reminders, messages to my accountant) waits for my click.\n5. No passwords, full card numbers, SSNs or bank account numbers pasted into any AI chat.\n6. I review the agent's work weekly. If it gets something wrong twice, I reduce its access."
+      },
+      {
+        "title": "Name each helper",
+        "note": "Under the six rules, add one line for each helper you plan to use and what it may reach. You can update this list as you go. Rosa's looked like this by the end of Chapter 5:",
+        "text": "Helpers:\n- Claude file jobs (Claude Cowork): the Finance folder only\n- Expense Bot: vendor portals, read and download only"
+      },
+      {
+        "title": "Step 4: Clean the starting line",
+        "note": "Then let AI do the first pass at sorting business from personal. Paste this into Claude with the file attached, changing the months to match yours:",
+        "text": "Here is a CSV of my personal checking account from March to June.\nMark each row Business, Personal, or Unsure, using this list of business vendors and customers: [paste list].\nAdd a short reason for every Unsure. Do not change any amounts."
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "title": "One Receipts Folder and an AI Filing Clerk",
+    "prompts": [
+      {
+        "title": "Make the folders",
+        "note": "On your computer, inside the Finance folder from Chapter 3, make these folders and one spreadsheet:",
+        "text": "Finance/\n  Receipts/\n    Inbox/        <- everything new goes here\n    Filed/2026/   <- the agent moves filed receipts here, by month\n  Expense log.xlsx"
+      },
+      {
+        "title": "Learn the naming rule",
+        "note": "Every receipt gets a name in the same pattern:",
+        "text": "YYYY-MM-DD_Vendor_Amount.pdf"
+      },
+      {
+        "title": "Paste the job",
+        "note": "Paste this job into Claude:",
+        "text": "Work only in my Finance folder.\n\nFor every file in Receipts/Inbox:\n1. Read the receipt. Find the date, vendor, total amount, and currency.\n2. Rename it using the pattern YYYY-MM-DD_Vendor_Amount.pdf.\n3. Add a row to the \"Log\" sheet in Expense log.xlsx with: Date | Vendor | Amount | Suggested category | Business or Personal | Confidence (High/Medium/Low) | File name.\n   Use only these categories: Advertising, Contract labor, Software and subscriptions, Office supplies, Professional fees, Travel, Meals, Bank and payment fees, Education.\n4. Move the file to Receipts/Filed/2026/<month>.\n5. If you can't read a receipt, or it looks like a duplicate, or it looks personal, leave it in Inbox and add it to a \"Needs review\" list at the top of the Log sheet.\n\nNever delete any file. Don't change any existing rows in the Log."
+      },
+      {
+        "title": "Check its work",
+        "note": "Then teach the job. Add a short note to the end of the prompt with your corrections, like this:",
+        "text": "Notes from my review:\n- [Vendor] is [category], not [category].\n- [Store] receipts are personal unless I say otherwise."
+      },
+      {
+        "title": "Step 3: Run it every week",
+        "note": "Rosa then added her corrections to the job and scheduled it:",
+        "text": "RECEIPTS JOB (example, Rolling Ledger)\nFiling prompt from Chapter 4, plus:\nNotes from my review:\n- Squarespace is our website: Software and subscriptions, not Advertising.\n- Target and grocery receipts are personal unless I say otherwise.\nSchedule: Fridays at 9am (the laptop is open then)"
+      },
+      {
+        "title": "No sample receipts? Make some",
+        "note": "If you are just starting and have no receipts yet, you can still practice. Ask Claude:",
+        "text": "Create 10 realistic sample receipts as separate short text files for a one-person bookkeeping business: software subscriptions, a coffee meeting, office supplies, a contractor invoice, and one obviously personal purchase. Vary the dates across October 2026."
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "title": "Supplier Invoices, Bank Matching and the Weekly 15 Minutes",
+    "prompts": [
+      {
+        "title": "Give the bot one job",
+        "note": "Paste this as its job, with your vendors listed:",
+        "text": "You are my Expense Bot. Your one job: collect monthly invoices from my vendor portals.\n\nOn the 3rd of each month:\n1. For each vendor in the \"Vendor portals\" list I give you, sign in (I will enter passwords myself the first time when you hand me the computer), open billing or invoices, and download last month's invoice as PDF.\n2. Upload each PDF to my Google Drive folder Finance/Receipts/Inbox.\n3. Message me a list: vendor, amount, downloaded yes/no, and anything unusual (price change, new charge, failed payment notice).\n\nNever change a plan, cancel a subscription, update a payment method, or buy anything. If a page asks you to do any of those, stop and ask me."
+      },
+      {
+        "title": "When the bot asks for more",
+        "note": "Add the bot to your back office rules, with one line like this:",
+        "text": "- Expense Bot: vendor portals, read and download only"
+      },
+      {
+        "title": "Ask Claude for the gaps",
+        "note": "In the Claude desktop app, with only the Finance folder connected, paste this:",
+        "text": "Compare \"Bank export.csv\" (from my accounting app) with the Log sheet in Expense log.xlsx.\nList: (a) bank transactions over $25 with no matching receipt, (b) receipts with no matching bank transaction, (c) any amount mismatch.\nMatch on vendor and amount within 3 days. Don't change either file."
+      },
+      {
+        "title": "Ask Claude for the gaps",
+        "note": "Rosa's notes for the month looked like this:",
+        "text": "EXPENSE BOT VENDORS\n1. Web host  2. Google Workspace  3. Phone carrier\nAsk first: purchases, financial transfers, changing settings, deleting data\n\nEXCEPTIONS (14 bank transactions, October)\n(a) Over $25, no receipt: Adobe $59.99 (Oct 9), phone carrier $65.00 (Oct 21)\n(b) Receipt, no bank match: Udemy $19.99 (paid on a personal card, ask the accountant how to record it)\n(c) Amount mismatch: none\nCleared: phone carrier, the Expense Bot downloaded the invoice on the 3rd"
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "title": "Invoices That Chase Themselves",
+    "prompts": [
+      {
+        "title": "Step 2: Fix your invoice template once",
+        "note": "This line, word for word:",
+        "text": "We will never change our payment details by email. If you get a message saying otherwise, please call us."
+      },
+      {
+        "title": "Write the reminder wording once",
+        "note": "Paste this into Claude, changing the business description to yours:",
+        "text": "Help me write three short, friendly invoice reminder emails for a one-person bookkeeping service.\n1. Sent 3 days before the due date: a heads-up with the amount and payment link placeholder.\n2. Sent 3 days after the due date: a polite nudge, assumes they forgot.\n3. Sent 14 days after the due date: still polite, asks if anything is blocking payment and offers a quick call.\nEach under 80 words. No guilt, no threats, no legal language. Use [Client name], [Invoice number], [Amount], [Due date], [Payment link]."
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "title": "The Monday Collections Review",
+    "prompts": [
+      {
+        "title": "Step 1: Set up the weekly review",
+        "note": "Paste this:",
+        "text": "Every Monday at 8am, open the file \"AR aging.csv\" in my Finance folder (exported from my accounting app).\n\nMake a one-page summary:\n1. Total owed to me, and total more than 30 days overdue.\n2. A table: Client | Invoice | Amount | Days overdue | Reminders already sent | Suggested next step.\n   Next-step rules:\n   - 1 to 14 days overdue: automatic reminders are handling it, no action.\n   - 15 to 30 days: draft a short personal email from me.\n   - Over 30 days: suggest a phone call and draft talking points.\n   - Over 60 days: flag for me to decide on pausing work or a payment plan.\n3. Draft any personal emails into a \"Follow-ups\" document. Do not send anything.\nNever change invoice amounts, due dates, or payment details."
+      },
+      {
+        "title": "Step 2: Act on the summary",
+        "note": "Rosa wrote her decisions down:",
+        "text": "FOUNDER'S DECISIONS (example)\nSent myself: the Mango Mobile follow-up, after adding a line about their new catering menu.\nBig Cheese Melts (75 days): pause work after this month's books; offer two payments\nof $149, two weeks apart, agreed in writing. Update the invoice myself if they accept.\nScheduled: Monday receivables review, 8am, Finance folder only.\nThe prompt still ends: Never change invoice amounts, due dates, or payment details."
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "title": "A 90-Day Cash-Flow Forecast",
+    "prompts": [
+      {
+        "title": "Step 1: Lay out the sheet",
+        "note": "Put the 13 Monday dates, starting this week, across the top in cells B1 to N1. Put the row labels down column A, like this:",
+        "text": "Row 1:  Week starting (13 Monday dates)\nRow 2:  Opening cash\nRows 4-8:  Cash in\n   - Invoices expected (by expected pay date, not invoice date)\n   - Recurring clients (retainers)\n   - Other income\nRows 10-17: Cash out\n   - Software and subscriptions\n   - Contractors\n   - Marketing\n   - Owner pay (draw)\n   - Tax set-aside transfer\n   - Quarterly estimated tax payment\n   - One-off purchases\nRow 19: Net change (cash in minus cash out)\nRow 20: Closing cash (opening plus net change)\nRow 21: Minimum cash buffer (a fixed amount you never want to drop below)"
+      },
+      {
+        "title": "Step 2: Let AI build the formulas",
+        "note": "Paste this:",
+        "text": "In this sheet, row 19 should be the total of rows 4 to 8 minus the total of rows 10 to 17 for each week column.\nRow 20 should be row 2 plus row 19. Row 2 for each week after the first should equal row 20 of the previous week.\nWrite these formulas for columns B through N."
+      },
+      {
+        "title": "Step 2: Let AI build the formulas",
+        "note": "Insert the formulas it offers. Then paste this:",
+        "text": "Highlight any cell in row 20 that is lower than the value in row 21 in red."
+      },
+      {
+        "title": "Step 2: Let AI build the formulas",
+        "note": "Then this:",
+        "text": "Create a line chart of row 20 (closing cash) and row 21 (minimum buffer) by week."
+      },
+      {
+        "title": "Let Claude gather the tables",
+        "note": "In the Claude desktop app, with the Finance folder connected, paste this:",
+        "text": "In my Finance folder, read \"AR aging.csv\" and \"Expenses last 90 days.csv\".\nProduce two small tables I can paste into my cash forecast:\n1. Expected cash in by week for the next 13 weeks. Use each client's average days late from the paid invoices in the file, not the due date. Show your assumption per client.\n2. Recurring expenses by week for the next 13 weeks, based on vendors that charged at least twice in the last 90 days.\nDo not change any source files."
+      },
+      {
+        "title": "Step 4: Add the \"late payer\" version",
+        "note": "Paste this into Gemini, or ask Claude or ChatGPT with both tabs exported:",
+        "text": "Compare the closing cash in row 20 of the tabs \"Cash forecast\" and \"Late payer\".\nWhich weeks fall below the minimum buffer in row 21 in each case? Summarize in three bullet points."
+      },
+      {
+        "title": "Step 5: The Monday ten minutes",
+        "note": "Rosa's Monday note, written in cell A23, read:",
+        "text": "Lowest point: $2,400 in week of Dec 28 (late payer). Action: ask for a 50% deposit\non the next catch-up project, and move the $400 printer purchase to February."
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "title": "Know Your Tax Forms and Clean Up the Year",
+    "prompts": [
+      {
+        "title": "Let AI explain what you are looking at",
+        "note": "If a P&L is new to you, ask AI to walk you through it. Export it and ask Claude:",
+        "text": "Here is my full-year Profit and Loss report. Explain each section in plain English.\nThen point out anything that looks unusual: an uncategorized total, a category that is much higher or lower than the others, or a steady expense with a missing month.\nDon't give tax advice. Write anything I should ask my accountant as a question."
+      },
+      {
+        "title": "Step 3: Collect contractor forms now, not in January",
+        "note": "In the Claude desktop app, with the Finance folder connected, paste this:",
+        "text": "Read \"Expense log.xlsx\" and \"Bank export.csv\" in my Finance folder.\nList every person or business I paid in 2026 in the categories \"Contract labor\" or \"Professional fees\".\nFor each: total paid in 2026, how I paid them (bank transfer, card, or a payment platform), and whether a W-9 file exists in Finance/Tax/W-9.\nFlag anyone paid $2,000 or more by bank transfer or check who has no W-9.\nDon't contact anyone."
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "title": "The Year-End Packet for Your Accountant",
+    "prompts": [
+      {
+        "title": "Step 1: Build the year-end packet",
+        "note": "In the Claude desktop app, with only the Finance folder connected, paste this:",
+        "text": "Build my 2026 year-end packet in Finance/Tax/2026 packet. Work only in my Finance folder.\n\n1. Copy in: the full-year Profit and Loss and Balance Sheet PDFs (I'll export them into Finance/Reports), the Expense log, and the receipts folder index.\n2. Create \"Summary.xlsx\" with: total income by month, total expenses by category, estimated tax payments made (from the bank export, payee IRS or my state), and contractor totals.\n3. Create \"Questions for my accountant.docx\" listing:\n   - Any expense over $2,500 that might be equipment rather than a regular expense\n   - Meals and travel totals, for them to apply the right rules\n   - Any transaction still marked Unsure or Personal in the business account\n   - Home office, vehicle mileage and health insurance: ask me for the facts and leave blanks\n4. Don't make tax conclusions. Write everything as questions or facts with sources.\nNever delete or modify original files."
+      },
+      {
+        "title": "Step 3: Ask better questions with AI",
+        "note": "Paste this, changed to fit your business:",
+        "text": "I'm a US single-member LLC owner with a bookkeeping service, taxed as a sole proprietor.\nExplain in plain English what Schedule SE is and why my tax bill is higher than I expected based on my profit.\nThen list 5 questions I should ask my CPA about reducing next year's tax legally, like retirement accounts or an S corp election.\nDo not tell me what to do; I will decide with my CPA."
+      },
+      {
+        "title": "Step 4: Put the tax dates on your calendar",
+        "note": "Ask Claude for the general federal dates, then check each one with your accountant.",
+        "text": "I'm a US [sole proprietor / single-member LLC owner] in [state].\nList the general federal tax dates I should have on my calendar for the next 12 months: quarterly estimated payments, 1099-NEC deadline, and the individual return deadline.\nMark each as \"confirm with my accountant.\" Don't include state dates you're unsure of; tell me to ask instead."
+      },
+      {
+        "title": "Step 4: Put the tax dates on your calendar",
+        "note": "Here is the calendar Rosa built for the 2027 tax season. These dates are general information, as stated in late 2026. Dates can move, for example when one falls on a weekend. Check each one with your accountant or on IRS.gov before you rely on it.",
+        "text": "TAX CALENDAR (each marked \"confirm with accountant\", reminder one week ahead)\nJan 15, 2027  Q4 2026 estimated tax payment\nFeb 1, 2027   1099-NEC to contractors and the IRS (January 31 is a Sunday)\nApr 15, 2027  Individual return, and Q1 2027 estimated payment\nJun 15, 2027  Q2 estimated payment\nSep 15, 2027  Q3 estimated payment"
+      }
+    ]
+  }
+]
