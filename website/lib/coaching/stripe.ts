@@ -3,6 +3,7 @@ import { getDb } from "@/lib/firebase-admin";
 import {
   getPackage,
   getPackages,
+  isCheckoutPlan,
   paymentPlanAddsUp,
   type PaymentPlan,
 } from "@/lib/coaching/packages";
@@ -81,8 +82,27 @@ export async function createCheckoutSession(
     return { ok: false, error: "Payment plan does not add up" };
   }
 
+  if (!isCheckoutPlan(pkg.id, plan.id)) {
+    return { ok: false, error: "Unknown payment plan" };
+  }
+
   const priceId = process.env[plan.stripePriceEnvVar];
-  if (!priceId) {
+  // The two-payment plan is offered by link only, so it needs no saved Stripe
+  // price: checkout sends the monthly amount itself.
+  const lineItem: Stripe.Checkout.SessionCreateParams.LineItem | null = priceId
+    ? { price: priceId, quantity: 1 }
+    : plan.id === "2pay"
+      ? {
+          quantity: 1,
+          price_data: {
+            currency: "usd",
+            unit_amount: plan.perPayment * 100,
+            recurring: { interval: "month" },
+            product_data: { name: `${pkg.name} coaching, ${plan.installments} monthly payments` },
+          },
+        }
+      : null;
+  if (!lineItem) {
     return {
       ok: false,
       error: `Stripe Price not configured: ${plan.stripePriceEnvVar}`,
@@ -112,7 +132,7 @@ export async function createCheckoutSession(
         mode: "subscription",
         ...(customerEmail ? { customer_email: customerEmail } : {}),
         client_reference_id: clientReferenceId,
-        line_items: [{ price: priceId, quantity: 1 }],
+        line_items: [lineItem],
         metadata: sessionMetadata,
         subscription_data: {
           metadata: sessionMetadata,
@@ -131,7 +151,7 @@ export async function createCheckoutSession(
       customer_creation: "always",
       ...(customerEmail ? { customer_email: customerEmail } : {}),
       client_reference_id: clientReferenceId,
-      line_items: [{ price: priceId, quantity: 1 }],
+      line_items: [lineItem],
       metadata: sessionMetadata,
       payment_intent_data: {
         metadata: sessionMetadata,
@@ -844,11 +864,12 @@ function packageIdFromReference(ref: string | null | undefined): string {
 }
 
 function asPlanId(planId: string | undefined): PaymentPlan["id"] {
-  if (planId === "3pay" || planId === "6pay" || planId === "full") return planId;
+  if (planId === "2pay" || planId === "3pay" || planId === "6pay" || planId === "full") return planId;
   return "full";
 }
 
-function installmentCount(planId: string | undefined): 3 | 6 | null {
+function installmentCount(planId: string | undefined): 2 | 3 | 6 | null {
+  if (planId === "2pay") return 2;
   if (planId === "3pay") return 3;
   if (planId === "6pay") return 6;
   return null;
@@ -911,13 +932,13 @@ function phaseMonthSpan(
 }
 
 /**
- * Stop a monthly installment subscription after exactly 3 or 6 invoices.
+ * Stop a monthly installment subscription after exactly 2, 3 or 6 invoices.
  * Stripe's current schedule API uses `duration.interval_count` for that
  * count (the older `iterations` field is not on this SDK).
  */
 export async function endInstallmentSubscription(args: {
   subscriptionId: string;
-  iterations: 3 | 6;
+  iterations: 2 | 3 | 6;
 }): Promise<void> {
   const stripe = getStripe();
   if (!stripe) {

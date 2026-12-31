@@ -114,6 +114,13 @@ function computePaymentPlans(
 ): PaymentPlan[] {
   switch (packageId) {
     case "foundations":
+      return [
+        buildPlan(packageId, price, "full", 1),
+        // Offered by link only: /coaching/pay?package=foundations&plan=2pay
+        buildPlan(packageId, price, "2pay", 2),
+        buildPlan(packageId, price, "3pay", 3),
+        buildPlan(packageId, price, "6pay", 6),
+      ];
     case "mastery":
     case "institutional":
       return [
@@ -239,11 +246,16 @@ export async function deletePackage(id: PackageId): Promise<void> {
   cache = null;
 }
 
-/** Plans the public checkout and package cards offer (2pay is private only). */
+/** Plans the public pages list. 2pay is never listed: Kickstart offers it by link only. */
 export type PublicPlanId = "full" | "3pay" | "6pay";
 
 export function isPublicPlan(plan: PaymentPlan): plan is PaymentPlan & { id: PublicPlanId } {
   return plan.id === "full" || plan.id === "3pay" || plan.id === "6pay";
+}
+
+/** Plans checkout accepts. Build and Launch stays out of card checkout. */
+export function isCheckoutPlan(packageId: string, planId: PaymentPlan["id"]): boolean {
+  return planId !== "2pay" || packageId === "foundations";
 }
 
 /** "or 6 × $125" for the longest public payment plan, or null when there is none. */
