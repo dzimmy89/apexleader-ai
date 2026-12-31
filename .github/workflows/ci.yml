@@ -131,6 +131,7 @@ jobs:
           npx tsx scripts/test-firebase-admin-settings.ts
           npx tsx scripts/test-manual-only-contact.ts
           npx tsx scripts/test-esign-engine.ts
+          npx tsx scripts/test-signed-notice.ts
           npx tsx scripts/test-admin-login.ts
           npx tsx scripts/test-operator-project-guard.ts
           npx tsx scripts/test-build-sha.ts
