@@ -24,7 +24,7 @@ export interface PackageCardData {
   bestFor: string;
   badge?: string;
   paymentPlans: Array<{
-    id: "full" | "3pay" | "6pay";
+    id: "full" | "2pay" | "3pay" | "6pay";
     label: string;
     installments: number;
     perPayment: number;
@@ -215,7 +215,7 @@ function CheckoutButton({
 }: {
   packageId: string;
   packageName: string;
-  planId: "full" | "3pay" | "6pay";
+  planId: "full" | "2pay" | "3pay" | "6pay";
   value: number;
   label: string;
   fallbackHref: string;

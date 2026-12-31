@@ -9,6 +9,8 @@ import { URLS } from "@/content/site";
 import { trackCoachingCheckoutStart } from "@/lib/gtm";
 import { useRadioKeys } from "@/lib/use-radio-keys";
 
+type PlanId = PackageCardData["paymentPlans"][number]["id"];
+
 function usd(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`;
 }
@@ -60,16 +62,19 @@ function Segmented<T extends string>({
 export function PayChooser({
   packages,
   initialPackageId,
+  initialPlanId = "full",
 }: {
   packages: PackageCardData[];
   initialPackageId: string;
+  /** "2pay" arrives only from the private two-payment link. */
+  initialPlanId?: PlanId;
 }) {
   const initial =
     packages.find((pkg) => pkg.id === initialPackageId)?.id ||
     packages[0]?.id ||
     "foundations";
   const [packageId, setPackageId] = useState(initial);
-  const [planId, setPlanId] = useState<"full" | "3pay" | "6pay">("full");
+  const [planId, setPlanId] = useState<PlanId>(initialPlanId);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState("");
 

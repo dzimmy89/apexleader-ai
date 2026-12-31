@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createCheckoutSession } from "@/lib/coaching/stripe";
 import type { PaymentPlan } from "@/lib/coaching/packages";
 
-const VALID_PLAN_IDS: PaymentPlan["id"][] = ["full", "3pay", "6pay"];
+const VALID_PLAN_IDS: PaymentPlan["id"][] = ["full", "2pay", "3pay", "6pay"];
 
 // POST /api/coaching/checkout
 // Body: { packageId, planId, email, name? }

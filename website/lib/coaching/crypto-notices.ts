@@ -44,7 +44,7 @@ export interface CryptoNoticeRecord {
   amountUsd: number;
   /** Whole dollars for the whole plan. */
   totalUsd: number;
-  planId: "full" | "3pay" | "6pay";
+  planId: "full" | "2pay" | "3pay" | "6pay";
   installments: number;
   status: "unconfirmed" | "confirmed";
   createdAt: string;
@@ -58,7 +58,7 @@ function isPackageId(id: string): id is PackageId {
 }
 
 function asPlanId(id: string | undefined): CryptoNoticeRecord["planId"] {
-  return id === "3pay" || id === "6pay" ? id : "full";
+  return id === "2pay" || id === "3pay" || id === "6pay" ? id : "full";
 }
 
 /** Normalized hash used for the duplicate check and the payment's idempotency key. */
@@ -184,7 +184,7 @@ export function readCryptoNotice(
     amountUsd,
     totalUsd: Number(data.totalUsd || amountUsd),
     planId,
-    installments: Number(data.installments) || (planId === "3pay" ? 3 : planId === "6pay" ? 6 : 1),
+    installments: Number(data.installments) || (planId === "2pay" ? 2 : planId === "3pay" ? 3 : planId === "6pay" ? 6 : 1),
     status: data.status === "confirmed" ? "confirmed" : "unconfirmed",
     createdAt: String(data.createdAt || ""),
     confirmedAt: typeof data.confirmedAt === "string" ? data.confirmedAt : null,
