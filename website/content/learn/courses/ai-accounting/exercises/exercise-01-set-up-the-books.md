@@ -184,7 +184,7 @@ note: Example setup. Confirm line mapping with your accountant.
 | Supplies | Line 22 | |
 | Travel | Line 24a | |
 | Meals (business) | Line 24b | Yes: usually only 50% deductible |
-| Other expenses: software, bank fees, education | Line 27a | |
+| Other expenses: software, bank fees, education | Line 27b | |
 | Owner contribution, Owner draw (equity) | Not on Schedule C | |
 
 ```text

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BOOKS } from "@/content/books";
 import { PORTFOLIO } from "@/content/portfolio";
 import { allLessons, getCoursesInOrder } from "@/lib/learn/catalog";
 import { lessonUpdated } from "@/lib/learn/lesson-dates";
@@ -30,7 +31,7 @@ function universityPaths(): string[] {
 }
 
 export function sitemapPaths(): string[] {
-  return [...CORE_PATHS, ...PORTFOLIO.map((b) => `/portfolio/${b.slug}`), ...universityPaths()];
+  return [...CORE_PATHS, ...BOOKS.map((b) => `/books/${b.slug}`), ...PORTFOLIO.map((b) => `/portfolio/${b.slug}`), ...universityPaths()];
 }
 
 /** The days we really know: when each lesson's text last changed, and the newest in each course. */
